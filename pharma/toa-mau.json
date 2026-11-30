@@ -2,7 +2,7 @@
  "products": {
   "tm-neurogesic-m": {
    "name": "Neurogesic-M (Gabapentin 300mg + Methylcobalamin 500mcg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -15,7 +15,7 @@
   },
   "tm-espacox-200": {
    "name": "Espacox 200mg (Celecoxib 200mg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -28,7 +28,7 @@
   },
   "tm-otibone-plus": {
    "name": "Otibone plus (Glucosamine 500mg + Chondroitin 400mg + MSM 167mg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -41,7 +41,7 @@
   },
   "tm-yanbiwa-25": {
    "name": "Yanbiwa (Diacerein 25mg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -54,7 +54,7 @@
   },
   "tm-denatri": {
    "name": "Denatri (Alfacalcidol 1mcg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -67,7 +67,7 @@
   },
   "tm-nozaxen-40": {
    "name": "Nozaxen 40mg (Esomeprazole 40mg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -80,7 +80,7 @@
   },
   "tm-apruxton-15": {
    "name": "Apruxton 1.5g (Almagate 1.5g)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "gói",
@@ -93,7 +93,7 @@
   },
   "tm-tphgold": {
    "name": "TPHGold (L-Ornithin-L-Aspartat 3g)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "gói",
@@ -106,7 +106,7 @@
   },
   "tm-mepatyl-10ml": {
    "name": "Mepatyl 10ml (Acid acetic 2%) nhỏ tai",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "chai",
@@ -119,7 +119,7 @@
   },
   "tm-ranitidine-150": {
    "name": "Ranitidine 150mg TT",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -132,7 +132,7 @@
   },
   "tm-mosad-5": {
    "name": "MOSAD 5mg (Mosaprid citrat 5mg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -145,7 +145,7 @@
   },
   "tm-mebever-200": {
    "name": "Mebever (Mebeverine HCl 200mg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -158,7 +158,7 @@
   },
   "tm-oflovid": {
    "name": "Oflovid Eye drop (Ofloxacin 0,3%) nhỏ mắt",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "chai",
@@ -171,7 +171,7 @@
   },
   "tm-klamentin-1g": {
    "name": "Klamentin 1g (Amoxicillin 875mg + Acid clavulanic 125mg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -184,7 +184,7 @@
   },
   "tm-orieso-20": {
    "name": "Orieso 20mg (Esomeprazole 20mg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -197,7 +197,7 @@
   },
   "tm-orieso-40": {
    "name": "Orieso 40mg (Esomeprazole 40mg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -210,7 +210,7 @@
   },
   "tm-fegra-180": {
    "name": "Fegra 180 (Fexofenadin 180mg)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -223,7 +223,7 @@
   },
   "tm-dorithricin": {
    "name": "Dorithricin (Tyrothricin 0,5mg + Benzalkonium 1mg + Benzocaine 1,5mg) viên ngậm",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -236,7 +236,7 @@
   },
   "tm-medoral": {
    "name": "Medoral (Chlorhexidin) nước súc họng",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "chai",
@@ -249,7 +249,7 @@
   },
   "tm-eugica-xanh": {
    "name": "Eugica Xanh (Eucalyptol 100mg + Menthol 0,5mg + tinh dầu)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "viên",
@@ -262,7 +262,7 @@
   },
   "tm-ebysta": {
    "name": "Ebysta (Natri alginat 500mg + Calci carbonat 160mg + Natri bicarbonat)",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "gói",
@@ -275,7 +275,7 @@
   },
   "tm-benita": {
    "name": "Benita Spray (Budesonide 64mcg) xịt mũi",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "chai",
@@ -288,7 +288,7 @@
   },
   "tm-con-boric-3": {
    "name": "Cồn Boric 3% 10ml",
-   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "note": "Nhập từ toa thuốc. Cần nhập giá bán và quy đổi hộp/vỉ.",
    "units": [
     {
      "name": "chai",
