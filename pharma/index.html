@@ -211,8 +211,8 @@ html{overflow-anchor:none}
       <button data-view="gio-hang" class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 8h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>Giỏ hàng<span class="tbadge" id="cartBadge" hidden></span></button>
       <button data-view="lich-su" class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>Lịch sử đơn</button>
       <button data-view="ban-hang">Bán hàng</button>
-      <button data-view="toa">Toa mẫu</button>
-      <button data-view="lieu">Liều mẫu</button>
+      <button data-view="toa">Theo toa</button>
+      <button data-view="lieu">Theo liều</button>
     </nav>
   </div>
 </header>
@@ -249,7 +249,7 @@ html{overflow-anchor:none}
 
   <section id="v-toa" hidden>
     <div class="bar">
-      <h2>Toa mẫu</h2>
+      <h2>Theo toa</h2>
       <input class="grow" id="toaSearch" type="search" placeholder="Tìm theo tên bệnh hoặc bác sĩ…">
       <button class="btn pri" id="addToa">+ Thêm toa</button>
     </div>
@@ -258,7 +258,7 @@ html{overflow-anchor:none}
 
   <section id="v-lieu" hidden>
     <div class="bar">
-      <h2>Liều mẫu</h2>
+      <h2>Theo liều</h2>
       <input class="grow" id="lieuSearch" type="search" placeholder="Tìm theo tên bệnh…">
       <button class="btn pri" id="addLieu">+ Thêm liều</button>
     </div>
@@ -614,7 +614,7 @@ const toaLabel=t=>t.disease+(t.doctor?' — BS '+t.doctor:'');
 function renderToas(){
   const box=$('toaList');const q=norm($('toaSearch').value);
   const list=Object.values(S.toas).filter(t=>!q||norm(t.disease+' '+t.doctor).includes(q)).sort((a,b)=>a.disease.localeCompare(b.disease,'vi'));
-  if(!list.length){box.replaceChildren(h('div',{class:'empty'},q?'Không có toa phù hợp.':'Chưa có toa mẫu. Bấm "+ Thêm toa", ghi tên bệnh, bác sĩ và chọn thuốc từ kho theo hộp/vỉ/chai/viên.'));return}
+  if(!list.length){box.replaceChildren(h('div',{class:'empty'},q?'Không có toa phù hợp.':'Chưa có toa. Bấm "+ Thêm toa", ghi tên bệnh, bác sĩ và chọn thuốc từ kho theo hộp/vỉ/chai/viên.'));return}
   box.replaceChildren(h('div',{class:'cards'},list.map(t=>h('div',{class:'card'},
     h('div',{class:'hd'},h('div',{},h('div',{style:'font-weight:700'},t.disease),h('div',{class:'small muted'},t.doctor?'Bác sĩ: '+t.doctor:'Không ghi bác sĩ'),tplBy(t)),
       canTpl(t)?h('div',{style:'display:flex;gap:6px'},h('button',{class:'btn sm',onclick:()=>editToa(t)},'Sửa'),confirmBtn('Xoá',()=>store.remove('toas',t.id))):null),
@@ -638,7 +638,7 @@ function editToa(t){
       h('button',{class:'btn sm ghost',onclick:()=>{items.splice(i,1);draw()}},'✕'))}),
     h('div',{},h('button',{class:'btn sm',onclick:()=>{items.push({pid:'',unit:'',qty:1,usage:''});draw()}},'+ Thêm thuốc vào toa')))}
   draw();
-  modal(isNew?'Thêm toa mẫu':'Sửa toa mẫu',h('div',{class:'stack'},h('div',{class:'grid2'},h('label',{class:'f'},'Tên bệnh',dis),h('label',{class:'f'},'Bác sĩ',doc)),h('h3',{},'Thuốc trong toa'),rows),async()=>{
+  modal(isNew?'Thêm toa':'Sửa toa',h('div',{class:'stack'},h('div',{class:'grid2'},h('label',{class:'f'},'Tên bệnh',dis),h('label',{class:'f'},'Bác sĩ',doc)),h('h3',{},'Thuốc trong toa'),rows),async()=>{
     if(!dis.value.trim())fail('Nhập tên bệnh.');
     const its=items.filter(x=>x.pid&&x.qty>0);if(!its.length)fail('Chọn ít nhất một thuốc với số lượng lớn hơn 0.');
     await store.save('toas',t.id,{disease:dis.value.trim(),doctor:doc.value.trim(),items:its.map(x=>({pid:x.pid,unit:x.unit||unitsOf(S.products[x.pid])[0].name,qty:num(x.qty),usage:(x.usage||'').trim()})),updatedAt:nowIso(),branchId:t.branchId||(isAdmin()?curBranch:myBranch()),createdBy:t.createdBy||me?.name||''});
@@ -653,7 +653,7 @@ const doseText=(it,p)=>`Ngày ${nf(it.times)} lần, mỗi lần ${nf(it.dose)} 
 function renderLieus(){
   const box=$('lieuList');const q=norm($('lieuSearch').value);
   const list=Object.values(S.lieus).filter(t=>!q||norm(t.disease).includes(q)).sort((a,b)=>a.disease.localeCompare(b.disease,'vi'));
-  if(!list.length){box.replaceChildren(h('div',{class:'empty'},q?'Không có liều phù hợp.':'Chưa có liều mẫu. Bấm "+ Thêm liều", ghi tên bệnh rồi nhập liều/lần, số lần/ngày, số ngày cho từng thuốc. Tổng số lượng tự tính.'));return}
+  if(!list.length){box.replaceChildren(h('div',{class:'empty'},q?'Không có liều phù hợp.':'Chưa có liều. Bấm "+ Thêm liều", ghi tên bệnh rồi nhập liều/lần, số lần/ngày, số ngày cho từng thuốc. Tổng số lượng tự tính.'));return}
   box.replaceChildren(h('div',{class:'cards'},list.map(t=>h('div',{class:'card'},
     h('div',{class:'hd'},h('div',{},h('div',{style:'font-weight:700'},t.disease),tplBy(t)),canTpl(t)?h('div',{style:'display:flex;gap:6px'},h('button',{class:'btn sm',onclick:()=>editLieu(t)},'Sửa'),confirmBtn('Xoá',()=>store.remove('lieus',t.id))):null),
     h('ul',{},(t.items||[]).map(it=>{const p=S.products[it.pid];return h('li',{},p?p.name:h('span',{class:'muted'},'(thuốc đã xoá)'),' — tổng ',h('b',{},p?fmtQty(p,doseTotal(it)):doseTotal(it)),p?h('div',{class:'note'},doseText(it,p)):null)})),
@@ -678,7 +678,7 @@ function editLieu(t){
   const isNew=!t;t=t?structuredClone(t):{id:uid(),disease:'',items:[]};
   const items=(t.items||[]).map(x=>({...x}));if(!items.length)items.push({pid:'',dose:1,times:2,days:5});
   const dis=h('input',{value:t.disease,placeholder:'VD: Cảm cúm người lớn'});
-  modal(isNew?'Thêm liều mẫu':'Sửa liều mẫu',h('div',{class:'stack'},h('label',{class:'f'},'Tên bệnh',dis),h('h3',{},'Thuốc theo liều'),doseRows(items)),async()=>{
+  modal(isNew?'Thêm liều':'Sửa liều',h('div',{class:'stack'},h('label',{class:'f'},'Tên bệnh',dis),h('h3',{},'Thuốc theo liều'),doseRows(items)),async()=>{
     if(!dis.value.trim())fail('Nhập tên bệnh.');
     const its=items.filter(x=>x.pid&&doseTotal(x)>0);if(!its.length)fail('Chọn ít nhất một thuốc có liều, số lần và số ngày lớn hơn 0.');
     await store.save('lieus',t.id,{disease:dis.value.trim(),items:its.map(x=>({pid:x.pid,dose:num(x.dose),times:num(x.times),days:num(x.days)})),updatedAt:nowIso(),branchId:t.branchId||(isAdmin()?curBranch:myBranch()),createdBy:t.createdBy||me?.name||''});
@@ -751,7 +751,7 @@ function renderToaPane(box){
     box.replaceChildren(h('div',{class:'stack'},seg,reqToaForm(saleReq,'Thêm toa vào đơn',lines=>{lines.forEach(l=>addToCart(l));saleReq=null;renderSaleSrc()})));
     return;
   }
-  if(!list.length){box.replaceChildren(h('div',{class:'stack'},seg,h('div',{class:'empty'},'Chưa có toa nhà thuốc. Quản lý tạo ở tab "Toa mẫu", hoặc chọn "Toa yêu cầu" để nhập theo toa bác sĩ.')));return}
+  if(!list.length){box.replaceChildren(h('div',{class:'stack'},seg,h('div',{class:'empty'},'Chưa có toa nhà thuốc. Quản lý tạo ở tab "Theo toa", hoặc chọn "Toa yêu cầu" để nhập theo toa bác sĩ.')));return}
   if(!S.toas[toaPick])toaPick=list[0].id;
   const t=S.toas[toaPick];
   const sel=h('select',{value:toaPick,onchange:e=>{toaPick=e.target.value;renderSaleSrc()}},list.map(x=>h('option',{value:x.id},toaLabel(x))));
@@ -768,7 +768,7 @@ function renderLieuPane(box){
   if(staging===null){const t=S.lieus[lieuPick];staging=t?(t.items||[]).map(x=>({...x})):[{pid:'',dose:1,times:2,days:5}]}
   const sel=h('select',{id:'lieuSel',onchange:e=>{lieuPick=e.target.value;staging=null;renderSaleSrc()}});
   const host=h('div');
-  box.replaceChildren(h('div',{class:'stack'},h('label',{class:'f'},'Chọn liều mẫu theo bệnh',sel),h('div',{class:'small muted'},'Có thể sửa liều, số lần, số ngày trước khi thêm. Tổng số lượng tự tính theo đơn vị nhỏ nhất.'),host,
+  box.replaceChildren(h('div',{class:'stack'},h('label',{class:'f'},'Chọn liều theo bệnh',sel),h('div',{class:'small muted'},'Có thể sửa liều, số lần, số ngày trước khi thêm. Tổng số lượng tự tính theo đơn vị nhỏ nhất.'),host,
     h('div',{},h('button',{class:'btn pri',onclick:()=>{const t=S.lieus[lieuPick];let n=0;staging.forEach(it=>{const p=S.products[it.pid];const tot=doseTotal(it);if(!p||!(tot>0))return;const b=baseUnit(p).name;addToCart({pid:p.id,name:p.name,unit:b,qty:tot,price:priceOf(p,b),note:doseText(it,p),src:t?'Liều: '+t.disease:'Liều tự nhập'});n++});if(!n){cartMsg={err:true,t:'Chọn thuốc và nhập liều lớn hơn 0.'};renderCart()}}},'Thêm liều vào đơn'))));
   refreshLieuSelect();sel.value=S.lieus[lieuPick]?lieuPick:'';
   host.append(doseRows(staging));
@@ -1145,11 +1145,11 @@ function renderShopPane(box){
   }
   // lieu
   const list=Object.values(S.lieus).sort((a,b)=>a.disease.localeCompare(b.disease,'vi'));
-  if(!list.length){box.replaceChildren(h('div',{class:'empty'},'Nhà thuốc chưa có liều mẫu.'));return}
+  if(!list.length){box.replaceChildren(h('div',{class:'empty'},'Nhà thuốc chưa có liều.'));return}
   if(!S.lieus[shopLieu]){shopLieu=list[0].id;shopDose=null}
   if(!shopDose)shopDose=(S.lieus[shopLieu].items||[]).map(x=>({...x}));
   const sel=h('select',{value:shopLieu,onchange:e=>{shopLieu=e.target.value;shopDose=null;renderShopPane(box)}},list.map(x=>h('option',{value:x.id},x.disease)));
-  box.replaceChildren(h('div',{class:'stack'},h('label',{class:'f'},'Chọn liều mẫu theo bệnh',sel),h('div',{class:'small muted'},'Có thể chỉnh liều mỗi lần, số lần/ngày, số ngày. Tổng số lượng tự tính.'),doseRows(shopDose),
+  box.replaceChildren(h('div',{class:'stack'},h('label',{class:'f'},'Chọn liều theo bệnh',sel),h('div',{class:'small muted'},'Có thể chỉnh liều mỗi lần, số lần/ngày, số ngày. Tổng số lượng tự tính.'),doseRows(shopDose),
     h('div',{},h('button',{class:'btn pri',onclick:()=>{const t=S.lieus[shopLieu];shopDose.forEach(it=>{const p=S.products[it.pid];const tot=doseTotal(it);if(!p||!(tot>0))return;const b=baseUnit(p).name;shopAddLine({pid:p.id,name:p.name,unit:b,qty:tot,price:priceOf(p,b),note:doseText(it,p),src:'Liều: '+(t?t.disease:'')})})}},'Thêm liều vào giỏ'))));
 }
 function totalStock(p){return stk(p,shopBranchId())}
@@ -1209,7 +1209,7 @@ function registerForm(head){
 }
 
 /* ================= TÀI KHOẢN & PHÂN QUYỀN ================= */
-const PERMS=[['ban_hang','Bán hàng, tạo đơn'],['sua_don','Sửa / xoá đơn hàng'],['kho_nhap','Nhập kho, cập nhật số lượng'],['kho_sua','Thêm / sửa / xoá thuốc'],['mau','Tạo / sửa toa & liều mẫu'],['bao_cao','Xem báo cáo doanh thu'],['so_quy','Xem sổ quỹ, ghi phiếu thu chi']];
+const PERMS=[['ban_hang','Bán hàng, tạo đơn'],['sua_don','Sửa / xoá đơn hàng'],['kho_nhap','Nhập kho, cập nhật số lượng'],['kho_sua','Thêm / sửa / xoá thuốc'],['mau','Tạo / sửa toa & liều'],['bao_cao','Xem báo cáo doanh thu'],['so_quy','Xem sổ quỹ, ghi phiếu thu chi']];
 const DEFAULT_PERMS={ban_hang:true,bao_cao:false,so_quy:false,sua_don:false,kho_nhap:false,kho_sua:false,mau:false};
 const ROLES={admin:'Quản trị',manager:'Quản lý chi nhánh',staff:'Nhân viên'};
 let me=null;
@@ -1339,13 +1339,13 @@ function editShip(){const f=h('input',{type:'number',min:'0',step:'1000',value:s
 function editBank(){const b=bankInfo();const bn=h('input',{value:b.bankName||'',placeholder:'VD: Vietcombank'}),no=h('input',{value:b.accountNo||'',placeholder:'Số tài khoản',inputmode:'numeric'}),nm=h('input',{value:b.accountName||'',placeholder:'Tên chủ tài khoản'});
   modal('Thông tin chuyển khoản',h('div',{class:'grid2'},h('label',{class:'f'},'Ngân hàng',bn),h('label',{class:'f'},'Số tài khoản',no),h('label',{class:'f',style:'grid-column:1/-1'},'Chủ tài khoản',nm)),async()=>{if(!no.value.trim())fail('Nhập số tài khoản.');await store.save('settings','bank',{bankName:bn.value.trim(),accountNo:no.value.trim(),accountName:nm.value.trim().toUpperCase()})})}
 async function importToaMau(){
-  let j;try{const r=await fetch('toa-mau.json',{cache:'no-store'});j=await r.json()}catch(e){toast('Không tải được bộ toa mẫu.');return}
+  let j;try{const r=await fetch('toa-mau.json',{cache:'no-store'});j=await r.json()}catch(e){toast('Không tải được bộ toa.');return}
   let np=0,nt=0;
   for(const [id,d] of Object.entries(j.products||{}))if(!S.products[id]){await store.save('products',id,d);np++}
   for(const [id,d] of Object.entries(j.toas||{}))if(!S.toas[id]){await store.save('toas',id,d);nt++}
-  toast(nt||np?'Đã thêm '+nt+' toa mẫu và '+np+' thuốc mới. Nhớ nhập giá cho thuốc mới.':'Bộ toa mẫu đã có sẵn, không thêm gì.');renderBankBox()}
+  toast(nt||np?'Đã thêm '+nt+' toa và '+np+' thuốc mới. Nhớ nhập giá cho thuốc mới.':'Bộ toa đã có sẵn, không thêm gì.');renderBankBox()}
 function renderImportBox(box){if(window.claude||!isAdmin())return null;const have=Object.keys(S.toas).filter(k=>k.startsWith('tm-toa-')).length;
-  return h('div',{class:'bar',style:'margin:0'},h('div',{class:'grow'},h('h3',{style:'margin:0'},'Bộ toa mẫu từ ảnh toa'),h('div',{class:'small muted'},have?'Đã thêm '+have+'/8 toa.':'8 toa (dạ dày, gan, tai mũi họng, mắt, thần kinh) và 23 thuốc, chưa có giá.')),have>=8?null:h('button',{class:'btn sm',onclick:importToaMau},'Thêm vào toa mẫu'))}
+  return h('div',{class:'bar',style:'margin:0'},h('div',{class:'grow'},h('h3',{style:'margin:0'},'Bộ toa từ ảnh toa'),h('div',{class:'small muted'},have?'Đã thêm '+have+'/8 toa.':'8 toa (dạ dày, gan, tai mũi họng, mắt, thần kinh) và 23 thuốc, chưa có giá.')),have>=8?null:h('button',{class:'btn sm',onclick:importToaMau},'Thêm vào Theo toa'))}
 function renderSettings(){renderBankBox();
   if(!me){$('branchList').replaceChildren();$('staffList').replaceChildren();return}
   const bl=isAdmin()?branchList():branchList().filter(b=>b.id===myBranch());
