@@ -1,0 +1,39 @@
+TIEU_DE: BS Nguyễn Hữu Hiếu – Khoa Bỏng – Tạo hình thẩm mỹ Bệnh viện Trưng Vương
+TITLE: Nguyễn Hữu Hiếu – Phẫu thuật thẩm mỹ Trưng Vương | EYEMEDI
+SLUG: bac-si-nguyen-huu-hieu-benh-vien-trung-vuong
+TU_KHOA_CHINH: bác sĩ Nguyễn Hữu Hiếu Trưng Vương
+TU_KHOA_PHU: khoa bỏng tạo hình thẩm mỹ Trưng Vương, nâng mũi sụn tự thân bệnh viện công, phẫu thuật thẩm mỹ Quận 10, 266 Lý Thường Kiệt
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS Nguyễn Hữu Hiếu, Khoa Bỏng – Tạo hình thẩm mỹ Bệnh viện Trưng Vương: các phẫu thuật thẩm mỹ khoa thực hiện, địa chỉ 266 Lý Thường Kiệt, số điện thoại.
+NGAY_DANG: 2026-11-30
+DOAN_MO_DAU: Nhiều người muốn chỉnh mũi, mí hay vóc dáng nhưng băn khoăn nên đến thẩm mỹ viện tư hay bệnh viện công. Bệnh viện Trưng Vương có một khoa vừa điều trị bỏng vừa làm phẫu thuật tạo hình thẩm mỹ, nơi BS Nguyễn Hữu Hiếu có tên trong danh sách bác sĩ. Bài viết tóm tắt thông tin bệnh viện công bố để bạn tham khảo.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-huu-hieu-benh-vien-trung-vuong-1.jpg | Tạo hình thẩm mỹ mặt và vóc dáng – thông tin tham khảo từ EYEMEDI
+anh-rieng/bac-si-nguyen-huu-hieu-benh-vien-trung-vuong-2.jpg | Khách chuẩn bị đo mắt tại EYEMEDI
+anh-rieng/bac-si-nguyen-huu-hieu-benh-vien-trung-vuong-3.jpg | Bàn tư vấn chọn kính tại cửa hàng EYEMEDI
+H2_1: Bác sĩ trong đội ngũ khoa Bỏng – Tạo hình thẩm mỹ
+NOI_DUNG_1: <p>Trên trang giới thiệu của Bệnh viện Trưng Vương, <b>BS Nguyễn Hữu Hiếu</b> nằm trong danh sách bác sĩ của Khoa Bỏng – Tạo hình thẩm mỹ. Khoa thành lập tháng 3/2012, người đầu tiên phụ trách là <a href="/bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong.html">TS.BS Phạm Trịnh Quốc Khanh</a>; trưởng khoa hiện nay là ThS.BS.CKII Đinh Phương Đông.</p>
+<p>Khoa có khoảng 20 nhân sự, 35 giường nội trú và là nơi thực hành của một số trường đại học y. Trang bệnh viện chưa đăng hồ sơ cá nhân của từng bác sĩ. Xem danh sách và hình ảnh khoa trên <a href="https://bvtrungvuong.vn/gioi-thieu/khoi-lam-sang/khoa-bong-tao-hinh-tham-my" target="_blank" rel="noopener">trang chính thức của Bệnh viện Trưng Vương</a>.</p>
+H2_2: Các phẫu thuật thẩm mỹ khoa thực hiện
+NOI_DUNG_2: <p>Theo danh mục bệnh viện công bố, nhóm phẫu thuật tạo hình thẩm mỹ gồm:</p>
+<ul><li>Nâng sống mũi bằng sụn, cân tự thân hoặc vật liệu độn.</li><li>Tạo mí đôi, cắt da thừa mi mắt.</li><li>Nâng ngực bằng túi gel qua nội soi.</li><li>Căng da bụng, hút mỡ bụng.</li><li>Căng da mặt; thu gọn hàm, thu gọn cằm.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Trưng Vương, 266 Lý Thường Kiệt, Phường Diên Hồng (Quận 10 cũ), TP.HCM. <b>Điện thoại:</b> (028) 3865 6744. Giờ hành chính thứ Hai đến thứ Sáu, 7:00–16:00.</p>
+H2_3: Ba câu nên hỏi ở buổi tư vấn
+NOI_DUNG_3: <p>Hãy hỏi rõ phương pháp phù hợp với cơ địa, thời gian hồi phục và lịch tái khám. Nếu đang cân nhắc tiêm chất làm đầy thay cho phẫu thuật, bạn có thể đọc thêm bài <a href="/tiem-filler-co-an-toan-khong.html">tiêm filler có an toàn không</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau nâng mũi, nên dùng gọng siêu nhẹ hoặc kính đặt đệm mũi rộng theo hướng dẫn bác sĩ. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM hỗ trợ chọn gọng phù hợp.
+HOI_1: BS Nguyễn Hữu Hiếu làm việc ở khoa nào?
+DAP_1: Theo trang Bệnh viện Trưng Vương, bác sĩ có tên trong danh sách bác sĩ Khoa Bỏng – Tạo hình thẩm mỹ của bệnh viện.
+HOI_2: Khoa có nâng mũi bằng sụn tự thân không?
+DAP_2: Danh mục của khoa có nâng sống mũi bằng sụn, cân tự thân hoặc vật liệu độn; chọn cách nào do bác sĩ quyết định sau khi khám.
+HOI_3: Khoa có điều trị bỏng không?
+DAP_3: Có. Bên cạnh thẩm mỹ, khoa điều trị bỏng các mức độ, di chứng bỏng và vết thương chậm lành.
+SAN_PHAM: swallow-m2027, king-braver-61006-9670, panda-tr90, pk-boc-cang-silicon, da-trong-156-hsmc-asx, kinh-mat-nam-rb-tam, vidic-luxury-sun-p28220, pk-nuoc-xit-ao
+LIEN_QUAN: bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong | PGS.TS.BS Phạm Trịnh Quốc Khanh – BV Trưng Vương; bac-si-phau-thuat-tham-my-quan-10-tphcm | Bác sĩ thẩm mỹ có phòng khám tại Quận 10; tiem-filler-co-an-toan-khong | Tiêm filler có an toàn không?
+LINK_TRONG_BAI: TS.BS Phạm Trịnh Quốc Khanh → bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong; tiêm filler có an toàn không → tiem-filler-co-an-toan-khong
+LINK_VAO_TU: bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong, bac-si-phau-thuat-tham-my-quan-10-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9095, IMG_9070)
+NGUON_THAM_KHAO: Bệnh viện Trưng Vương – Khoa Bỏng – Tạo hình thẩm mỹ (https://bvtrungvuong.vn/gioi-thieu/khoi-lam-sang/khoa-bong-tao-hinh-tham-my)

@@ -1,0 +1,39 @@
+TIEU_DE: BS.CKII Phạm Văn Đảm – Phẫu thuật tạo hình, Bệnh viện Da liễu TP.HCM
+TITLE: BS Phạm Văn Đảm – Tạo hình khuyết da BV Da liễu | EYEMEDI
+SLUG: bac-si-pham-van-dam-benh-vien-da-lieu
+TU_KHOA_CHINH: bác sĩ Phạm Văn Đảm Da liễu
+TU_KHOA_PHU: tạo hình khuyết tổn vùng mặt, vạt da rãnh mũi má, đơn vị phẫu thuật tạo hình thẩm mỹ Bệnh viện Da liễu, phẫu thuật u da vùng mặt
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS.CKII Phạm Văn Đảm, Đơn vị Phẫu thuật tạo hình – Thẩm mỹ BV Da liễu TP.HCM: tạo hình khuyết da vùng mặt, dịch vụ của đơn vị, địa chỉ và số điện thoại.
+NGAY_DANG: 2026-11-30
+DOAN_MO_DAU: Sau khi cắt bỏ một khối u da ở mũi, má hay môi, phần da bị khuyết cần được che phủ sao cho lành tốt và hài hòa với gương mặt. Đây là mảng mà BS.CKII Phạm Văn Đảm, Đơn vị Phẫu thuật tạo hình – Thẩm mỹ, Bệnh viện Da liễu TP.HCM, từng báo cáo tại hội nghị của bệnh viện. Bài viết tổng hợp thông tin công khai để bạn tham khảo.
+ANH_RIENG:
+anh-rieng/bac-si-pham-van-dam-benh-vien-da-lieu-1.jpg | Tạo hình khuyết tổn vùng mặt – thông tin tham khảo từ EYEMEDI
+anh-rieng/bac-si-pham-van-dam-benh-vien-da-lieu-2.jpg | Kỹ thuật viên đo mắt cho khách tại EYEMEDI
+anh-rieng/bac-si-pham-van-dam-benh-vien-da-lieu-3.jpg | Góc tư vấn chọn kính tại EYEMEDI
+H2_1: Báo cáo về vạt da rãnh mũi má
+NOI_DUNG_1: <p>Theo tài liệu đăng trên website Bệnh viện Da liễu TP.HCM, ngày 15/9/2023 <b>BS.CKII Phạm Văn Đảm</b> trình bày đề tài "Ứng dụng linh hoạt vạt da rãnh mũi má trong tạo hình khuyết tổn vùng mặt", ghi đơn vị là Đơn vị Phẫu thuật tạo hình – Thẩm mỹ của bệnh viện.</p>
+<p>Vạt da rãnh mũi má là mảng da lấy từ nếp gấp cạnh mũi, xoay hoặc trượt sang để che chỗ khuyết ở mi dưới, má, môi hay cánh mũi, thường gặp sau cắt u da. Báo cáo cũng nhắc đến nghiên cứu của bác sĩ về tạo hình cánh mũi một thì thực hiện tại bệnh viện giai đoạn 2018–2020. Xem tài liệu và hình ảnh trên <a href="https://bvdl.org.vn/portal_bvdl/upload/files/files/BVDL-UNG-DUNG-LINH-HOAT-VAT-DA-RANH-MUI-MA-TRONG-TAO-HINH-KHUYET-TON-VUNG-MAT-BS-DAM.pdf" target="_blank" rel="noopener">trang chính thức của Bệnh viện Da liễu TP.HCM</a>.</p>
+H2_2: Dịch vụ của đơn vị và thông tin liên hệ
+NOI_DUNG_2: <p>Theo các bài đăng trên website bệnh viện, đơn vị thực hiện:</p>
+<ul><li>Tạo hình khuyết tổn vùng mặt bằng vạt da sau cắt u.</li><li>Hút mỡ, tạo hình thành bụng.</li><li>Nâng ngực.</li><li>Căng da mặt bằng chỉ.</li><li>Điều trị ban vàng mí mắt.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Da liễu TP.HCM, 02 Nguyễn Thông, Phường Xuân Hòa (Quận 3 cũ), TP.HCM – bệnh viện cho biết chỉ có một cơ sở này. <b>Điện thoại:</b> (028) 3930 1396; chăm sóc khách hàng (028) 3930 8131.</p>
+H2_3: Nốt ruồi, u da vùng mặt: đừng tự xử lý
+NOI_DUNG_3: <p>Tổn thương da thay đổi màu, lớn nhanh, dễ chảy máu nên được khám chuyên khoa; tự đốt, tẩy tại nhà có thể để lại sẹo khó chữa. Với vết sẹo cũ, bạn có thể xem bài <a href="/bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm.html">bác sĩ da liễu điều trị sẹo</a> và <a href="/spa-tri-mun-can-luu-y-gi.html">lưu ý khi đi spa trị mụn</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Khi vết mổ vùng mũi, má đang lành, kính nặng dễ tì vào da. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn gọng nhẹ và kính mát chống tia UV.
+HOI_1: BS.CKII Phạm Văn Đảm công tác ở đâu?
+DAP_1: Theo tài liệu năm 2023 trên website Bệnh viện Da liễu TP.HCM, bác sĩ thuộc Đơn vị Phẫu thuật tạo hình – Thẩm mỹ của bệnh viện.
+HOI_2: Vạt da rãnh mũi má dùng cho những vị trí nào?
+DAP_2: Theo báo cáo, vạt này có thể che khuyết ở mi dưới, má, rãnh mũi má, môi và mũi; chọn kỹ thuật nào tùy kích thước, vị trí tổn thương và do bác sĩ quyết định.
+HOI_3: Bệnh viện Da liễu TP.HCM có chi nhánh không?
+DAP_3: Theo trang liên hệ của bệnh viện, bệnh viện chỉ có một cơ sở tại 02 Nguyễn Thông; thông tin về chi nhánh khác là giả mạo.
+SAN_PHAM: kinh-mat-noi8, kinh-mat-nu-350, sun-luxury, trong-156-uv420-blue-cut, tomy-9555, vision-one, pk-combo-ve-sinh, p-rrolexr
+LIEN_QUAN: bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm | Bác sĩ da liễu trị sẹo uy tín tại TP.HCM; bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh | TS.BS.CKII Đặng Thị Ngọc Bích – Da liễu Tâm Anh; spa-tri-mun-can-luu-y-gi | Spa trị mụn: cần lưu ý gì?
+LINK_TRONG_BAI: bác sĩ da liễu điều trị sẹo → bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm; lưu ý khi đi spa trị mụn → spa-tri-mun-can-luu-y-gi
+LINK_VAO_TU: bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm, bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9100, IMG_9078)
+NGUON_THAM_KHAO: Bệnh viện Da liễu TP.HCM – Ứng dụng linh hoạt vạt da rãnh mũi má trong tạo hình khuyết tổn vùng mặt (https://bvdl.org.vn/portal_bvdl/upload/files/files/BVDL-UNG-DUNG-LINH-HOAT-VAT-DA-RANH-MUI-MA-TRONG-TAO-HINH-KHUYET-TON-VUNG-MAT-BS-DAM.pdf); Bệnh viện Da liễu TP.HCM – Liên hệ (https://bvdl.org.vn/n-39/lien-he); Bệnh viện Da liễu TP.HCM nâng cao chất lượng dịch vụ thẩm mỹ (https://bvdl.org.vn/cong-dong/d-11416.2180.2104/linh-vuc-dieu-tri/phau-thuat-tao-hinh-tham-my/benh-vien-da-lieu-tphcm-nang-cao-chat-luong-dich-vu-tham-my.html)

@@ -1,0 +1,39 @@
+TIEU_DE: ThS.BS Nguyễn Tấn Bảo Ân – Tạo hình Thẩm mỹ, BV Đại học Y Dược TP.HCM
+TITLE: BS Nguyễn Tấn Bảo Ân – Vi phẫu tạo hình ĐH Y Dược | EYEMEDI
+SLUG: bac-si-nguyen-tan-bao-an-dai-hoc-y-duoc
+TU_KHOA_CHINH: bác sĩ Nguyễn Tấn Bảo Ân Đại học Y Dược
+TU_KHOA_PHU: vi phẫu điều trị phù bạch mạch, giảng viên bộ môn tạo hình thẩm mỹ, khoa tạo hình thẩm mỹ Hồng Bàng, phẫu thuật tạo hình Quận 5
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Nguyễn Tấn Bảo Ân, Khoa Tạo hình – Thẩm mỹ BV Đại học Y Dược TP.HCM: hướng vi phẫu, dịch vụ của khoa và địa chỉ 215 Hồng Bàng để bạn tham khảo.
+NGAY_DANG: 2026-11-30
+DOAN_MO_DAU: Phù bạch mạch tay hoặc chân sau điều trị ung thư là biến chứng ít được nhắc đến nhưng ảnh hưởng nhiều đến sinh hoạt. Đây cũng là chủ đề mà ThS.BS Nguyễn Tấn Bảo Ân, Khoa Tạo hình – Thẩm mỹ, Bệnh viện Đại học Y Dược TP.HCM, từng trình bày tại một hội thảo chuyên môn của bệnh viện. Bài viết tổng hợp thông tin công khai để bạn tham khảo.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-tan-bao-an-dai-hoc-y-duoc-1.jpg | Vi phẫu và tạo hình thẩm mỹ tại Quận 5 – thông tin tham khảo từ EYEMEDI
+anh-rieng/bac-si-nguyen-tan-bao-an-dai-hoc-y-duoc-2.jpg | Đo khúc xạ bằng máy tự động tại cửa hàng EYEMEDI
+anh-rieng/bac-si-nguyen-tan-bao-an-dai-hoc-y-duoc-3.jpg | Khách nhận kính tại quầy trưng bày gọng EYEMEDI
+H2_1: Giảng dạy và hướng chuyên sâu vi phẫu
+NOI_DUNG_1: <p>Theo trang nhân sự của Đại học Y Dược TP.HCM, <b>ThS.BS Nguyễn Tấn Bảo Ân</b> là giảng viên Bộ môn Tạo hình Thẩm mỹ. Tại Tuần lễ đào tạo liên tục năm 2023 (chuyên đề Cập nhật kiến thức Tạo hình Thẩm mỹ, ngày 22/8/2023), bác sĩ trình bày bài "Ứng dụng vi phẫu thuật trong điều trị phù bạch mạch chi sau điều trị ung thư: thách thức và giải pháp", với đơn vị ghi là Khoa Tạo hình – Thẩm mỹ của bệnh viện.</p>
+<p>Vi phẫu là kỹ thuật nối mạch máu, bạch mạch rất nhỏ dưới kính hiển vi, thường dùng trong các ca tái tạo phức tạp. Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://med.ump.edu.vn/bo-mon/bo-mon-tao-hinh-tham-my/nhan-su" target="_blank" rel="noopener">trang chính thức của Đại học Y Dược TP.HCM</a>.</p>
+H2_2: Dịch vụ của khoa và địa chỉ khám
+NOI_DUNG_2: <p>Theo thông tin công bố của bệnh viện, Khoa Tạo hình – Thẩm mỹ thực hiện:</p>
+<ul><li>Phẫu thuật thẩm mỹ ngực, tạo hình thành bụng, hút mỡ và cấy mỡ.</li><li>Thẩm mỹ mũi, mí mắt, cằm; căng da mặt.</li><li>Tiêm Botulinum toxin vùng mặt.</li><li>Vi phẫu tái tạo, điều trị phù bạch mạch chi.</li><li>Điều trị vết thương, vết bỏng bằng hút áp lực âm.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Đại học Y Dược TP.HCM, 215 Hồng Bàng, Phường Chợ Lớn (Quận 5 cũ), TP.HCM. <b>Tổng đài:</b> (028) 3855 4269. Cùng khoa có <a href="/bac-si-vu-huu-thinh-dai-hoc-y-duoc.html">BS.CKII Vũ Hữu Thịnh</a>.</p>
+H2_3: Khi nào nên đi khám chuyên khoa?
+NOI_DUNG_3: <p>Nếu tay hoặc chân sưng nặng dần sau phẫu thuật, xạ trị ung thư, hoặc vết thương lâu lành, người bệnh nên đi khám sớm thay vì tự xoa bóp, đắp thuốc. Trước khi chọn nơi làm đẹp, bạn có thể đọc thêm <a href="/cach-chon-tham-my-vien-uy-tin-tai-tphcm.html">cách chọn cơ sở thẩm mỹ an toàn</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật vùng mặt, gọng nhẹ và đệm mũi mềm giúp giảm tì đè. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn chọn gọng và chỉnh kính miễn phí.
+HOI_1: ThS.BS Nguyễn Tấn Bảo Ân công tác ở đâu?
+DAP_1: Theo tài liệu hội thảo năm 2023, bác sĩ thuộc Khoa Tạo hình – Thẩm mỹ, Bệnh viện Đại học Y Dược TP.HCM, đồng thời là giảng viên Bộ môn Tạo hình Thẩm mỹ của Đại học Y Dược TP.HCM.
+HOI_2: Phù bạch mạch sau điều trị ung thư có phẫu thuật được không?
+DAP_2: Một số trường hợp có thể được cân nhắc vi phẫu. Việc có phẫu thuật hay không do bác sĩ chuyên khoa quyết định sau khi thăm khám và đánh giá cụ thể.
+HOI_3: Muốn đặt lịch khám thì liên hệ số nào?
+DAP_3: Bạn gọi tổng đài (028) 3855 4269 của Bệnh viện Đại học Y Dược TP.HCM để được hướng dẫn lịch khám tại khoa.
+SAN_PHAM: miusen-tr88095, eyemedi-korea-metal-style, tommy-gold-titanium-ip, pk-dem-mui-silicon, trong-160-as-blue-control, kinh-mat-nu-oval, vidic-p9602, pk-khan-lau-a03
+LIEN_QUAN: bac-si-vu-huu-thinh-dai-hoc-y-duoc | BS.CKII Vũ Hữu Thịnh – BV Đại học Y Dược; bac-si-nguyen-manh-don-dai-hoc-y-duoc | BS.CKII Nguyễn Mạnh Đôn – BV Đại học Y Dược; cach-chon-tham-my-vien-uy-tin-tai-tphcm | Cách chọn thẩm mỹ viện uy tín tại TP.HCM
+LINK_TRONG_BAI: BS.CKII Vũ Hữu Thịnh → bac-si-vu-huu-thinh-dai-hoc-y-duoc; cách chọn cơ sở thẩm mỹ an toàn → cach-chon-tham-my-vien-uy-tin-tai-tphcm
+LINK_VAO_TU: bac-si-nguyen-manh-don-dai-hoc-y-duoc, bac-si-tran-ngoc-linh-tao-hinh-tham-my-dai-hoc-y-duoc
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_6020, IMG_9084)
+NGUON_THAM_KHAO: Đại học Y Dược TP.HCM – Nhân sự Bộ môn Tạo hình Thẩm mỹ (https://med.ump.edu.vn/bo-mon/bo-mon-tao-hinh-tham-my/nhan-su); Bệnh viện Đại học Y Dược TP.HCM – Chương trình Cập nhật kiến thức Tạo hình Thẩm mỹ 22/8/2023 (https://www.bvdaihoc.com.vn/upload/BanTinBV/HoiThao/2023/Tuan%20le%20CME/2023_08_22%20_%20THTM%20final.pdf); Chương trình đào tạo chuyên khoa Tạo hình – Thẩm mỹ (https://www.bvdaihoc.com.vn/upload/BanTinBV/HoiThao/2024/02/TMCT.pdf)
