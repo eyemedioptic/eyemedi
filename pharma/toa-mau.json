@@ -1,0 +1,539 @@
+{
+ "products": {
+  "tm-neurogesic-m": {
+   "name": "Neurogesic-M (Gabapentin 300mg + Methylcobalamin 500mcg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-espacox-200": {
+   "name": "Espacox 200mg (Celecoxib 200mg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-otibone-plus": {
+   "name": "Otibone plus (Glucosamine 500mg + Chondroitin 400mg + MSM 167mg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-yanbiwa-25": {
+   "name": "Yanbiwa (Diacerein 25mg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-denatri": {
+   "name": "Denatri (Alfacalcidol 1mcg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-nozaxen-40": {
+   "name": "Nozaxen 40mg (Esomeprazole 40mg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-apruxton-15": {
+   "name": "Apruxton 1.5g (Almagate 1.5g)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-tphgold": {
+   "name": "TPHGold (L-Ornithin-L-Aspartat 3g)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-mepatyl-10ml": {
+   "name": "Mepatyl 10ml (Acid acetic 2%) nhỏ tai",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-ranitidine-150": {
+   "name": "Ranitidine 150mg TT",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-mosad-5": {
+   "name": "MOSAD 5mg (Mosaprid citrat 5mg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-mebever-200": {
+   "name": "Mebever (Mebeverine HCl 200mg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-oflovid": {
+   "name": "Oflovid Eye drop (Ofloxacin 0,3%) nhỏ mắt",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-klamentin-1g": {
+   "name": "Klamentin 1g (Amoxicillin 875mg + Acid clavulanic 125mg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-orieso-20": {
+   "name": "Orieso 20mg (Esomeprazole 20mg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-orieso-40": {
+   "name": "Orieso 40mg (Esomeprazole 40mg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-fegra-180": {
+   "name": "Fegra 180 (Fexofenadin 180mg)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-dorithricin": {
+   "name": "Dorithricin (Tyrothricin 0,5mg + Benzalkonium 1mg + Benzocaine 1,5mg) viên ngậm",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-medoral": {
+   "name": "Medoral (Chlorhexidin) nước súc họng",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-eugica-xanh": {
+   "name": "Eugica Xanh (Eucalyptol 100mg + Menthol 0,5mg + tinh dầu)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-ebysta": {
+   "name": "Ebysta (Natri alginat 500mg + Calci carbonat 160mg + Natri bicarbonat)",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-benita": {
+   "name": "Benita Spray (Budesonide 64mcg) xịt mũi",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-con-boric-3": {
+   "name": "Cồn Boric 3% 10ml",
+   "note": "Nhập từ toa mẫu. Cần nhập giá bán và quy đổi hộp/vỉ.",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T10:10:00.000Z"
+  }
+ },
+ "toas": {
+  "tm-toa-dau-re-than-kinh": {
+   "disease": "Đau rễ thần kinh + căng cơ + viêm dạ dày (thoái hoá cột sống thắt lưng, cổ)",
+   "doctor": "",
+   "items": [
+    {
+     "pid": "tm-neurogesic-m",
+     "unit": "viên",
+     "qty": 30,
+     "usage": "Ngày 1 lần, mỗi lần 1 viên, sau ăn chiều"
+    },
+    {
+     "pid": "tm-espacox-200",
+     "unit": "viên",
+     "qty": 30,
+     "usage": "Ngày 2 lần, mỗi lần 1 viên, sau ăn sáng, chiều"
+    },
+    {
+     "pid": "tm-otibone-plus",
+     "unit": "viên",
+     "qty": 60,
+     "usage": "Ngày 2 lần, mỗi lần 1 viên, sau ăn sáng, chiều"
+    },
+    {
+     "pid": "tm-yanbiwa-25",
+     "unit": "viên",
+     "qty": 30,
+     "usage": "Ngày 1 lần, mỗi lần 1 viên, sau ăn chiều"
+    },
+    {
+     "pid": "tm-denatri",
+     "unit": "viên",
+     "qty": 30,
+     "usage": "Ngày 1 lần, mỗi lần 1 viên, sau ăn sáng"
+    },
+    {
+     "pid": "tm-nozaxen-40",
+     "unit": "viên",
+     "qty": 15,
+     "usage": "Ngày 1 lần, mỗi lần 1 viên, trước ăn sáng"
+    },
+    {
+     "pid": "tm-apruxton-15",
+     "unit": "gói",
+     "qty": 15,
+     "usage": "Ngày 1 lần, mỗi lần 1 gói, sau ăn chiều"
+    }
+   ],
+   "branchId": "main",
+   "createdBy": "Nhập từ ảnh toa",
+   "updatedAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-toa-gan-nhiem-mo": {
+   "disease": "Gan nhiễm mỡ nhẹ",
+   "doctor": "Trần Phạm Quang Thuận",
+   "items": [
+    {
+     "pid": "tm-tphgold",
+     "unit": "gói",
+     "qty": 40,
+     "usage": "Ngày 2 lần, mỗi lần 1 gói, sau ăn sáng, chiều. Kiêng mỡ, chất béo, nội tạng, rượu bia; tập thể dục"
+    }
+   ],
+   "branchId": "main",
+   "createdBy": "Nhập từ ảnh toa",
+   "updatedAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-toa-nam-tai": {
+   "disease": "Nấm tai hai bên",
+   "doctor": "",
+   "items": [
+    {
+     "pid": "tm-mepatyl-10ml",
+     "unit": "chai",
+     "qty": 1,
+     "usage": "Nhỏ tai hai bên ngày 1 lần, mỗi lần 5 giọt"
+    }
+   ],
+   "branchId": "main",
+   "createdBy": "Nhập từ ảnh toa",
+   "updatedAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-toa-trao-nguoc": {
+   "disease": "Trào ngược dạ dày – thực quản, viêm thực quản (K21.0)",
+   "doctor": "",
+   "items": [
+    {
+     "pid": "tm-nozaxen-40",
+     "unit": "viên",
+     "qty": 30,
+     "usage": "Ngày 2 lần, mỗi lần 1 viên, trước ăn sáng, chiều"
+    },
+    {
+     "pid": "tm-apruxton-15",
+     "unit": "gói",
+     "qty": 45,
+     "usage": "Ngày 3 lần, mỗi lần 1 gói, trước ăn sáng, trưa, chiều"
+    },
+    {
+     "pid": "tm-ranitidine-150",
+     "unit": "viên",
+     "qty": 30,
+     "usage": "Ngày 2 lần, mỗi lần 1 viên, sau ăn sáng, chiều"
+    },
+    {
+     "pid": "tm-mosad-5",
+     "unit": "viên",
+     "qty": 30,
+     "usage": "Ngày 2 lần, mỗi lần 1 viên, sau ăn sáng, chiều"
+    },
+    {
+     "pid": "tm-mebever-200",
+     "unit": "viên",
+     "qty": 15,
+     "usage": "Ngày 1 lần, mỗi lần 1 viên, sau ăn trưa"
+    }
+   ],
+   "branchId": "main",
+   "createdBy": "Nhập từ ảnh toa",
+   "updatedAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-toa-viem-ket-mac": {
+   "disease": "Viêm kết mạc (H10)",
+   "doctor": "",
+   "items": [
+    {
+     "pid": "tm-oflovid",
+     "unit": "chai",
+     "qty": 1,
+     "usage": "Nhỏ 1–2 giọt mỗi bên, ngày nhỏ 4 lần"
+    }
+   ],
+   "branchId": "main",
+   "createdBy": "Nhập từ ảnh toa",
+   "updatedAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-toa-viem-ket-mac-2-mat": {
+   "disease": "Viêm kết mạc hai mắt (H10)",
+   "doctor": "",
+   "items": [
+    {
+     "pid": "tm-oflovid",
+     "unit": "chai",
+     "qty": 1,
+     "usage": "Nhỏ 1–2 giọt mỗi bên, ngày nhỏ 5 lần"
+    }
+   ],
+   "branchId": "main",
+   "createdBy": "Nhập từ ảnh toa",
+   "updatedAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-toa-viem-mui-hong": {
+   "disease": "Viêm mũi họng / GERD",
+   "doctor": "",
+   "items": [
+    {
+     "pid": "tm-klamentin-1g",
+     "unit": "viên",
+     "qty": 14,
+     "usage": "Ngày 2 lần, mỗi lần 1 viên, sau ăn"
+    },
+    {
+     "pid": "tm-orieso-20",
+     "unit": "viên",
+     "qty": 7,
+     "usage": "Ngày 1 lần, mỗi lần 1 viên, trước ăn sáng"
+    },
+    {
+     "pid": "tm-fegra-180",
+     "unit": "viên",
+     "qty": 7,
+     "usage": "Ngày 1 lần, mỗi lần 1 viên, sau ăn tối"
+    },
+    {
+     "pid": "tm-dorithricin",
+     "unit": "viên",
+     "qty": 21,
+     "usage": "Ngậm ngày 3 lần, mỗi lần 1 viên"
+    },
+    {
+     "pid": "tm-medoral",
+     "unit": "chai",
+     "qty": 1,
+     "usage": "Súc họng (khò) 2 lần trong ngày"
+    },
+    {
+     "pid": "tm-eugica-xanh",
+     "unit": "viên",
+     "qty": 14,
+     "usage": "Ngày 2 lần, mỗi lần 1 viên"
+    }
+   ],
+   "branchId": "main",
+   "createdBy": "Nhập từ ảnh toa",
+   "updatedAt": "2026-11-30T10:10:00.000Z"
+  },
+  "tm-toa-viem-tai-mui-hong": {
+   "disease": "Viêm họng / GERD + viêm mũi dị ứng + nấm tai hai bên",
+   "doctor": "",
+   "items": [
+    {
+     "pid": "tm-dorithricin",
+     "unit": "viên",
+     "qty": 21,
+     "usage": "Ngậm ngày 3 lần, mỗi lần 1 viên"
+    },
+    {
+     "pid": "tm-orieso-40",
+     "unit": "viên",
+     "qty": 14,
+     "usage": "Ngày 2 lần, mỗi lần 1 viên, trước ăn sáng 30 phút và trước khi ngủ 30 phút"
+    },
+    {
+     "pid": "tm-ebysta",
+     "unit": "gói",
+     "qty": 14,
+     "usage": "Ngày 2 lần, mỗi lần 1 gói, sau ăn"
+    },
+    {
+     "pid": "tm-benita",
+     "unit": "chai",
+     "qty": 1,
+     "usage": "Xịt mũi ngày 2 lần, mỗi lần 2 nhát"
+    },
+    {
+     "pid": "tm-con-boric-3",
+     "unit": "chai",
+     "qty": 1,
+     "usage": "Lau 2 tai ngày 1 lần"
+    }
+   ],
+   "branchId": "main",
+   "createdBy": "Nhập từ ảnh toa",
+   "updatedAt": "2026-11-30T10:10:00.000Z"
+  }
+ }
+}
