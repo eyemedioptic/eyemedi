@@ -1,0 +1,4298 @@
+{
+ "products": {
+  "dm-paracetamol-500mg": {
+   "name": "Paracetamol 500mg",
+   "note": "Paracetamol 500mg · Viên nén · Cắt liều: 1–2 viên/lần, 3–4 lần/ngày, cách 4–6 giờ (tối đa 4g/ngày)",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 3–4 lần/ngày, cách 4–6 giờ (tối đa 4g/ngày)",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-panadol-500mg": {
+   "name": "Panadol 500mg",
+   "note": "Paracetamol 500mg · Viên nén bao phim · Cắt liều: 1–2 viên/lần, 3–4 lần/ngày, cách 4–6 giờ (tối đa 8 viên/ngày)",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 3–4 lần/ngày, cách 4–6 giờ (tối đa 8 viên/ngày)",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 120,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-panadol-extra": {
+   "name": "Panadol Extra",
+   "note": "Paracetamol 500mg + Cafein 65mg · Viên nén · Cắt liều: 1–2 viên/lần, cách 4–6 giờ (tối đa 8 viên/ngày)",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, cách 4–6 giờ (tối đa 8 viên/ngày)",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 180,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 12,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-efferalgan-500mg": {
+   "name": "Efferalgan 500mg",
+   "note": "Paracetamol 500mg · Viên sủi",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 16,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 4,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-hapacol-250": {
+   "name": "Hapacol 250",
+   "note": "Paracetamol 250mg · Thuốc bột sủi",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 24,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-hapacol-150": {
+   "name": "Hapacol 150",
+   "note": "Paracetamol 150mg · Thuốc bột sủi",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 24,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-hapacol-80": {
+   "name": "Hapacol 80",
+   "note": "Paracetamol 80mg · Thuốc bột sủi",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 24,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-paracetamol-650mg": {
+   "name": "Paracetamol 650mg",
+   "note": "Paracetamol 650mg · Viên nén · Cắt liều: 1 viên/lần, 3–4 lần/ngày, cách 4–6 giờ",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3–4 lần/ngày, cách 4–6 giờ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-ibuprofen-400mg": {
+   "name": "Ibuprofen 400mg",
+   "note": "Ibuprofen 400mg · Viên nén bao phim · Cắt liều: 1 viên/lần, 3 lần/ngày, sau ăn",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-ibuprofen-siro-100mg-5ml": {
+   "name": "Ibuprofen siro 100mg/5ml",
+   "note": "Ibuprofen 100mg/5ml · Hỗn dịch uống",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-aspirin-81mg": {
+   "name": "Aspirin 81mg",
+   "note": "Acid acetylsalicylic 81mg · Viên bao tan trong ruột · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Giảm đau, hạ sốt",
+   "rx": false,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-meloxicam-7-5mg": {
+   "name": "Meloxicam 7,5mg",
+   "note": "Meloxicam 7,5mg · Viên nén · Thuốc kê đơn · Cắt liều: 1–2 viên/lần, 1 lần/ngày, sau ăn",
+   "group": "Giảm đau, kháng viêm",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 1 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-celecoxib-200mg": {
+   "name": "Celecoxib 200mg",
+   "note": "Celecoxib 200mg · Viên nang · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1–2 lần/ngày, sau ăn",
+   "group": "Giảm đau, kháng viêm",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1–2 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-diclofenac-50mg": {
+   "name": "Diclofenac 50mg",
+   "note": "Diclofenac natri 50mg · Viên bao tan trong ruột · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2–3 lần/ngày, sau ăn",
+   "group": "Giảm đau, kháng viêm",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2–3 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-etoricoxib-90mg": {
+   "name": "Etoricoxib 90mg",
+   "note": "Etoricoxib 90mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày",
+   "group": "Giảm đau, kháng viêm",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-piroxicam-20mg": {
+   "name": "Piroxicam 20mg",
+   "note": "Piroxicam 20mg · Viên nang · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày, sau ăn",
+   "group": "Giảm đau, kháng viêm",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-alpha-choay": {
+   "name": "Alpha Choay",
+   "note": "Chymotrypsin 21 microkatal · Viên nén · Cắt liều: 2 viên/lần, 3–4 lần/ngày (uống hoặc ngậm)",
+   "group": "Giảm đau, kháng viêm",
+   "rx": false,
+   "catLieu": true,
+   "dose": "2 viên/lần, 3–4 lần/ngày (uống hoặc ngậm)",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-alphachymotrypsin-4-2mg": {
+   "name": "Alphachymotrypsin 4,2mg",
+   "note": "Alphachymotrypsin 4,2mg · Viên nén · Cắt liều: 2 viên/lần, 3–4 lần/ngày (uống hoặc ngậm)",
+   "group": "Giảm đau, kháng viêm",
+   "rx": false,
+   "catLieu": true,
+   "dose": "2 viên/lần, 3–4 lần/ngày (uống hoặc ngậm)",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-salonpas": {
+   "name": "Salonpas",
+   "note": "Methyl salicylat, L-menthol, Camphor · Miếng dán",
+   "group": "Giảm đau, kháng viêm",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "miếng",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-voltaren-emulgel-1": {
+   "name": "Voltaren Emulgel 1%",
+   "note": "Diclofenac diethylamin 1,16% · Gel bôi da",
+   "group": "Giảm đau, kháng viêm",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "tuýp",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-amoxicillin-500mg": {
+   "name": "Amoxicillin 500mg",
+   "note": "Amoxicillin 500mg · Viên nang · Thuốc kê đơn · Cắt liều: 1 viên/lần, 3 lần/ngày",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-augmentin-625mg": {
+   "name": "Augmentin 625mg",
+   "note": "Amoxicillin 500mg + Acid clavulanic 125mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 3 lần/ngày, đầu bữa ăn",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày, đầu bữa ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 14,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 7,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-augmentin-1g": {
+   "name": "Augmentin 1g",
+   "note": "Amoxicillin 875mg + Acid clavulanic 125mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2 lần/ngày, đầu bữa ăn",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày, đầu bữa ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 14,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 7,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-klamentin-1g": {
+   "name": "Klamentin 1g",
+   "note": "Amoxicillin 875mg + Acid clavulanic 125mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2 lần/ngày, đầu bữa ăn",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày, đầu bữa ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 14,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 7,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-cefuroxim-500mg": {
+   "name": "Cefuroxim 500mg",
+   "note": "Cefuroxim 500mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2 lần/ngày, sau ăn",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 5,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-cefixim-200mg": {
+   "name": "Cefixim 200mg",
+   "note": "Cefixim 200mg · Viên nang · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2 lần/ngày",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-cefadroxil-500mg": {
+   "name": "Cefadroxil 500mg",
+   "note": "Cefadroxil 500mg · Viên nang · Thuốc kê đơn · Cắt liều: 1–2 viên/lần, 2 lần/ngày",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 2 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-cephalexin-500mg": {
+   "name": "Cephalexin 500mg",
+   "note": "Cephalexin 500mg · Viên nang · Thuốc kê đơn · Cắt liều: 1 viên/lần, 3–4 lần/ngày",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3–4 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-cefpodoxim-200mg": {
+   "name": "Cefpodoxim 200mg",
+   "note": "Cefpodoxim 200mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2 lần/ngày, sau ăn",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-azithromycin-500mg": {
+   "name": "Azithromycin 500mg",
+   "note": "Azithromycin 500mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày, 3 ngày",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày, 3 ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 3,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 3,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-clarithromycin-500mg": {
+   "name": "Clarithromycin 500mg",
+   "note": "Clarithromycin 500mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2 lần/ngày",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 14,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 7,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-ciprofloxacin-500mg": {
+   "name": "Ciprofloxacin 500mg",
+   "note": "Ciprofloxacin 500mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2 lần/ngày",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-levofloxacin-500mg": {
+   "name": "Levofloxacin 500mg",
+   "note": "Levofloxacin 500mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-metronidazol-250mg": {
+   "name": "Metronidazol 250mg",
+   "note": "Metronidazol 250mg · Viên nén · Thuốc kê đơn · Cắt liều: 2 viên/lần, 2–3 lần/ngày, sau ăn",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "2 viên/lần, 2–3 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-doxycyclin-100mg": {
+   "name": "Doxycyclin 100mg",
+   "note": "Doxycyclin 100mg · Viên nang · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2 lần/ngày, sau ăn, uống nhiều nước",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày, sau ăn, uống nhiều nước",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-clindamycin-300mg": {
+   "name": "Clindamycin 300mg",
+   "note": "Clindamycin 300mg · Viên nang · Thuốc kê đơn · Cắt liều: 1 viên/lần, 3–4 lần/ngày",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3–4 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-spiramycin-metronidazol-rodogyl": {
+   "name": "Spiramycin + Metronidazol (Rodogyl)",
+   "note": "Spiramycin 750.000 IU + Metronidazol 125mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 2 viên/lần, 2–3 lần/ngày, trong bữa ăn",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "2 viên/lần, 2–3 lần/ngày, trong bữa ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-cotrimoxazol-480mg": {
+   "name": "Cotrimoxazol 480mg",
+   "note": "Sulfamethoxazol 400mg + Trimethoprim 80mg · Viên nén · Thuốc kê đơn · Cắt liều: 2 viên/lần, 2 lần/ngày",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "2 viên/lần, 2 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-amoxicillin-250mg-goi": {
+   "name": "Amoxicillin 250mg gói",
+   "note": "Amoxicillin 250mg · Thuốc bột uống · Thuốc kê đơn",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 12,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-cefuroxim-125mg-goi": {
+   "name": "Cefuroxim 125mg gói",
+   "note": "Cefuroxim 125mg · Thuốc cốm · Thuốc kê đơn",
+   "group": "Kháng sinh",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-acetylcystein-200mg": {
+   "name": "Acetylcystein 200mg",
+   "note": "Acetylcystein 200mg · Thuốc bột / viên sủi",
+   "group": "Ho, long đờm",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-ambroxol-30mg": {
+   "name": "Ambroxol 30mg",
+   "note": "Ambroxol HCl 30mg · Viên nén · Cắt liều: 1 viên/lần, 3 lần/ngày, sau ăn",
+   "group": "Ho, long đờm",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-bromhexin-8mg": {
+   "name": "Bromhexin 8mg",
+   "note": "Bromhexin HCl 8mg · Viên nén · Cắt liều: 1 viên/lần, 3 lần/ngày",
+   "group": "Ho, long đờm",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-prospan-siro": {
+   "name": "Prospan siro",
+   "note": "Cao lá thường xuân · Siro",
+   "group": "Ho, long đờm",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-eugica": {
+   "name": "Eugica",
+   "note": "Eucalyptol + tinh dầu · Viên nang mềm · Cắt liều: 1 viên/lần, 2–3 lần/ngày",
+   "group": "Ho, long đờm",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2–3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-terpin-codein": {
+   "name": "Terpin Codein",
+   "note": "Terpin hydrat 100mg + Codein 10mg · Viên nén · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2–3 lần/ngày",
+   "group": "Ho, long đờm",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2–3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-dextromethorphan-15mg": {
+   "name": "Dextromethorphan 15mg",
+   "note": "Dextromethorphan HBr 15mg · Viên nén · Cắt liều: 1–2 viên/lần, 3–4 lần/ngày",
+   "group": "Ho, long đờm",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 3–4 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-siro-ho-bao-thanh": {
+   "name": "Siro ho Bảo Thanh",
+   "note": "Thảo dược · Siro",
+   "group": "Ho, long đờm",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-dorithricin": {
+   "name": "Dorithricin",
+   "note": "Tyrothricin 0,5mg + Benzalkonium 1mg + Benzocain 1,5mg · Viên ngậm · Cắt liều: Ngậm 1 viên/lần, 3–6 lần/ngày",
+   "group": "Ho, long đờm",
+   "rx": false,
+   "catLieu": true,
+   "dose": "Ngậm 1 viên/lần, 3–6 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-strepsils": {
+   "name": "Strepsils",
+   "note": "Amylmetacresol + 2,4-Dichlorobenzyl alcohol · Viên ngậm · Cắt liều: Ngậm 1 viên mỗi 2–3 giờ (tối đa 12 viên/ngày)",
+   "group": "Ho, long đờm",
+   "rx": false,
+   "catLieu": true,
+   "dose": "Ngậm 1 viên mỗi 2–3 giờ (tối đa 12 viên/ngày)",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 24,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 12,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-loratadin-10mg": {
+   "name": "Loratadin 10mg",
+   "note": "Loratadin 10mg · Viên nén · Cắt liều: 1 viên/lần, 1 lần/ngày",
+   "group": "Dị ứng",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-cetirizin-10mg": {
+   "name": "Cetirizin 10mg",
+   "note": "Cetirizin 10mg · Viên nén bao phim · Cắt liều: 1 viên/lần, 1 lần/ngày, buổi tối",
+   "group": "Dị ứng",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày, buổi tối",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-fexofenadin-180mg": {
+   "name": "Fexofenadin 180mg",
+   "note": "Fexofenadin HCl 180mg · Viên nén bao phim · Cắt liều: 1 viên/lần, 1 lần/ngày",
+   "group": "Dị ứng",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-fexofenadin-60mg": {
+   "name": "Fexofenadin 60mg",
+   "note": "Fexofenadin HCl 60mg · Viên nén bao phim · Cắt liều: 1 viên/lần, 2 lần/ngày",
+   "group": "Dị ứng",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-desloratadin-5mg": {
+   "name": "Desloratadin 5mg",
+   "note": "Desloratadin 5mg · Viên nén bao phim · Cắt liều: 1 viên/lần, 1 lần/ngày",
+   "group": "Dị ứng",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-chlorpheniramin-4mg": {
+   "name": "Chlorpheniramin 4mg",
+   "note": "Chlorpheniramin maleat 4mg · Viên nén · Cắt liều: 1 viên/lần, 3–4 lần/ngày (gây buồn ngủ)",
+   "group": "Dị ứng",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3–4 lần/ngày (gây buồn ngủ)",
+   "units": [
+    {
+     "name": "lọ",
+     "rate": 200,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-aerius-siro": {
+   "name": "Aerius siro",
+   "note": "Desloratadin 0,5mg/ml · Siro",
+   "group": "Dị ứng",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-salbutamol-2mg": {
+   "name": "Salbutamol 2mg",
+   "note": "Salbutamol 2mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Hô hấp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-ventolin-xit": {
+   "name": "Ventolin xịt",
+   "note": "Salbutamol 100mcg/liều · Bình xịt định liều · Thuốc kê đơn",
+   "group": "Hô hấp",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "bình",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-montelukast-10mg": {
+   "name": "Montelukast 10mg",
+   "note": "Montelukast 10mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày, buổi tối",
+   "group": "Hô hấp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày, buổi tối",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-montelukast-4mg-com": {
+   "name": "Montelukast 4mg cốm",
+   "note": "Montelukast 4mg · Thuốc cốm · Thuốc kê đơn",
+   "group": "Hô hấp",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 28,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-decolgen-forte": {
+   "name": "Decolgen Forte",
+   "note": "Paracetamol 500mg + Phenylephrin 10mg + Chlorpheniramin 2mg · Viên nén · Cắt liều: 1 viên/lần, cách 6 giờ (tối đa 4 viên/ngày)",
+   "group": "Cảm cúm",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, cách 6 giờ (tối đa 4 viên/ngày)",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 4,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-tiffy": {
+   "name": "Tiffy",
+   "note": "Paracetamol 500mg + Phenylephrin 10mg + Chlorpheniramin 2mg · Viên nén · Cắt liều: 1 viên/lần, cách 6 giờ (tối đa 4 viên/ngày)",
+   "group": "Cảm cúm",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, cách 6 giờ (tối đa 4 viên/ngày)",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 4,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-coldi-b": {
+   "name": "Coldi-B",
+   "note": "Oxymetazolin + Menthol + Camphor · Thuốc xịt mũi",
+   "group": "Cảm cúm",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-natri-clorid-0-9-nho-mui": {
+   "name": "Natri clorid 0,9% nhỏ mũi",
+   "note": "Natri clorid 0,9% · Dung dịch nhỏ mắt mũi",
+   "group": "Tai mũi họng",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "lọ",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-otrivin-0-1": {
+   "name": "Otrivin 0,1%",
+   "note": "Xylometazolin 0,1% · Thuốc xịt mũi",
+   "group": "Tai mũi họng",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-avamys": {
+   "name": "Avamys",
+   "note": "Fluticason furoat 27,5mcg/liều · Thuốc xịt mũi · Thuốc kê đơn",
+   "group": "Tai mũi họng",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-benita-spray": {
+   "name": "Benita Spray",
+   "note": "Budesonid 64mcg/liều · Thuốc xịt mũi · Thuốc kê đơn",
+   "group": "Tai mũi họng",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-nuoc-suc-mieng-medoral": {
+   "name": "Nước súc miệng Medoral",
+   "note": "Chlorhexidin 0,12% · Dung dịch súc miệng",
+   "group": "Tai mũi họng",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-con-boric-3": {
+   "name": "Cồn Boric 3%",
+   "note": "Acid boric 3% · Dung dịch dùng ngoài",
+   "group": "Tai mũi họng",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-v-rohto": {
+   "name": "V.Rohto",
+   "note": "Tetrahydrozolin + vitamin · Dung dịch nhỏ mắt",
+   "group": "Mắt",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-oflovid": {
+   "name": "Oflovid",
+   "note": "Ofloxacin 0,3% · Dung dịch nhỏ mắt · Thuốc kê đơn",
+   "group": "Mắt",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-tobrex": {
+   "name": "Tobrex",
+   "note": "Tobramycin 0,3% · Dung dịch nhỏ mắt · Thuốc kê đơn",
+   "group": "Mắt",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-tobradex": {
+   "name": "Tobradex",
+   "note": "Tobramycin 0,3% + Dexamethason 0,1% · Hỗn dịch nhỏ mắt · Thuốc kê đơn",
+   "group": "Mắt",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-systane-ultra": {
+   "name": "Systane Ultra",
+   "note": "Polyethylen glycol + Propylen glycol · Dung dịch nhỏ mắt",
+   "group": "Mắt",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-sanlein-0-1": {
+   "name": "Sanlein 0,1",
+   "note": "Natri hyaluronat 0,1% · Dung dịch nhỏ mắt",
+   "group": "Mắt",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-omeprazol-20mg": {
+   "name": "Omeprazol 20mg",
+   "note": "Omeprazol 20mg · Viên nang tan trong ruột · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày, trước ăn sáng 30 phút",
+   "group": "Dạ dày",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày, trước ăn sáng 30 phút",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-esomeprazol-40mg": {
+   "name": "Esomeprazol 40mg",
+   "note": "Esomeprazol 40mg · Viên nén bao tan trong ruột · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày, trước ăn sáng 30 phút",
+   "group": "Dạ dày",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày, trước ăn sáng 30 phút",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 14,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 7,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-esomeprazol-20mg": {
+   "name": "Esomeprazol 20mg",
+   "note": "Esomeprazol 20mg · Viên nén bao tan trong ruột · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày, trước ăn sáng 30 phút",
+   "group": "Dạ dày",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày, trước ăn sáng 30 phút",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 14,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 7,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-pantoprazol-40mg": {
+   "name": "Pantoprazol 40mg",
+   "note": "Pantoprazol 40mg · Viên nén bao tan trong ruột · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày, trước ăn sáng",
+   "group": "Dạ dày",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày, trước ăn sáng",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 14,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 7,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-rabeprazol-20mg": {
+   "name": "Rabeprazol 20mg",
+   "note": "Rabeprazol natri 20mg · Viên nén bao tan trong ruột · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày, trước ăn sáng",
+   "group": "Dạ dày",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày, trước ăn sáng",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 14,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 7,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-famotidin-40mg": {
+   "name": "Famotidin 40mg",
+   "note": "Famotidin 40mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: 1 viên/lần, 1 lần/ngày, buổi tối",
+   "group": "Dạ dày",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày, buổi tối",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-phosphalugel": {
+   "name": "Phosphalugel",
+   "note": "Nhôm phosphat 20% · Hỗn dịch uống",
+   "group": "Dạ dày",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 26,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-gaviscon": {
+   "name": "Gaviscon",
+   "note": "Natri alginat + Natri bicarbonat + Calci carbonat · Hỗn dịch uống",
+   "group": "Dạ dày",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 24,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-yumangel": {
+   "name": "Yumangel",
+   "note": "Almagat 1g · Hỗn dịch uống",
+   "group": "Dạ dày",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-gastropulgite": {
+   "name": "Gastropulgite",
+   "note": "Attapulgit hoạt hoá + Nhôm hydroxyd + Magnesi carbonat · Thuốc bột uống",
+   "group": "Dạ dày",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-sucralfat-1g": {
+   "name": "Sucralfat 1g",
+   "note": "Sucralfat 1g · Thuốc bột / hỗn dịch · Thuốc kê đơn",
+   "group": "Dạ dày",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-domperidon-10mg": {
+   "name": "Domperidon 10mg",
+   "note": "Domperidon 10mg · Viên nén · Thuốc kê đơn · Cắt liều: 1 viên/lần, 3 lần/ngày, trước ăn 15–30 phút",
+   "group": "Tiêu hoá",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày, trước ăn 15–30 phút",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-mosaprid-5mg": {
+   "name": "Mosaprid 5mg",
+   "note": "Mosaprid citrat 5mg · Viên nén · Thuốc kê đơn · Cắt liều: 1 viên/lần, 3 lần/ngày, trước hoặc sau ăn",
+   "group": "Tiêu hoá",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày, trước hoặc sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-trimebutin-100mg": {
+   "name": "Trimebutin 100mg",
+   "note": "Trimebutin maleat 100mg · Viên nén · Cắt liều: 1–2 viên/lần, 3 lần/ngày, trước ăn",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 3 lần/ngày, trước ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-mebeverin-200mg": {
+   "name": "Mebeverin 200mg",
+   "note": "Mebeverin HCl 200mg · Viên nang giải phóng kéo dài · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2 lần/ngày, trước ăn 20 phút",
+   "group": "Tiêu hoá",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày, trước ăn 20 phút",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-no-spa-40mg": {
+   "name": "No-Spa 40mg",
+   "note": "Drotaverin HCl 40mg · Viên nén · Cắt liều: 1–2 viên/lần, 2–3 lần/ngày",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 2–3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-buscopan-10mg": {
+   "name": "Buscopan 10mg",
+   "note": "Hyoscin butylbromid 10mg · Viên nén bao đường · Cắt liều: 1–2 viên/lần, 3–5 lần/ngày",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 3–5 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-smecta": {
+   "name": "Smecta",
+   "note": "Diosmectit 3g · Thuốc bột pha hỗn dịch",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-loperamid-2mg": {
+   "name": "Loperamid 2mg",
+   "note": "Loperamid HCl 2mg · Viên nang · Cắt liều: Lần đầu 2 viên, sau mỗi lần đi lỏng 1 viên (tối đa 8 viên/ngày)",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": true,
+   "dose": "Lần đầu 2 viên, sau mỗi lần đi lỏng 1 viên (tối đa 8 viên/ngày)",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-oresol": {
+   "name": "Oresol",
+   "note": "Natri clorid + Kali clorid + Natri citrat + Glucose · Thuốc bột pha uống",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 40,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-berberin-100mg": {
+   "name": "Berberin 100mg",
+   "note": "Berberin clorid 100mg · Viên nén · Cắt liều: 1–2 viên/lần, 2–3 lần/ngày",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 2–3 lần/ngày",
+   "units": [
+    {
+     "name": "lọ",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-enterogermina": {
+   "name": "Enterogermina",
+   "note": "Bào tử Bacillus clausii 2 tỷ · Hỗn dịch uống",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "ống",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-biolac": {
+   "name": "Biolac",
+   "note": "Lactobacillus acidophilus · Thuốc bột",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-men-vi-sinh-bio-acimin": {
+   "name": "Men vi sinh Bio-acimin",
+   "note": "Lactobacillus + kẽm + vitamin · Thuốc cốm",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-duphalac": {
+   "name": "Duphalac",
+   "note": "Lactulose 10g/15ml · Dung dịch uống",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-forlax-10g": {
+   "name": "Forlax 10g",
+   "note": "Macrogol 4000 10g · Thuốc bột pha uống",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 20,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-bisacodyl-5mg": {
+   "name": "Bisacodyl 5mg",
+   "note": "Bisacodyl 5mg · Viên bao tan trong ruột · Cắt liều: 1–2 viên/lần, 1 lần/ngày, buổi tối",
+   "group": "Tiêu hoá",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 1 lần/ngày, buổi tối",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-hepa-merz-l-ornithin-l-aspartat-3g": {
+   "name": "Hepa-Merz (L-Ornithin L-Aspartat 3g)",
+   "note": "L-Ornithin L-Aspartat 3g · Thuốc cốm",
+   "group": "Gan mật",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-silymarin-140mg": {
+   "name": "Silymarin 140mg",
+   "note": "Silymarin 140mg · Viên nang · Cắt liều: 1 viên/lần, 2–3 lần/ngày",
+   "group": "Gan mật",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2–3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-ursodeoxycholic-acid-300mg": {
+   "name": "Ursodeoxycholic acid 300mg",
+   "note": "Acid ursodeoxycholic 300mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Gan mật",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-amlodipin-5mg": {
+   "name": "Amlodipin 5mg",
+   "note": "Amlodipin 5mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-losartan-50mg": {
+   "name": "Losartan 50mg",
+   "note": "Losartan kali 50mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-telmisartan-40mg": {
+   "name": "Telmisartan 40mg",
+   "note": "Telmisartan 40mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-valsartan-80mg": {
+   "name": "Valsartan 80mg",
+   "note": "Valsartan 80mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-enalapril-5mg": {
+   "name": "Enalapril 5mg",
+   "note": "Enalapril maleat 5mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-perindopril-5mg": {
+   "name": "Perindopril 5mg",
+   "note": "Perindopril 5mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "lọ",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-bisoprolol-2-5mg": {
+   "name": "Bisoprolol 2,5mg",
+   "note": "Bisoprolol fumarat 2,5mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-nifedipin-20mg": {
+   "name": "Nifedipin 20mg",
+   "note": "Nifedipin 20mg (tác dụng kéo dài) · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-hydroclorothiazid-25mg": {
+   "name": "Hydroclorothiazid 25mg",
+   "note": "Hydroclorothiazid 25mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-furosemid-40mg": {
+   "name": "Furosemid 40mg",
+   "note": "Furosemid 40mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-clopidogrel-75mg": {
+   "name": "Clopidogrel 75mg",
+   "note": "Clopidogrel 75mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tim mạch, huyết áp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-atorvastatin-10mg": {
+   "name": "Atorvastatin 10mg",
+   "note": "Atorvastatin 10mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Mỡ máu",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-atorvastatin-20mg": {
+   "name": "Atorvastatin 20mg",
+   "note": "Atorvastatin 20mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Mỡ máu",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-rosuvastatin-10mg": {
+   "name": "Rosuvastatin 10mg",
+   "note": "Rosuvastatin 10mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Mỡ máu",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-fenofibrat-200mg": {
+   "name": "Fenofibrat 200mg",
+   "note": "Fenofibrat 200mg · Viên nang · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Mỡ máu",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-metformin-500mg": {
+   "name": "Metformin 500mg",
+   "note": "Metformin HCl 500mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tiểu đường",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 50,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-metformin-850mg": {
+   "name": "Metformin 850mg",
+   "note": "Metformin HCl 850mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tiểu đường",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 50,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-gliclazid-30mg-mr": {
+   "name": "Gliclazid 30mg MR",
+   "note": "Gliclazid 30mg (giải phóng biến đổi) · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tiểu đường",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 60,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-glimepirid-2mg": {
+   "name": "Glimepirid 2mg",
+   "note": "Glimepirid 2mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Tiểu đường",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-gabapentin-300mg": {
+   "name": "Gabapentin 300mg",
+   "note": "Gabapentin 300mg · Viên nang · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Thần kinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-neurogesic-m": {
+   "name": "Neurogesic-M",
+   "note": "Gabapentin 300mg + Methylcobalamin 500mcg · Viên nang · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Thần kinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-mecobalamin-500mcg": {
+   "name": "Mecobalamin 500mcg",
+   "note": "Mecobalamin 500mcg · Viên nén · Cắt liều: 1 viên/lần, 3 lần/ngày",
+   "group": "Thần kinh",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-ginkgo-biloba-40mg": {
+   "name": "Ginkgo biloba 40mg",
+   "note": "Cao Ginkgo biloba 40mg · Viên nén bao phim · Cắt liều: 1 viên/lần, 3 lần/ngày",
+   "group": "Thần kinh",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-piracetam-800mg": {
+   "name": "Piracetam 800mg",
+   "note": "Piracetam 800mg · Viên nén bao phim · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Thần kinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-betahistin-16mg": {
+   "name": "Betahistin 16mg",
+   "note": "Betahistin dihydroclorid 16mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Thần kinh",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-cinnarizin-25mg": {
+   "name": "Cinnarizin 25mg",
+   "note": "Cinnarizin 25mg · Viên nén · Cắt liều: 1 viên/lần, 3 lần/ngày",
+   "group": "Thần kinh",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-rotunda-30mg": {
+   "name": "Rotunda 30mg",
+   "note": "Rotundin 30mg · Viên nén · Cắt liều: 1–2 viên/lần, 2–3 lần/ngày",
+   "group": "Thần kinh",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 2–3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-eperison-50mg": {
+   "name": "Eperison 50mg",
+   "note": "Eperison HCl 50mg · Viên nén bao đường · Thuốc kê đơn · Cắt liều: 1 viên/lần, 3 lần/ngày, sau ăn",
+   "group": "Cơ xương khớp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-mephenesin-500mg": {
+   "name": "Mephenesin 500mg",
+   "note": "Mephenesin 500mg · Viên nén bao phim · Cắt liều: 1–2 viên/lần, 2–3 lần/ngày",
+   "group": "Cơ xương khớp",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên/lần, 2–3 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-glucosamin-1500mg": {
+   "name": "Glucosamin 1500mg",
+   "note": "Glucosamin sulfat 1500mg · Thuốc bột",
+   "group": "Cơ xương khớp",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-glucosamin-500mg": {
+   "name": "Glucosamin 500mg",
+   "note": "Glucosamin sulfat 500mg · Viên nang · Cắt liều: 1 viên/lần, 3 lần/ngày",
+   "group": "Cơ xương khớp",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 3 lần/ngày",
+   "units": [
+    {
+     "name": "lọ",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-diacerein-50mg": {
+   "name": "Diacerein 50mg",
+   "note": "Diacerein 50mg · Viên nang · Thuốc kê đơn · Cắt liều: 1 viên/lần, 2 lần/ngày, sau ăn",
+   "group": "Cơ xương khớp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-calci-d-calcium-vitamin-d3": {
+   "name": "Calci D (Calcium + Vitamin D3)",
+   "note": "Calci carbonat 1250mg + Vitamin D3 200 IU · Viên nén · Cắt liều: 1 viên/lần, 1–2 lần/ngày, sau ăn",
+   "group": "Cơ xương khớp",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1–2 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "lọ",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-alfacalcidol-1mcg": {
+   "name": "Alfacalcidol 1mcg",
+   "note": "Alfacalcidol 1mcg · Viên nang mềm · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Cơ xương khớp",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-vitamin-c-500mg": {
+   "name": "Vitamin C 500mg",
+   "note": "Acid ascorbic 500mg · Viên nén · Cắt liều: 1 viên/lần, 1–2 lần/ngày, sau ăn",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1–2 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "lọ",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-vitamin-c-sui-1000mg": {
+   "name": "Vitamin C sủi 1000mg",
+   "note": "Acid ascorbic 1000mg · Viên sủi",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "tuýp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-vitamin-3b": {
+   "name": "Vitamin 3B",
+   "note": "Vitamin B1 + B6 + B12 · Viên nén bao phim · Cắt liều: 1 viên/lần, 2–3 lần/ngày, sau ăn",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 2–3 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-vitamin-e-400-iu": {
+   "name": "Vitamin E 400 IU",
+   "note": "Vitamin E 400 IU · Viên nang mềm · Cắt liều: 1 viên/lần, 1 lần/ngày",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-vitamin-ad": {
+   "name": "Vitamin AD",
+   "note": "Vitamin A 2000 IU + D2 400 IU · Viên nang mềm · Cắt liều: 1 viên/lần, 1 lần/ngày",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-vitamin-pp-500mg": {
+   "name": "Vitamin PP 500mg",
+   "note": "Nicotinamid 500mg · Viên nén · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "lọ",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-magne-b6": {
+   "name": "Magne-B6",
+   "note": "Magnesi lactat 470mg + Vitamin B6 5mg · Viên nén bao phim · Cắt liều: 2 viên/lần, 3 lần/ngày, trong bữa ăn",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": true,
+   "dose": "2 viên/lần, 3 lần/ngày, trong bữa ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 50,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-kem-gluconat-70mg": {
+   "name": "Kẽm gluconat 70mg",
+   "note": "Kẽm gluconat 70mg (10mg kẽm) · Viên nén · Cắt liều: 1 viên/lần, 1–2 lần/ngày, sau ăn",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1–2 lần/ngày, sau ăn",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-sat-acid-folic": {
+   "name": "Sắt + Acid folic",
+   "note": "Sắt fumarat + Acid folic · Viên nang · Cắt liều: 1 viên/lần, 1 lần/ngày",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1 viên/lần, 1 lần/ngày",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-berocca": {
+   "name": "Berocca",
+   "note": "Vitamin nhóm B + C + Calci + Magnesi + Kẽm · Viên sủi",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "tuýp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-centrum": {
+   "name": "Centrum",
+   "note": "Vitamin và khoáng chất tổng hợp · Viên nén · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "lọ",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-siro-ich-nhi": {
+   "name": "Siro Ích Nhi",
+   "note": "Thảo dược · Siro",
+   "group": "Vitamin, khoáng chất",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-povidon-iod-10": {
+   "name": "Povidon iod 10%",
+   "note": "Povidon iod 10% · Dung dịch dùng ngoài",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-con-70-do": {
+   "name": "Cồn 70 độ",
+   "note": "Ethanol 70% · Dung dịch sát khuẩn",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-oxy-gia-3": {
+   "name": "Oxy già 3%",
+   "note": "Hydrogen peroxid 3% · Dung dịch sát khuẩn",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-nuoc-muoi-sinh-ly-0-9-500ml": {
+   "name": "Nước muối sinh lý 0,9% 500ml",
+   "note": "Natri clorid 0,9% · Dung dịch",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-fucidin-2": {
+   "name": "Fucidin 2%",
+   "note": "Acid fusidic 2% · Kem bôi da · Thuốc kê đơn",
+   "group": "Da liễu, dùng ngoài",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "tuýp",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-gentrisone": {
+   "name": "Gentrisone",
+   "note": "Betamethason + Clotrimazol + Gentamicin · Kem bôi da · Thuốc kê đơn",
+   "group": "Da liễu, dùng ngoài",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "tuýp",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-clotrimazol-1": {
+   "name": "Clotrimazol 1%",
+   "note": "Clotrimazol 1% · Kem bôi da",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "tuýp",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-ketoconazol-2": {
+   "name": "Ketoconazol 2%",
+   "note": "Ketoconazol 2% · Kem bôi da",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "tuýp",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-acyclovir-5-kem": {
+   "name": "Acyclovir 5% kem",
+   "note": "Acyclovir 5% · Kem bôi da",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "tuýp",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-acyclovir-400mg": {
+   "name": "Acyclovir 400mg",
+   "note": "Acyclovir 400mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Da liễu, dùng ngoài",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 35,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 5,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-silvirin-bac-sulfadiazin-1": {
+   "name": "Silvirin (Bạc sulfadiazin 1%)",
+   "note": "Bạc sulfadiazin 1% · Kem bôi da",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "tuýp",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-dau-gio-xanh": {
+   "name": "Dầu gió xanh",
+   "note": "Menthol, Methyl salicylat, Camphor, Eucalyptol · Dầu xoa",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "chai",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-bang-ca-nhan-urgo": {
+   "name": "Băng cá nhân Urgo",
+   "note": "Băng dính y tế · Vật tư y tế",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "miếng",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-bong-y-te-100g": {
+   "name": "Bông y tế 100g",
+   "note": "Bông gòn · Vật tư y tế",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-gac-vo-trung-10x10": {
+   "name": "Gạc vô trùng 10x10",
+   "note": "Gạc y tế · Vật tư y tế",
+   "group": "Da liễu, dùng ngoài",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "gói",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-prednisolon-5mg": {
+   "name": "Prednisolon 5mg",
+   "note": "Prednisolon 5mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Nội tiết, phụ khoa",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-methylprednisolon-16mg": {
+   "name": "Methylprednisolon 16mg",
+   "note": "Methylprednisolon 16mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Nội tiết, phụ khoa",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 30,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 10,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-dexamethason-0-5mg": {
+   "name": "Dexamethason 0,5mg",
+   "note": "Dexamethason 0,5mg · Viên nén · Thuốc kê đơn · Cắt liều: Theo chỉ định bác sĩ",
+   "group": "Nội tiết, phụ khoa",
+   "rx": true,
+   "catLieu": true,
+   "dose": "Theo chỉ định bác sĩ",
+   "units": [
+    {
+     "name": "lọ",
+     "rate": 500,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-fluconazol-150mg": {
+   "name": "Fluconazol 150mg",
+   "note": "Fluconazol 150mg · Viên nang · Thuốc kê đơn",
+   "group": "Nội tiết, phụ khoa",
+   "rx": true,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 1,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 1,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-postinor-1": {
+   "name": "Postinor 1",
+   "note": "Levonorgestrel 1,5mg · Viên nén",
+   "group": "Nội tiết, phụ khoa",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 1,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 1,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-rigevidon": {
+   "name": "Rigevidon",
+   "note": "Levonorgestrel 0,15mg + Ethinylestradiol 0,03mg · Viên nén",
+   "group": "Nội tiết, phụ khoa",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 21,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 21,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-que-thu-thai": {
+   "name": "Que thử thai",
+   "note": "Que thử hCG · Vật tư y tế",
+   "group": "Nội tiết, phụ khoa",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-mebendazol-500mg": {
+   "name": "Mebendazol 500mg",
+   "note": "Mebendazol 500mg · Viên nén nhai",
+   "group": "Giun sán",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 1,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 1,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-albendazol-400mg": {
+   "name": "Albendazol 400mg",
+   "note": "Albendazol 400mg · Viên nén nhai",
+   "group": "Giun sán",
+   "rx": false,
+   "catLieu": false,
+   "dose": "",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 1,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 1,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  },
+  "dm-dimenhydrinat-50mg": {
+   "name": "Dimenhydrinat 50mg",
+   "note": "Dimenhydrinat 50mg · Viên nén · Cắt liều: 1–2 viên trước khi đi 30 phút, nhắc lại sau 4–6 giờ nếu cần",
+   "group": "Say tàu xe",
+   "rx": false,
+   "catLieu": true,
+   "dose": "1–2 viên trước khi đi 30 phút, nhắc lại sau 4–6 giờ nếu cần",
+   "units": [
+    {
+     "name": "hộp",
+     "rate": 100,
+     "price": 0
+    },
+    {
+     "name": "vỉ",
+     "rate": 4,
+     "price": 0
+    },
+    {
+     "name": "viên",
+     "rate": 1,
+     "price": 0
+    }
+   ],
+   "stockBy": {},
+   "createdAt": "2026-11-30T11:00:00.000Z"
+  }
+ }
+}

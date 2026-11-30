@@ -242,6 +242,7 @@ html{overflow-anchor:none}
     <div class="bar">
       <h2>Kho thuốc</h2>
       <input class="grow" id="khoSearch" type="search" placeholder="Tìm tên thuốc, hoạt chất…">
+      <button class="btn" id="dmImport" hidden>Nạp danh mục thuốc</button>
       <button class="btn pri" id="addProd">+ Thêm thuốc</button>
     </div>
     <div class="panel"><div id="khoList"></div></div>
@@ -463,7 +464,8 @@ function apiStore(url){
   return st}
 async function initStore(){let db=null;try{if(window.claude&&window.claude.use){[db,downloads]=await Promise.all([window.claude.use('db'),window.claude.use('downloads').catch(()=>null)])}}catch(e){}store=db?dbStore(db):API_URL?apiStore(API_URL):localStore();store.start()}
 
-function onData(c){
+let bulkMode=false;
+function onData(c){if(bulkMode)return;
   if(c==='products'){renderKho();if(view==='ban-hang')refreshSale()}
   if(c==='toas'){renderToas();if(view==='ban-hang'&&saleMode==='toa')renderSaleSrc()}
   if(c==='lieus'){renderLieus();if(view==='ban-hang'&&saleMode==='lieu')refreshLieuSelect()}
@@ -524,6 +526,14 @@ function newPeriod(k){const[a,b]=presetRange(k);return{k,from:dKey(a),to:dKey(ne
 /* ================= KHO ================= */
 $('khoSearch').addEventListener('input',renderKho);
 $('addProd').addEventListener('click',()=>editProduct());
+$('dmImport').addEventListener('click',importDanhMuc);
+async function importDanhMuc(){
+  const b=$('dmImport');if(b.disabled)return;
+  let j;try{const r=await fetch('danh-muc-thuoc.json',{cache:'no-store'});j=await r.json()}catch(e){toast('Không tải được danh mục thuốc.');return}
+  const names=new Set(prodList().map(p=>norm(p.name)));let n=0,skip=0;b.disabled=true;bulkMode=true;
+  try{for(const [id,d] of Object.entries(j.products||{})){if(S.products[id]||names.has(norm(d.name))){skip++;continue}
+    await store.save('products',id,{...d,createdAt:Date.now()});names.add(norm(d.name));n++}}finally{b.disabled=false;bulkMode=false;onData('products')}
+  toast(n?'Đã nạp '+n+' thuốc mới'+(skip?' (bỏ qua '+skip+' thuốc đã có)':'')+'. Nhớ nhập giá bán.':'Danh mục đã có đủ trong kho, không thêm gì.')}
 function renderKho(){
   const box=$('khoList');const q=norm($('khoSearch').value);
   if(!loaded.has('products')&&store?.mode==='db'&&!Object.keys(S.products).length){box.replaceChildren(h('div',{class:'empty'},'Đang tải kho thuốc…'));return}
@@ -1248,7 +1258,7 @@ function applyAuth(){
   curStaff=me?me.id:'';
   if(me&&!isAdmin())curBranch=myBranch();
   document.querySelectorAll('#tabs button,#bnav button').forEach(b=>b.hidden=!viewAllowed(b.dataset.view));$('bnav').hidden=!me||![...$('bnav').children].some(b=>!b.hidden);
-  $('addProd').hidden=!can('kho_sua');$('addToa').hidden=!can('mau');$('addLieu').hidden=!can('mau');
+  $('addProd').hidden=!can('kho_sua');$('dmImport').hidden=!can('kho_sua')||!!window.claude;$('addToa').hidden=!can('mau');$('addLieu').hidden=!can('mau');
   $('addThu').hidden=$('addChi').hidden=!can('so_quy');$('addKhach').hidden=!me;$('addBranch').hidden=!isAdmin();$('addStaff').hidden=!(isAdmin()||isMgr());
   renderCtx();renderKho();renderToas();renderLieus();renderReport();renderCash();renderSettings();renderKhach();renderShop();renderReqs();
   show(location.hash.slice(1)||view);
