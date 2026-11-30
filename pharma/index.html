@@ -375,7 +375,7 @@ let curBranch=lsGet('nt-branch')||'main',curStaff='';
 function setStatus(t){$('status').textContent=t}
 
 /* ---------- branches & staff ---------- */
-function branchList(){const m={main:{id:'main',name:'Cửa hàng chính'}};Object.values(S.branches).forEach(b=>m[b.id]=b);return Object.values(m).sort((a,b)=>a.id==='main'?-1:b.id==='main'?1:a.name.localeCompare(b.name,'vi'))}
+function branchList(){const m={main:{id:'main',name:'Epharma'}};Object.values(S.branches).forEach(b=>m[b.id]=b);return Object.values(m).sort((a,b)=>a.id==='main'?-1:b.id==='main'?1:a.name.localeCompare(b.name,'vi'))}
 const branchOf=id=>branchList().find(b=>b.id===id)||branchList()[0];
 const branchName=id=>branchOf(id||'main').name;
 const staffList=()=>Object.values(S.staff).sort((a,b)=>a.name.localeCompare(b.name,'vi'));
@@ -611,6 +611,12 @@ $('addToa').addEventListener('click',()=>editToa());
 const canTpl=t=>can('mau')&&(isAdmin()||(t.branchId||'main')===myBranch());
 const tplBy=t=>h('div',{class:'note'},'Tạo bởi '+(t.createdBy||'quản trị')+' · '+branchName(t.branchId||'main'));
 const toaLabel=t=>t.disease+(t.doctor?' — BS '+t.doctor:'');
+function copyToaBtn(t){
+  if(!me||isCust())return null;const target=isAdmin()?curBranch:myBranch();
+  if((t.branchId||'main')===target||!can('mau',target))return null;
+  const done=Object.values(S.toas).some(x=>x.copiedFrom===t.id&&(x.branchId||'main')===target);
+  return h('div',{style:'margin-top:8px'},done?h('span',{class:'chip'},'Đã có ở '+branchName(target)):h('button',{class:'btn sm',onclick:async()=>{const x={...t,branchId:target,createdBy:me.name,copiedFrom:t.id,updatedAt:nowIso()};delete x.id;await store.save('toas',uid(),x);toast('Đã thêm toa về '+branchName(target))}},'Thêm về '+branchName(target)));
+}
 function renderToas(){
   const box=$('toaList');const q=norm($('toaSearch').value);
   const list=Object.values(S.toas).filter(t=>!q||norm(t.disease+' '+t.doctor).includes(q)).sort((a,b)=>a.disease.localeCompare(b.disease,'vi'));
@@ -619,6 +625,7 @@ function renderToas(){
     h('div',{class:'hd'},h('div',{},h('div',{style:'font-weight:700'},t.disease),h('div',{class:'small muted'},t.doctor?'Bác sĩ: '+t.doctor:'Không ghi bác sĩ'),tplBy(t)),
       canTpl(t)?h('div',{style:'display:flex;gap:6px'},h('button',{class:'btn sm',onclick:()=>editToa(t)},'Sửa'),confirmBtn('Xoá',()=>store.remove('toas',t.id))):null),
     h('ul',{},(t.items||[]).map(it=>{const p=S.products[it.pid];return h('li',{},(p?p.name:h('span',{class:'muted'},'(thuốc đã xoá)')),' — ',h('b',{},nf(it.qty)+' '+it.unit),it.usage?h('div',{class:'note'},it.usage):null)})),
+    copyToaBtn(t),
     h('div',{style:'margin-top:10px'},h('button',{class:'btn sm pri',disabled:!can('ban_hang',curBranch),onclick:()=>{saleMode='toa';toaPick=t.id;location.hash='ban-hang';show('ban-hang')}},'Bán theo toa này'))
   ))));
 }
@@ -1348,9 +1355,13 @@ async function importToaMau(){
   for(const [id,d] of Object.entries(j.products||{}))if(!S.products[id]){await store.save('products',id,d);np++}
   for(const [id,d] of Object.entries(j.toas||{}))if(!S.toas[id]){await store.save('toas',id,d);nt++}
   toast(nt||np?'Đã thêm '+nt+' toa và '+np+' thuốc mới. Nhớ nhập giá cho thuốc mới.':'Bộ toa đã có sẵn, không thêm gì.');renderBankBox()}
+let autoToaTried=false;
+function autoImportToaMau(){if(autoToaTried||window.claude||!isAdmin()||store?.mode!=='api'||!loaded.has('toas')||!loaded.has('settings'))return;autoToaTried=true;
+  if(S.settings.shop?.toaMauDone||Object.keys(S.toas).some(k=>k.startsWith('tm-toa-')))return;
+  importToaMau().then(()=>store.save('settings','shop',{...(S.settings.shop||{}),toaMauDone:true}))}
 function renderImportBox(box){if(window.claude||!isAdmin())return null;const have=Object.keys(S.toas).filter(k=>k.startsWith('tm-toa-')).length;
   return h('div',{class:'bar',style:'margin:0'},h('div',{class:'grow'},h('h3',{style:'margin:0'},'Bộ toa từ ảnh toa'),h('div',{class:'small muted'},have?'Đã thêm '+have+'/8 toa.':'8 toa (dạ dày, gan, tai mũi họng, mắt, thần kinh) và 23 thuốc, chưa có giá.')),have>=8?null:h('button',{class:'btn sm',onclick:importToaMau},'Thêm vào Theo toa'))}
-function renderSettings(){renderBankBox();
+function renderSettings(){renderBankBox();autoImportToaMau();
   if(!me){$('branchList').replaceChildren();$('staffList').replaceChildren();return}
   const bl=isAdmin()?branchList():branchList().filter(b=>b.id===myBranch());
   $('branchList').replaceChildren(...bl.map(b=>h('div',{class:'prod'},h('div',{style:'min-width:0;flex:1 1 200px'},h('div',{class:'nm'},b.name,b.id===curBranch?h('span',{class:'chip',style:'margin-left:8px'},'Đang chọn'):null),h('div',{class:'small muted'},[b.address,b.phone].filter(Boolean).join(' · ')||'Chưa có địa chỉ')),
