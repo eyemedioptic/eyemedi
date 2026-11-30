@@ -127,6 +127,9 @@ body.kb-open #bnav{display:none}
 main.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 [hidden]{display:none!important}
 #login{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:max(48px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+#login .lwrap{width:min(380px,100%);display:flex;flex-direction:column;gap:12px}
+#login .inst{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+#login .inst ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 #login .box{width:min(380px,100%);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px}
 #login .box input{font-size:15px;padding:9px 10px}
 .userbtn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
@@ -1215,6 +1218,19 @@ function authSync(){
   if(a&&a.hash&&a.active!==false&&a.hash.slice(0,16)===sv[1]){me=a;applyAuth();return}
   renderLogin();
 }
+let installEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(!me)renderLogin()});
+addEventListener('appinstalled',()=>{installEvt=null;if(!me)renderLogin()});
+function installBox(){
+  if(window.claude||matchMedia('(display-mode: standalone)').matches||navigator.standalone)return null;
+  const app=document.querySelector('meta[name=application-name]')?.content||'ứng dụng';
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  const shareIco='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
+  const iosSteps=()=>{const ol=h('ol');ol.innerHTML='<li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> '+shareIco+' (thanh dưới cùng, hoặc trong nút <b>•••</b>).</li><li>Chọn <b>Thêm vào MH chính</b> rồi bấm <b>Thêm</b>.</li>';return ol};
+  const andSteps=()=>{const ol=h('ol');ol.innerHTML='<li>Mở trang này bằng <b>Chrome</b>.</li><li>Bấm menu <b>⋮</b> góc trên bên phải.</li><li>Chọn <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>).</li>';return ol};
+  const btn=installEvt?h('button',{type:'button',class:'btn pri',onclick:async()=>{const e=installEvt;installEvt=null;e.prompt();try{await e.userChoice}catch(x){}renderLogin()}},'Cài app '+app):null;
+  const body=ios?[iosSteps()]:android?[btn,btn?null:andSteps()]:[btn,h('div',{class:'small'},h('b',{},'iPhone:')),iosSteps(),h('div',{class:'small'},h('b',{},'Android:')),andSteps()];
+  return h('div',{class:'inst'},h('div',{style:'font-weight:700'},'📲 Tải app '+app+' về điện thoại'),h('div',{class:'small muted'},'Cài một lần, sau đó mở nhanh từ màn hình chính như một ứng dụng.'),...body.filter(Boolean));
+}
 function renderLogin(){
   const box=$('login');
   if(me){box.hidden=true;return}
@@ -1231,7 +1247,7 @@ function renderLogin(){
       head,h('div',{},'Chưa có tài khoản nào. Tạo tài khoản quản trị đầu tiên.'),n,ph,pw,msg,h('button',{class:'btn pri',type:'submit'},'Tạo tài khoản quản trị'));
     box.replaceChildren(f);return;
   }
-  if(loginTab==='dang-ky'){box.replaceChildren(registerForm(head));return}
+  if(loginTab==='dang-ky'){box.replaceChildren(h('div',{class:'lwrap'},registerForm(head),installBox()));return}
   const ph=h('input',{id:'liPhone',placeholder:'Số điện thoại hoặc email',autocomplete:'username'}),pw=h('input',{id:'liPw',type:'password',placeholder:'Mật khẩu',autocomplete:'current-password'});
   const btn=h('button',{class:'btn pri',type:'submit'},'Đăng nhập');
   const f=h('form',{class:'box',onsubmit:async e=>{e.preventDefault();btn.disabled=true;try{
@@ -1243,7 +1259,7 @@ function renderLogin(){
       me=a;sessionSave(a);applyAuth();
     }catch(x){err(x.message||x.code)}btn.disabled=false}},
     head,loginTabs(),ph,pw,msg,btn);
-  box.replaceChildren(f);
+  box.replaceChildren(h('div',{class:'lwrap'},f,installBox()));
 }
 function userMenu(){
   if(!me)return;
