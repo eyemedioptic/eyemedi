@@ -1,0 +1,38 @@
+TIEU_DE: BS Trần Đình Khả – Tạo hình mi mắt, Bệnh viện Nhân dân Gia Định
+TITLE: Bác sĩ Trần Đình Khả – tạo hình mi mắt BV Gia Định | EYEMEDI
+SLUG: bac-si-tran-dinh-kha-benh-vien-gia-dinh
+TU_KHOA_CHINH: bác sĩ Trần Đình Khả Gia Định
+TU_KHOA_PHU: tạo hình mi dưới qua đường xuyên kết mạc, lấy bọng mỡ mi dưới, Bệnh viện Nhân dân Gia Định, 1 Nơ Trang Long
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS Trần Đình Khả, Bệnh viện Nhân dân Gia Định: báo cáo tạo hình mi dưới qua đường xuyên kết mạc, dịch vụ liên quan, địa chỉ 1 Nơ Trang Long và tổng đài.
+NGAY_DANG: 2026-12-01
+DOAN_MO_DAU: Bọng mỡ mi dưới khiến gương mặt trông mệt mỏi dù đã ngủ đủ, và nhiều người trẻ tìm đến phẫu thuật để cải thiện. Một báo cáo ca lâm sàng về chủ đề này, đăng đầu năm 2026, có sự tham gia của BS Trần Đình Khả, Bệnh viện Nhân dân Gia Định. Bài viết tóm tắt thông tin công khai để bạn tham khảo.
+ANH_RIENG:
+anh-rieng/bac-si-tran-dinh-kha-benh-vien-gia-dinh-1.jpg | BS Trần Đình Khả – BV Nhân dân Gia Định: thông tin tham khảo từ EYEMEDI
+anh-rieng/bac-si-tran-dinh-kha-benh-vien-gia-dinh-2.jpg | Khách hàng ngồi máy đo khúc xạ tại EYEMEDI
+anh-rieng/bac-si-tran-dinh-kha-benh-vien-gia-dinh-3.jpg | Thử tròng bằng gọng thử tại EYEMEDI
+H2_1: Bác sĩ và báo cáo về mi dưới
+NOI_DUNG_1: <p>Bài "Tạo hình mi dưới qua đường xuyên kết mạc: báo cáo ca lâm sàng" đăng trên Tạp chí Y học Việt Nam (đăng lại trên trang vnras.com ngày 15/01/2026) ghi <b>BS Trần Đình Khả</b> thuộc Bệnh viện Nhân dân Gia Định là đồng tác giả, cùng nhóm bác sĩ Đại học Y Dược TP.HCM.</p>
+<p>Báo cáo mô tả ca bọng mỡ mi dưới ở một bệnh nhân nữ trẻ, được lấy mỡ qua đường rạch phía trong mi nên không để sẹo ngoài da; nhóm tác giả cho rằng cách này phù hợp với người trẻ, ít hoặc không thừa da mi. Xem thông tin bệnh viện trên <a href="https://medpro.vn/bvndgiadinh" target="_blank" rel="noopener">trang đặt khám Medpro của Bệnh viện Nhân dân Gia Định</a>.</p>
+H2_2: Dịch vụ liên quan và địa chỉ
+NOI_DUNG_2: <ul><li>Tạo hình mi dưới qua đường xuyên kết mạc.</li><li>Lấy bọng mỡ mi dưới cho người ít hoặc không thừa da.</li><li>Khám, tư vấn trước phẫu thuật vùng mi mắt.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Nhân dân Gia Định, số 1 Nơ Trang Long, Phường Gia Định (Bình Thạnh cũ), TP.HCM. <b>Tổng đài tư vấn:</b> 1900 8116; <b>đặt khám:</b> 1900 2115. Nên gọi trước để hỏi lịch khám của bác sĩ.</p>
+H2_3: Bọng mắt khác quầng thâm thế nào?
+NOI_DUNG_3: <p>Bọng mỡ là phần phồng dưới mắt, rõ hơn khi nhìn lên; quầng thâm chủ yếu là thay đổi màu da. Nguyên nhân khác nhau nên cách xử lý cũng khác. Đọc thêm bài <a href="/quang-tham-mat-nguyen-nhan-va-cach-cai-thien.html">quầng thâm mắt: nguyên nhân và cách cải thiện</a> hoặc <a href="/cach-chon-tham-my-vien-uy-tin-tai-tphcm.html">cách chọn cơ sở thẩm mỹ</a> trước khi quyết định.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật mi, mắt cần tránh nắng và bụi trong thời gian hồi phục. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn kính mát chống UV và kiểm tra thị lực miễn phí.
+HOI_1: BS Trần Đình Khả công tác ở đâu?
+DAP_1: Báo cáo đăng trên Tạp chí Y học Việt Nam năm 2026 ghi bác sĩ thuộc Bệnh viện Nhân dân Gia Định, TP.HCM.
+HOI_2: Tạo hình mi dưới qua đường xuyên kết mạc có để lại sẹo không?
+DAP_2: Theo báo cáo, đường rạch nằm phía trong mi nên không để lại sẹo ngoài da; phương pháp có phù hợp hay không do bác sĩ quyết định sau khi khám.
+HOI_3: Liên hệ Bệnh viện Nhân dân Gia Định qua số nào?
+DAP_3: Tổng đài tư vấn 1900 8116, đặt khám 1900 2115; địa chỉ số 1 Nơ Trang Long, Phường Gia Định, TP.HCM.
+SAN_PHAM: kinh-mat-nam-g-style, vidic-luxury-sun-p28220, p-sufiar-fc7721, tommy-gold-33029, trong-phu-vang-156, eye-coffret-base-make, pk-nuoc-xit-ao, kinh-mat-nu-oval
+LIEN_QUAN: quang-tham-mat-nguyen-nhan-va-cach-cai-thien | Quầng thâm mắt: nguyên nhân và cách cải thiện; bac-si-phau-thuat-tham-my-quan-10-tphcm | Bác sĩ phẫu thuật thẩm mỹ Quận 10; cach-chon-tham-my-vien-uy-tin-tai-tphcm | Cách chọn thẩm mỹ viện uy tín
+LINK_TRONG_BAI: quầng thâm mắt: nguyên nhân và cách cải thiện → quang-tham-mat-nguyen-nhan-va-cach-cai-thien; cách chọn cơ sở thẩm mỹ → cach-chon-tham-my-vien-uy-tin-tai-tphcm
+LINK_VAO_TU: quang-tham-mat-nguyen-nhan-va-cach-cai-thien, cach-chon-tham-my-vien-uy-tin-tai-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9096, IMG_9101)
+NGUON_THAM_KHAO: Tạp chí Y học Việt Nam qua VNRAS – Tạo hình mi dưới qua đường xuyên kết mạc: báo cáo ca lâm sàng, 15/01/2026 (https://vnras.com/tao-hinh-mi-duoi-qua-duong-xuyen-ket-mac-bao-cao-ca-lam-sang/); Medpro – Bệnh viện Nhân dân Gia Định (https://medpro.vn/bvndgiadinh)

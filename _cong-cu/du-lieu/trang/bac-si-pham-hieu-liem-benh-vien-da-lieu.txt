@@ -1,0 +1,39 @@
+TIEU_DE: PGS.TS.BS Phạm Hiếu Liêm – Đơn vị Phẫu thuật Tạo hình Thẩm mỹ, BV Da liễu TP.HCM
+TITLE: Bác sĩ Phạm Hiếu Liêm – tạo hình thẩm mỹ Da liễu | EYEMEDI
+SLUG: bac-si-pham-hieu-liem-benh-vien-da-lieu
+TU_KHOA_CHINH: bác sĩ Phạm Hiếu Liêm Da liễu
+TU_KHOA_PHU: Đơn vị Phẫu thuật Tạo hình Thẩm mỹ Bệnh viện Da liễu, Hội Phẫu thuật Tạo hình Thẩm mỹ TP.HCM, cắt mí mũi cấu trúc căng da SMAS, 02 Nguyễn Thông
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: PGS.TS.BS Phạm Hiếu Liêm, BV Da liễu TP.HCM: vai trò chuyên môn, công tác giảng dạy, nhóm dịch vụ tạo hình thẩm mỹ, địa chỉ 02 Nguyễn Thông và số điện thoại.
+NGAY_DANG: 2026-12-01
+DOAN_MO_DAU: Nhiều người nghĩ bệnh viện da liễu chỉ chữa bệnh ngoài da, nhưng Bệnh viện Da liễu TP.HCM còn có đơn vị phẫu thuật tạo hình thẩm mỹ thuộc Khoa Ngoại. Trang đặt khám Medpro giới thiệu PGS.TS.BS Phạm Hiếu Liêm là người phụ trách đơn vị này. Dưới đây là phần tóm tắt để bạn tham khảo.
+ANH_RIENG:
+anh-rieng/bac-si-pham-hieu-liem-benh-vien-da-lieu-1.jpg | PGS.TS.BS Phạm Hiếu Liêm – BV Da liễu TP.HCM: thông tin tham khảo từ EYEMEDI
+anh-rieng/bac-si-pham-hieu-liem-benh-vien-da-lieu-2.jpg | Kỹ thuật viên EYEMEDI tại khu trưng bày gọng kính
+anh-rieng/bac-si-pham-hieu-liem-benh-vien-da-lieu-3.jpg | Ngày khai trương cửa hàng EYEMEDI
+H2_1: Vai trò chuyên môn và giảng dạy
+NOI_DUNG_1: <p>Theo bài cập nhật tháng 9/2026 trên Medpro, <b>PGS.TS.BS Phạm Hiếu Liêm</b> là Trưởng Đơn vị Phẫu thuật Tạo hình Thẩm mỹ, Khoa Ngoại, Bệnh viện Da liễu TP.HCM. Bác sĩ còn là Tổng Thư ký Hội Phẫu thuật Tạo hình Thẩm mỹ TP.HCM và Ủy viên Ban Chấp hành Hội Phẫu thuật Tạo hình Thẩm mỹ Việt Nam.</p>
+<p>Ở vai trò giảng dạy, Medpro ghi bác sĩ phụ trách Bộ môn Phẫu thuật Tạo hình Thẩm mỹ tại Đại học Y Dược TP.HCM và Trường Đại học Y khoa Phạm Ngọc Thạch; học vị tiến sĩ chuyên ngành tạo hình – tái tạo – thẩm mỹ tại Đại học Kyoto (Nhật Bản). Xem thông tin và hình ảnh bác sĩ trên <a href="https://medpro.vn/tin-tuc/bac-si-tham-my-tphcm" target="_blank" rel="noopener">trang đặt khám Medpro</a>.</p>
+H2_2: Dịch vụ thực hiện và địa chỉ khám
+NOI_DUNG_2: <p>Các nhóm dịch vụ được nêu:</p>
+<ul><li>Vùng mắt: cắt da mỡ thừa mí trên, lấy bọng mỡ mắt, nhấn mí, mở góc mắt.</li><li>Vùng mũi: nâng mũi cấu trúc, chỉnh gồ, thu gọn cánh mũi, chỉnh mũi lệch.</li><li>Gương mặt: căng da SMAS, căng chỉ, cấy mỡ tự thân, độn cằm, độn thái dương.</li><li>Cơ thể: hút mỡ tạo dáng, nâng ngực, nâng mông, điều trị sẹo.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Da liễu TP.HCM, 02 Nguyễn Thông, Phường Xuân Hòa (Quận 3 cũ), TP.HCM. <b>Điện thoại:</b> (028) 3930 1396.</p>
+H2_3: Câu hỏi nên đặt ra trước buổi tư vấn
+NOI_DUNG_3: <p>Hãy hỏi rõ ai trực tiếp mổ, phẫu thuật ở đâu, gây tê hay gây mê, thời gian hồi phục và lịch tái khám. Bài <a href="/cach-chon-tham-my-vien-uy-tin-tai-tphcm.html">cách chọn cơ sở thẩm mỹ</a> và hồ sơ <a href="/bac-si-pham-van-dam-benh-vien-da-lieu.html">BS.CKII Phạm Văn Đảm</a> cùng đơn vị có thể giúp bạn chuẩn bị tốt hơn.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau cắt mí hay lấy bọng mỡ, mắt thường nhạy sáng vài tuần. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có kính mát chống UV và gọng nhẹ để bạn dễ chịu hơn khi ra đường.
+HOI_1: PGS.TS.BS Phạm Hiếu Liêm khám ở đâu?
+DAP_1: Theo Medpro, bác sĩ là Trưởng Đơn vị Phẫu thuật Tạo hình Thẩm mỹ, Khoa Ngoại, Bệnh viện Da liễu TP.HCM tại 02 Nguyễn Thông, Phường Xuân Hòa.
+HOI_2: Đơn vị có thực hiện căng da mặt không?
+DAP_2: Medpro liệt kê căng da SMAS, căng chỉ và cấy mỡ tự thân trong nhóm dịch vụ vùng mặt; có phù hợp hay không do bác sĩ quyết định sau khi khám.
+HOI_3: Bệnh viện Da liễu TP.HCM có số điện thoại nào?
+DAP_3: Theo trang liên hệ của bệnh viện, số điện thoại là (028) 3930 1396; nên gọi trước để hỏi lịch tư vấn của đơn vị.
+SAN_PHAM: kinh-mat-nu-oval, vidic-night-view-p8602, merriandy-29392, p-ormegar-2207, da-trong-158-kts-vien, pk-dem-mui-silicon, eye-coffret-base-make, razza-sports
+LIEN_QUAN: bac-si-pham-van-dam-benh-vien-da-lieu | BS.CKII Phạm Văn Đảm – BV Da liễu TP.HCM; bac-si-phau-thuat-tham-my-gioi-tai-tphcm | Bác sĩ phẫu thuật thẩm mỹ tại TP.HCM; cach-chon-tham-my-vien-uy-tin-tai-tphcm | Cách chọn thẩm mỹ viện uy tín
+LINK_TRONG_BAI: cách chọn cơ sở thẩm mỹ → cach-chon-tham-my-vien-uy-tin-tai-tphcm; BS.CKII Phạm Văn Đảm → bac-si-pham-van-dam-benh-vien-da-lieu
+LINK_VAO_TU: bac-si-pham-van-dam-benh-vien-da-lieu, bac-si-phau-thuat-tham-my-gioi-tai-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chỉ được nhắc tên trong bài tổng hợp, chưa có bài riêng
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_7853, IMG_6107)
+NGUON_THAM_KHAO: Medpro – Bác sĩ thẩm mỹ TP.HCM, cập nhật 21/09/2026 (https://medpro.vn/tin-tuc/bac-si-tham-my-tphcm); Bệnh viện Da liễu TP.HCM – Liên hệ (https://bvdl.org.vn/n-39/lien-he)

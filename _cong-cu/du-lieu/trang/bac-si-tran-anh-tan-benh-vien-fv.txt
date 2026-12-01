@@ -1,0 +1,39 @@
+TIEU_DE: BS.CKI Trần Anh Tân – Phẫu thuật tạo hình, sẹo bỏng tại Bệnh viện FV
+TITLE: Bác sĩ Trần Anh Tân Bệnh viện FV – sửa sẹo bỏng | EYEMEDI
+SLUG: bac-si-tran-anh-tan-benh-vien-fv
+TU_KHOA_CHINH: bác sĩ Trần Anh Tân Bệnh viện FV
+TU_KHOA_PHU: FV Lifestyle, chỉnh sửa sẹo bỏng, điều trị bỏng và chăm sóc vết thương, phẫu thuật tạo hình mắt mũi, 6 Nguyễn Lương Bằng
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS.CKI Trần Anh Tân, Bệnh viện FV: quá trình đào tạo, kinh nghiệm điều trị bỏng, danh sách dịch vụ tạo hình – sửa sẹo, địa chỉ 6 Nguyễn Lương Bằng và tổng đài.
+NGAY_DANG: 2026-12-01
+DOAN_MO_DAU: Sẹo bỏng, sẹo sau tai nạn hay vết thương lâu lành là nhóm vấn đề nằm giữa điều trị và thẩm mỹ. Theo thông tin Bệnh viện FV công bố, BS.CKI Trần Anh Tân là bác sĩ có nhiều năm làm việc với bệnh nhân bỏng trước khi về Viện Thẩm mỹ FV Lifestyle. Bài viết tóm tắt các thông tin công khai đó để bạn tham khảo.
+ANH_RIENG:
+anh-rieng/bac-si-tran-anh-tan-benh-vien-fv-1.jpg | BS.CKI Trần Anh Tân – Bệnh viện FV: thông tin tham khảo từ EYEMEDI
+anh-rieng/bac-si-tran-anh-tan-benh-vien-fv-2.jpg | Mặt tiền cửa hàng kính mắt EYEMEDI trong hẻm Lạc Long Quân
+anh-rieng/bac-si-tran-anh-tan-benh-vien-fv-3.jpg | Nhân viên EYEMEDI tư vấn chọn kính cho khách
+H2_1: Hành trình từ khoa bỏng đến FV Lifestyle
+NOI_DUNG_1: <p>Bài giới thiệu của Bệnh viện FV (tháng 2/2023) cho biết <b>BS Trần Anh Tân</b> tốt nghiệp Đại học Y Dược TP.HCM năm 2005, hoàn thành Chuyên khoa I Phẫu thuật tạo hình tại Trường Đại học Y khoa Phạm Ngọc Thạch năm 2014. Từ 2007 đến 2016, bác sĩ làm việc tại Khoa Phỏng và Tái tạo, Bệnh viện Chợ Rẫy. Bác sĩ cũng tham gia các khóa tập huấn về tạo hình – thẩm mỹ tại Hàn Quốc (2017) và Philippines (2018).</p>
+<p>Theo tạp chí của FV, bác sĩ gia nhập FV Lifestyle từ tháng 11/2022. Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://www.fvhospital.com/news/bac-si-cki-tran-anh-tan-tham-gia-doi-ngu-vien-tham-my-fv-lifestyle/" target="_blank" rel="noopener">trang chính thức của Bệnh viện FV</a>.</p>
+H2_2: Dịch vụ bác sĩ thực hiện và địa chỉ
+NOI_DUNG_2: <p>Theo các bài viết của FV, phạm vi công việc gồm:</p>
+<ul><li>Phẫu thuật tạo hình vùng mắt và mũi.</li><li>Căng da mặt.</li><li>Tạo hình ngực, thành bụng; hút mỡ.</li><li>Chỉnh sửa sẹo, đặc biệt sẹo bỏng và sẹo do tai nạn.</li><li>Điều trị bỏng, chăm sóc vết thương mạn tính, vi phẫu.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện FV, 6 Nguyễn Lương Bằng, Phường Tân Mỹ (Quận 7 cũ), TP.HCM. <b>Tổng đài:</b> (028) 35 11 33 33. Các bài trên đăng từ năm 2023, nên gọi tổng đài để xác nhận lịch khám hiện tại của bác sĩ.</p>
+H2_3: Sẹo bỏng: vì sao nên khám sớm?
+NOI_DUNG_3: <p>Sẹo bỏng có thể co kéo, hạn chế cử động nếu nằm gần khớp hoặc quanh mí mắt, miệng. Khám sớm giúp bác sĩ đánh giá giai đoạn sẹo và lựa chọn hướng xử lý phù hợp. Bạn có thể đọc thêm bài <a href="/bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm.html">bác sĩ da liễu điều trị sẹo tại TP.HCM</a> hoặc thông tin về <a href="/bac-si-daniel-bialeoko-benh-vien-fv.html">BS Daniel Bialeoko cùng bệnh viện</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sẹo quanh mắt đôi khi khiến mí khô, cộm. Nếu cần kính mát chống tia UV hoặc gọng nhẹ trong thời gian hồi phục, EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM sẵn sàng tư vấn.
+HOI_1: BS Trần Anh Tân từng làm việc ở đâu trước khi về FV?
+DAP_1: Theo Bệnh viện FV, bác sĩ làm việc tại Khoa Phỏng và Tái tạo, Bệnh viện Chợ Rẫy từ 2007 đến 2016, sau đó công tác ở một số cơ sở thẩm mỹ trước khi về FV Lifestyle.
+HOI_2: Bác sĩ có nhận chỉnh sửa sẹo bỏng không?
+DAP_2: Có. Các bài giới thiệu của FV nêu chỉnh sửa sẹo, nhất là sẹo bỏng và sẹo tai nạn, là một trong các lĩnh vực bác sĩ thực hiện; phương án cụ thể do bác sĩ quyết định sau khi khám.
+HOI_3: Đặt lịch khám tại Bệnh viện FV qua số nào?
+DAP_3: Gọi tổng đài (028) 35 11 33 33 hoặc đến 6 Nguyễn Lương Bằng, Phường Tân Mỹ, TP.HCM.
+SAN_PHAM: kinh-mat-nu-g-style, vidic-sun-luxury-p29037, p-sufiar-lv28018, vidic-8840, trong-trang-cung-156, pk-boc-cang-silicon, eye-coffret-rich-make, kinh-mat-nam-rb-tam
+LIEN_QUAN: bac-si-nguyen-thanh-vinh-benh-vien-fv | BSCKII Nguyễn Thanh Vinh – Bệnh viện FV; bac-si-daniel-bialeoko-benh-vien-fv | BS Daniel Bialeoko – Bệnh viện FV; bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm | Bác sĩ da liễu trị sẹo tại TP.HCM
+LINK_TRONG_BAI: bác sĩ da liễu điều trị sẹo tại TP.HCM → bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm; BS Daniel Bialeoko cùng bệnh viện → bac-si-daniel-bialeoko-benh-vien-fv
+LINK_VAO_TU: bac-si-daniel-bialeoko-benh-vien-fv, bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_5857, IMG_9069)
+NGUON_THAM_KHAO: Bệnh viện FV – Dr Tran Anh Tan Joins FV Lifestyle Clinic, 02/2023 (https://www.fvhospital.com/en/news/dr-tran-anh-tan-joins-fv-lifestyle-clinic/); FV Magazine – Dr Tran Anh Tan devotes his passion to treating burns and enhancing natural beauty (https://magazine.fvhospital.com/?p=7484); Bệnh viện FV – BS.CKI Trần Anh Tân tham gia đội ngũ Viện Thẩm mỹ FV Lifestyle (https://www.fvhospital.com/news/bac-si-cki-tran-anh-tan-tham-gia-doi-ngu-vien-tham-my-fv-lifestyle/)

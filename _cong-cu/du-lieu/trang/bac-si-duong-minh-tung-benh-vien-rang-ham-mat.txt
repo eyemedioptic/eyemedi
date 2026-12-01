@@ -1,0 +1,38 @@
+TIEU_DE: BS.CKII Dương Minh Tùng – Phó Trưởng khoa Phẫu thuật Hàm mặt, BV Răng Hàm Mặt TP.HCM
+TITLE: Bác sĩ Dương Minh Tùng Răng Hàm Mặt – xương hàm | EYEMEDI
+SLUG: bac-si-duong-minh-tung-benh-vien-rang-ham-mat
+TU_KHOA_CHINH: bác sĩ Dương Minh Tùng Răng Hàm Mặt
+TU_KHOA_PHU: phẫu thuật chỉnh hình xương hàm, Phó Trưởng khoa Phẫu thuật Hàm mặt, phẫu thuật sọ mặt, 263-265 Trần Hưng Đạo
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS.CKII Dương Minh Tùng, BV Răng Hàm Mặt TP.HCM: quá trình đào tạo về chỉnh hình xương hàm, phạm vi điều trị của khoa, địa chỉ 263-265 Trần Hưng Đạo, tổng đài.
+NGAY_DANG: 2026-12-01
+DOAN_MO_DAU: Lệch khớp cắn nặng, mặt mất cân đối do xương hàm thường không thể giải quyết chỉ bằng niềng răng. Khi đó người bệnh có thể được giới thiệu đến bác sĩ phẫu thuật hàm mặt. BS.CKII Dương Minh Tùng là một trong những bác sĩ theo hướng này tại TP.HCM; thông tin dưới đây được tổng hợp từ nguồn công khai.
+ANH_RIENG:
+anh-rieng/bac-si-duong-minh-tung-benh-vien-rang-ham-mat-1.jpg | BS.CKII Dương Minh Tùng – BV Răng Hàm Mặt TP.HCM: thông tin tham khảo từ EYEMEDI
+anh-rieng/bac-si-duong-minh-tung-benh-vien-rang-ham-mat-2.jpg | Đội ngũ nhân viên cửa hàng kính mắt EYEMEDI
+anh-rieng/bac-si-duong-minh-tung-benh-vien-rang-ham-mat-3.jpg | Đo khúc xạ bằng máy tự động tại EYEMEDI
+H2_1: Chức danh và quá trình đào tạo
+NOI_DUNG_1: <p>Trang Khoa Phẫu thuật Hàm mặt của Bệnh viện Răng Hàm Mặt TP.HCM ghi <b>BS.CKII Dương Minh Tùng</b> là Phó Trưởng khoa. Theo một bài giới thiệu đăng trên Vietbao (3/2026), bác sĩ tốt nghiệp bác sĩ Răng Hàm Mặt tại Đại học Y Dược TP.HCM năm 2007, nhận bằng thạc sĩ năm 2016 và Chuyên khoa II năm 2022 với định hướng phẫu thuật chỉnh hình xương hàm.</p>
+<p>Cũng theo bài viết này, bác sĩ có một năm thực hành tại Trung tâm Phẫu thuật Sọ mặt, Bệnh viện Chang Gung (Đài Loan) và hiện giữ vai trò giám đốc chuyên môn tại một hệ thống nha khoa tư nhân. Xem thông tin khoa và hình ảnh bác sĩ trên <a href="https://bvranghammat.com/chuyen-khoa/khoa-phau-thuat-ham-mat/" target="_blank" rel="noopener">trang chính thức của Bệnh viện Răng Hàm Mặt TP.HCM</a>.</p>
+H2_2: Dịch vụ thực hiện và địa chỉ bệnh viện
+NOI_DUNG_2: <ul><li>Phẫu thuật chỉnh hình xương hàm (theo bài giới thiệu trên Vietbao).</li><li>Điều trị chấn thương, gãy xương vùng hàm mặt.</li><li>Phẫu thuật dị tật khe hở môi – vòm miệng.</li><li>Phẫu thuật u, nang vùng hàm mặt; tạo hình – vi phẫu phục hồi.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Răng Hàm Mặt TP.HCM, 263-265 Trần Hưng Đạo, Phường Cầu Ông Lãnh (Quận 1 cũ), TP.HCM. <b>Tổng đài đặt hẹn:</b> 1900 9489.</p>
+H2_3: Niềng răng hay phẫu thuật hàm?
+NOI_DUNG_3: <p>Sai lệch do răng thường xử lý bằng chỉnh nha; sai lệch do xương hàm có thể cần phối hợp chỉnh nha và phẫu thuật. Việc phân biệt cần phim X-quang, đo đạc và khám trực tiếp. Tham khảo thêm bài <a href="/bac-si-nieng-rang-gioi-tai-tphcm.html">bác sĩ niềng răng tại TP.HCM</a> và hồ sơ <a href="/bac-si-vo-anh-dung-benh-vien-rang-ham-mat.html">Trưởng khoa TS.BS Võ Anh Dũng</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật hàm, mặt có thể sưng vài tuần và gọng kính cũ dễ cấn. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM hỗ trợ chỉnh gọng, thay đệm mũi silicon miễn phí.
+HOI_1: BS.CKII Dương Minh Tùng giữ chức vụ gì?
+DAP_1: Theo trang Bệnh viện Răng Hàm Mặt TP.HCM, bác sĩ là Phó Trưởng khoa Phẫu thuật Hàm mặt của bệnh viện.
+HOI_2: Bác sĩ được đào tạo chuyên sâu về lĩnh vực nào?
+DAP_2: Bài giới thiệu trên Vietbao cho biết bác sĩ học Chuyên khoa II với định hướng phẫu thuật chỉnh hình xương hàm và từng thực hành tại trung tâm phẫu thuật sọ mặt ở Đài Loan.
+HOI_3: Bệnh viện Răng Hàm Mặt TP.HCM nằm ở đâu?
+DAP_3: Bệnh viện ở 263-265 Trần Hưng Đạo, Phường Cầu Ông Lãnh, TP.HCM; tổng đài đặt hẹn 1900 9489.
+SAN_PHAM: gold-optic-2231, shengdluo-62203, p-sufiar-fc9909, kinh-mat-nu-kmtt, trong-160-x-drive, pk-dem-mui-silicon, eye-coffret-rich-make, kinh-bao-ho-victor
+LIEN_QUAN: bac-si-vo-anh-dung-benh-vien-rang-ham-mat | TS.BS Võ Anh Dũng – BV Răng Hàm Mặt; bac-si-vo-duc-tuan-benh-vien-rang-ham-mat | BS.CKII Võ Đức Tuấn – BV Răng Hàm Mặt; bac-si-nieng-rang-gioi-tai-tphcm | Bác sĩ niềng răng tại TP.HCM
+LINK_TRONG_BAI: bác sĩ niềng răng tại TP.HCM → bac-si-nieng-rang-gioi-tai-tphcm; Trưởng khoa TS.BS Võ Anh Dũng → bac-si-vo-anh-dung-benh-vien-rang-ham-mat
+LINK_VAO_TU: bac-si-vo-anh-dung-benh-vien-rang-ham-mat, bac-si-nieng-rang-gioi-tai-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chỉ được nhắc tên trong bài TS.BS Võ Anh Dũng, chưa có bài riêng
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_5982, IMG_9099)
+NGUON_THAM_KHAO: Bệnh viện Răng Hàm Mặt TP.HCM – Khoa Phẫu thuật Hàm mặt (https://bvranghammat.com/chuyen-khoa/khoa-phau-thuat-ham-mat/); Vietbao – Dương Minh Tùng, bác sĩ đứng sau những ca phẫu thuật hàm mặt phức tạp, 03/2026 (https://vietbao.vn/duong-minh-tung-bac-si-dung-sau-nhung-ca-phau-thuat-ham-mat-phuc-tap-587892.html)
