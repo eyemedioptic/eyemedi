@@ -252,6 +252,7 @@ html{overflow-anchor:none}
     <div class="bar">
       <h2>Theo toa</h2>
       <input class="grow" id="toaSearch" type="search" placeholder="Tìm theo tên bệnh hoặc bác sĩ…">
+      <button class="btn" id="cbImport" hidden>Nạp toa &amp; liều cơ bản</button>
       <button class="btn pri" id="addToa">+ Thêm toa</button>
     </div>
     <div id="toaList"></div>
@@ -618,6 +619,18 @@ function setQty(p){
 /* ================= TOA MẪU ================= */
 $('toaSearch').addEventListener('input',renderToas);
 $('addToa').addEventListener('click',()=>editToa());
+$('cbImport').addEventListener('click',importCoBan);
+async function importCoBan(){
+  const b=$('cbImport');if(b.disabled)return;
+  let j;try{const r=await fetch('toa-lieu-co-ban.json',{cache:'no-store'});j=await r.json()}catch(e){toast('Không tải được bộ toa & liều cơ bản.');return}
+  const byName={};prodList().forEach(p=>byName[norm(p.name)]=p.id);const map={};let np=0,nt=0,nl=0;b.disabled=true;bulkMode=true;
+  try{for(const [id,d] of Object.entries(j.products||{})){if(S.products[id]){map[id]=id;continue}const ex=byName[norm(d.name)];if(ex){map[id]=ex;continue}
+      await store.save('products',id,{...d,createdAt:Date.now()});map[id]=id;byName[norm(d.name)]=id;np++}
+    const fix=t=>({...t,items:(t.items||[]).map(it=>({...it,pid:map[it.pid]||it.pid})),updatedAt:nowIso()});
+    for(const [id,t] of Object.entries(j.toas||{}))if(!S.toas[id]){await store.save('toas',id,fix(t));nt++}
+    for(const [id,t] of Object.entries(j.lieus||{}))if(!S.lieus[id]){await store.save('lieus',id,fix(t));nl++}
+  }finally{b.disabled=false;bulkMode=false;['products','toas','lieus'].forEach(onData)}
+  toast(nt||nl?'Đã thêm '+nt+' toa, '+nl+' liều'+(np?' và '+np+' thuốc mới (nhớ nhập giá)':'')+'.':'Bộ toa & liều cơ bản đã có sẵn, không thêm gì.')}
 const canTpl=t=>can('mau')&&(isAdmin()||(t.branchId||'main')===myBranch());
 const tplBy=t=>h('div',{class:'note'},'Tạo bởi '+(t.createdBy||'quản trị')+' · '+branchName(t.branchId||'main'));
 const toaLabel=t=>t.disease+(t.doctor?' — BS '+t.doctor:'');
@@ -1258,7 +1271,7 @@ function applyAuth(){
   curStaff=me?me.id:'';
   if(me&&!isAdmin())curBranch=myBranch();
   document.querySelectorAll('#tabs button,#bnav button').forEach(b=>b.hidden=!viewAllowed(b.dataset.view));$('bnav').hidden=!me||![...$('bnav').children].some(b=>!b.hidden);
-  $('addProd').hidden=!can('kho_sua');$('dmImport').hidden=!can('kho_sua')||!!window.claude;$('addToa').hidden=!can('mau');$('addLieu').hidden=!can('mau');
+  $('addProd').hidden=!can('kho_sua');$('dmImport').hidden=!can('kho_sua')||!!window.claude;$('addToa').hidden=!can('mau');$('cbImport').hidden=!isAdmin()||!!window.claude;$('addLieu').hidden=!can('mau');
   $('addThu').hidden=$('addChi').hidden=!can('so_quy');$('addKhach').hidden=!me;$('addBranch').hidden=!isAdmin();$('addStaff').hidden=!(isAdmin()||isMgr());
   renderCtx();renderKho();renderToas();renderLieus();renderReport();renderCash();renderSettings();renderKhach();renderShop();renderReqs();
   show(location.hash.slice(1)||view);
