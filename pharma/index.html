@@ -1232,7 +1232,7 @@ function registerForm(head){
 /* ================= TÀI KHOẢN & PHÂN QUYỀN ================= */
 const PERMS=[['ban_hang','Bán hàng, tạo đơn'],['sua_don','Sửa / xoá đơn hàng'],['kho_nhap','Nhập kho, cập nhật số lượng'],['kho_sua','Thêm / sửa / xoá thuốc'],['mau','Tạo / sửa toa & liều'],['bao_cao','Xem báo cáo doanh thu'],['so_quy','Xem sổ quỹ, ghi phiếu thu chi']];
 const DEFAULT_PERMS={ban_hang:true,bao_cao:false,so_quy:false,sua_don:false,kho_nhap:false,kho_sua:false,mau:false};
-const ROLES={admin:'Quản trị',manager:'Quản lý chi nhánh',staff:'Nhân viên'};
+const ROLES={admin:'Quản trị',manager:'Quản lý nhà thuốc',staff:'Nhân viên'};
 let me=null;
 const isAdmin=()=>me?.role==='admin';
 const isMgr=()=>me?.role==='manager';
@@ -1402,7 +1402,7 @@ function editStaff(s){
   const perms={...DEFAULT_PERMS,...(s.perms||{})};
   const permBox=h('div',{class:'stack'},h('h3',{},'Quyền của nhân viên'),h('div',{class:'perms'},PERMS.map(([k,l])=>h('label',{},h('input',{type:'checkbox',checked:!!perms[k],onchange:e=>perms[k]=e.target.checked}),l))));
   const roleNote=h('div',{class:'small muted'});
-  const upd=()=>{permBox.hidden=role.value!=='staff';roleNote.textContent=role.value==='admin'?'Quản trị: toàn quyền trên mọi chi nhánh.':role.value==='manager'?'Quản lý chi nhánh: toàn quyền trong chi nhánh của mình, tạo / sửa / xoá nhân viên của chi nhánh.':''};
+  const upd=()=>{permBox.hidden=role.value!=='staff';roleNote.textContent=role.value==='admin'?'Quản trị: toàn quyền trên mọi chi nhánh.':role.value==='manager'?'Quản lý nhà thuốc: toàn quyền trong nhà thuốc mình quản lý, tạo / sửa toa và liều, tạo / sửa / xoá nhân viên của nhà thuốc.':''};
   role.addEventListener('change',upd);upd();
   modal(isNew?'Thêm nhân viên':'Sửa nhân viên',h('div',{class:'stack'},h('div',{class:'grid2'},h('label',{class:'f'},'Họ tên',n),h('label',{class:'f'},'Số điện thoại (tên đăng nhập)',p),h('label',{class:'f'},'Mật khẩu',pw),h('label',{class:'f'},'Vai trò',role),h('label',{class:'f'},'Chi nhánh',br)),
     h('label',{style:'display:flex;gap:8px;align-items:center'},act,'Cho phép đăng nhập'),roleNote,permBox),async()=>{
