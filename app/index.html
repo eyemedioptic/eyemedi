@@ -136,6 +136,9 @@ main a:not(.btn){color:var(--accent)}
 .seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .qrimg{width:170px;height:170px;margin:6px auto;background:#fff;padding:4px;border-radius:6px}.qrimg svg{width:100%;height:100%;display:block}
 @media print{body.printing .qrimg{width:44mm;height:44mm}}
+.nrow{display:grid;grid-template-columns:1.1fr 1.8fr 1fr .7fr 1.1fr auto;gap:8px;align-items:end;margin-top:10px}
+.nrow .f{margin:0}.nrow .btn{height:40px}
+@media (max-width:820px){.nrow{grid-template-columns:1fr 1fr}.nrow .f:nth-child(2){grid-column:1/-1}.nrow .btn{grid-column:1/-1}}
 .dtype{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
 .dtype button{border:0;background:var(--surface);padding:8px 12px;min-width:40px;cursor:pointer;font-weight:600;color:var(--muted)}
 .dtype button+button{border-left:1px solid var(--line)}
@@ -814,24 +817,81 @@ function viewStock(el){
 function stockForm(type){
   if(needBranch('lập phiếu kho'))return;
   const goods=S.products.filter(p=>!p.service);
-  if(!goods.length){toast('Hãy thêm sản phẩm trước');return}
-  let lines=[];
   const isN=type==='nhap';
+  if(!goods.length&&!isN){toast('Hãy thêm sản phẩm trước');return}
+  let lines=[];
+  const bySku=v=>{const q=String(v||'').trim().toLowerCase();return q?goods.find(p=>String(p.sku).toLowerCase()===q||(p.barcode&&String(p.barcode).toLowerCase()===q)):null};
+  const byName=v=>{const q=String(v||'').trim().toLowerCase();return q?goods.find(p=>String(p.name).toLowerCase()===q):null};
   modal(`<h2>${isN?'Phiếu nhập hàng':'Phiếu chỉnh kho'}</h2>
-    <div class="small muted">${isN?'Chọn sản phẩm và số lượng nhập thêm. Có thể cập nhật giá vốn mới.':'Nhập số lượng thực tế đếm được. Hệ thống sẽ điều chỉnh tồn kho theo số thực tế.'}</div>
-    <select id="sp"><option value="">— Chọn sản phẩm để thêm —</option>${goods.map(p=>`<option value="${p.id}">${esc(p.sku)} · ${esc(p.name)} (tồn ${p.stock})</option>`).join('')}</select>
+    <div class="small muted">${isN?'Gõ mã sản phẩm, tên, giá bán và số lượng rồi bấm Thêm (hoặc Enter). Mã đã có thì cộng thêm tồn; mã mới sẽ tự tạo sản phẩm mới.':'Nhập số lượng thực tế đếm được. Hệ thống sẽ điều chỉnh tồn kho theo số thực tế.'}</div>
+    ${isN?`<div class="nrow">
+      <label class="f">Mã sản phẩm *<input id="n_sku" list="n_dls" autocomplete="off" placeholder="VD: 2804-1"></label>
+      <label class="f">Tên sản phẩm *<input id="n_name" list="n_dln" autocomplete="off" placeholder="VD: Gọng Sufiar 2804"></label>
+      <label class="f">Giá bán<input id="n_price" inputmode="numeric" placeholder="0"></label>
+      <label class="f">Số lượng<input id="n_qty" inputmode="numeric" value="1"></label>
+      <label class="f">Nhóm hàng<select id="n_cat">${CATS.filter(c=>c!=='Dịch vụ').map(c=>`<option>${c}</option>`).join('')}</select></label>
+      <button class="btn pri" id="n_add" type="button">+ Thêm</button>
+      <datalist id="n_dls">${goods.map(p=>`<option value="${esc(p.sku)}">${esc(p.name)}</option>`).join('')}</datalist>
+      <datalist id="n_dln">${goods.map(p=>`<option value="${esc(p.name)}">${esc(p.sku)}</option>`).join('')}</datalist>
+    </div><div id="n_hint" class="small muted" style="min-height:18px"></div>`:
+    `<select id="sp"><option value="">— Chọn sản phẩm để thêm —</option>${goods.map(p=>`<option value="${p.id}">${esc(p.sku)} · ${esc(p.name)} (tồn ${p.stock})</option>`).join('')}</select>`}
     <div id="sl" class="tbl-wrap"></div>
     ${isN?`<label class="f">Ghi sổ quỹ tiền hàng<select id="spay"><option value="">Không ghi (trả sau, công nợ)</option>${fundsNow().map(f=>`<option value="${f.id}">Chi từ quỹ ${esc(f.name)}</option>`).join('')}</select></label>`:''}
     <label class="f">Ghi chú<input id="snote" placeholder="${isN?'VD: Nhập từ NCC Chemi, HĐ 0123':'VD: Chỉnh kho cuối tháng'}"></label>
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="sOk">${isN?'Nhập kho':'Cập nhật tồn'}</button></div>`,
   {wide:true,onMount:(m,close)=>{
-    const draw=()=>{$('#sl',m).innerHTML=lines.length?`<table><thead><tr><th>Sản phẩm</th><th class="r">Tồn hiện tại</th><th class="r">${isN?'SL nhập':'SL thực tế'}</th>${isN?'<th class="r">Giá vốn</th>':''}<th></th></tr></thead><tbody>${lines.map((l,i)=>{const p=prod(l.pid);return `<tr><td>${esc(p.name)}</td><td class="r num">${p.stock}</td><td class="r"><input data-i="${i}" data-k="qty" value="${l.qty}" inputmode="numeric" style="width:80px;text-align:right"></td>${isN?`<td class="r"><input data-i="${i}" data-k="cost" value="${l.cost}" inputmode="numeric" style="width:110px;text-align:right"></td>`:''}<td><button class="btn sm danger" data-x="${i}">Bỏ</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Chưa chọn sản phẩm nào.</div>';
+    const draw=()=>{if(isN){drawN();return}$('#sl',m).innerHTML=lines.length?`<table><thead><tr><th>Sản phẩm</th><th class="r">Tồn hiện tại</th><th class="r">${isN?'SL nhập':'SL thực tế'}</th>${isN?'<th class="r">Giá vốn</th>':''}<th></th></tr></thead><tbody>${lines.map((l,i)=>{const p=prod(l.pid);return `<tr><td>${esc(p.name)}</td><td class="r num">${p.stock}</td><td class="r"><input data-i="${i}" data-k="qty" value="${l.qty}" inputmode="numeric" style="width:80px;text-align:right"></td>${isN?`<td class="r"><input data-i="${i}" data-k="cost" value="${l.cost}" inputmode="numeric" style="width:110px;text-align:right"></td>`:''}<td><button class="btn sm danger" data-x="${i}">Bỏ</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Chưa chọn sản phẩm nào.</div>';
       $$('[data-i]',m).forEach(inp=>inp.onchange=()=>{lines[inp.dataset.i][inp.dataset.k]=parseNum(inp.value)});
       $$('[data-x]',m).forEach(b=>b.onclick=()=>{lines.splice(b.dataset.x,1);draw()});
     };
+    const numIn=(k,i,v,w)=>`<input data-n="${i}" data-k="${k}" value="${v}" inputmode="numeric" style="width:${w}px;text-align:right">`;
+    const drawN=()=>{
+      $('#sl',m).innerHTML=lines.length?`<table><thead><tr><th>Mã SP</th><th>Tên sản phẩm</th><th class="r">Giá bán</th><th class="r">SL nhập</th><th class="r">Giá vốn</th><th class="r">Tồn hiện tại</th><th></th></tr></thead><tbody>${lines.map((l,i)=>{const p=l.pid?prod(l.pid):null;return `<tr><td class="num" style="white-space:nowrap">${esc(l.sku)}</td><td>${p?esc(p.name):`<input data-n="${i}" data-k="name" value="${esc(l.name)}" style="min-width:160px"> <span class="pill good">Mới</span>`}</td><td class="r">${numIn('price',i,l.price,110)}</td><td class="r">${numIn('qty',i,l.qty,70)}</td><td class="r">${numIn('cost',i,l.cost,110)}</td><td class="r num">${p?p.stock:0}</td><td><button class="btn sm danger" data-x="${i}">Bỏ</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Chưa có sản phẩm nào trong phiếu.</div>';
+      $$('[data-n]',m).forEach(inp=>inp.onchange=()=>{const l=lines[inp.dataset.n],k=inp.dataset.k;l[k]=k==='name'?inp.value.trim():parseNum(inp.value)});
+      $$('[data-x]',m).forEach(b=>b.onclick=()=>{lines.splice(b.dataset.x,1);draw()});
+    };
+    if(isN){
+      const hint=t=>$('#n_hint',m).textContent=t;
+      const fill=p=>{$('#n_sku',m).value=p.sku;$('#n_name',m).value=p.name;$('#n_price',m).value=p.price||'';$('#n_cat',m).value=p.cat;hint(`Đã có trong danh mục: ${p.name}, đang tồn ${p.stock}. Số lượng nhập sẽ được cộng thêm.`)};
+      $('#n_sku',m).oninput=()=>{const p=bySku($('#n_sku',m).value);if(p)fill(p);else hint($('#n_sku',m).value.trim()?'Mã mới: sẽ tạo sản phẩm mới khi nhập kho.':'')};
+      $('#n_name',m).oninput=()=>{const p=byName($('#n_name',m).value);if(p&&!$('#n_sku',m).value.trim())fill(p)};
+      const add=()=>{
+        const sku=$('#n_sku',m).value.trim(),name=$('#n_name',m).value.trim(),price=parseNum($('#n_price',m).value),qty=parseNum($('#n_qty',m).value),cat=$('#n_cat',m).value;
+        if(!sku){toast('Nhập mã sản phẩm');$('#n_sku',m).focus();return}
+        if(!(qty>0)){toast('Số lượng phải lớn hơn 0');$('#n_qty',m).focus();return}
+        const p=bySku(sku);
+        const same=lines.find(l=>String(l.sku).toLowerCase()===String(p?p.sku:sku).toLowerCase());
+        if(same){same.qty+=qty;if(price)same.price=price}
+        else if(p)lines.push({pid:p.id,sku:p.sku,name:p.name,price:price||p.price||0,qty,cost:p.cost||0});
+        else{if(!name){toast('Mã mới: nhập tên sản phẩm');$('#n_name',m).focus();return}
+          lines.push({pid:'',sku,name,price,qty,cost:0,cat,isNew:true})}
+        ['n_sku','n_name','n_price'].forEach(id=>$('#'+id,m).value='');$('#n_qty',m).value=1;hint('');draw();$('#n_sku',m).focus();
+      };
+      $('#n_add',m).onclick=add;
+      ['n_sku','n_name','n_price','n_qty'].forEach(id=>$('#'+id,m).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}});
+    }else
     $('#sp',m).onchange=e=>{const p=prod(e.target.value);if(p&&!lines.some(l=>l.pid===p.id))lines.push({pid:p.id,qty:isN?1:p.stock,cost:p.cost});e.target.value='';draw()};
     $('#sOk',m).onclick=async()=>{
       if(!lines.length){toast('Chưa chọn sản phẩm');return}
+      if(isN){
+        if(lines.some(l=>l.isNew&&!l.name)){toast('Sản phẩm mới cần có tên');return}
+        const needCat=lines.some(l=>l.isNew||(l.pid&&prod(l.pid)&&l.price!==prod(l.pid).price));
+        if(needCat&&!can('san_pham')){toast('Bạn chưa được cấp quyền thêm sản phẩm hoặc đổi giá bán');return}
+        const b=$('#sOk',m);b.disabled=true;
+        try{
+          for(const l of lines){
+            if(l.isNew&&!l.pid){
+              const item={id:uid(),name:l.name,sku:l.sku,cat:l.cat||'Gọng kính',brand:'',barcode:'',price:l.price||0,cost:l.cost||0,stock:0,service:false};
+              if(SERVER)upsert(S.products,await api('posSave',{kind:'product',item,branch:CUR_BR}));
+              else{item.stocks={[CUR_BR]:0};S.products.push(item);applyStockView()}
+              l.pid=item.id;
+            }else{const p=prod(l.pid);
+              if(p&&l.price!==p.price){const item={...p,price:l.price,pricePending:false};
+                if(SERVER)upsert(S.products,await api('posSave',{kind:'product',item,branch:CUR_BR}));else Object.assign(p,{price:l.price,pricePending:false})}}
+          }
+        }catch(err){toast(err.message);b.disabled=false;if(SERVER)refreshData().then(draw);return}
+        b.disabled=false;
+      }
       const note=$('#snote',m).value.trim();const now=Date.now();
       if(SERVER){const b=$('#sOk',m);b.disabled=true;
         try{await api('posStock',{type,lines,note,branch:CUR_BR,payFund:isN&&$('#spay',m)?$('#spay',m).value:''});await refreshData()}catch(err){toast(err.message);b.disabled=false;return}
