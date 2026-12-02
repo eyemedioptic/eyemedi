@@ -832,9 +832,9 @@ function viewStock(el){
 }
 function stockForm(type){
   if(needBranch('lập phiếu kho'))return;
-  const goods=S.products.filter(p=>!p.service);
+  const goods=S.products.filter(p=>!p.service&&(type==='nhap'||p.inBr!==false));
   const isN=type==='nhap';
-  if(!goods.length&&!isN){toast('Hãy thêm sản phẩm trước');return}
+  if(!goods.length&&!isN){toast(isMainBr(CUR_BR)?'Hãy thêm sản phẩm trước':'Kho này chưa có sản phẩm nào để chỉnh');return}
   let lines=[];
   const bySku=v=>{const q=String(v||'').trim().toLowerCase();return q?goods.find(p=>String(p.sku).toLowerCase()===q||(p.barcode&&String(p.barcode).toLowerCase()===q)):null};
   const byName=v=>{const q=String(v||'').trim().toLowerCase();return q?goods.find(p=>String(p.name).toLowerCase()===q):null};
