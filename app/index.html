@@ -785,7 +785,7 @@ let stockTab='ton';
 function viewStock(el){
   const goods=S.products.filter(p=>!p.service&&p.inBr!==false);const sub=!isMainBr(CUR_BR);
   const val=goods.reduce((a,p)=>a+p.stock*p.cost,0);
-  el.innerHTML=`<div class="head"><h1>Kho hàng${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span>${sub?'<button class="btn pri" id="addToBr">+ Thêm sản phẩm vào kho</button>':''}${(!SERVER||can('quan_tri'))&&BR().length>1?'<button class="btn" id="resetSub">Đặt lại kho phụ</button>':''}<button class="btn" id="bulkKho">Đặt tồn hàng loạt</button><button class="btn" id="chuyenKho">Chuyển kho</button><button class="btn" id="kiem">Kiểm kho</button><button class="btn pri" id="nhap">+ Nhập hàng</button></div>
+  el.innerHTML=`<div class="head"><h1>Kho hàng${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span>${sub?'<button class="btn pri" id="addToBr">+ Thêm sản phẩm vào kho</button>':''}${(!SERVER||can('quan_tri'))&&BR().length>1?'<button class="btn" id="resetSub">Đặt lại kho phụ</button>':''}<button class="btn" id="bulkKho">Đặt tồn hàng loạt</button><button class="btn" id="chuyenKho">Chuyển kho</button><button class="btn" id="kiem">Chỉnh kho</button><button class="btn pri" id="nhap">+ Nhập hàng</button></div>
   <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
     <div class="card stat"><div class="lb">Tổng số lượng tồn</div><div class="v num">${goods.reduce((a,p)=>a+Math.max(0,p.stock),0).toLocaleString('vi-VN')}</div></div>
     <div class="card stat"><div class="lb">Giá trị tồn (giá vốn)</div><div class="v num">${money(val)}</div></div>
@@ -801,7 +801,7 @@ function viewStock(el){
   }else if(stockTab==='ton'){
     body.innerHTML=goods.length?`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Nhóm</th>${CUR_BR==='all'?activeBR().map(b=>`<th class="r">${esc(b.name)}</th>`).join(''):''}<th class="r">${CUR_BR==='all'?'Tổng tồn':'Tồn'}</th><th class="r">Giá trị tồn</th><th>Trạng thái</th></tr></thead><tbody>${[...goods].sort((a,b)=>a.stock-b.stock).map(p=>`<tr><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}</div></td><td>${esc(p.cat)}</td>${CUR_BR==='all'?activeBR().map(b=>`<td class="r num">${(p.stocks||{})[b.id]||0}</td>`).join(''):''}<td class="r num">${p.stock}</td><td class="r num">${money(p.stock*p.cost)}</td><td>${stockPill(p)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có hàng hóa.</div>';
   }else{
-    const TY={nhap:['Nhập hàng','good'],ban:['Bán hàng','neu'],huy:['Hủy đơn','warn'],kiem:['Kiểm kho','warn'],chuyen:['Chuyển kho','neu']};
+    const TY={nhap:['Nhập hàng','good'],ban:['Bán hàng','neu'],huy:['Hủy đơn','warn'],kiem:['Chỉnh kho','warn'],chuyen:['Chuyển kho','neu']};
     const log=S.stockLog.filter(l=>CUR_BR==='all'||!l.branch||l.branch===CUR_BR).sort((a,b)=>b.date-a.date).slice(0,200);
     body.innerHTML=log.length?`<div class="tbl-wrap"><table><thead><tr><th>Thời gian</th><th>Sản phẩm</th><th>Loại</th><th class="r">Số lượng</th><th>Ghi chú</th></tr></thead><tbody>${log.map(l=>{const p=prod(l.pid);return `<tr><td class="num">${fmtDT(l.date)}</td><td>${p?esc(p.name):'<span class="muted">(đã xóa)</span>'}</td><td><span class="pill ${TY[l.type][1]}">${TY[l.type][0]}</span></td><td class="r num" style="color:${l.qty>0?'var(--good)':'var(--bad)'}">${l.qty>0?'+':''}${l.qty}</td><td class="muted">${esc(l.note)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Chưa có phát sinh xuất nhập kho.</div>';
   }
@@ -817,12 +817,12 @@ function stockForm(type){
   if(!goods.length){toast('Hãy thêm sản phẩm trước');return}
   let lines=[];
   const isN=type==='nhap';
-  modal(`<h2>${isN?'Phiếu nhập hàng':'Phiếu kiểm kho'}</h2>
+  modal(`<h2>${isN?'Phiếu nhập hàng':'Phiếu chỉnh kho'}</h2>
     <div class="small muted">${isN?'Chọn sản phẩm và số lượng nhập thêm. Có thể cập nhật giá vốn mới.':'Nhập số lượng thực tế đếm được. Hệ thống sẽ điều chỉnh tồn kho theo số thực tế.'}</div>
     <select id="sp"><option value="">— Chọn sản phẩm để thêm —</option>${goods.map(p=>`<option value="${p.id}">${esc(p.sku)} · ${esc(p.name)} (tồn ${p.stock})</option>`).join('')}</select>
     <div id="sl" class="tbl-wrap"></div>
     ${isN?`<label class="f">Ghi sổ quỹ tiền hàng<select id="spay"><option value="">Không ghi (trả sau, công nợ)</option>${fundsNow().map(f=>`<option value="${f.id}">Chi từ quỹ ${esc(f.name)}</option>`).join('')}</select></label>`:''}
-    <label class="f">Ghi chú<input id="snote" placeholder="${isN?'VD: Nhập từ NCC Chemi, HĐ 0123':'VD: Kiểm kho cuối tháng'}"></label>
+    <label class="f">Ghi chú<input id="snote" placeholder="${isN?'VD: Nhập từ NCC Chemi, HĐ 0123':'VD: Chỉnh kho cuối tháng'}"></label>
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="sOk">${isN?'Nhập kho':'Cập nhật tồn'}</button></div>`,
   {wide:true,onMount:(m,close)=>{
     const draw=()=>{$('#sl',m).innerHTML=lines.length?`<table><thead><tr><th>Sản phẩm</th><th class="r">Tồn hiện tại</th><th class="r">${isN?'SL nhập':'SL thực tế'}</th>${isN?'<th class="r">Giá vốn</th>':''}<th></th></tr></thead><tbody>${lines.map((l,i)=>{const p=prod(l.pid);return `<tr><td>${esc(p.name)}</td><td class="r num">${p.stock}</td><td class="r"><input data-i="${i}" data-k="qty" value="${l.qty}" inputmode="numeric" style="width:80px;text-align:right"></td>${isN?`<td class="r"><input data-i="${i}" data-k="cost" value="${l.cost}" inputmode="numeric" style="width:110px;text-align:right"></td>`:''}<td><button class="btn sm danger" data-x="${i}">Bỏ</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Chưa chọn sản phẩm nào.</div>';
@@ -1172,7 +1172,7 @@ function editCtv(x,after){
 /* ============ Máy chủ, đăng nhập, phân quyền nhân viên ============ */
 let SERVER=false,ME=null,NOTICE=null,SERVER_NOTE='',seenOrders=null,pollT=null;
 const TKEY='eyemedi_pos_token';
-const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, kiểm kho',khach_hang:'Sửa khách hàng, cộng tác viên',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
+const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Sửa khách hàng, cộng tác viên',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
 const NV_STATUS={pending:['Chờ duyệt','warn'],active:['Đang hoạt động','good'],locked:['Đã khóa','bad']};
 const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
@@ -1840,13 +1840,13 @@ async function installApp(){
     <div class="acts"><button class="btn pri" data-close>Đã hiểu</button></div>`);
 }
 if('serviceWorker' in navigator&&window.isSecureContext)window.addEventListener('load',()=>navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(()=>{}));
-/* Đặt tồn kho hàng loạt theo nhóm hàng (ghi thành phiếu kiểm kho) */
+/* Đặt tồn kho hàng loạt theo nhóm hàng (ghi thành phiếu chỉnh kho) */
 function bulkStockForm(){
   const cats=CATS.filter(c=>c!=='Dịch vụ'&&S.products.some(p=>p.cat===c&&!p.service));
   if(!cats.length){toast('Chưa có sản phẩm nào');return}
   const brs=myBR();if(!brs.length){toast('Bạn chưa được phân công chi nhánh');return}
   modal(`<h2>Đặt tồn kho hàng loạt</h2>
-    <div class="small muted">Đặt cùng một số lượng tồn cho mọi mã trong nhóm hàng. Phần mềm ghi thành phiếu kiểm kho để xem lại trong lịch sử kho.</div>
+    <div class="small muted">Đặt cùng một số lượng tồn cho mọi mã trong nhóm hàng. Phần mềm ghi thành phiếu chỉnh kho để xem lại trong lịch sử kho.</div>
     <div class="grid2"><label class="f">Nhóm hàng<select id="bk_cat">${cats.map(c=>`<option${c==='Gọng kính'?' selected':''}>${esc(c)}</option>`).join('')}</select></label>
       <label class="f">Số lượng tồn mỗi mã<input id="bk_qty" inputmode="numeric" value="1"></label></div>
     <label class="f">Chi nhánh<select id="bk_br">${brs.map(b=>`<option value="${b.id}"${b.id===CUR_BR?' selected':''}>${esc(b.name)}</option>`).join('')}${brs.length>1?'<option value="__all">Tất cả chi nhánh ('+brs.length+')</option>':''}</select></label>
@@ -1914,7 +1914,7 @@ function viewMore(el){
       ['home','Tồn kho',()=>{stockTab='ton';goTo('kho')},can('kho')],
       ['boxin','Cần nhập bổ sung',()=>{stockTab='am';goTo('kho')},can('kho'),S.products.filter(p=>!p.service&&p.stock<0).length],
       ['boxin','Nhập hàng',()=>goTo('kho',()=>stockForm('nhap')),can('kho')],
-      ['check','Kiểm kho',()=>goTo('kho',()=>stockForm('kiem')),can('kho')],
+      ['check','Chỉnh kho',()=>goTo('kho',()=>stockForm('kiem')),can('kho')],
       ['swap','Chuyển kho',()=>goTo('kho',transferForm),can('kho')],
       ['layers','Đặt tồn hàng loạt',()=>goTo('kho',bulkStockForm),can('kho')],
       ['web','Lấy sản phẩm từ website',()=>goTo('san-pham',importWebForm),can('san_pham')]]],
@@ -1989,7 +1989,7 @@ function addToBranchForm(){
 function resetSubForm(){
   const subs=BR().filter(b=>!isMainBr(b.id));if(!subs.length){toast('Chưa có kho phụ');return}
   modal(`<h2>Đặt lại kho phụ</h2>
-    <div class="small muted">Kho chính <b>${esc(brName(firstBr()))}</b> giữ toàn bộ sản phẩm. Các kho phụ được chọn sẽ trở về <b>chưa có sản phẩm nào</b>; tồn còn lại được ghi phiếu kiểm kho. Sau đó thêm từng mã bằng nút "+ Thêm sản phẩm vào kho".</div>
+    <div class="small muted">Kho chính <b>${esc(brName(firstBr()))}</b> giữ toàn bộ sản phẩm. Các kho phụ được chọn sẽ trở về <b>chưa có sản phẩm nào</b>; tồn còn lại được ghi phiếu chỉnh kho. Sau đó thêm từng mã bằng nút "+ Thêm sản phẩm vào kho".</div>
     ${subs.map(b=>`<label class="chk"><input type="checkbox" data-br="${b.id}" checked> ${esc(b.name)} <span class="small muted">(${S.products.filter(p=>!p.service&&inBranch(p,b.id)).length} mã)</span></label>`).join('')}
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn danger" id="rs_ok">Đặt lại</button></div>`,
   {onMount:(m,close)=>{$('#rs_ok',m).onclick=async()=>{const list=$$('[data-br]',m).filter(c=>c.checked).map(c=>c.dataset.br);if(!list.length){toast('Chọn ít nhất 1 kho');return}
