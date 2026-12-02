@@ -785,6 +785,20 @@ function editProduct(p){
 
 /* ============ Kho hàng ============ */
 let stockTab='ton';
+/* Xóa sản phẩm ngay ở trang Kho: kho phụ thì bỏ mã khỏi kho đó, kho chính thì xóa hẳn khỏi danh mục */
+function stockDelete(p,sub){
+  if(!p)return;
+  if(sub){const br=CUR_BR;
+    confirmBox(`Bỏ "${p.name}" khỏi kho ${brName(br)}? Tồn còn lại (${p.stock}) được ghi phiếu chỉnh kho về 0. Sản phẩm vẫn còn trong danh mục và ở kho chính.`,'Bỏ khỏi kho',async()=>{
+      if(SERVER){try{const d=await api('posBranchRemove',{branch:br,pids:[p.id]});d.products.forEach(x=>upsert(S.products,x));applyStockView()}catch(e){oldServerToast(e);return}}
+      else{const q=Number((p.stocks||{})[br])||0;if(q)S.stockLog.push({id:uid(),date:Date.now(),pid:p.id,qty:-q,type:'kiem',note:'Bỏ khỏi kho '+brName(br),branch:br});if(p.stocks)delete p.stocks[br];applyStockView();save()}
+      route();toast('Đã bỏ "'+p.name+'" khỏi kho '+brName(br));
+    });return}
+  confirmBox(`Xóa hẳn sản phẩm "${p.name}" (${p.sku}) khỏi danh mục, ở mọi kho? Đơn hàng cũ vẫn giữ nguyên tên và giá. Không khôi phục được.`,'Xóa sản phẩm',async()=>{
+    if(SERVER){try{await api('posDelete',{kind:'product',id:p.id})}catch(e){toast(e.message);return}}
+    S.products=S.products.filter(x=>x.id!==p.id);if(!SERVER)save();route();toast('Đã xóa sản phẩm');
+  });
+}
 function viewStock(el){
   const goods=S.products.filter(p=>!p.service&&p.inBr!==false);const sub=!isMainBr(CUR_BR);
   const val=goods.reduce((a,p)=>a+p.stock*p.cost,0);
@@ -802,7 +816,8 @@ function viewStock(el){
     const neg=goods.filter(p=>negOf(p)<0).sort((a,b)=>negOf(a)-negOf(b));
     body.innerHTML=neg.length?`<div class="small muted" style="margin:8px 0">Các mã đã bán trước khi có hàng. Nhập kho đủ số lượng cần nhập để tồn về 0.</div><div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Nhóm</th>${CUR_BR==='all'?activeBR().map(b=>`<th class="r">${esc(b.name)}</th>`).join(''):''}<th class="r">Cần nhập</th></tr></thead><tbody>${neg.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}</div></td><td>${esc(p.cat)}</td>${CUR_BR==='all'?activeBR().map(b=>{const v=(p.stocks||{})[b.id]||0;return `<td class="r num"${v<0?' style="color:var(--bad)"':''}>${v}</td>`}).join(''):''}<td class="r num"><b style="color:var(--bad)">${-negOf(p)}</b></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Không có mã nào bán trước. Tồn kho đang đủ.</div>';
   }else if(stockTab==='ton'){
-    body.innerHTML=goods.length?`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Nhóm</th>${CUR_BR==='all'?activeBR().map(b=>`<th class="r">${esc(b.name)}</th>`).join(''):''}<th class="r">${CUR_BR==='all'?'Tổng tồn':'Tồn'}</th><th class="r">Giá trị tồn</th><th>Trạng thái</th></tr></thead><tbody>${[...goods].sort((a,b)=>a.stock-b.stock).map(p=>`<tr><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}</div></td><td>${esc(p.cat)}</td>${CUR_BR==='all'?activeBR().map(b=>`<td class="r num">${(p.stocks||{})[b.id]||0}</td>`).join(''):''}<td class="r num">${p.stock}</td><td class="r num">${money(p.stock*p.cost)}</td><td>${stockPill(p)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có hàng hóa.</div>';
+    var canDel=sub&&CUR_BR!=='all'?(!SERVER||can('kho')):(!SERVER||can('san_pham'));
+    body.innerHTML=goods.length?`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Nhóm</th>${CUR_BR==='all'?activeBR().map(b=>`<th class="r">${esc(b.name)}</th>`).join(''):''}<th class="r">${CUR_BR==='all'?'Tổng tồn':'Tồn'}</th><th class="r">Giá trị tồn</th><th>Trạng thái</th>${canDel?'<th></th>':''}</tr></thead><tbody>${[...goods].sort((a,b)=>a.stock-b.stock).map(p=>`<tr><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}</div></td><td>${esc(p.cat)}</td>${CUR_BR==='all'?activeBR().map(b=>`<td class="r num">${(p.stocks||{})[b.id]||0}</td>`).join(''):''}<td class="r num">${p.stock}</td><td class="r num">${money(p.stock*p.cost)}</td><td>${stockPill(p)}</td>${canDel?`<td class="r"><button class="btn sm danger" data-kdel="${p.id}">${sub?'Bỏ khỏi kho':'Xóa'}</button></td>`:''}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có hàng hóa.</div>';
   }else{
     const TY={nhap:['Nhập hàng','good'],ban:['Bán hàng','neu'],huy:['Hủy đơn','warn'],kiem:['Chỉnh kho','warn'],chuyen:['Chuyển kho','neu']};
     const log=S.stockLog.filter(l=>CUR_BR==='all'||!l.branch||l.branch===CUR_BR).sort((a,b)=>b.date-a.date).slice(0,200);
@@ -811,7 +826,8 @@ function viewStock(el){
   $('#nhap',el).onclick=()=>stockForm('nhap');
   $('#kiem',el).onclick=()=>stockForm('kiem');
   $('#chuyenKho',el).onclick=transferForm;$('#bulkKho',el).onclick=bulkStockForm;
-  const ab=$('#addToBr',el);ab&&(ab.onclick=addToBranchForm);const rs=$('#resetSub',el);rs&&(rs.onclick=resetSubForm);
+  const ab=$('#addToBr',el);ab&&(ab.onclick=addToBranchForm);
+  $$('[data-kdel]',el).forEach(b=>b.onclick=()=>stockDelete(prod(b.dataset.kdel),sub&&CUR_BR!=='all'));const rs=$('#resetSub',el);rs&&(rs.onclick=resetSubForm);
   if(sub&&!goods.length&&stockTab==='ton')$('#sbody',el).innerHTML='<div class="empty">Kho này chưa có sản phẩm. Bấm <b>+ Thêm sản phẩm vào kho</b> để chọn từng mã từ danh mục (danh mục lấy từ web, có đủ ở kho chính).</div>';
 }
 function stockForm(type){
@@ -1381,7 +1397,7 @@ function deleteOrder(o){
       S.cash=(S.cash||[]).filter(e=>!(e.ref===o.code&&e.auto));save()}
     S.orders=S.orders.filter(x=>x.id!==o.id);seenOrders&&seenOrders.delete(o.id);route();renderNotice();toast('Đã xóa đơn '+o.code)});
 }
-const NEED_SERVER='2026-11-28f';let SRV_VER=null;
+const NEED_SERVER='2026-12-02a';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}
