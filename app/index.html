@@ -1239,7 +1239,7 @@ function importSheet(){
         let c=S.customers.find(x=>x.phone===g.phone);
         if(!c){c={id:uid(),name:g.name||'Khách '+g.phone,phone:g.phone,note:'',rx:null,createdAt:Date.now()};S.customers.push(c)}
         let ctv=null;
-        if(g.ctv){ctv=S.ctvs.find(x=>norm(x.name)===norm(g.ctv)||x.phone===normPhone(g.ctv));if(!ctv){ctv={id:uid(),name:g.ctv,phone:'',rate:10};S.ctvs.push(ctv)}}
+        if(g.ctv){ctv=S.ctvs.find(x=>norm(x.name)===norm(g.ctv)||x.phone===normPhone(g.ctv)||(x.ref&&x.ref===refOf(g.ctv)));if(!ctv){ctv={id:uid(),name:g.ctv,phone:'',rate:10};S.ctvs.push(ctv)}}
         const items=g.lines.map(l=>({pid:l.p.id,name:l.p.name,sku:l.p.sku,price:l.price,cost:l.p.cost,qty:l.qty}));
         const sub=items.reduce((a,i)=>a+i.price*i.qty,0);
         const o={id:uid(),branchId:CUR_BR,code:'DH'+(++S.seq),extCode:g.ext?g.code:'',date:Date.now(),customerId:c.id,items,subtotal:sub,discount:0,shipFee:g.ship,total:sub+g.ship,method:'cod',paid:0,status:'pending',channel:'ctv',address:g.address,note:[g.note,g.ext?'Sheet: '+g.code:''].filter(Boolean).join(' · '),rx:c.rx||null};
@@ -1257,17 +1257,55 @@ function importSheet(){
 /* ============ Cộng tác viên ============ */
 function viewCtvs(box){
   const stat=id=>{const os=ords().filter(o=>o.ctvId===id&&o.status!=='cancelled'&&o.status!=='draft');return {n:os.length,rev:os.filter(o=>o.status==='done').reduce((a,o)=>a+o.total,0),com:os.filter(o=>o.status==='done').reduce((a,o)=>a+(o.commission||0),0),pending:os.filter(o=>o.status!=='done').length}};
-  box.innerHTML=`<div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn pri" id="addCtv">+ Thêm cộng tác viên</button></div>`+(S.ctvs.length?`<div class="tbl-wrap"><table><thead><tr><th>Cộng tác viên</th><th>SĐT</th><th class="r">% hoa hồng</th><th class="r">Số đơn</th><th class="r">Doanh thu đã giao</th><th class="r">Hoa hồng phải trả</th></tr></thead><tbody>${S.ctvs.map(x=>{const s=stat(x.id);return `<tr class="click" data-ctv="${x.id}"><td><b>${esc(x.name)}</b>${s.pending?` <span class="pill warn">${s.pending} đang xử lý</span>`:''}</td><td class="num">${esc(x.phone||'—')}</td><td class="r num">${x.rate}%</td><td class="r num">${s.n}</td><td class="r num">${money(s.rev)}</td><td class="r num"><b>${money(s.com)}</b></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Chưa có cộng tác viên. Cộng tác viên cũng được tạo tự động khi nhập đơn từ Google Sheet.</div>');
+  box.innerHTML=`<div style="display:flex;justify-content:flex-end;margin-bottom:12px">${SERVER?'<button class="btn" id="matchCtv" style="margin-right:8px">Khớp link theo SĐT</button>':''}<button class="btn pri" id="addCtv">+ Thêm cộng tác viên</button></div>`+(S.ctvs.length?`<div class="tbl-wrap"><table><thead><tr><th>Cộng tác viên</th><th>SĐT</th><th>Link bán hàng</th><th class="r">% hoa hồng</th><th class="r">Số đơn</th><th class="r">Doanh thu đã giao</th><th class="r">Hoa hồng phải trả</th></tr></thead><tbody>${S.ctvs.map(x=>{const s=stat(x.id);return `<tr class="click" data-ctv="${x.id}"><td><b>${esc(x.name)}</b>${s.pending?` <span class="pill warn">${s.pending} đang xử lý</span>`:''}</td><td class="num">${esc(x.phone||'—')}</td><td class="small">${x.ref?`<span class="num">?ref=${esc(x.ref)}</span>`:'<span class="muted">Chưa có</span>'}</td><td class="r num">${x.rate}%</td><td class="r num">${s.n}</td><td class="r num">${money(s.rev)}</td><td class="r num"><b>${money(s.com)}</b></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Chưa có cộng tác viên. Cộng tác viên cũng được tạo tự động khi nhập đơn từ Google Sheet.</div>');
   $('#addCtv',box).onclick=()=>editCtv(null,()=>viewCtvs(box));
+  const mc=$('#matchCtv',box);mc&&(mc.onclick=async()=>{mc.disabled=true;await matchCtvLinks(()=>viewCtvs(box));mc.disabled=false});
   $$('[data-ctv]',box).forEach(r=>r.onclick=()=>editCtv(S.ctvs.find(x=>x.id===r.dataset.ctv),()=>viewCtvs(box)));
 }
+/* Link bán hàng của CTV: lấy từ tài khoản trên trang cộng tác viên, khớp theo số điện thoại */
+const CTV_LINK_BASE='https://eyemedi.vn/san-pham.html?ref=';
+const ctvLink=ref=>ref?CTV_LINK_BASE+encodeURIComponent(ref):'';
+const refOf=v=>{v=String(v||'').trim();const m=v.match(/[?&]ref=([A-Za-z0-9]+)/);return (m?m[1]:/^[A-Za-z0-9]{4,12}$/.test(v)?v:'').toUpperCase()};
+let CTV_ACC=null;
+async function ctvAccounts(force){
+  if(!SERVER)return [];
+  if(CTV_ACC&&!force)return CTV_ACC;
+  try{CTV_ACC=await api('posCtvAccounts',{})}catch(e){CTV_ACC=null;throw e}
+  return CTV_ACC;
+}
+const accByPhone=(list,ph)=>{ph=normPhone(ph);return ph&&ph.length>=9?list.find(a=>normPhone(a.phone)===ph):null};
+async function matchCtvLinks(after){
+  let list;try{list=await ctvAccounts(true)}catch(e){oldServerToast(e);return}
+  let n=0;
+  for(const x of S.ctvs){const a=accByPhone(list,x.phone);if(!a||x.ref===a.ref)continue;
+    const item={...x,ref:a.ref,link:ctvLink(a.ref)};
+    if(SERVER){try{upsert(S.ctvs,await api('posSave',{kind:'ctv',item}))}catch(e){toast(e.message);return}}else Object.assign(x,item);
+    n++}
+  if(!SERVER)save();
+  toast(n?`Đã khớp link bán hàng cho ${n} cộng tác viên theo số điện thoại`:`Không có cộng tác viên mới nào khớp số điện thoại (trang CTV có ${list.length} tài khoản)`);after&&after();
+}
 function editCtv(x,after){
-  const isNew=!x;x=x||{name:'',phone:'',rate:10};
+  const isNew=!x;x=x||{name:'',phone:'',rate:10,link:''};
   modal(`<h2>${isNew?'Thêm cộng tác viên':'Sửa cộng tác viên'}</h2><form id="ctf" style="display:flex;flex-direction:column;gap:12px">
-    <label class="f">Tên (trùng với tên trong Google Sheet để nhận đơn tự động) *<input id="ct_name" required value="${esc(x.name)}"></label>
-    <div class="grid2"><label class="f">Số điện thoại<input id="ct_phone" value="${esc(x.phone)}" inputmode="tel"></label><label class="f">% hoa hồng trên tiền hàng<input id="ct_rate" value="${x.rate}" inputmode="decimal"></label></div>
-    <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div></form>`,
-  {onMount:(m,close)=>{$('#ctf',m).onsubmit=async e=>{e.preventDefault();Object.assign(x,{name:$('#ct_name',m).value.trim(),phone:normPhone($('#ct_phone',m).value),rate:Math.max(0,Math.min(100,Number(String($('#ct_rate',m).value).replace(',','.'))||0))});if(isNew)x.id=uid();if(SERVER){try{upsert(S.ctvs,await api('posSave',{kind:'ctv',item:x}))}catch(err){toast(err.message);return}}else{if(isNew)S.ctvs.push(x);save()}close();toast('Đã lưu cộng tác viên');after&&after()}}});
+    <label class="f">Tên *<input id="ct_name" required value="${esc(x.name)}"></label>
+    <div class="grid2"><label class="f">Số điện thoại (khớp tài khoản trên trang CTV)<input id="ct_phone" value="${esc(x.phone)}" inputmode="tel"></label><label class="f">% hoa hồng trên tiền hàng<input id="ct_rate" value="${x.rate}" inputmode="decimal"></label></div>
+    <label class="f">Link bán hàng đã tạo cho CTV<input id="ct_link" value="${esc(x.link||ctvLink(x.ref))}" placeholder="VD: ${CTV_LINK_BASE}EMABC12" autocomplete="off"></label>
+    <div id="ct_hint" class="small muted" style="margin-top:-6px;min-height:16px"></div>
+    <div class="acts">${x.link||x.ref?'<button type="button" class="btn" id="ct_copy" style="margin-right:auto">Sao chép link</button>':''}<button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div></form>`,
+  {onMount:(m,close)=>{
+    const hint=t=>$('#ct_hint',m).innerHTML=t;
+    const look=async()=>{const ph=$('#ct_phone',m).value;if(!SERVER||normPhone(ph).length<9){hint('');return}
+      let list;try{list=await ctvAccounts()}catch(e){hint(esc(e.message));return}
+      const a=accByPhone(list,ph);
+      if(a){$('#ct_link',m).value=ctvLink(a.ref);if(!$('#ct_name',m).value.trim())$('#ct_name',m).value=a.name;hint(`Đã khớp tài khoản trên trang CTV: <b>${esc(a.name)}</b>, mã ${esc(a.ref)}`)}
+      else hint('Số này chưa có tài khoản trên trang cộng tác viên. Có thể dán link bán hàng bằng tay.')};
+    $('#ct_phone',m).onchange=look;$('#ct_phone',m).oninput=()=>{if(normPhone($('#ct_phone',m).value).length>=10)look()};
+    if(x.phone&&!x.ref)look();
+    const cp=$('#ct_copy',m);cp&&(cp.onclick=()=>navigator.clipboard.writeText($('#ct_link',m).value).then(()=>toast('Đã sao chép link')).catch(()=>toast('Hãy chọn và sao chép bằng tay')));
+    $('#ctf',m).onsubmit=async e=>{e.preventDefault();
+      const lk=$('#ct_link',m).value.trim(),ref=refOf(lk);
+      if(lk&&!ref){toast('Link bán hàng cần có dạng ...?ref=MÃCTV');return}
+      Object.assign(x,{name:$('#ct_name',m).value.trim(),phone:normPhone($('#ct_phone',m).value),rate:Math.max(0,Math.min(100,Number(String($('#ct_rate',m).value).replace(',','.'))||0)),ref,link:lk&&/^https?:/i.test(lk)?lk:ctvLink(ref)});if(isNew)x.id=uid();if(SERVER){try{upsert(S.ctvs,await api('posSave',{kind:'ctv',item:x}))}catch(err){toast(err.message);return}}else{if(isNew)S.ctvs.push(x);save()}close();toast('Đã lưu cộng tác viên');after&&after()}}});
 }
 
 /* ============ Máy chủ, đăng nhập, phân quyền nhân viên ============ */
@@ -1422,7 +1460,7 @@ function deleteOrder(o){
       S.cash=(S.cash||[]).filter(e=>!(e.ref===o.code&&e.auto));save()}
     S.orders=S.orders.filter(x=>x.id!==o.id);seenOrders&&seenOrders.delete(o.id);route();renderNotice();toast('Đã xóa đơn '+o.code)});
 }
-const NEED_SERVER='2026-12-02a';let SRV_VER=null;
+const NEED_SERVER='2026-12-03a';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}
@@ -1471,7 +1509,7 @@ async function importSheetServer(res,close){
       let c=S.customers.find(x=>x.phone===g.phone);
       if(!c)c=upsert(S.customers,await api('posSave',{kind:'customer',item:{id:uid(),name:g.name||'Khách '+g.phone,phone:g.phone,note:'',rx:null}}));
       let ctv=null;
-      if(g.ctv){ctv=S.ctvs.find(x=>norm(x.name)===norm(g.ctv)||x.phone===normPhone(g.ctv));if(!ctv)ctv=upsert(S.ctvs,await api('posSave',{kind:'ctv',item:{id:uid(),name:g.ctv,phone:'',rate:10}}))}
+      if(g.ctv){ctv=S.ctvs.find(x=>norm(x.name)===norm(g.ctv)||x.phone===normPhone(g.ctv)||(x.ref&&x.ref===refOf(g.ctv)));if(!ctv)ctv=upsert(S.ctvs,await api('posSave',{kind:'ctv',item:{id:uid(),name:g.ctv,phone:'',rate:10}}))}
       const items=g.lines.map(l=>({pid:l.p.id,name:l.p.name,sku:l.p.sku,price:l.price,cost:l.p.cost,qty:l.qty}));
       const sub=items.reduce((a,i)=>a+i.price*i.qty,0);
       const o={branchId:CUR_BR,extCode:g.ext?g.code:'',customerId:c.id,items,discount:0,shipFee:g.ship,method:'cod',channel:'ctv',address:g.address,note:[g.note,g.ext?'Sheet: '+g.code:''].filter(Boolean).join(' · '),rx:c.rx||null};

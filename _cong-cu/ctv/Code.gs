@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-02a';
+var POS_CODE_VERSION = '2026-12-03a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1686,6 +1686,13 @@ API.posNotices = function (r) {
   return out;
 };
 
+/* Tài khoản trên trang cộng tác viên (tab CTV): để khớp CTV trong phần mềm theo số điện thoại và lấy link bán hàng */
+API.posCtvAccounts = function (r) {
+  posAuth_(r, 'khach_hang');
+  return posCtvRows_('CTV').map(function (u) {
+    return { name: u.full_name, phone: normPhone_(u.phone) || String(u.phone || ''), ref: String(u.ref_code || '').toUpperCase(), status: u.status, kind: u.kind };
+  }).filter(function (u) { return u.ref; });
+};
 /* Đơn từ trang cộng tác viên (tab DonHang) để hiện trong phần mềm */
 API.posCtvOrders = function (r) {
   posAuth_(r, 'don_tat_ca');
