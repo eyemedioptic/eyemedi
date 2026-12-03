@@ -1827,39 +1827,31 @@ function posBranchChooser(el){
   $$('[data-br]',el).forEach(b=>b.onclick=()=>setBranch(b.dataset.br));
 }
 function transferForm(){
-  const brs=activeBR();
-  if(brs.length<2){toast('Cần ít nhất 2 chi nhánh để chuyển kho');return}
-  const stk=(p,b)=>Number((p.stocks||{})[b])||0;
-  let from=brs.some(b=>b.id===CUR_BR)?CUR_BR:brs[0].id,lines=[];
-  const goodsOf=b=>S.products.filter(p=>!p.service&&stk(p,b)>0);
+  if(needBranch('chuyển kho'))return;
+  const goods=S.products.filter(p=>!p.service&&p.stock>0);
+  const targets=activeBR().filter(b=>b.id!==CUR_BR);
+  if(!targets.length){toast('Cần ít nhất 2 chi nhánh để chuyển kho');return}
+  if(!goods.length){toast('Chi nhánh này chưa có hàng để chuyển');return}
+  let lines=[];
   modal(`<h2>Phiếu chuyển kho</h2>
-    <div class="grid2"><label class="f">Từ kho<select id="tf_from">${brs.map(b=>`<option value="${b.id}"${b.id===from?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label><label class="f">Đến kho<select id="tf_to"></select></label></div>
-    <select id="tf_sp"></select>
+    <div class="grid2"><label class="f">Từ chi nhánh<input disabled value="${esc(brName(CUR_BR))}"></label><label class="f">Đến chi nhánh<select id="tf_to">${targets.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></label></div>
+    <select id="tf_sp"><option value="">— Chọn sản phẩm để chuyển —</option>${goods.map(p=>`<option value="${p.id}">${esc(p.sku)} · ${esc(p.name)} (còn ${p.stock})</option>`).join('')}</select>
     <div id="tf_l" class="tbl-wrap"></div>
     <label class="f">Ghi chú<input id="tf_note" placeholder="VD: Bổ sung gọng cho chi nhánh Dĩ An"></label>
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="tf_ok">Chuyển kho</button></div>`,
   {wide:true,onMount:(m,close)=>{
-    const fill=()=>{
-      const to=$('#tf_to',m).value;const ts=brs.filter(b=>b.id!==from);
-      $('#tf_to',m).innerHTML=ts.map(b=>`<option value="${b.id}"${b.id===to?' selected':''}>${esc(b.name)}</option>`).join('');
-      const g=goodsOf(from);
-      $('#tf_sp',m).innerHTML=g.length?`<option value="">— Chọn sản phẩm để chuyển (${g.length} mã còn hàng) —</option>${g.map(p=>`<option value="${p.id}">${esc(p.sku)} · ${esc(p.name)} (còn ${stk(p,from)})</option>`).join('')}`:'<option value="">Kho này chưa có hàng để chuyển</option>';
-      $('#tf_sp',m).disabled=!g.length;
-    };
-    const draw=()=>{$('#tf_l',m).innerHTML=lines.length?`<table><thead><tr><th>Sản phẩm</th><th class="r">Còn tại ${esc(brName(from))}</th><th class="r">SL chuyển</th><th></th></tr></thead><tbody>${lines.map((l,i)=>{const p=prod(l.pid);return `<tr><td>${esc(p.name)}<div class="small muted">${esc(p.sku)}</div></td><td class="r num">${stk(p,from)}</td><td class="r"><input data-i="${i}" value="${l.qty}" inputmode="numeric" style="width:80px;text-align:right"></td><td><button class="btn sm danger" data-x="${i}">Bỏ</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Chưa chọn sản phẩm nào.</div>';
-      $$('[data-i]',m).forEach(inp=>inp.onchange=()=>{const l=lines[inp.dataset.i];l.qty=Math.max(1,Math.min(stk(prod(l.pid),from),parseNum(inp.value)));draw()});
+    const draw=()=>{$('#tf_l',m).innerHTML=lines.length?`<table><thead><tr><th>Sản phẩm</th><th class="r">Còn tại đây</th><th class="r">SL chuyển</th><th></th></tr></thead><tbody>${lines.map((l,i)=>{const p=prod(l.pid);return `<tr><td>${esc(p.name)}</td><td class="r num">${p.stock}</td><td class="r"><input data-i="${i}" value="${l.qty}" inputmode="numeric" style="width:80px;text-align:right"></td><td><button class="btn sm danger" data-x="${i}">Bỏ</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Chưa chọn sản phẩm nào.</div>';
+      $$('[data-i]',m).forEach(inp=>inp.onchange=()=>{const l=lines[inp.dataset.i];l.qty=Math.max(1,Math.min(prod(l.pid).stock,parseNum(inp.value)));draw()});
       $$('[data-x]',m).forEach(b=>b.onclick=()=>{lines.splice(b.dataset.x,1);draw()})};
-    $('#tf_from',m).onchange=e=>{if(lines.length)toast('Đã đổi kho nguồn, chọn lại sản phẩm');from=e.target.value;lines=[];fill();draw()};
     $('#tf_sp',m).onchange=e=>{const p=prod(e.target.value);if(p&&!lines.some(l=>l.pid===p.id))lines.push({pid:p.id,qty:1});e.target.value='';draw()};
     $('#tf_ok',m).onclick=async()=>{
       if(!lines.length){toast('Chưa chọn sản phẩm');return}
       const to=$('#tf_to',m).value,note=$('#tf_note',m).value.trim();
-      if(!to||to===from){toast('Chọn kho nhận khác kho chuyển');return}
-      if(SERVER){const b=$('#tf_ok',m);b.disabled=true;try{await api('posStock',{type:'chuyen',branch:from,toBranch:to,lines,note});await refreshData()}catch(err){toast(err.message);b.disabled=false;return}}
-      else{const now=Date.now();lines.forEach(l=>{const p=prod(l.pid);adjStock(p,-l.qty,from);adjStock(p,l.qty,to);S.stockLog.push({id:uid(),date:now,pid:p.id,qty:-l.qty,type:'chuyen',note:'Chuyển sang '+brName(to)+(note?': '+note:''),branch:from},{id:uid(),date:now,pid:p.id,qty:l.qty,type:'chuyen',note:'Nhận từ '+brName(from)+(note?': '+note:''),branch:to})});save()}
-      close();stockTab='ls';route();toast('Đã chuyển kho từ '+brName(from)+' sang '+brName(to));
+      if(SERVER){const b=$('#tf_ok',m);b.disabled=true;try{await api('posStock',{type:'chuyen',branch:CUR_BR,toBranch:to,lines,note});await refreshData()}catch(err){toast(err.message);b.disabled=false;return}}
+      else{const now=Date.now();lines.forEach(l=>{const p=prod(l.pid);adjStock(p,-l.qty,CUR_BR);adjStock(p,l.qty,to);S.stockLog.push({id:uid(),date:now,pid:p.id,qty:-l.qty,type:'chuyen',note:'Chuyển sang '+brName(to)+(note?': '+note:''),branch:CUR_BR},{id:uid(),date:now,pid:p.id,qty:l.qty,type:'chuyen',note:'Nhận từ '+brName(CUR_BR)+(note?': '+note:''),branch:to})});save()}
+      close();stockTab='ls';route();toast('Đã chuyển kho sang '+brName(to));
     };
-    fill();draw();
+    draw();
   }});
 }
 function branchCard(){
