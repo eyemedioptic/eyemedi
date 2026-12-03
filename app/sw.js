@@ -1,6 +1,6 @@
 /* Eyemedi Bán hàng: lưu sẵn giao diện để mở nhanh và mở được khi mạng chập chờn.
    Luôn lấy bản mới từ mạng trước; dữ liệu (máy chủ Apps Script) không lưu ở đây. */
-const CACHE = 'eyemedi-app-v1';
+const CACHE = 'eyemedi-app-v2';
 const SHELL = ['/app/', '/app/manifest.webmanifest', '/app/icon-192.png', '/app/apple-touch-icon.png', '/ctv/config.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
@@ -13,7 +13,9 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   if (!(url.pathname.startsWith('/app/') || url.pathname === '/ctv/config.js')) return;
   const key = req.mode === 'navigate' ? '/app/' : url.pathname;
-  e.respondWith(fetch(req).then(res => {
+  // Bỏ qua bộ nhớ đệm HTTP của trình duyệt để bản mới hiện ngay sau khi cập nhật
+  const net = req.mode === 'navigate' || key === '/ctv/config.js' ? fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req);
+  e.respondWith(net.then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
     return res;
   }).catch(() => caches.match(key).then(r => r || caches.match('/app/'))));
