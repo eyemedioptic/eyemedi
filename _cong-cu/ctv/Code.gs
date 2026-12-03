@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-03c';
+var POS_CODE_VERSION = '2026-12-04a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1077,6 +1077,12 @@ function posShipInfo_(o, src) {
 }
 function posCashed_(o) { return o.cashed === true || (o.cashed === undefined && o.status === 'done'); }
 
+// Lấy tab (tạo nếu chưa có) mà không đọc dữ liệu: dùng khi chỉ cần ghi thêm
+function posSheet_(name) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name);
+  if (!sh) { posTable_(name); sh = ss.getSheetByName(name); }
+  return sh;
+}
 function posTable_(name) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss.getSheetByName(name)) {
@@ -1140,12 +1146,18 @@ function posData0_(kind) {
     .map(function (x) { try { return JSON.parse(x.json); } catch (e) { return null; } }).filter(Boolean);
 }
 function posPut_(kind, obj, nv) {
-  var t = posTable_('PosData'), rows = t.all(), row = null;
-  for (var i = 0; i < rows.length; i++) if (rows[i].kind === kind && rows[i].id === obj.id) { row = rows[i]; break; }
   var json = JSON.stringify(obj);
   if (json.length > 45000) throw new Error('Dữ liệu quá lớn');
-  if (row) t.update(row, { updated_at: now_(), updated_by: nv.full_name, json: json });
-  else t.insert({ kind: kind, id: obj.id, updated_at: now_(), updated_by: nv.full_name, json: json });
+  var sh = posSheet_('PosData'), head = SHEETS.PosData, n = sh.getLastRow() - 1, at = -1;
+  var ik = head.indexOf('kind'), ii = head.indexOf('id'), c0 = Math.min(ik, ii);
+  if (n > 0) {
+    var kv = sh.getRange(2, c0 + 1, n, Math.abs(ik - ii) + 1).getValues();
+    for (var i = 0; i < kv.length; i++) if (String(kv[i][ik - c0]) === kind && String(kv[i][ii - c0]) === String(obj.id)) { at = i + 2; break; }
+  }
+  var o = { kind: kind, id: obj.id, updated_at: now_(), updated_by: nv.full_name, json: json };
+  var row = head.map(function (h) { return o[h] === undefined ? '' : String(o[h]); });
+  if (at > 0) sh.getRange(at, 1, 1, head.length).setValues([row]);
+  else sh.getRange(sh.getLastRow() + 1, 1, 1, head.length).setValues([row]);
 }
 function posDel_(kind, id) {
   var t = posTable_('PosData'), rows = t.all();
@@ -1160,19 +1172,21 @@ function posOrders_(nv) {
   return all.map(function (o) { try { return JSON.parse(o.json); } catch (e) { return null; } }).filter(Boolean);
 }
 function posLog_(nv, pid, qty, type, note, br) {
-  posTable_('PosKho').insert({ id: Utilities.getUuid(), created_at: String(Date.now()), staff_id: nv.id,
-    staff_name: nv.full_name, product_id: pid, qty: qty, type: type, note: clean_(note, 200), branch: br || '' });
+  posLogMany_(nv, [{ pid: pid, qty: qty, type: type, note: note, br: br }]);
 }
 function posStock_(nv, lines, sign, type, note, br) {
   // lines: [{pid, qty}] ; sign -1 trừ kho, +1 cộng kho. Trả về danh sách sản phẩm đã cập nhật.
-  var prods = {}, out = [];
+  var prods = {}, out = [], logs = [], seen = {};
   posData_('product').forEach(function (p) { prods[p.id] = p; });
+  br = br || posFirstBranch_();
   lines.forEach(function (l) {
     var p = prods[l.pid]; if (!p || p.service) return;
     var q = Math.round(num_(l.qty)); if (!q) return;
-    br = br || posFirstBranch_(); p.stocks[br] = (p.stocks[br] || 0) + sign * q; posNormStock_(p);
-    posPut_('product', p, nv); posLog_(nv, p.id, sign * q, type, note, br); out.push(p);
+    p.stocks[br] = (p.stocks[br] || 0) + sign * q; posNormStock_(p);
+    logs.push({ pid: p.id, qty: sign * q, type: type, note: note, br: br });
+    if (!seen[p.id]) { seen[p.id] = 1; out.push(p); }
   });
+  posPutMany_(out, nv); posLogMany_(nv, logs);
   return out;
 }
 function posCleanItem_(kind, o) {
@@ -1309,8 +1323,9 @@ API.posLoad = function (r) {
   var out = { me: posPublic_(nv), products: posData_('product'), customers: posData_('customer'),
               ctvs: posData_('ctv'), orders: posOrders_(nv), stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
-    var k = posTable_('PosKho').all();
-    out.stockLog = k.slice(Math.max(0, k.length - 500)).map(function (x) {
+    var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
+    if (kn > 0) { var kst = Math.max(2, ksh.getLastRow() - 499); k = ksh.getRange(kst, 1, ksh.getLastRow() - kst + 1, kh.length).getValues().map(function (v) { var o = {}; kh.forEach(function (h, j) { o[h] = v[j] === null ? '' : String(v[j]); }); return o; }); }
+    out.stockLog = k.map(function (x) {
       return { id: x.id, date: Number(x.created_at), pid: x.product_id, qty: Number(x.qty), type: x.type, note: x.note, staff: x.staff_name, branch: x.branch };
     });
   }
@@ -1349,8 +1364,7 @@ API.posImportCustomers = function (r) {
   var nv = posAuth_(r, 'khach_hang');
   var items = r.items || [];
   if (!items.length || items.length > 1000) throw new Error('Danh sách khách hàng không hợp lệ (tối đa 1000 dòng mỗi lần)');
-  var t = posTable_('PosData');
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('PosData'), head = SHEETS.PosData, n = sh.getLastRow() - 1;
+  var sh = posSheet_('PosData'), head = SHEETS.PosData, n = sh.getLastRow() - 1;
   var vals = n > 0 ? sh.getRange(2, 1, n, head.length).getValues() : [];
   var ik = head.indexOf('kind'), ii = head.indexOf('id'), ij = head.indexOf('json'), iu = head.indexOf('updated_at'), ib = head.indexOf('updated_by');
   var byPhone = {}, now = now_(), add = [], upd = 0, same = 0, bad = 0, dirty = false;
@@ -1584,22 +1598,26 @@ API.posOrderDelete = function (r) {
 
 /* ---------- Danh mục hàng theo kho: kho chính (chi nhánh đầu) có mọi sản phẩm; kho phụ chỉ có mã đã thêm (có khóa trong stocks) ---------- */
 // Ghi nhiều sản phẩm một lần (đọc/ghi Sheet 1 lần cho nhanh)
-function posPutMany_(objs, nv) {
+function posPutMany_(objs, nv, kind) {
   if (!objs.length) return;
-  posTable_('PosData');
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('PosData'), head = SHEETS.PosData, n = sh.getLastRow() - 1;
+  kind = kind || 'product';
+  var sh = posSheet_('PosData'), head = SHEETS.PosData, n = sh.getLastRow() - 1;
   var vals = n > 0 ? sh.getRange(2, 1, n, head.length).getValues() : [];
   var ik = head.indexOf('kind'), ii = head.indexOf('id'), ij = head.indexOf('json'), iu = head.indexOf('updated_at'), ib = head.indexOf('updated_by');
   var by = {}; objs.forEach(function (o) { by[o.id] = o; });
   var now = now_(), seen = {};
-  vals.forEach(function (v) { var o = String(v[ik]) === 'product' && by[String(v[ii])]; if (o) { v[ij] = JSON.stringify(o); v[iu] = now; v[ib] = nv.full_name; seen[o.id] = 1; } });
-  if (vals.length) sh.getRange(2, 1, vals.length, head.length).setValues(vals);
-  objs.forEach(function (o) { if (!seen[o.id]) posPut_('product', o, nv); });
+  var dirty = false;
+  vals.forEach(function (v) { var o = String(v[ik]) === kind && by[String(v[ii])]; if (o) { v[ij] = JSON.stringify(o); v[iu] = now; v[ib] = nv.full_name; seen[o.id] = 1; dirty = true; } });
+  if (dirty) sh.getRange(2, 1, vals.length, head.length).setValues(vals);
+  var add = objs.filter(function (o) { return !seen[o.id]; }).map(function (o) {
+    var x = { kind: kind, id: o.id, updated_at: now, updated_by: nv.full_name, json: JSON.stringify(o) };
+    return head.map(function (h) { return x[h] === undefined ? '' : String(x[h]); });
+  });
+  if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, head.length).setValues(add);
 }
 function posLogMany_(nv, logs) {
   if (!logs.length) return;
-  posTable_('PosKho');
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('PosKho'), head = SHEETS.PosKho, t = String(Date.now());
+  var sh = posSheet_('PosKho'), head = SHEETS.PosKho, t = String(Date.now());
   var rows = logs.map(function (l) { var o = { id: Utilities.getUuid(), created_at: t, staff_id: nv.id, staff_name: nv.full_name, product_id: l.pid, qty: l.qty, type: l.type, note: clean_(l.note, 200), branch: l.br || '' };
     return head.map(function (h) { return o[h] === undefined ? '' : String(o[h]); }); });
   sh.getRange(sh.getLastRow() + 1, 1, rows.length, head.length).setValues(rows);
@@ -1695,7 +1713,7 @@ API.posStock = function (r) {
     posStock_(nv, lines, -1, 'chuyen', 'Chuyển sang ' + posBranchName_(to) + (r.note ? ': ' + r.note : ''), br);
     posStock_(nv, lines, 1, 'chuyen', 'Nhận từ ' + posBranchName_(br) + (r.note ? ': ' + r.note : ''), to);
   } else throw new Error('Loại phiếu không hợp lệ');
-  return { products: posData_('product') };
+  return { products: posData_('product'), at: Date.now() };
 };
 
 /* Khung thông báo: đơn cần xử lý + đơn CTV mới từ trang cộng tác viên */
