@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-03b';
+var POS_CODE_VERSION = '2026-12-03c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1111,6 +1111,7 @@ function posAuth_(r, perm) {
   if (nv.status !== 'active') throw new Error('Tài khoản đang chờ duyệt, vui lòng đăng nhập lại sau');
   nv._perms = posPerms_(nv);
   if (perm && nv._perms.indexOf(perm) < 0) throw new Error('Bạn chưa được cấp quyền cho việc này');
+  try { cache.put('sn_' + nv.id, JSON.stringify({ t: Date.now(), b: String(r.branch || '') }), 21600); } catch (e) {}
   return nv;
 }
 function posCan_(nv, perm) { return nv._perms.indexOf(perm) >= 0; }
@@ -1342,6 +1343,41 @@ API.posSave = function (r) {
   return o;
 };
 
+// Nhập / cập nhật hàng loạt khách hàng từ file (khớp theo số điện thoại).
+// Khách đã có: cập nhật tên; ghi chú, đơn kính chỉ ghi đè khi file có giá trị.
+API.posImportCustomers = function (r) {
+  var nv = posAuth_(r, 'khach_hang');
+  var items = r.items || [];
+  if (!items.length || items.length > 1000) throw new Error('Danh sách khách hàng không hợp lệ (tối đa 1000 dòng mỗi lần)');
+  var t = posTable_('PosData');
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('PosData'), head = SHEETS.PosData, n = sh.getLastRow() - 1;
+  var vals = n > 0 ? sh.getRange(2, 1, n, head.length).getValues() : [];
+  var ik = head.indexOf('kind'), ii = head.indexOf('id'), ij = head.indexOf('json'), iu = head.indexOf('updated_at'), ib = head.indexOf('updated_by');
+  var byPhone = {}, now = now_(), add = [], upd = 0, same = 0, bad = 0, dirty = false;
+  vals.forEach(function (v, i) {
+    if (String(v[ik]) !== 'customer') return;
+    try { var c = JSON.parse(v[ij]); if (c.phone) byPhone[c.phone] = { i: i, c: c }; } catch (e) {}
+  });
+  items.forEach(function (it) {
+    var o; try { o = posCleanItem_('customer', it); } catch (e) { bad++; return; }
+    var hit = byPhone[o.phone];
+    if (hit) {
+      var c = hit.c, before = JSON.stringify(c);
+      if (o.name) c.name = o.name;
+      if (o.note) c.note = o.note;
+      if (o.rx) c.rx = o.rx;
+      if (JSON.stringify(c) === before) { same++; return; }
+      var v = vals[hit.i]; v[ij] = JSON.stringify(c); v[iu] = now; v[ib] = nv.full_name; dirty = true; upd++;
+    } else {
+      o.createdAt = Date.now(); delete o.id; o.id = Utilities.getUuid().slice(0, 12);
+      var row = head.map(function (h) { return { kind: 'customer', id: o.id, updated_at: now, updated_by: nv.full_name, json: JSON.stringify(o) }[h] || ''; });
+      add.push(row); byPhone[o.phone] = { i: -1, c: o };
+    }
+  });
+  if (dirty) sh.getRange(2, 1, vals.length, head.length).setValues(vals);
+  if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, head.length).setValues(add);
+  return { added: add.length, updated: upd, same: same, invalid: bad, customers: posData_('customer') };
+};
 // Nhập / cập nhật hàng loạt sản phẩm lấy từ trang web (khớp theo webId, rồi theo SKU).
 // Sản phẩm đã có: chỉ cập nhật giá bán (trừ khi keepPrice), tên, nhóm, thương hiệu; giữ giá vốn và tồn kho.
 API.posImportProducts = function (r) {
@@ -1758,7 +1794,13 @@ API.posOrderSheet = function (r) {
 /* ---------- Quản lý nhân viên (quyền quan_tri) ---------- */
 API.posStaffList = function (r) {
   posAuth_(r, 'quan_tri');
-  return { staff: posTable_('NhanVien').all().map(posPublic_), perms: POS_PERMS, roles: POS_ROLES, branches: posBranches_() };
+  var cache = CacheService.getScriptCache();
+  var staff = posTable_('NhanVien').all().map(function (x) {
+    var p = posPublic_(x), c = null;
+    try { c = cache.get('sn_' + x.id); if (c) { c = JSON.parse(c); p.seen = Number(c.t) || 0; p.seenBr = c.b || ''; } } catch (e) {}
+    return p;
+  });
+  return { staff: staff, perms: POS_PERMS, roles: POS_ROLES, branches: posBranches_(), now: Date.now() };
 };
 
 API.posStaffSet = function (r) {
