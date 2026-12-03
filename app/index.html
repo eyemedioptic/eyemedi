@@ -677,7 +677,7 @@ function showReceipt(o,justPaid){
         <div class="sumrow small"><span>${METHODS[o.method]||''} · ${isPaid(o)?'Đã thanh toán':'Chưa thanh toán'}</span><span>${isPaid(o)?money(o.paid||o.total):'Thu '+money(o.total)}</span></div>
         ${o.paid>o.total?`<div class="sumrow small"><span>Tiền thừa</span><span>${money(o.paid-o.total)}</span></div>`:''}
       </div>
-      ${o.rx?`<div style="margin-top:10px"><div class="small" style="font-weight:600;margin-bottom:4px">Đơn kính</div>${rxTable(o.rx)}</div>`:''}
+      ${o.rx||(cu&&cu.rx)?`<div style="margin-top:10px"><div class="small" style="font-weight:600;margin-bottom:4px">Đơn kính</div>${rxTable(o.rx||cu.rx)}</div>`:''}
       ${o.note?`<div class="small" style="margin-top:8px">Ghi chú: ${esc(o.note)}</div>`:''}
       ${o.history&&o.history.length>1?`<div class="small" style="margin-top:8px">Xử lý: ${o.history.map(h=>`${fmtDT(h.t)} ${esc(h.by)}: ${STATUS[h.status]?STATUS[h.status][0]:''}`).join(' → ')}</div>`:''}
       ${bankQrBlock(o)}
@@ -943,14 +943,39 @@ function viewCustomers(el){
   $('#addC',el).onclick=()=>editCustomer(null,()=>route());
   draw();
 }
+/* Phiếu in thông tin khách hàng kèm đơn kính */
+function printCustomer(c){
+  const os=S.orders.filter(o=>o.customerId===c.id&&o.status!=='cancelled'&&o.status!=='draft').sort((a,b)=>b.date-a.date);
+  const last=os[0],br=BR().find(b=>b.id===CUR_BR)||{};
+  modal(`<h2>Phiếu thông tin khách hàng</h2>
+    <div class="receipt" id="rcpt">
+      <div class="c"><b style="font-size:15px">EYEMEDI</b><div class="small">Phiếu thông tin khách hàng & đơn kính</div>${br.name?`<div class="small">${esc(br.name)}${br.address?' · '+esc(br.address):''}</div>`:''}<div class="small">Ngày in: ${fmtDT(Date.now())}</div></div>
+      <div style="margin:10px 0" class="small">
+        <div>Khách hàng: <b>${esc(c.name)}</b></div>
+        <div>Số điện thoại: <b class="num">${esc(c.phone)}</b></div>
+        ${last&&last.address?`<div>Địa chỉ: ${esc(last.address)}</div>`:''}
+        ${c.note?`<div>Ghi chú: ${esc(c.note)}</div>`:''}
+        ${os.length?`<div>Số lần mua: ${os.length} · Lần gần nhất: ${fmtDate(last.date)}</div>`:''}
+      </div>
+      <div style="border-top:1px dashed var(--line);padding-top:8px"><div class="small" style="font-weight:600;margin-bottom:4px">Đơn kính</div>${c.rx?rxTable(c.rx):'<div class="small muted">Chưa có đơn kính.</div>'}</div>
+      ${last?`<div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px" class="small"><div style="font-weight:600;margin-bottom:4px">Sản phẩm mua gần nhất (${esc(last.code)})</div>${last.items.map(i=>`<div>${esc(i.name)} × ${i.qty}</div>`).join('')}</div>`:''}
+      <div class="c small" style="margin-top:10px">Cảm ơn quý khách!</div>
+    </div>
+    <div class="acts"><button class="btn" id="backC">Quay lại</button><button class="btn pri" id="printC">In phiếu</button></div>`,
+  {onMount:(m,close)=>{
+    $('#printC',m).onclick=printReceipt;
+    $('#backC',m).onclick=()=>{close();customerDetail(c)};
+  }});
+}
 function customerDetail(c){
   const os=S.orders.filter(o=>o.customerId===c.id).sort((a,b)=>b.date-a.date);
-  modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${c.note?' · '+esc(c.note):''}</div></div><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div>
+  modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${c.note?' · '+esc(c.note):''}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="prC">In thông tin & đơn kính</button><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div></div>
     <div><div class="small" style="font-weight:600;margin-bottom:6px">Đơn kính gần nhất</div>${c.rx?rxTable(c.rx):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
     <div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử mua (${os.length})</div><div class="tbl-wrap">${ordersTable(os)}</div></div>
     <div class="acts"><button class="btn" data-close>Đóng</button></div>`,
   {wide:true,onMount:(m,close)=>{
     $('#editC',m).onclick=()=>{close();editCustomer(c,()=>route())};
+    $('#prC',m).onclick=()=>{close();printCustomer(c)};
     $$('[data-oid]',m).forEach(r=>r.onclick=()=>{close();showReceipt(S.orders.find(o=>o.id===r.dataset.oid))});
   }});
 }
