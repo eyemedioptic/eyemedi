@@ -1257,9 +1257,10 @@ function importSheet(){
 /* ============ Cộng tác viên ============ */
 function viewCtvs(box){
   const stat=id=>{const os=ords().filter(o=>o.ctvId===id&&o.status!=='cancelled'&&o.status!=='draft');return {n:os.length,rev:os.filter(o=>o.status==='done').reduce((a,o)=>a+o.total,0),com:os.filter(o=>o.status==='done').reduce((a,o)=>a+(o.commission||0),0),pending:os.filter(o=>o.status!=='done').length}};
-  box.innerHTML=`<div style="display:flex;justify-content:flex-end;margin-bottom:12px">${SERVER?'<button class="btn" id="matchCtv" style="margin-right:8px">Khớp link theo SĐT</button>':''}<button class="btn pri" id="addCtv">+ Thêm cộng tác viên</button></div>`+(S.ctvs.length?`<div class="tbl-wrap"><table><thead><tr><th>Cộng tác viên</th><th>SĐT</th><th>Link bán hàng</th><th class="r">% hoa hồng</th><th class="r">Số đơn</th><th class="r">Doanh thu đã giao</th><th class="r">Hoa hồng phải trả</th></tr></thead><tbody>${S.ctvs.map(x=>{const s=stat(x.id);return `<tr class="click" data-ctv="${x.id}"><td><b>${esc(x.name)}</b>${s.pending?` <span class="pill warn">${s.pending} đang xử lý</span>`:''}</td><td class="num">${esc(x.phone||'—')}</td><td class="small">${x.ref?`<span class="num">?ref=${esc(x.ref)}</span>`:'<span class="muted">Chưa có</span>'}</td><td class="r num">${x.rate}%</td><td class="r num">${s.n}</td><td class="r num">${money(s.rev)}</td><td class="r num"><b>${money(s.com)}</b></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Chưa có cộng tác viên. Cộng tác viên cũng được tạo tự động khi nhập đơn từ Google Sheet.</div>');
+  box.innerHTML=`<div style="display:flex;justify-content:flex-end;margin-bottom:12px">${SERVER?'<button class="btn" id="matchCtv" style="margin-right:8px">Cập nhật từ trang CTV</button>':''}<button class="btn pri" id="addCtv">+ Thêm cộng tác viên</button></div>`+(S.ctvs.length?`<div class="tbl-wrap"><table><thead><tr><th>Cộng tác viên</th><th>SĐT</th><th>Link bán hàng</th><th class="r">% hoa hồng</th><th class="r">Số đơn</th><th class="r">Doanh thu đã giao</th><th class="r">Hoa hồng phải trả</th></tr></thead><tbody>${S.ctvs.map(x=>{const s=stat(x.id);return `<tr class="click" data-ctv="${x.id}"><td><b>${esc(x.name)}</b>${x.fromSite?' <span class="pill neu">Tự đăng ký</span>':''}${s.pending?` <span class="pill warn">${s.pending} đang xử lý</span>`:''}</td><td class="num">${esc(x.phone||'—')}</td><td class="small">${x.ref?`<span class="num">?ref=${esc(x.ref)}</span>`:'<span class="muted">Chưa có</span>'}</td><td class="r num">${x.rate}%</td><td class="r num">${s.n}</td><td class="r num">${money(s.rev)}</td><td class="r num"><b>${money(s.com)}</b></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Chưa có cộng tác viên. Cộng tác viên cũng được tạo tự động khi nhập đơn từ Google Sheet.</div>');
   $('#addCtv',box).onclick=()=>editCtv(null,()=>viewCtvs(box));
-  const mc=$('#matchCtv',box);mc&&(mc.onclick=async()=>{mc.disabled=true;await matchCtvLinks(()=>viewCtvs(box));mc.disabled=false});
+  const mc=$('#matchCtv',box);mc&&(mc.onclick=async()=>{mc.disabled=true;await syncCtvs(true,()=>viewCtvs(box));mc.disabled=false});
+  syncCtvs(false,()=>{if(box.isConnected)viewCtvs(box)});
   $$('[data-ctv]',box).forEach(r=>r.onclick=()=>editCtv(S.ctvs.find(x=>x.id===r.dataset.ctv),()=>viewCtvs(box)));
 }
 /* Link bán hàng của CTV: lấy từ tài khoản trên trang cộng tác viên, khớp theo số điện thoại */
@@ -1274,6 +1275,17 @@ async function ctvAccounts(force){
   return CTV_ACC;
 }
 const accByPhone=(list,ph)=>{ph=normPhone(ph);return ph&&ph.length>=9?list.find(a=>normPhone(a.phone)===ph):null};
+let ctvSyncAt=0;
+async function syncCtvs(manual,after){
+  if(!SERVER||!can('khach_hang'))return;
+  if(!manual&&Date.now()-ctvSyncAt<60000)return;
+  ctvSyncAt=Date.now();
+  let d;try{d=await api('posCtvSync',{})}catch(e){if(manual)oldServerToast(e);return}
+  const before=JSON.stringify(S.ctvs);S.ctvs=d.ctvs||S.ctvs;
+  if(manual)toast(d.added||d.linked?`Đã cập nhật từ trang CTV: thêm ${d.added} cộng tác viên mới, gắn link cho ${d.linked} người`:`Danh sách đã đủ, trang CTV có ${d.total} tài khoản`);
+  else if(d.added)toast(`Có ${d.added} cộng tác viên mới đăng ký, đã thêm vào danh sách`);
+  if(manual||JSON.stringify(S.ctvs)!==before)after&&after();
+}
 async function matchCtvLinks(after){
   let list;try{list=await ctvAccounts(true)}catch(e){oldServerToast(e);return}
   let n=0;
@@ -1460,7 +1472,7 @@ function deleteOrder(o){
       S.cash=(S.cash||[]).filter(e=>!(e.ref===o.code&&e.auto));save()}
     S.orders=S.orders.filter(x=>x.id!==o.id);seenOrders&&seenOrders.delete(o.id);route();renderNotice();toast('Đã xóa đơn '+o.code)});
 }
-const NEED_SERVER='2026-12-03a';let SRV_VER=null;
+const NEED_SERVER='2026-12-03b';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}

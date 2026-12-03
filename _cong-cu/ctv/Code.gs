@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-03a';
+var POS_CODE_VERSION = '2026-12-03b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1692,6 +1692,26 @@ API.posCtvAccounts = function (r) {
   return posCtvRows_('CTV').map(function (u) {
     return { name: u.full_name, phone: normPhone_(u.phone) || String(u.phone || ''), ref: String(u.ref_code || '').toUpperCase(), status: u.status, kind: u.kind };
   }).filter(function (u) { return u.ref; });
+};
+/* Đồng bộ danh sách CTV với tài khoản đăng ký trên trang cộng tác viên:
+   CTV mới đăng ký được thêm vào (kèm SĐT, link bán hàng); CTV đã có khớp theo SĐT hoặc mã ref thì gắn link. */
+API.posCtvSync = function (r) {
+  var nv = posAuth_(r, 'khach_hang');
+  var accs = posCtvRows_('CTV'), list = posData_('ctv'), byPhone = {}, byRef = {}, added = 0, linked = 0;
+  list.forEach(function (x) { if (x.phone) byPhone[normPhone_(x.phone) || x.phone] = x; if (x.ref) byRef[String(x.ref).toUpperCase()] = x; });
+  accs.forEach(function (u) {
+    var ref = String(u.ref_code || '').toUpperCase(), ph = normPhone_(u.phone) || String(u.phone || '');
+    if (!ref || u.status === 'rejected' || u.status === 'locked') return;
+    var link = 'https://eyemedi.vn/san-pham.html?ref=' + ref;
+    var x = byRef[ref] || (ph && byPhone[ph]);
+    if (x) {
+      if (x.ref !== ref || !x.link) { x.ref = ref; x.link = link; if (!x.phone) x.phone = ph; posPut_('ctv', x, nv); linked++; }
+      return;
+    }
+    x = { id: Utilities.getUuid().slice(0, 12), name: clean_(u.full_name || ref, 200), phone: ph, rate: 10, ref: ref, link: link, fromSite: true, siteId: String(u.id || '') };
+    posPut_('ctv', x, nv); byRef[ref] = x; if (ph) byPhone[ph] = x; added++;
+  });
+  return { ctvs: posData_('ctv'), added: added, linked: linked, total: accs.length };
 };
 /* Đơn từ trang cộng tác viên (tab DonHang) để hiện trong phần mềm */
 API.posCtvOrders = function (r) {
