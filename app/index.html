@@ -803,22 +803,22 @@ function viewProducts(el){
 /* Tem treo kính theo mẫu gốc: tờ 75 x 80 mm, mỗi tem = đuôi nhọn 30 mm + ô EYEMEDI 20 mm + ô tên, giá 20 mm, lề phải 2 mm */
 function temSvg(p,n,outline){
   const W=75,H=80,h=9.6,gap=3,pad=(H-(n*h+(n-1)*gap))/2,price=(Math.round(p.price||0)).toLocaleString('vi-VN');
-  const nm=String(p.sku||p.name||'').toUpperCase(),nmMax=17.4,nmFs=Math.max(1.9,Math.min(2.5,nmMax/(nm.length*0.62||1))),nmLong=nm.length*nmFs*0.62>nmMax,prW=7*2.5*0.52+price.length*3.3*0.6,prLong=prW>nmMax;
+  const nm=String(p.sku||p.name||'').toUpperCase(),nmMax=17.4,nmFs=Math.max(2.1,Math.min(2.9,nmMax/(nm.length*0.66||1))),nmLong=nm.length*nmFs*0.66>nmMax,prW=7*2.5*0.56+price.length*3.7*0.64,prLong=prW>nmMax;
   const st=outline?'stroke="#333" stroke-width="0.18"':'stroke="none"';
   let g='';
   for(let i=0;i<n;i++){const t=pad+(h+gap)*i,b=t+h,cy=t+h/2;
     g+=`<path d="M3,${cy} Q4.2,${cy-1.25} 8,${cy-1.2} L30.6,${cy-1.2} Q33,${cy-1.2} 33,${cy-3.2} L33,${t+1.6} Q33,${t} 34.6,${t} L51.4,${t} Q53,${t} 53,${t+1.6} L53,${b-1.6} Q53,${b} 51.4,${b} L34.6,${b} Q33,${b} 33,${b-1.6} L33,${cy+3.2} Q33,${cy+1.2} 30.6,${cy+1.2} L8,${cy+1.2} Q4.2,${cy+1.25} 3,${cy} Z" fill="#fff" ${st}/>
 <rect x="53.2" y="${t}" width="19.8" height="${h}" rx="1.6" fill="#fff" ${st}/>
 <image href="tem-logo.png" x="${43-7.8}" y="${cy-2.73}" width="15.6" height="5.45" preserveAspectRatio="xMidYMid meet"/>
-<text x="54.4" y="${t+4}" font-size="${nmFs}" font-weight="600" fill="#16213e"${nmLong?` textLength="${nmMax}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(nm)}</text>
-<text x="54.4" y="${t+7.9}" fill="#16213e"${prLong?` textLength="${nmMax}" lengthAdjust="spacingAndGlyphs"`:''}><tspan font-size="2.5" font-weight="500">Price: </tspan><tspan font-size="3.3" font-weight="700">${price}</tspan></text>`}
+<text x="54.4" y="${t+4.1}" font-size="${nmFs}" font-weight="700" fill="#000" stroke="#000" stroke-width="0.09">${esc(nm)}</text>
+<text x="54.4" y="${t+8.1}" fill="#000" stroke="#000" stroke-width="0.09"><tspan font-size="2.5" font-weight="700" stroke-width="0.05">Price: </tspan><tspan font-size="3.7" font-weight="700">${price}</tspan></text>`}
   return `<svg id="temSheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}mm" height="${H}mm" style="font-family:'Be Vietnam Pro',Arial,sans-serif">${g}</svg>`;
 }
 /* Danh sách mẫu tem: thêm mẫu mới bằng cách thêm 1 dòng vào đây (khổ giấy mm, số tem mặc định, tối đa, hàm vẽ) */
 const TEM_TPLS={
   m1:{name:'Mẫu 1 · Tem treo kính 7,5 × 8 cm',w:75,h:80,n:5,max:6,draw:temSvg}
 };
-let TEM_N=5,TEM_LINE=true,TEM_TPL='m1';
+let TEM_N=5,TEM_LINE=false,TEM_TPL='m1';
 function printTem(p){
   const goods=S.products.filter(x=>!x.service);p=p||{name:'',sku:'',price:0};
   modal(`<h2>In tem</h2>
@@ -837,7 +837,9 @@ function printTem(p){
     const fillN=()=>{const t=tpl();if(TEM_N>t.max)TEM_N=t.n;$('#tm_n',m).innerHTML=Array.from({length:t.max},(_,i)=>i+1).map(k=>`<option${k===TEM_N?' selected':''}>${k}</option>`).join('');
       $('#tm_note',m).textContent=`Khổ giấy ${String(t.w/10).replace('.',',')} × ${String(t.h/10).replace('.',',')} cm. Khi in chọn khổ giấy ${t.w} × ${t.h} mm, tỉ lệ 100%, lề bằng 0.`};
     const draw=()=>{TEM_N=Number($('#tm_n',m).value)||tpl().n;TEM_LINE=$('#tm_line',m).checked;
-      $('#tm_prev',m).innerHTML=tpl().draw({sku:$('#tm_sku',m).value.trim()||'MÃ SP',price:parseNum($('#tm_price',m).value)},TEM_N,TEM_LINE)};
+      $('#tm_prev',m).innerHTML=tpl().draw({sku:$('#tm_sku',m).value.trim()||'MÃ SP',price:parseNum($('#tm_price',m).value)},TEM_N,TEM_LINE);
+      const fit=()=>$$('#tm_prev text',m).forEach(t=>{const mx=Number(t.dataset.max||17.8);t.removeAttribute('textLength');if(t.getComputedTextLength()>mx){t.setAttribute('textLength',mx);t.setAttribute('lengthAdjust','spacingAndGlyphs')}});
+      fit();document.fonts&&document.fonts.ready.then(fit)};
     $('#tm_tpl',m).onchange=e=>{TEM_TPL=e.target.value;TEM_N=tpl().n;fillN();draw()};fillN();
     ['#tm_n','#tm_line','#tm_price','#tm_sku'].forEach(k=>{$(k,m).onchange=draw;$(k,m).oninput=draw});
     $('#tm_q',m).oninput=$('#tm_q',m).onchange=()=>{const v=$('#tm_q',m).value.trim(),k=norm(v.split(' · ')[0]);
