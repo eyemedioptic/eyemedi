@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-04b';
+var POS_CODE_VERSION = '2026-12-04c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1472,7 +1472,7 @@ API.posCreateOrder = function (r) {
     var q = Math.max(1, Math.round(num_(i.qty)));
     var have = p.service ? 0 : num_((p.stocks || {})[br]);
     if (!p.service && !isDraft && !r.allowNegative && have < q) throw new Error('"' + p.name + '" chỉ còn ' + have + ' tại chi nhánh ' + posBranchName_(br));
-    return { pid: p.id, name: p.name, sku: p.sku, price: Math.round(num_(i.price)), cost: Math.round(num_(p.cost)), qty: q };
+    return { pid: p.id, name: p.name, sku: p.sku, cat: p.cat || '', price: Math.round(num_(i.price)), cost: Math.round(num_(p.cost)), qty: q };
   });
   o.subtotal = o.items.reduce(function (a, i) { return a + i.price * i.qty; }, 0);
   o.discount = Math.max(0, Math.min(o.subtotal, Math.round(num_(o.discount))));
@@ -1486,6 +1486,15 @@ API.posCreateOrder = function (r) {
   if (draftRow) { o.id = draftRow.id; o.code = draftRow.code; } else { o.id = Utilities.getUuid().slice(0, 12); o.code = posNextCode_(); }
   o.date = Date.now();
   o.staffId = nv.id; o.staffName = nv.full_name; o.branchId = br; o.branchName = posBranchName_(br);
+  // Hoa hồng nhân viên bán hàng theo % của chi nhánh (tính trên tiền hàng sau giảm giá, không gồm phí giao)
+  // % theo danh mục sản phẩm nếu chi nhánh có đặt riêng, không thì dùng % mặc định; giảm giá chia đều theo tỉ lệ tiền hàng
+  var bObj = {}; posBranches_().forEach(function (x) { if (x.id === br) bObj = x; });
+  var byCat = bObj.commissionByCat || {}, keep = o.subtotal ? (o.subtotal - o.discount) / o.subtotal : 0, com = 0;
+  o.items.forEach(function (i) {
+    i.rate = byCat.hasOwnProperty(i.cat) ? num_(byCat[i.cat]) : num_(bObj.commissionRate);
+    com += i.price * i.qty * keep * i.rate / 100;
+  });
+  o.staffRate = num_(bObj.commissionRate); o.staffCommission = Math.round(com);
   o.history = [{ t: o.date, by: nv.full_name, status: o.status }];
   ['note', 'address'].forEach(function (k) { o[k] = clean_(o[k], 500); });
   posShipInfo_(o, o);
@@ -2019,12 +2028,20 @@ function posNormStock_(p) {
   p.stock = sum; return p;
 }
 
+function posPct_(v) { return Math.max(0, Math.min(100, Math.round(num_(v) * 100) / 100)); }
 API.posBranchSave = function (r) {
   var nv = posAuth_(r, 'quan_tri');
   var b = r.branch || {}, name = clean_(b.name, 80);
   if (!name) throw new Error('Nhập tên chi nhánh');
   var list = posBranches_();
-  var item = { id: b.id || ('cn' + Utilities.getUuid().slice(0, 6)), name: name, address: clean_(b.address, 200), phone: clean_(b.phone, 30), active: b.active !== false };
+  var item = { id: b.id || ('cn' + Utilities.getUuid().slice(0, 6)), name: name, address: clean_(b.address, 200), phone: clean_(b.phone, 30), active: b.active !== false,
+    commissionRate: posPct_(b.commissionRate), commissionByCat: {} };
+  // % hoa hồng riêng theo danh mục sản phẩm (để trống = dùng % mặc định của chi nhánh)
+  var bc = b.commissionByCat || {};
+  Object.keys(bc).slice(0, 50).forEach(function (k) {
+    var v = bc[k]; if (v === '' || v === null || v === undefined || isNaN(Number(v))) return;
+    item.commissionByCat[clean_(k, 60)] = posPct_(v);
+  });
   if (item.active === false && list.filter(function (x) { return x.active !== false && x.id !== item.id; }).length === 0) throw new Error('Cần giữ ít nhất 1 chi nhánh đang hoạt động');
   if (!posData0_('branch').length) list.forEach(function (x) { if (x.id !== item.id) posPut_('branch', x, nv); });
   posPut_('branch', item, nv);
