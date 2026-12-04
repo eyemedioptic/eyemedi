@@ -828,7 +828,6 @@ function printTem(p){
     <label class="f">Giá in trên tem<input id="tm_price" inputmode="numeric" value="${p.price||0}"></label>
     <label class="f">Số tem trên 1 tờ<select id="tm_n"></select></label></div>
     <label class="f">Mẫu tem<select id="tm_tpl">${Object.entries(TEM_TPLS).map(([k,t])=>`<option value="${k}"${k===TEM_TPL?' selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
-    <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="tm_line" style="width:auto"${TEM_LINE?' checked':''}> In cả đường viền tem (bỏ chọn nếu giấy tem đã cắt sẵn)</label>
     <div class="temwrap" id="tm_prev"></div>
     <div class="small muted" id="tm_note"></div>
     <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn pri" id="tm_go">In tem</button></div>`,
@@ -836,12 +835,12 @@ function printTem(p){
     const tpl=()=>TEM_TPLS[TEM_TPL]||TEM_TPLS.m1;
     const fillN=()=>{const t=tpl();if(TEM_N>t.max)TEM_N=t.n;$('#tm_n',m).innerHTML=Array.from({length:t.max},(_,i)=>i+1).map(k=>`<option${k===TEM_N?' selected':''}>${k}</option>`).join('');
       $('#tm_note',m).textContent=`Khổ giấy ${String(t.w/10).replace('.',',')} × ${String(t.h/10).replace('.',',')} cm. Khi in chọn khổ giấy ${t.w} × ${t.h} mm, tỉ lệ 100%, lề bằng 0.`};
-    const draw=()=>{TEM_N=Number($('#tm_n',m).value)||tpl().n;TEM_LINE=$('#tm_line',m).checked;
+    const draw=()=>{TEM_N=Number($('#tm_n',m).value)||tpl().n;TEM_LINE=false;
       $('#tm_prev',m).innerHTML=tpl().draw({sku:$('#tm_sku',m).value.trim()||'MÃ SP',price:parseNum($('#tm_price',m).value)},TEM_N,TEM_LINE);
       const fit=()=>$$('#tm_prev text',m).forEach(t=>{const mx=Number(t.dataset.max||17.8);t.removeAttribute('textLength');if(t.getComputedTextLength()>mx){t.setAttribute('textLength',mx);t.setAttribute('lengthAdjust','spacingAndGlyphs')}});
       fit();document.fonts&&document.fonts.ready.then(fit)};
     $('#tm_tpl',m).onchange=e=>{TEM_TPL=e.target.value;TEM_N=tpl().n;fillN();draw()};fillN();
-    ['#tm_n','#tm_line','#tm_price','#tm_sku'].forEach(k=>{$(k,m).onchange=draw;$(k,m).oninput=draw});
+    ['#tm_n','#tm_price','#tm_sku'].forEach(k=>{$(k,m).onchange=draw;$(k,m).oninput=draw});
     $('#tm_q',m).oninput=$('#tm_q',m).onchange=()=>{const v=$('#tm_q',m).value.trim(),k=norm(v.split(' · ')[0]);
       const x=goods.find(g=>g.sku+' · '+g.name===v)||goods.find(g=>norm(g.sku)===k)||(v.length>2?goods.find(g=>norm(g.barcode||'')===norm(v)):null);
       if(x){$('#tm_sku',m).value=x.sku;$('#tm_price',m).value=x.price||0;draw()}
