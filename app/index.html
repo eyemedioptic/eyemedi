@@ -744,7 +744,7 @@ function viewOrders(el){
 /* ============ Sản phẩm ============ */
 let prodFilter={q:'',cat:'Tất cả'};
 function viewProducts(el){
-  el.innerHTML=`<div class="head"><h1>Sản phẩm</h1><span class="grow"></span>${can('san_pham')?'<button class="btn" id="webP">Lấy sản phẩm từ web</button><button class="btn pri" id="addP">+ Thêm sản phẩm</button>':''}</div>
+  el.innerHTML=`<div class="head"><h1>Sản phẩm</h1><span class="grow"></span><button class="btn" id="temAll">In tem</button>${can('san_pham')?'<button class="btn" id="webP">Lấy sản phẩm từ web</button><button class="btn pri" id="addP">+ Thêm sản phẩm</button>':''}</div>
   ${S.products.some(p=>p.pricePending)?`<div class="banner"><span class="grow"><b>${S.products.filter(p=>p.pricePending).length}</b> mã tròng kính đang tạm dùng giá web, chờ cập nhật theo bảng báo giá.</span><button class="btn sm" id="pendP">Xem danh sách</button></div>`:''}
   <div class="card">
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><input id="pq" placeholder="Tìm tên, SKU, thương hiệu" style="flex:1;min-width:200px" value="${esc(prodFilter.q)}"><select id="pc" style="width:auto">${['Tất cả',...CATS,...(S.products.some(p=>p.pricePending)?['Chờ bảng giá']:[])].map(c=>`<option${c===prodFilter.cat?' selected':''}>${c}</option>`).join('')}</select></div>
@@ -756,6 +756,7 @@ function viewProducts(el){
     $('#plist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Nhóm</th><th class="r">Giá bán</th><th class="r">Giá vốn</th><th class="r">Lãi gộp</th><th>Tồn kho</th><th></th></tr></thead><tbody>${list.map(p=>`<tr class="click" data-pid="${p.id}"><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}${p.brand?' · '+esc(p.brand):''}</div></td><td>${esc(p.cat)}</td><td class="r num">${money(p.price)}${p.pricePending?'<div><span class="pill warn">Chờ bảng giá</span></div>':''}</td><td class="r num muted">${money(p.cost)}</td><td class="r num">${p.price?Math.round((p.price-p.cost)/p.price*100)+'%':'—'}</td><td>${stockPill(p)}</td><td class="r"><button class="btn sm" data-tem="${p.id}">In tem</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">Không có sản phẩm nào.${!S.products.length&&can('san_pham')?'<div style="margin-top:10px"><button class="btn pri" data-webp>Lấy toàn bộ sản phẩm từ trang web</button></div>':''}</div>`;
     $$('[data-webp]',el).forEach(b=>b.onclick=importWebForm);
     $$('[data-pid]',el).forEach(r=>r.onclick=()=>editProduct(prod(r.dataset.pid)));
+    const ta=$('#temAll',el);ta&&(ta.onclick=()=>printTem());
     $$('[data-tem]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();printTem(prod(b.dataset.tem))});
   };
   $('#pq',el).oninput=e=>{prodFilter.q=e.target.value;draw()};
@@ -781,18 +782,24 @@ function temSvg(p,n,outline){
 }
 let TEM_N=5,TEM_LINE=true;
 function printTem(p){
-  if(!p)return;
-  modal(`<h2>In tem · ${esc(p.name)}</h2>
-    <div class="grid2"><label class="f">Số tem trên 1 tờ<select id="tm_n">${[1,2,3,4,5,6].map(k=>`<option${k===TEM_N?' selected':''}>${k}</option>`).join('')}</select></label>
-    <label class="f">Giá in trên tem<input id="tm_price" inputmode="numeric" value="${p.price||0}"></label></div>
+  const goods=S.products.filter(x=>!x.service);p=p||{name:'',sku:'',price:0};
+  modal(`<h2>In tem</h2>
+    <label class="f">Chọn sản phẩm cần in (gõ mã hoặc tên)<input id="tm_q" list="tm_dl" autocomplete="off" placeholder="VD: 2804-1 hoặc Sufiar" value="${p.sku?esc(p.sku+' · '+p.name):''}"><datalist id="tm_dl">${goods.map(x=>`<option value="${esc(x.sku+' · '+x.name)}"></option>`).join('')}</datalist></label>
+    <div class="grid3"><label class="f">Mã in trên tem<input id="tm_sku" value="${esc(p.sku||'')}" autocomplete="off"></label>
+    <label class="f">Giá in trên tem<input id="tm_price" inputmode="numeric" value="${p.price||0}"></label>
+    <label class="f">Số tem trên 1 tờ<select id="tm_n">${[1,2,3,4,5,6].map(k=>`<option${k===TEM_N?' selected':''}>${k}</option>`).join('')}</select></label></div>
     <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="tm_line" style="width:auto"${TEM_LINE?' checked':''}> In cả đường viền tem (bỏ chọn nếu giấy tem đã cắt sẵn)</label>
     <div class="temwrap" id="tm_prev"></div>
     <div class="small muted">Khổ giấy 7,5 × 8 cm. Khi in chọn khổ giấy 75 × 80 mm, tỉ lệ 100%, lề bằng 0.</div>
     <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn pri" id="tm_go">In tem</button></div>`,
   {onMount:(m,close)=>{
     const draw=()=>{TEM_N=Number($('#tm_n',m).value)||5;TEM_LINE=$('#tm_line',m).checked;
-      $('#tm_prev',m).innerHTML=temSvg({...p,price:parseNum($('#tm_price',m).value)},TEM_N,TEM_LINE)};
-    ['#tm_n','#tm_line','#tm_price'].forEach(k=>{$(k,m).onchange=draw;$(k,m).oninput=draw});draw();
+      $('#tm_prev',m).innerHTML=temSvg({sku:$('#tm_sku',m).value.trim()||'MÃ SP',price:parseNum($('#tm_price',m).value)},TEM_N,TEM_LINE)};
+    ['#tm_n','#tm_line','#tm_price','#tm_sku'].forEach(k=>{$(k,m).onchange=draw;$(k,m).oninput=draw});
+    $('#tm_q',m).oninput=$('#tm_q',m).onchange=()=>{const v=$('#tm_q',m).value.trim(),k=norm(v.split(' · ')[0]);
+      const x=goods.find(g=>g.sku+' · '+g.name===v)||goods.find(g=>norm(g.sku)===k)||(v.length>2?goods.find(g=>norm(g.barcode||'')===norm(v)):null);
+      if(x){$('#tm_sku',m).value=x.sku;$('#tm_price',m).value=x.price||0;draw()}};
+    draw();if(!p.sku)setTimeout(()=>$('#tm_q',m).focus(),50);
     $('#tm_go',m).onclick=()=>{
       const pg=document.createElement('style');pg.id='temPage';pg.textContent='@page{size:75mm 80mm;margin:0}';document.head.appendChild(pg);
       const box=document.createElement('div');box.id='temPrint';box.innerHTML=$('#tm_prev',m).innerHTML;box.firstElementChild.removeAttribute('id');document.body.appendChild(box);
@@ -2227,6 +2234,7 @@ function viewMore(el){
       ['check','Chỉnh kho',()=>goTo('kho',()=>stockForm('kiem')),can('kho')],
       ['swap','Chuyển kho',()=>goTo('kho',transferForm),can('kho')],
       ['layers','Đặt tồn hàng loạt',()=>goTo('kho',bulkStockForm),can('kho')],
+      ['glasses','In tem sản phẩm',()=>goTo('san-pham',()=>printTem()),1],
       ['web','Lấy sản phẩm từ website',()=>goTo('san-pham',importWebForm),can('san_pham')]]],
     ['Tài chính và báo cáo',[
       ['chart','Báo cáo doanh thu',()=>goTo('bao-cao'),can('bao_cao')],
