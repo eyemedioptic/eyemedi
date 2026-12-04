@@ -1,0 +1,38 @@
+TIEU_DE: BS Hoàng Văn Ngọc – vết thương lâu lành, tạo hình tại Bệnh viện Trưng Vương
+TITLE: Bác sĩ Hoàng Văn Ngọc – Bỏng, tạo hình Trưng Vương | EYEMEDI
+SLUG: bac-si-hoang-van-ngoc-bong-tao-hinh-trung-vuong
+TU_KHOA_CHINH: bác sĩ Hoàng Văn Ngọc Trưng Vương
+TU_KHOA_PHU: vết thương lâu lành, loét bàn chân tiểu đường, khe hở môi vòm miệng, Khoa Bỏng – Tạo hình thẩm mỹ
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS Hoàng Văn Ngọc, Khoa Bỏng – Tạo hình thẩm mỹ BV Trưng Vương: nhóm bệnh vết thương lâu lành, dị tật bẩm sinh, phẫu thuật thẩm mỹ và cách liên hệ.
+NGAY_DANG: 2026-12-04
+DOAN_MO_DAU: Ít người biết một khoa tạo hình thẩm mỹ còn nhận chăm sóc vết loét lâu lành hay dị tật bẩm sinh. BS Hoàng Văn Ngọc là một bác sĩ của Khoa Bỏng – Tạo hình thẩm mỹ, Bệnh viện Trưng Vương, nơi làm cả hai mảng này. Dưới đây là thông tin công khai về khoa và cách liên hệ.
+ANH_RIENG:
+anh-rieng/bac-si-hoang-van-ngoc-bong-tao-hinh-trung-vuong-1.jpg | BS Hoàng Văn Ngọc – BV Trưng Vương: thông tin tham khảo từ EYEMEDI
+anh-rieng/bac-si-hoang-van-ngoc-bong-tao-hinh-trung-vuong-2.jpg | Quầy kính mắt và khu tiếp khách tại EYEMEDI
+anh-rieng/bac-si-hoang-van-ngoc-bong-tao-hinh-trung-vuong-3.jpg | Khu đo mắt và trưng bày gọng kính EYEMEDI
+H2_1: Bác sĩ thuộc khoa nào?
+NOI_DUNG_1: <p><b>BS Hoàng Văn Ngọc</b> có tên trong danh sách bác sĩ Khoa Bỏng – Tạo hình thẩm mỹ trên trang Bệnh viện Trưng Vương và trên bài giới thiệu khoa của Medpro (đăng 01/07/2024). Nguồn công khai chỉ ghi học vị "BS", không nêu chức vụ hay lĩnh vực riêng.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bvtrungvuong.vn/gioi-thieu/khoi-lam-sang/khoa-bong-tao-hinh-tham-my" target="_blank" rel="noopener">trang chính thức của Bệnh viện Trưng Vương</a>.</p>
+H2_2: Ba nhóm bệnh khoa tiếp nhận
+NOI_DUNG_2: <ul><li><b>Vết thương mạn tính:</b> loét do tiểu đường, loét do suy giãn tĩnh mạch, vết thương chậm lành.</li><li><b>Dị tật bẩm sinh:</b> khe hở môi – vòm miệng, bớt sắc tố.</li><li><b>Thẩm mỹ:</b> mũi, mí, căng da mặt – cổ, thu gọn hàm và cằm, nâng ngực nội soi, treo vú sa trễ, hút mỡ, cấy mỡ, làm đầy mông.</li></ul>
+<p>Danh mục trên theo thông tin công bố trên Medpro. <b>Địa chỉ:</b> 266 Lý Thường Kiệt, Phường Diên Hồng (Quận 10 cũ), TP.HCM. <b>Điện thoại bệnh viện:</b> (028) 3865 6744.</p>
+H2_3: Khi nào vết thương cần khám sớm?
+NOI_DUNG_3: <p>Người bệnh tiểu đường nên đi khám khi vết xước ở bàn chân sau khoảng hai tuần chưa lành, chảy dịch, có mùi hoặc lan rộng, vì cảm giác ở chân thường kém nên dễ bỏ sót. Vết loét quanh mắt cá ở người suy giãn tĩnh mạch cũng cần được đánh giá thay vì tự đắp thuốc.</p>
+<p>Bạn có thể đọc thêm về <a href="/bac-si-nguyen-huu-hieu-benh-vien-trung-vuong.html">BS Nguyễn Hữu Hiếu cùng khoa</a> và <a href="/bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong.html">PGS.TS.BS Phạm Trịnh Quốc Khanh</a>. Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Người bệnh tiểu đường cũng nên kiểm tra mắt định kỳ để phát hiện sớm thay đổi thị lực. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM đo thị lực miễn phí và tư vấn kính phù hợp.
+HOI_1: BS Hoàng Văn Ngọc làm việc ở khoa nào?
+DAP_1: Theo trang Bệnh viện Trưng Vương và Medpro, bác sĩ thuộc Khoa Bỏng – Tạo hình thẩm mỹ của bệnh viện.
+HOI_2: Loét bàn chân do tiểu đường có khám ở khoa này được không?
+DAP_2: Theo danh mục khoa công bố, có; người bệnh vẫn cần phối hợp điều trị đường huyết với bác sĩ nội tiết.
+HOI_3: Khoa có phẫu thuật khe hở môi – vòm miệng không?
+DAP_3: Danh mục của khoa có dị tật khe hở môi – vòm miệng; nên gọi (028) 3865 6744 để hỏi lịch khám cụ thể.
+SAN_PHAM: kinh-mat-nam-rb-tam, p-ormegar-2207, miusen-tr88095, king-braver-61006-9670, p-sufiar-fc9885, da-trong-dat-theo-yeu-cau, vidic-sun-luxury-p29037, kinh-mat-nu-kmtt
+LIEN_QUAN: bac-si-nguyen-huu-hieu-benh-vien-trung-vuong | BS Nguyễn Hữu Hiếu – Khoa Bỏng – Tạo hình thẩm mỹ; bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong | PGS.TS.BS Phạm Trịnh Quốc Khanh – BV Trưng Vương; bac-si-phau-thuat-tham-my-quan-10-tphcm | Bác sĩ phẫu thuật thẩm mỹ Quận 10
+LINK_TRONG_BAI: BS Nguyễn Hữu Hiếu cùng khoa → bac-si-nguyen-huu-hieu-benh-vien-trung-vuong; PGS.TS.BS Phạm Trịnh Quốc Khanh → bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong
+LINK_VAO_TU: bac-si-nguyen-huu-hieu-benh-vien-trung-vuong, bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_6022, IMG_9080)
+NGUON_THAM_KHAO: Bệnh viện Trưng Vương – Khoa Bỏng – Tạo hình thẩm mỹ (https://bvtrungvuong.vn/gioi-thieu/khoi-lam-sang/khoa-bong-tao-hinh-tham-my); Medpro – Khoa Thẩm mỹ Bệnh viện Trưng Vương, 01/07/2024 (https://medpro.vn/tin-tuc/khoa-tham-my-benh-vien-trung-vuong); Pharmacity – Bệnh viện Trưng Vương (https://www.pharmacity.vn/benh-vien-trung-vuong.htm)

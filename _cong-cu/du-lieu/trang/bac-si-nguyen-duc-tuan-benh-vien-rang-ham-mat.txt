@@ -1,0 +1,38 @@
+TIEU_DE: TS.BS Nguyễn Đức Tuấn – chấn thương, u nang xương hàm tại BV Răng Hàm Mặt TP.HCM
+TITLE: Bác sĩ Nguyễn Đức Tuấn – chấn thương hàm mặt | EYEMEDI
+SLUG: bac-si-nguyen-duc-tuan-benh-vien-rang-ham-mat
+TU_KHOA_CHINH: bác sĩ Nguyễn Đức Tuấn Răng Hàm Mặt
+TU_KHOA_PHU: gãy xương hàm, chấn thương hàm mặt, u nang xương hàm, 263-265 Trần Hưng Đạo, 1900 9489
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: TS.BS Nguyễn Đức Tuấn, Phó Trưởng khoa Phẫu thuật Hàm mặt BV Răng Hàm Mặt TP.HCM: chấn thương, u nang hàm mặt, giờ khám, địa chỉ và tổng đài 1900 9489.
+NGAY_DANG: 2026-12-04
+DOAN_MO_DAU: Sau một cú ngã xe, cằm sưng và răng cắn lệch có thể là dấu hiệu gãy xương hàm chứ không chỉ là bầm tím. Ở TP.HCM, Khoa Phẫu thuật Hàm mặt của Bệnh viện Răng Hàm Mặt là nơi tiếp nhận nhóm chấn thương này; TS.BS Nguyễn Đức Tuấn là một trong hai Phó Trưởng khoa. Bài viết tóm tắt thông tin công khai.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-duc-tuan-benh-vien-rang-ham-mat-1.jpg | TS.BS Nguyễn Đức Tuấn – BV Răng Hàm Mặt TP.HCM: thông tin tham khảo từ EYEMEDI
+anh-rieng/bac-si-nguyen-duc-tuan-benh-vien-rang-ham-mat-2.jpg | Kỹ thuật viên EYEMEDI thử tròng cho khách hàng
+anh-rieng/bac-si-nguyen-duc-tuan-benh-vien-rang-ham-mat-3.jpg | Quầy trưng bày gọng kính tại EYEMEDI
+H2_1: Vai trò tại khoa
+NOI_DUNG_1: <p>Trang Khoa Phẫu thuật Hàm mặt của Bệnh viện Răng Hàm Mặt TP.HCM ghi <b>TS. Nguyễn Đức Tuấn</b> là Phó Trưởng khoa, cùng BS.CKII Dương Minh Tùng; Trưởng khoa là TS.BS Võ Anh Dũng. Trang không công bố thêm chi tiết riêng về quá trình đào tạo của bác sĩ.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bvranghammat.com/chuyen-khoa/khoa-ham-mat/" target="_blank" rel="noopener">trang chính thức của Bệnh viện Răng Hàm Mặt TP.HCM</a>.</p>
+H2_2: Dịch vụ của khoa và địa chỉ
+NOI_DUNG_2: <ul><li>Phẫu thuật chấn thương vùng hàm mặt, gãy xương hàm.</li><li>Điều trị u, nang và viêm nhiễm vùng hàm mặt.</li><li>Phẫu thuật, tạo hình hàm mặt; dị tật khe hở môi – vòm miệng.</li></ul>
+<p><b>Địa chỉ:</b> 263-265 Trần Hưng Đạo, Phường Cầu Ông Lãnh (Quận 1 cũ), TP.HCM. <b>Tổng đài:</b> 1900 9489. Theo thông tin công bố trên Medpro, bệnh viện nhận cấp cứu 24/7; giờ khám thường thứ Hai đến thứ Sáu buổi sáng 7:00–11:30, buổi chiều 13:30–16:30.</p>
+H2_3: Dấu hiệu nghi gãy xương hàm
+NOI_DUNG_3: <p>Sau va chạm, nên đi khám sớm nếu há miệng đau hoặc hạn chế, hai hàm khớp lại không như cũ, môi cằm tê, chảy máu trong miệng hay một bên mặt sưng lệch. Nang xương hàm thì thường âm thầm, đôi khi chỉ phát hiện qua phim X-quang khi khám răng.</p>
+<p>Đọc thêm về <a href="/bac-si-vo-anh-dung-benh-vien-rang-ham-mat.html">Trưởng khoa TS.BS Võ Anh Dũng</a> hoặc <a href="/bac-si-duong-minh-tung-benh-vien-rang-ham-mat.html">BS.CKII Dương Minh Tùng</a>. Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Chấn thương vùng mặt đôi khi kèm tổn thương quanh mắt. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM kiểm tra thị lực miễn phí và tư vấn kính bảo hộ khi chạy xe, chơi thể thao.
+HOI_1: TS.BS Nguyễn Đức Tuấn giữ vai trò gì?
+DAP_1: Theo trang Bệnh viện Răng Hàm Mặt TP.HCM, bác sĩ là Phó Trưởng khoa Phẫu thuật Hàm mặt.
+HOI_2: Gãy xương hàm có cần đến ngay bệnh viện không?
+DAP_2: Nên đi khám sớm khi có các dấu hiệu như cắn lệch, há miệng đau hay tê môi cằm; theo Medpro, bệnh viện có cấp cứu 24/7.
+HOI_3: Đặt hẹn khám bằng cách nào?
+DAP_3: Gọi tổng đài 1900 9489 hoặc đến 263-265 Trần Hưng Đạo, Phường Cầu Ông Lãnh, TP.HCM.
+SAN_PHAM: eyemedi-korea-metal-style, p-sufiar-fc9909, p-sufiar-lv28018, kinh-bao-ho-victor, razza-sports, da-trong-156-hsmc, vidic-night-view-p8602, gold-optic-2231
+LIEN_QUAN: bac-si-vo-anh-dung-benh-vien-rang-ham-mat | TS.BS Võ Anh Dũng – Trưởng khoa Phẫu thuật Hàm mặt; bac-si-duong-minh-tung-benh-vien-rang-ham-mat | BS.CKII Dương Minh Tùng – Phó Trưởng khoa; bac-si-vo-duc-tuan-benh-vien-rang-ham-mat | BS.CKII Võ Đức Tuấn – Tạo hình thẩm mỹ hàm mặt
+LINK_TRONG_BAI: Trưởng khoa TS.BS Võ Anh Dũng → bac-si-vo-anh-dung-benh-vien-rang-ham-mat; BS.CKII Dương Minh Tùng → bac-si-duong-minh-tung-benh-vien-rang-ham-mat
+LINK_VAO_TU: bac-si-vo-anh-dung-benh-vien-rang-ham-mat, bac-si-duong-minh-tung-benh-vien-rang-ham-mat
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9106, IMG_8060)
+NGUON_THAM_KHAO: Bệnh viện Răng Hàm Mặt TP.HCM – Khoa Phẫu thuật Hàm mặt (https://bvranghammat.com/chuyen-khoa/khoa-ham-mat/); Medpro – Giới thiệu Bệnh viện Răng Hàm Mặt TP.HCM (https://medpro.vn/tin-tuc/gioi-thieu-benh-vien-rang-ham-mat-tphcm)

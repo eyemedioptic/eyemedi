@@ -1,0 +1,38 @@
+TIEU_DE: BS Vương Khánh Long – Phòng khám phẫu thuật thẩm mỹ Bác sĩ Long, Quận 10 cũ
+TITLE: Bác sĩ Vương Khánh Long – thẩm mỹ Lê Hồng Phong | EYEMEDI
+SLUG: bac-si-vuong-khanh-long-tham-my-asia-saigon
+TU_KHOA_CHINH: bác sĩ Vương Khánh Long
+TU_KHOA_PHU: phòng khám phẫu thuật thẩm mỹ Bác sĩ Long, ASIA Saigon, 318 Lê Hồng Phong, nâng mũi cấu trúc, cắt mí
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS Vương Khánh Long, phòng khám phẫu thuật thẩm mỹ Bác sĩ Long tại 318 Lê Hồng Phong: đào tạo, dịch vụ mí, mũi, căng da, nâng ngực và cách đặt lịch.
+NGAY_DANG: 2026-12-04
+DOAN_MO_DAU: Không phải phòng khám thẩm mỹ nào cũng nằm trong một bệnh viện. Phòng khám chuyên khoa phẫu thuật thẩm mỹ Bác sĩ Long của BS Vương Khánh Long được giới thiệu là đặt tại Bệnh viện Thẩm mỹ và Nha khoa Quốc tế ASIA Saigon, đường Lê Hồng Phong. Bài viết tổng hợp thông tin công khai để bạn tham khảo.
+ANH_RIENG:
+anh-rieng/bac-si-vuong-khanh-long-tham-my-asia-saigon-1.jpg | BS Vương Khánh Long – thông tin tham khảo từ EYEMEDI
+anh-rieng/bac-si-vuong-khanh-long-tham-my-asia-saigon-2.jpg | Khách hàng nhận kính tại EYEMEDI
+anh-rieng/bac-si-vuong-khanh-long-tham-my-asia-saigon-3.jpg | Chuyên viên EYEMEDI tư vấn chăm sóc mắt
+H2_1: Đào tạo và chuyên môn được công bố
+NOI_DUNG_1: <p>Theo thông tin công bố trên WhatClinic, <b>BS Vương Khánh Long</b> tốt nghiệp Đại học Y Dược TP.HCM, theo chuyên ngành phẫu thuật tạo hình – tái tạo, và có chứng chỉ hành nghề do Sở Y tế TP.HCM cấp năm 2013. Các nguồn công khai chỉ ghi học vị "bác sĩ".</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://medpro.vn/phau-thuat-tham-my-bac-si-long" target="_blank" rel="noopener">trang đặt khám của phòng khám trên Medpro</a>.</p>
+H2_2: Dịch vụ thực hiện và địa chỉ
+NOI_DUNG_2: <ul><li>Nhấn mí, cắt mí, treo chân mày.</li><li>Nâng mũi cấu trúc, thu gọn cánh mũi.</li><li>Căng da mặt.</li><li>Nâng ngực, hút mỡ, tạo hình thành bụng.</li></ul>
+<p><b>Địa chỉ:</b> 318 Lê Hồng Phong, Phường Vườn Lài (Quận 10 cũ), TP.HCM, trong Bệnh viện Thẩm mỹ và Nha khoa Quốc tế ASIA Saigon. Nên đặt lịch qua trang Medpro hoặc kênh chính thức của phòng khám trước khi đến.</p>
+H2_3: Chuẩn bị gì trước buổi tư vấn?
+NOI_DUNG_3: <p>Ghi lại tiền sử bệnh, thuốc đang dùng, các lần thẩm mỹ trước (nếu có) và mong muốn cụ thể. Với phẫu thuật mí, hỏi thêm thời gian sưng, cách chăm sóc mắt, khi nào trang điểm lại được và ai là người trực tiếp thực hiện ca mổ.</p>
+<p>Đọc thêm danh sách <a href="/bac-si-phau-thuat-tham-my-quan-10-tphcm.html">bác sĩ phẫu thuật thẩm mỹ Quận 10</a> và <a href="/tiem-filler-co-an-toan-khong.html">tiêm filler có an toàn không</a>. Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau cắt mí, mắt thường nhạy cảm với nắng gió trong vài tuần. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn kính mát chống UV, kính chống bụi và đo thị lực miễn phí.
+HOI_1: BS Vương Khánh Long làm việc ở đâu?
+DAP_1: Theo các trang thông tin công khai, bác sĩ phụ trách Phòng khám chuyên khoa phẫu thuật thẩm mỹ Bác sĩ Long tại 318 Lê Hồng Phong, TP.HCM.
+HOI_2: Phòng khám thực hiện những dịch vụ nào?
+DAP_2: Theo thông tin công bố, gồm mí mắt, nâng mũi cấu trúc, căng da mặt, nâng ngực và hút mỡ.
+HOI_3: Đặt lịch khám bằng cách nào?
+DAP_3: Có thể đặt qua trang Medpro của phòng khám; nên xác nhận lịch của bác sĩ trước khi đến.
+SAN_PHAM: swallow-s12019, p-sufiar-2804, kingbraver-6413, ventor-g, vision-one, kinh-xuyen-dem-night-view, da-trong-158-kts-vien, tommy-gold-titanium-ip
+LIEN_QUAN: bac-si-phau-thuat-tham-my-quan-10-tphcm | Bác sĩ phẫu thuật thẩm mỹ Quận 10; tiem-filler-co-an-toan-khong | Tiêm filler có an toàn không?; bac-si-tran-dinh-kha-benh-vien-gia-dinh | BS Trần Đình Khả – tạo hình mi mắt
+LINK_TRONG_BAI: bác sĩ phẫu thuật thẩm mỹ Quận 10 → bac-si-phau-thuat-tham-my-quan-10-tphcm; tiêm filler có an toàn không → tiem-filler-co-an-toan-khong
+LINK_VAO_TU: bac-si-phau-thuat-tham-my-quan-10-tphcm, cach-chon-tham-my-vien-uy-tin-tai-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9090, IMG_9076)
+NGUON_THAM_KHAO: Medpro – Phẫu thuật thẩm mỹ Bác sĩ Long (https://medpro.vn/phau-thuat-tham-my-bac-si-long); WhatClinic – Dr. Long Aesthetic and Plastic Surgery (https://www.whatclinic.com/cosmetic-plastic-surgery/vietnam/ho-chi-minh-city/district-5-ho-chi-minh/dr-long-aesthetic-and-plastic-surgery); Toplist – Bác sĩ thẩm mỹ TP.HCM (https://toplist.vn/top-list/bac-sy-tham-my-tot-nhat-tp-hcm-27819.htm)
