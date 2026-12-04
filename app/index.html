@@ -147,7 +147,7 @@ main a:not(.btn){color:var(--accent)}
 #temSheet{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 #temPrint{display:none}
 @media print{body.printing-tem>*:not(#temPrint){display:none!important}body.printing-tem{background:#fff!important;margin:0!important;padding:0!important}
-  body.printing-tem #temPrint{display:block!important;width:75mm;height:80mm;overflow:hidden}body.printing-tem #temPrint svg{display:block;width:75mm;height:80mm;box-shadow:none}}
+  body.printing-tem #temPrint{display:block!important;overflow:hidden}body.printing-tem #temPrint svg{display:block;box-shadow:none}}
 .dtype{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
 .dtype button{border:0;background:var(--surface);padding:8px 12px;min-width:40px;cursor:pointer;font-weight:600;color:var(--muted)}
 .dtype button+button{border-left:1px solid var(--line)}
@@ -780,28 +780,37 @@ function temSvg(p,n,outline){
 <text x="54.4" y="${t+7.9}" fill="#16213e"${prLong?` textLength="${nmMax}" lengthAdjust="spacingAndGlyphs"`:''}><tspan font-size="2.5" font-weight="500">Price: </tspan><tspan font-size="3.3" font-weight="700">${price}</tspan></text>`}
   return `<svg id="temSheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}mm" height="${H}mm" style="font-family:'Be Vietnam Pro',Arial,sans-serif">${g}</svg>`;
 }
-let TEM_N=5,TEM_LINE=true;
+/* Danh sách mẫu tem: thêm mẫu mới bằng cách thêm 1 dòng vào đây (khổ giấy mm, số tem mặc định, tối đa, hàm vẽ) */
+const TEM_TPLS={
+  m1:{name:'Mẫu 1 · Tem treo kính 7,5 × 8 cm',w:75,h:80,n:5,max:6,draw:temSvg}
+};
+let TEM_N=5,TEM_LINE=true,TEM_TPL='m1';
 function printTem(p){
   const goods=S.products.filter(x=>!x.service);p=p||{name:'',sku:'',price:0};
   modal(`<h2>In tem</h2>
     <label class="f">Chọn sản phẩm cần in (gõ mã hoặc tên)<input id="tm_q" list="tm_dl" autocomplete="off" placeholder="VD: 2804-1 hoặc Sufiar" value="${p.sku?esc(p.sku+' · '+p.name):''}"><datalist id="tm_dl">${goods.map(x=>`<option value="${esc(x.sku+' · '+x.name)}"></option>`).join('')}</datalist></label>
     <div class="grid3"><label class="f">Mã in trên tem<input id="tm_sku" value="${esc(p.sku||'')}" autocomplete="off"></label>
     <label class="f">Giá in trên tem<input id="tm_price" inputmode="numeric" value="${p.price||0}"></label>
-    <label class="f">Số tem trên 1 tờ<select id="tm_n">${[1,2,3,4,5,6].map(k=>`<option${k===TEM_N?' selected':''}>${k}</option>`).join('')}</select></label></div>
+    <label class="f">Số tem trên 1 tờ<select id="tm_n"></select></label></div>
+    <label class="f">Mẫu tem<select id="tm_tpl">${Object.entries(TEM_TPLS).map(([k,t])=>`<option value="${k}"${k===TEM_TPL?' selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
     <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="tm_line" style="width:auto"${TEM_LINE?' checked':''}> In cả đường viền tem (bỏ chọn nếu giấy tem đã cắt sẵn)</label>
     <div class="temwrap" id="tm_prev"></div>
-    <div class="small muted">Khổ giấy 7,5 × 8 cm. Khi in chọn khổ giấy 75 × 80 mm, tỉ lệ 100%, lề bằng 0.</div>
+    <div class="small muted" id="tm_note"></div>
     <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn pri" id="tm_go">In tem</button></div>`,
   {onMount:(m,close)=>{
-    const draw=()=>{TEM_N=Number($('#tm_n',m).value)||5;TEM_LINE=$('#tm_line',m).checked;
-      $('#tm_prev',m).innerHTML=temSvg({sku:$('#tm_sku',m).value.trim()||'MÃ SP',price:parseNum($('#tm_price',m).value)},TEM_N,TEM_LINE)};
+    const tpl=()=>TEM_TPLS[TEM_TPL]||TEM_TPLS.m1;
+    const fillN=()=>{const t=tpl();if(TEM_N>t.max)TEM_N=t.n;$('#tm_n',m).innerHTML=Array.from({length:t.max},(_,i)=>i+1).map(k=>`<option${k===TEM_N?' selected':''}>${k}</option>`).join('');
+      $('#tm_note',m).textContent=`Khổ giấy ${String(t.w/10).replace('.',',')} × ${String(t.h/10).replace('.',',')} cm. Khi in chọn khổ giấy ${t.w} × ${t.h} mm, tỉ lệ 100%, lề bằng 0.`};
+    const draw=()=>{TEM_N=Number($('#tm_n',m).value)||tpl().n;TEM_LINE=$('#tm_line',m).checked;
+      $('#tm_prev',m).innerHTML=tpl().draw({sku:$('#tm_sku',m).value.trim()||'MÃ SP',price:parseNum($('#tm_price',m).value)},TEM_N,TEM_LINE)};
+    $('#tm_tpl',m).onchange=e=>{TEM_TPL=e.target.value;TEM_N=tpl().n;fillN();draw()};fillN();
     ['#tm_n','#tm_line','#tm_price','#tm_sku'].forEach(k=>{$(k,m).onchange=draw;$(k,m).oninput=draw});
     $('#tm_q',m).oninput=$('#tm_q',m).onchange=()=>{const v=$('#tm_q',m).value.trim(),k=norm(v.split(' · ')[0]);
       const x=goods.find(g=>g.sku+' · '+g.name===v)||goods.find(g=>norm(g.sku)===k)||(v.length>2?goods.find(g=>norm(g.barcode||'')===norm(v)):null);
       if(x){$('#tm_sku',m).value=x.sku;$('#tm_price',m).value=x.price||0;draw()}};
     draw();if(!p.sku)setTimeout(()=>$('#tm_q',m).focus(),50);
     $('#tm_go',m).onclick=()=>{
-      const pg=document.createElement('style');pg.id='temPage';pg.textContent='@page{size:75mm 80mm;margin:0}';document.head.appendChild(pg);
+      const pg=document.createElement('style');pg.id='temPage';const t=tpl();pg.textContent=`@page{size:${t.w}mm ${t.h}mm;margin:0}#temPrint,#temPrint svg{width:${t.w}mm;height:${t.h}mm}`;document.head.appendChild(pg);
       const box=document.createElement('div');box.id='temPrint';box.innerHTML=$('#tm_prev',m).innerHTML;box.firstElementChild.removeAttribute('id');document.body.appendChild(box);
       document.body.classList.add('printing-tem');
       const off=()=>{document.body.classList.remove('printing-tem');pg.remove();box.remove();window.removeEventListener('afterprint',off)};
