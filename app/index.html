@@ -485,7 +485,7 @@ function cartTotals(){
 function viewPOS(el){
   if(!CUR_BR||CUR_BR==='all'){posBranchChooser(el);return}
   el.innerHTML=`
-  <div class="head"><h1>Bán hàng${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><button class="btn" id="pasteMsg">Tạo đơn từ tin nhắn</button><span class="small muted">Phím tắt: <span class="kbd">F3</span> tìm hàng · <span class="kbd">F9</span> thanh toán</span></div>
+  <div class="head"><h1>Bán hàng${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><button class="btn" id="newProdPos">+ Sản phẩm mới</button><button class="btn" id="pasteMsg">Tạo đơn từ tin nhắn</button><span class="small muted">Phím tắt: <span class="kbd">F3</span> tìm hàng · <span class="kbd">F9</span> thanh toán</span></div>
   <div class="pos">
     <div style="min-width:0">
       <input id="posQ" placeholder="Tìm theo tên, mã SKU hoặc quét mã vạch rồi Enter" value="${esc(posQ)}" autocomplete="off">
@@ -499,17 +499,47 @@ function viewPOS(el){
   q.onkeydown=e=>{if(e.key==='Enter'){const list=filterProducts();const exact=S.products.find(p=>p.barcode&&p.barcode===q.value.trim()||p.sku.toLowerCase()===q.value.trim().toLowerCase());const p=exact||(list.length===1?list[0]:null);if(p){addToCart(p);q.value='';posQ='';renderGrid()}}};
   $$('#posCats .chip',el).forEach(b=>b.onclick=()=>{posCat=b.dataset.c;$$('#posCats .chip',el).forEach(x=>x.classList.toggle('on',x===b));renderGrid()});
   $('#pasteMsg',el).onclick=pasteOrder;
+  $('#newProdPos',el).onclick=()=>quickProduct(posQ);
   renderGrid();renderCart();
 }
 function filterProducts(){
   const q=norm(posQ);
-  return S.products.filter(p=>p.inBr!==false&&(posCat==='Tất cả'||p.cat===posCat)&&(!q||norm(p.name+' '+p.sku+' '+p.brand+' '+(p.barcode||'')).includes(q)));
+  return S.products.filter(p=>(p.inBr!==false||p.cat==='Tròng kính')&&(posCat==='Tất cả'||p.cat===posCat)&&(!q||norm(p.name+' '+p.sku+' '+p.brand+' '+(p.barcode||'')).includes(q)));
 }
 function renderGrid(){
   const g=$('#pgrid');if(!g)return;const list=filterProducts();
   if(!S.products.length){g.innerHTML=`<div class="empty card" style="grid-column:1/-1">Chưa có sản phẩm nào. <a href="#san-pham">Thêm sản phẩm</a> để bắt đầu bán.</div>`;return}
-  g.innerHTML=list.length?list.map(p=>`<button class="pcard" data-id="${p.id}" ${!p.service&&p.stock<=0?'style="opacity:.55"':''}><span class="meta">${esc(p.cat)} · ${esc(p.brand||'')}</span><span class="nm">${esc(p.name)}</span><span class="meta">${esc(p.sku)} · ${p.service?'Dịch vụ':'Tồn '+p.stock}</span><span class="pr num">${money(p.price)}</span></button>`).join(''):`<div class="empty" style="grid-column:1/-1">Không tìm thấy sản phẩm phù hợp.</div>`;
+  g.innerHTML=list.length?list.map(p=>`<button class="pcard" data-id="${p.id}" ${!p.service&&p.stock<=0?'style="opacity:.55"':''}><span class="meta">${esc(p.cat)} · ${esc(p.brand||'')}</span><span class="nm">${esc(p.name)}</span><span class="meta">${esc(p.sku)} · ${p.service?'Dịch vụ':'Tồn '+p.stock}</span><span class="pr num">${money(p.price)}</span></button>`).join(''):`<div class="empty" style="grid-column:1/-1">Không tìm thấy sản phẩm phù hợp.${posQ.trim()?`<div style="margin-top:10px"><button class="btn pri" id="qpNew">+ Tạo sản phẩm mới "${esc(posQ.trim())}" và thêm vào đơn</button></div>`:''}</div>`;
+  const qn=$('#qpNew',g);qn&&(qn.onclick=()=>quickProduct(posQ));
   $$('.pcard',g).forEach(b=>b.onclick=()=>addToCart(prod(b.dataset.id)));
+}
+/* Tạo nhanh sản phẩm khi lên đơn: gõ tên, mã (để trống tự tạo), giá; tạo xong thêm luôn vào giỏ */
+function quickProduct(q){
+  q=String(q||'').trim();const looksSku=/^[A-Za-z0-9._-]{2,20}$/.test(q)&&/\d/.test(q);
+  modal(`<h2>Sản phẩm mới</h2><div class="small muted">Tạo nhanh và thêm vào đơn. Có thể bán khi chưa có tồn, nhớ nhập kho bổ sung sau.</div>
+    <form id="qpf" style="display:flex;flex-direction:column;gap:12px">
+    <label class="f">Tên sản phẩm *<input id="qp_name" required value="${looksSku?'':esc(q)}"></label>
+    <div class="grid3"><label class="f">Mã sản phẩm<input id="qp_sku" value="${looksSku?esc(q):''}" placeholder="Để trống tự tạo"></label>
+    <label class="f">Giá bán *<input id="qp_price" inputmode="numeric" required></label>
+    <label class="f">Nhóm hàng<select id="qp_cat">${CATS.map(c=>`<option${c===(posCat!=='Tất cả'?posCat:'Tròng kính')?' selected':''}>${c}</option>`).join('')}</select></label></div>
+    <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri" id="qp_ok">Tạo và thêm vào đơn</button></div></form>`,
+  {onMount:(m,close)=>{
+    if(looksSku)setTimeout(()=>$('#qp_name',m).focus(),30);
+    $('#qpf',m).onsubmit=async e=>{e.preventDefault();
+      const name=$('#qp_name',m).value.trim(),price=parseNum($('#qp_price',m).value),cat=$('#qp_cat',m).value;
+      let sku=$('#qp_sku',m).value.trim();
+      if(!name){toast('Nhập tên sản phẩm');return}
+      if(!sku){do{sku='SP'+Date.now().toString(36).slice(-5).toUpperCase()}while(S.products.some(x=>x.sku.toLowerCase()===sku.toLowerCase()))}
+      if(S.products.some(x=>x.sku.toLowerCase()===sku.toLowerCase())){toast('Mã sản phẩm đã có, chọn sản phẩm đó trong danh sách');return}
+      const br=CUR_BR&&CUR_BR!=='all'?CUR_BR:firstBr();
+      const item={id:uid(),name,sku,cat,brand:'',barcode:'',price,cost:0,stock:0,service:cat==='Dịch vụ'};
+      const b=$('#qp_ok',m);b.disabled=true;
+      if(SERVER){try{upsert(S.products,await api('posSave',{kind:'product',item,branch:br}))}catch(err){oldServerToast(err);b.disabled=false;return}}
+      else{item.stocks=item.service?null:{[br]:0};S.products.push(item);save()}
+      applyStockView();close();posQ='';const qi=$('#posQ');qi&&(qi.value='');
+      addToCart(prod(item.id));renderGrid();toast('Đã tạo "'+name+'" và thêm vào đơn');
+    };
+  }});
 }
 function addToCart(p){
   if(!p)return;
@@ -536,7 +566,7 @@ function renderCart(){
     </div>
     <div>
       <h2 style="margin:0 0 4px">Giỏ hàng <span class="muted small">(${cart.items.reduce((a,i)=>a+i.qty,0)} món)</span></h2>
-      ${cart.items.length?cart.items.map((i,ix)=>{const pp=prod(i.pid),sh=pp&&!pp.service?i.qty-Math.max(0,pp.stock):0;return `<div class="cline"><div class="nm">${esc(i.name)}<div class="small muted num">${money(i.price)}${sh>0?` <span class="pill warn">Bán trước ${sh}</span>`:''}</div></div><div style="text-align:right"><b class="num">${money(i.price*i.qty)}</b></div><div class="qty"><button data-m="${ix}" aria-label="Giảm">−</button><input data-q="${ix}" value="${i.qty}" inputmode="numeric" aria-label="Số lượng"><button data-p="${ix}" aria-label="Tăng">+</button></div><div style="text-align:right"><button class="btn sm danger" data-rm="${ix}">Xóa</button></div></div>`}).join(''):'<div class="empty">Chọn sản phẩm bên trái để thêm vào giỏ.</div>'}
+      ${cart.items.length?cart.items.map((i,ix)=>{const pp=prod(i.pid),sh=pp&&!pp.service?i.qty-Math.max(0,pp.stock):0;return `<div class="cline"><div class="nm">${esc(i.name)}<div class="small muted num" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">Giá <input data-pr="${ix}" value="${(i.price||0).toLocaleString('vi-VN')}" inputmode="numeric" aria-label="Đơn giá" style="width:104px;padding:3px 6px;text-align:right">₫${sh>0?` <span class="pill warn">Bán trước ${sh}</span>`:''}</div></div><div style="text-align:right"><b class="num">${money(i.price*i.qty)}</b></div><div class="qty"><button data-m="${ix}" aria-label="Giảm">−</button><input data-q="${ix}" value="${i.qty}" inputmode="numeric" aria-label="Số lượng"><button data-p="${ix}" aria-label="Tăng">+</button></div><div style="text-align:right"><button class="btn sm danger" data-rm="${ix}">Xóa</button></div></div>`}).join(''):'<div class="empty">Chọn sản phẩm bên trái để thêm vào giỏ.</div>'}
     </div>
     <div>
       <div class="sumrow"><span>Tạm tính</span><span class="num">${money(t.sub)}</span></div>
@@ -561,6 +591,7 @@ function renderCart(){
   // bindings
   $$('[data-m]',c).forEach(b=>b.onclick=()=>{const i=cart.items[b.dataset.m];i.qty--;if(i.qty<=0)cart.items.splice(b.dataset.m,1);renderCart()});
   $$('[data-p]',c).forEach(b=>b.onclick=()=>{addToCart(prod(cart.items[b.dataset.p].pid))});
+  $$('[data-pr]',c).forEach(inp=>{inp.onfocus=()=>inp.select();inp.onchange=()=>{cart.items[inp.dataset.pr].price=Math.max(0,parseNum(inp.value));renderCart()}});
   $$('[data-q]',c).forEach(inp=>inp.onchange=()=>{const i=cart.items[inp.dataset.q];const p=prod(i.pid);let v=Math.max(0,parseNum(inp.value));if(p&&!p.service&&v>p.stock)toast(`Tồn chỉ còn ${p.stock}: vẫn bán được, nhớ nhập kho bổ sung`);if(v===0)cart.items.splice(inp.dataset.q,1);else i.qty=v;renderCart()});
   $$('[data-rm]',c).forEach(b=>b.onclick=()=>{cart.items.splice(b.dataset.rm,1);renderCart()});
   const d=$('#disc',c);d.onchange=()=>{cart.discount=parseNum(d.value);renderCart()};
@@ -956,7 +987,7 @@ function stockForm(type){
       if(isN){
         if(lines.some(l=>l.isNew&&!l.name)){toast('Sản phẩm mới cần có tên');return}
         const needCat=lines.some(l=>l.isNew||(l.pid&&prod(l.pid)&&l.price!==prod(l.pid).price));
-        if(needCat&&!can('san_pham')){toast('Bạn chưa được cấp quyền thêm sản phẩm hoặc đổi giá bán');return}
+        if(needCat&&!can('san_pham')&&!can('kho')){toast('Bạn chưa được cấp quyền thêm sản phẩm hoặc đổi giá bán');return}
         const b=$('#sOk',m);b.disabled=true;
         try{
           for(const l of lines){
@@ -1629,7 +1660,7 @@ function deleteOrder(o){
       S.cash=(S.cash||[]).filter(e=>!(e.ref===o.code&&e.auto));save()}
     S.orders=S.orders.filter(x=>x.id!==o.id);seenOrders&&seenOrders.delete(o.id);route();renderNotice();toast('Đã xóa đơn '+o.code)});
 }
-const NEED_SERVER='2026-12-04a';let SRV_VER=null;
+const NEED_SERVER='2026-12-04b';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}

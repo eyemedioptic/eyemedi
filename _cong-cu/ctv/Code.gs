@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-04a';
+var POS_CODE_VERSION = '2026-12-04b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1333,9 +1333,20 @@ API.posLoad = function (r) {
 };
 
 API.posSave = function (r) {
-  var need = { product: 'san_pham', customer: null, ctv: 'khach_hang' }[r.kind];
+  var need = { product: null, customer: null, ctv: 'khach_hang' }[r.kind];
   if (need === undefined) throw new Error('Loại dữ liệu không hợp lệ');
   var nv = posAuth_(r, need);
+  // Sản phẩm: sửa cần quyền san_pham; tạo mới được thêm cho nhân viên bán hàng / kho (tạo nhanh khi lên đơn, nhập hàng)
+  var priceOnly = null;
+  if (r.kind === 'product' && !posCan_(nv, 'san_pham')) {
+    var ex = null; posData_('product').forEach(function (x) { if (x.id === String((r.item || {}).id || '')) ex = x; });
+    if (!(posCan_(nv, 'ban_hang') || posCan_(nv, 'kho'))) throw new Error('Bạn chưa được cấp quyền cho việc này');
+    if (ex) {   // nhân viên kho chỉ được đổi giá bán khi nhập hàng
+      if (!posCan_(nv, 'kho')) throw new Error('Bạn chưa được cấp quyền sửa sản phẩm');
+      priceOnly = ex; priceOnly.price = Math.round(num_((r.item || {}).price)); priceOnly.pricePending = false;
+    }
+  }
+  if (priceOnly) { posPut_('product', posNormStock_(priceOnly), nv); return priceOnly; }
   if (r.kind === 'customer' && !posCan_(nv, 'khach_hang') && !posCan_(nv, 'ban_hang')) throw new Error('Bạn chưa được cấp quyền cho việc này');
   var o = posCleanItem_(r.kind, r.item);
   var list = posData_(r.kind), old = null;
