@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-04d';
+var POS_CODE_VERSION = '2026-12-04e';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1225,6 +1225,13 @@ function posCleanItem_(kind, o) {
     o.phone = normPhone_(o.phone) || clean_(o.phone, 20);
     if (!o.name || !o.phone) throw new Error('Thiếu tên hoặc số điện thoại khách');
   }
+  if (kind === 'contract') {   // hợp đồng mua bán / ký gửi, lưu theo chi nhánh ký
+    if (!o.branchId || !posBranches_().some(function (b) { return b.id === o.branchId; })) throw new Error('Chọn chi nhánh ký hợp đồng');
+    o.t = o.t === 'kg' ? 'kg' : 'mb'; o.total = Math.round(num_(o.total));
+    o.items = (Array.isArray(o.items) ? o.items : []).slice(0, 200).map(function (x) { return { name: clean_(x.name, 200), qty: Math.round(num_(x.qty)), list: Math.round(num_(x.list)), price: Math.round(num_(x.price)) }; });
+    var f = {}; Object.keys(o.f || {}).slice(0, 40).forEach(function (k) { f[clean_(k, 20)] = clean_(o.f[k], 300); }); o.f = f;
+    if (!o.createdAt) o.createdAt = Date.now();
+  }
   if (kind === 'ctv') { o.rate = Math.max(0, Math.min(100, Number(o.rate) || 0)); }
   delete o.sample;
   return o;
@@ -1343,7 +1350,7 @@ API.posChangePassword = function (r) {
 API.posLoad = function (r) {
   var nv = posAuth_(r);
   var out = { me: posPublic_(nv), products: posData_('product'), customers: posCustomersFor_(nv),
-              ctvs: posData_('ctv'), orders: posOrders_(nv), stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
+              ctvs: posData_('ctv'), orders: posOrders_(nv), contracts: posCan_(nv, 'quan_tri') ? posData_('contract') : [], stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
     var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
     if (kn > 0) { var kst = Math.max(2, ksh.getLastRow() - 499); k = ksh.getRange(kst, 1, ksh.getLastRow() - kst + 1, kh.length).getValues().map(function (v) { var o = {}; kh.forEach(function (h, j) { o[h] = v[j] === null ? '' : String(v[j]); }); return o; }); }
@@ -1355,7 +1362,7 @@ API.posLoad = function (r) {
 };
 
 API.posSave = function (r) {
-  var need = { product: null, customer: null, ctv: 'khach_hang' }[r.kind];
+  var need = { product: null, customer: null, ctv: 'khach_hang', contract: 'quan_tri' }[r.kind];
   if (need === undefined) throw new Error('Loại dữ liệu không hợp lệ');
   var nv = posAuth_(r, need);
   // Sản phẩm: sửa cần quyền san_pham; tạo mới được thêm cho nhân viên bán hàng / kho (tạo nhanh khi lên đơn, nhập hàng)
@@ -1476,7 +1483,7 @@ API.posImportProducts = function (r) {
 };
 
 API.posDelete = function (r) {
-  var need = { product: 'san_pham', ctv: 'khach_hang', customer: 'khach_hang' }[r.kind];
+  var need = { product: 'san_pham', ctv: 'khach_hang', customer: 'khach_hang', contract: 'quan_tri' }[r.kind];
   if (!need) throw new Error('Loại dữ liệu không hợp lệ');
   var nv = posAuth_(r, need);
   if (r.kind === 'customer') {

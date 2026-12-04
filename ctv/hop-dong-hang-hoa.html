@@ -76,7 +76,8 @@ main{max-width:1280px}
 </div></main>
 <script>
 var A={ten:'HỘ KINH DOANH EYEMEDI',mst:'035193007533',dc:'63C Lạc Long Quân, Phường Hòa Bình, TP. Hồ Chí Minh',dd:'Trần Thị Huế',cv:'Chủ hộ kinh doanh',sdt:'0967 190 005',zalo:'0869 222 638'};
-var $=function(i){return document.getElementById(i)},KEY='em_hdhh_v1';
+var EMBED=/[?&]embed=1/.test(location.search);
+var $=function(i){return document.getElementById(i)},KEY=EMBED?'em_hdhh_pos':'em_hdhh_v1';
 var ST={t:'mb',items:[]},LIST=[];
 var FIELDS=['so','ngay','hddl','b_ten','b_mst','b_ma','b_dc','b_dd','b_cv','b_cccd','b_sdt','b_nh','b_stk','ck','tt','coc','ngaytra','ngaygiao','ship','ky','kyquy','shipKg'];
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -105,15 +106,16 @@ function save(){var o={t:ST.t,items:ST.items,f:{}};FIELDS.forEach(function(k){o.
 function restore(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;ST.t=o.t||'mb';ST.items=o.items||[];Object.keys(o.f||{}).forEach(function(k){if($(k))$(k).value=o.f[k]})}catch(e){}}
 function autoNo(){var d=(V('ngay')||today()).replace(/-/g,'');return(ST.t==='mb'?'MB':'KG')+'-'+d+'-'+(V('b_ma')||'01')}
 
+function totTxt(){return '<b>Tổng: '+N(total())+'đ</b> ('+ST.items.length+' dòng)'}
 function renderItems(){
   $('items').innerHTML=ST.items.map(function(x,i){return '<div class="it"><input data-i="'+i+'" data-k="name" value="'+E(x.name)+'" placeholder="Tên sản phẩm, mã, phân loại">'+
     '<div class="r"><span class="muted">Niêm yết: '+(x.list?N(x.list)+'đ':'–')+'</span><input data-i="'+i+'" data-k="qty" type="number" min="1" value="'+E(x.qty)+'" title="Số lượng">'+
     '<input data-i="'+i+'" data-k="price" inputmode="numeric" value="'+E(x.price)+'" title="Đơn giá đã gồm VAT"><button class="x" data-del="'+i+'" title="Xóa">×</button></div></div>'}).join('')+
-    (ST.items.length?'<p class="small" style="margin:8px 0 0"><b>Tổng: '+N(total())+'đ</b> ('+ST.items.length+' dòng)</p>':'');
+    (ST.items.length?'<p class="small" id="itTot" style="margin:8px 0 0">'+totTxt()+'</p>':'');
 }
 $('items').addEventListener('input',function(e){var t=e.target,i=t.getAttribute('data-i');if(i==null)return;var k=t.getAttribute('data-k');
   ST.items[i][k]=k==='name'?t.value:(parseInt(String(t.value).replace(/\D/g,''),10)||0);doc();save()});
-$('items').addEventListener('change',renderItems);
+$('items').addEventListener('change',function(){var t=$('itTot');if(t)t.innerHTML=totTxt()});
 $('items').addEventListener('click',function(e){var d=e.target.getAttribute('data-del');if(d==null)return;ST.items.splice(+d,1);renderItems();doc();save()});
 
 function cur(){var id=$('sp').value;return LIST.filter(function(p){return p.id===id})[0]}
@@ -184,6 +186,11 @@ $('print').onclick=function(){doc();window.print()};
 $('reset').onclick=function(){if(!ST.items.length&&!V('b_ten'))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 
 restore();if(!$('ngay').value)$('ngay').value=today();
+/* Nhúng trong phần mềm bán hàng: ẩn đầu trang, POS đọc dữ liệu qua window.HD */
+if(EMBED){document.querySelector('header.top').style.display='none';$('reset').style.display='none';
+  var nt=document.querySelector('.panel>p.small');if(nt)nt.textContent='Bấm "Lưu hợp đồng" ở phía trên để lưu vào chi nhánh. In / Lưu PDF để gửi ký.';}
+window.HD={get:function(){var o={t:ST.t,items:ST.items,f:{}};FIELDS.forEach(function(k){o.f[k]=$(k).value});o.so=V('so')||autoNo();o.total=total();return o},
+  fillB:function(b,p){p=p||{};[['b_ten','name'],['b_dc','address'],['b_sdt','phone']].forEach(function(x){var v=V(x[0]);if(!v||v===(p[x[1]]||''))$(x[0]).value=b[x[1]]||''});doc();save()}};
 setType(ST.t);renderItems();
 fetch('san-pham.json').then(function(r){return r.json()}).then(function(l){LIST=l.filter(function(p){return p.price>0});var cats=[];
   LIST.forEach(function(p){if(cats.indexOf(p.category)<0)cats.push(p.category)});$('cat').innerHTML=cats.map(function(c){return '<option>'+E(c)+'</option>'}).join('');fillSp()})
