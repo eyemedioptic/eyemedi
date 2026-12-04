@@ -1612,7 +1612,7 @@ async function boot(){
 }
 function updateNav(){
   $$('#nav a[data-perm]').forEach(a=>a.hidden=!can(a.dataset.perm));
-  const f=$('#navFoot');if(f)f.textContent=SERVER?'Đã kết nối máy chủ, dữ liệu dùng chung':'Dữ liệu lưu trên trình duyệt này';
+  const f=$('#navFoot');if(f)f.textContent=SERVER?'':'Dữ liệu lưu trên trình duyệt này';
 }
 function routeAllowed(k){const a=$(`#nav a[data-r="${k}"]`);return !a||!a.dataset.perm||can(a.dataset.perm)}
 function defaultRoute(){return can('ban_hang')?'ban-hang':'don-hang'}
@@ -2363,7 +2363,7 @@ function viewMore(el){
     ${BR().length?`<div class="brbox">${branchSelect()}</div>`:''}</div>
     <input class="more-search" id="mq" type="search" placeholder="Tìm chức năng…">
     ${G.map(([h,items])=>{const r=items.map(row).join('');return r?`<div class="more-grp"><h3>${h}</h3>${r}</div>`:''}).join('')}
-    <div class="small muted" style="text-align:center">${SERVER?'Đã kết nối máy chủ, dữ liệu dùng chung':'Dữ liệu lưu trên trình duyệt này'}<div id="srvVer"></div></div>`;
+    <div class="small muted" style="text-align:center">${SERVER?'':'Dữ liệu lưu trên trình duyệt này'}<div id="srvVer"></div></div>`;
   if(SERVER)serverVersion().then(v=>{const x=$('#srvVer',el);if(x)x.textContent=v?'Máy chủ: Code.gs bản '+v+(v<NEED_SERVER?' (cần cập nhật lên '+NEED_SERVER+')':''):''});
   $$('[data-mi]',el).forEach(b=>b.onclick=()=>acts[b.dataset.mi]());
   const bs=$('#brSel',el);bs&&(bs.onchange=()=>setBranch(bs.value));
