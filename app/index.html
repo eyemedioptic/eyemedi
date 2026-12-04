@@ -515,15 +515,15 @@ function renderGrid(){
   $$('.pcard',g).forEach(b=>b.onclick=()=>addToCart(prod(b.dataset.id)));
 }
 /* Tạo nhanh sản phẩm khi lên đơn: gõ tên, mã (để trống tự tạo), giá; tạo xong thêm luôn vào giỏ */
-function quickProduct(q){
+function quickProduct(q,onDone){
   q=String(q||'').trim();const looksSku=/^[A-Za-z0-9._-]{2,20}$/.test(q)&&/\d/.test(q);
-  modal(`<h2>Sản phẩm mới</h2><div class="small muted">Tạo nhanh và thêm vào đơn. Có thể bán khi chưa có tồn, nhớ nhập kho bổ sung sau.</div>
+  modal(`<h2>Sản phẩm mới</h2><div class="small muted">${onDone?'Tạo nhanh sản phẩm, xong sẽ điền sẵn mã và giá vào tem.':'Tạo nhanh và thêm vào đơn. Có thể bán khi chưa có tồn, nhớ nhập kho bổ sung sau.'}</div>
     <form id="qpf" style="display:flex;flex-direction:column;gap:12px">
     <label class="f">Tên sản phẩm *<input id="qp_name" required value="${looksSku?'':esc(q)}"></label>
     <div class="grid3"><label class="f">Mã sản phẩm<input id="qp_sku" value="${looksSku?esc(q):''}" placeholder="Để trống tự tạo"></label>
     <label class="f">Giá bán *<input id="qp_price" inputmode="numeric" required></label>
-    <label class="f">Nhóm hàng<select id="qp_cat">${CATS.map(c=>`<option${c===(posCat!=='Tất cả'?posCat:'Tròng kính')?' selected':''}>${c}</option>`).join('')}</select></label></div>
-    <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri" id="qp_ok">Tạo và thêm vào đơn</button></div></form>`,
+    <label class="f">Nhóm hàng<select id="qp_cat">${CATS.map(c=>`<option${c===(onDone?'Gọng kính':posCat!=='Tất cả'?posCat:'Tròng kính')?' selected':''}>${c}</option>`).join('')}</select></label></div>
+    <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri" id="qp_ok">${onDone?'Tạo sản phẩm':'Tạo và thêm vào đơn'}</button></div></form>`,
   {onMount:(m,close)=>{
     if(looksSku)setTimeout(()=>$('#qp_name',m).focus(),30);
     $('#qpf',m).onsubmit=async e=>{e.preventDefault();
@@ -537,7 +537,9 @@ function quickProduct(q){
       const b=$('#qp_ok',m);b.disabled=true;
       if(SERVER){try{upsert(S.products,await api('posSave',{kind:'product',item,branch:br}))}catch(err){oldServerToast(err);b.disabled=false;return}}
       else{item.stocks=item.service?null:{[br]:0};S.products.push(item);save()}
-      applyStockView();close();posQ='';const qi=$('#posQ');qi&&(qi.value='');
+      applyStockView();close();
+      if(onDone){toast('Đã tạo "'+name+'"');onDone(prod(item.id));return}
+      posQ='';const qi=$('#posQ');qi&&(qi.value='');
       addToCart(prod(item.id));renderGrid();toast('Đã tạo "'+name+'" và thêm vào đơn');
     };
   }});
@@ -821,6 +823,7 @@ function printTem(p){
   const goods=S.products.filter(x=>!x.service);p=p||{name:'',sku:'',price:0};
   modal(`<h2>In tem</h2>
     <label class="f">Chọn sản phẩm cần in (gõ mã hoặc tên)<input id="tm_q" list="tm_dl" autocomplete="off" placeholder="VD: 2804-1 hoặc Sufiar" value="${p.sku?esc(p.sku+' · '+p.name):''}"><datalist id="tm_dl">${goods.map(x=>`<option value="${esc(x.sku+' · '+x.name)}"></option>`).join('')}</datalist></label>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-4px"><span class="small muted" id="tm_hint">Chọn sản phẩm có sẵn trong danh sách, hoặc</span><button type="button" class="btn sm" id="tm_new">+ Thêm sản phẩm mới</button></div>
     <div class="grid3"><label class="f">Mã in trên tem<input id="tm_sku" value="${esc(p.sku||'')}" autocomplete="off"></label>
     <label class="f">Giá in trên tem<input id="tm_price" inputmode="numeric" value="${p.price||0}"></label>
     <label class="f">Số tem trên 1 tờ<select id="tm_n"></select></label></div>
@@ -839,8 +842,11 @@ function printTem(p){
     ['#tm_n','#tm_line','#tm_price','#tm_sku'].forEach(k=>{$(k,m).onchange=draw;$(k,m).oninput=draw});
     $('#tm_q',m).oninput=$('#tm_q',m).onchange=()=>{const v=$('#tm_q',m).value.trim(),k=norm(v.split(' · ')[0]);
       const x=goods.find(g=>g.sku+' · '+g.name===v)||goods.find(g=>norm(g.sku)===k)||(v.length>2?goods.find(g=>norm(g.barcode||'')===norm(v)):null);
-      if(x){$('#tm_sku',m).value=x.sku;$('#tm_price',m).value=x.price||0;draw()}};
-    draw();if(!p.sku)setTimeout(()=>$('#tm_q',m).focus(),50);
+      if(x){$('#tm_sku',m).value=x.sku;$('#tm_price',m).value=x.price||0;draw()}
+      $('#tm_hint',m).textContent=x?'Đã chọn: '+x.name:v?'Chưa có sản phẩm này,':'Chọn sản phẩm có sẵn trong danh sách, hoặc';
+      $('#tm_new',m).textContent=!x&&v?'+ Tạo sản phẩm mới "'+v.split(' · ')[0]+'"':'+ Thêm sản phẩm mới'};
+    $('#tm_new',m).onclick=()=>{const v=$('#tm_q',m).value.trim(),x=goods.find(g=>g.sku+' · '+g.name===v);close();quickProduct(x?'':v,np=>printTem(np))};
+    draw();if(p.sku)$('#tm_q',m).oninput();else setTimeout(()=>$('#tm_q',m).focus(),50);
     $('#tm_go',m).onclick=()=>{
       const pg=document.createElement('style');pg.id='temPage';const t=tpl();pg.textContent=`@page{size:${t.w}mm ${t.h}mm;margin:0}#temPrint,#temPrint svg{width:${t.w}mm;height:${t.h}mm}`;document.head.appendChild(pg);
       const box=document.createElement('div');box.id='temPrint';box.innerHTML=$('#tm_prev',m).innerHTML;box.firstElementChild.removeAttribute('id');document.body.appendChild(box);
