@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-04c';
+var POS_CODE_VERSION = '2026-12-04d';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1164,6 +1164,28 @@ function posDel_(kind, id) {
   for (var i = 0; i < rows.length; i++) if (rows[i].kind === kind && rows[i].id === id) { t.remove(rows[i]); return true; }
   return false;
 }
+// Khách hàng thuộc chi nhánh tạo ra khách. Khách cũ chưa gắn chi nhánh: lấy chi nhánh của đơn đầu tiên khách mua;
+// chưa có đơn nào thì để trống (chỉ người xem được mọi chi nhánh mới thấy, và có thể gán chi nhánh khi sửa khách).
+function posCustBrFromOrders_() {
+  var sh = posSheet_('PosDon'), h = SHEETS.PosDon, n = sh.getLastRow() - 1, m = {};
+  if (n <= 0) return m;
+  var ic = h.indexOf('customer_id'), ib = h.indexOf('branch'), vals = sh.getRange(2, 1, n, h.length).getValues();
+  vals.forEach(function (v) { var c = String(v[ic] || ''), b = String(v[ib] || ''); if (c && b && !m[c]) m[c] = b; });
+  return m;
+}
+function posSeeAllCust_(nv) { return posCan_(nv, 'moi_chi_nhanh'); }
+function posCustomersFor_(nv, list) {
+  list = list || posData_('customer');
+  var need = list.some(function (c) { return !c.branchId; }), m = need ? posCustBrFromOrders_() : {};
+  list.forEach(function (c) { if (!c.branchId && m[c.id]) c.branchId = m[c.id]; });
+  if (posSeeAllCust_(nv)) return list;
+  var mine = posMyBranches_(nv);
+  return list.filter(function (c) { return c.branchId && mine.indexOf(c.branchId) >= 0; });
+}
+function posCustOk_(nv, c) {
+  if (!c || posSeeAllCust_(nv)) return true;
+  return posCustomersFor_(nv, [c]).length > 0;
+}
 function posOrders_(nv) {
   var all = posTable_('PosDon').all();
   if (!posCan_(nv, 'don_tat_ca')) all = all.filter(function (o) { return o.staff_id === nv.id; });
@@ -1320,7 +1342,7 @@ API.posChangePassword = function (r) {
 
 API.posLoad = function (r) {
   var nv = posAuth_(r);
-  var out = { me: posPublic_(nv), products: posData_('product'), customers: posData_('customer'),
+  var out = { me: posPublic_(nv), products: posData_('product'), customers: posCustomersFor_(nv),
               ctvs: posData_('ctv'), orders: posOrders_(nv), stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
     var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
@@ -1362,8 +1384,15 @@ API.posSave = function (r) {
     posNormStock_(o);
   }
   if (r.kind === 'customer') {
-    list.forEach(function (x) { if (x.id !== o.id && x.phone === o.phone) throw new Error('Số điện thoại này đã có khách hàng'); });
+    list.forEach(function (x) {
+      if (x.id !== o.id && x.phone === o.phone) throw new Error(posCustOk_(nv, x) ? 'Số điện thoại này đã có khách hàng' : 'Số điện thoại này đã là khách của chi nhánh khác');
+    });
+    if (old && !posCustOk_(nv, old)) throw new Error('Khách hàng này thuộc chi nhánh khác');
     if (!old) o.createdAt = Date.now(); else o.createdAt = old.createdAt;
+    var mine = posMyBranches_(nv), want = String(o.branchId || r.branch || '');
+    if (posSeeAllCust_(nv)) o.branchId = want && posBranches_().some(function (b) { return b.id === want; }) ? want : (old && old.branchId) || mine[0] || '';
+    else o.branchId = old && old.branchId ? old.branchId : (mine.indexOf(want) >= 0 ? want : mine[0] || '');
+    if (old && !old.branchId && !o.branchId) o.branchId = posCustomersFor_({ _perms: ['moi_chi_nhanh'] }, [old])[0].branchId || '';
   }
   posPut_(r.kind, o, nv);
   return o;
@@ -1378,7 +1407,8 @@ API.posImportCustomers = function (r) {
   var sh = posSheet_('PosData'), head = SHEETS.PosData, n = sh.getLastRow() - 1;
   var vals = n > 0 ? sh.getRange(2, 1, n, head.length).getValues() : [];
   var ik = head.indexOf('kind'), ii = head.indexOf('id'), ij = head.indexOf('json'), iu = head.indexOf('updated_at'), ib = head.indexOf('updated_by');
-  var byPhone = {}, now = now_(), add = [], upd = 0, same = 0, bad = 0, dirty = false;
+  var byPhone = {}, now = now_(), add = [], upd = 0, same = 0, bad = 0, other = 0, dirty = false;
+  var mineB = posMyBranches_(nv), impBr = mineB.indexOf(String(r.branch || '')) >= 0 || (posSeeAllCust_(nv) && r.branch && r.branch !== 'all') ? String(r.branch) : (mineB[0] || '');
   vals.forEach(function (v, i) {
     if (String(v[ik]) !== 'customer') return;
     try { var c = JSON.parse(v[ij]); if (c.phone) byPhone[c.phone] = { i: i, c: c }; } catch (e) {}
@@ -1388,20 +1418,21 @@ API.posImportCustomers = function (r) {
     var hit = byPhone[o.phone];
     if (hit) {
       var c = hit.c, before = JSON.stringify(c);
+      if (!posCustOk_(nv, c)) { other++; return; }
       if (o.name) c.name = o.name;
       if (o.note) c.note = o.note;
       if (o.rx) c.rx = o.rx;
       if (JSON.stringify(c) === before) { same++; return; }
       var v = vals[hit.i]; v[ij] = JSON.stringify(c); v[iu] = now; v[ib] = nv.full_name; dirty = true; upd++;
     } else {
-      o.createdAt = Date.now(); delete o.id; o.id = Utilities.getUuid().slice(0, 12);
+      o.createdAt = Date.now(); delete o.id; o.id = Utilities.getUuid().slice(0, 12); o.branchId = impBr;
       var row = head.map(function (h) { return { kind: 'customer', id: o.id, updated_at: now, updated_by: nv.full_name, json: JSON.stringify(o) }[h] || ''; });
       add.push(row); byPhone[o.phone] = { i: -1, c: o };
     }
   });
   if (dirty) sh.getRange(2, 1, vals.length, head.length).setValues(vals);
   if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, head.length).setValues(add);
-  return { added: add.length, updated: upd, same: same, invalid: bad, customers: posData_('customer') };
+  return { added: add.length, updated: upd, same: same, invalid: bad, otherBranch: other, customers: posCustomersFor_(nv) };
 };
 // Nhập / cập nhật hàng loạt sản phẩm lấy từ trang web (khớp theo webId, rồi theo SKU).
 // Sản phẩm đã có: chỉ cập nhật giá bán (trừ khi keepPrice), tên, nhóm, thương hiệu; giữ giá vốn và tồn kho.
@@ -1447,7 +1478,11 @@ API.posImportProducts = function (r) {
 API.posDelete = function (r) {
   var need = { product: 'san_pham', ctv: 'khach_hang', customer: 'khach_hang' }[r.kind];
   if (!need) throw new Error('Loại dữ liệu không hợp lệ');
-  posAuth_(r, need);
+  var nv = posAuth_(r, need);
+  if (r.kind === 'customer') {
+    var c = null; posData_('customer').forEach(function (x) { if (x.id === String(r.id || '')) c = x; });
+    if (c && !posCustOk_(nv, c)) throw new Error('Khách hàng này thuộc chi nhánh khác');
+  }
   posDel_(r.kind, String(r.id || ''));
   return true;
 };
