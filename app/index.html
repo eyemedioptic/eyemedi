@@ -812,7 +812,7 @@ function temSvg(p,n,outline){
 <image href="tem-logo.png" x="${43-7.8}" y="${cy-2.73}" width="15.6" height="5.45" preserveAspectRatio="xMidYMid meet"/>
 <text x="63.1" y="${t+4.25}" text-anchor="middle" font-size="3.3" font-weight="700" fill="#000" stroke="#000" stroke-width="0.09">${esc(nm)}</text>
 <text x="63.1" y="${t+8.2}" text-anchor="middle" fill="#000" stroke="#000" stroke-width="0.09"><tspan font-size="2.3" font-weight="700" stroke-width="0.05">Price: </tspan><tspan font-size="3.3" font-weight="700">${price}</tspan></text>`}
-  return `<svg id="temSheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}mm" height="${H}mm" style="font-family:'Be Vietnam Pro',Arial,sans-serif">${g}</svg>`;
+  return `<svg id="temSheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}mm" height="${H}mm" style="font-family:'Be Vietnam Pro',Arial,sans-serif"><g transform="translate(-1,0)">${g}</g></svg>`;
 }
 /* Danh sách mẫu tem: thêm mẫu mới bằng cách thêm 1 dòng vào đây (khổ giấy mm, số tem mặc định, tối đa, hàm vẽ) */
 const TEM_TPLS={
