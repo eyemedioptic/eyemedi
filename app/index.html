@@ -767,11 +767,11 @@ function viewProducts(el){
 }
 /* Tem treo kính theo mẫu gốc: tờ 75 x 80 mm, mỗi tem = đuôi nhọn 30 mm + ô EYEMEDI 20 mm + ô tên, giá 20 mm, lề phải 2 mm */
 function temSvg(p,n,outline){
-  const W=75,H=80,h=9.6,pad=4,slot=(H-2*pad)/n,price=(Math.round(p.price||0)).toLocaleString('vi-VN');
+  const W=75,H=80,h=9.6,gap=3,pad=(H-(n*h+(n-1)*gap))/2,price=(Math.round(p.price||0)).toLocaleString('vi-VN');
   const nm=String(p.name||'').toUpperCase(),nmMax=17.4,nmFs=Math.max(1.9,Math.min(2.5,nmMax/(nm.length*0.62||1))),nmLong=nm.length*nmFs*0.62>nmMax,prW=7*2.5*0.52+price.length*3.3*0.6,prLong=prW>nmMax;
   const st=outline?'stroke="#333" stroke-width="0.18"':'stroke="none"';
   let g='';
-  for(let i=0;i<n;i++){const t=pad+slot*i+(slot-h)/2,b=t+h,cy=t+h/2;
+  for(let i=0;i<n;i++){const t=pad+(h+gap)*i,b=t+h,cy=t+h/2;
     g+=`<path d="M3,${cy} Q4.2,${cy-1.25} 8,${cy-1.2} L30.6,${cy-1.2} Q33,${cy-1.2} 33,${cy-3.2} L33,${t+1.6} Q33,${t} 34.6,${t} L51.4,${t} Q53,${t} 53,${t+1.6} L53,${b-1.6} Q53,${b} 51.4,${b} L34.6,${b} Q33,${b} 33,${b-1.6} L33,${cy+3.2} Q33,${cy+1.2} 30.6,${cy+1.2} L8,${cy+1.2} Q4.2,${cy+1.25} 3,${cy} Z" fill="#fff" ${st}/>
 <rect x="53.2" y="${t}" width="19.8" height="${h}" rx="1.6" fill="#fff" ${st}/>
 <text x="43" y="${t+4.7}" text-anchor="middle" font-size="3.7" font-weight="700" fill="#16213e" textLength="16" lengthAdjust="spacingAndGlyphs">EYEMEDI</text>
