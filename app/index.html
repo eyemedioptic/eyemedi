@@ -727,16 +727,45 @@ function showReceipt(o,justPaid){
       <div class="c small" style="margin-top:10px">Cảm ơn quý khách!</div>
     </div>
     <div class="acts" style="flex-wrap:wrap">${o.status==='draft'?`${can('ban_hang')?'<button class="btn danger" id="delO" style="margin-right:auto">Xóa nháp</button><button class="btn pri" id="openDraft">Tiếp tục đơn nháp</button>':''}`
-      :`${(!SERVER||can('quan_tri'))&&!justPaid?'<button class="btn danger" id="delO">Xóa đơn</button>':''}${can('xu_ly_don')&&!justPaid&&o.status!=='cancelled'?'<button class="btn danger" id="cancelO" style="margin-right:auto">Hủy đơn, trả hàng về kho</button>':'<span style="margin-right:auto"></span>'}${can('xu_ly_don')&&!['done','cancelled'].includes(o.status)&&!isPaid(o)?'<button class="btn" id="payO">Đã thanh toán</button>':''}${can('xu_ly_don')&&o.status==='pending'?'<button class="btn" data-ns="shipping">Đang giao hàng</button><button class="btn pri" data-ns="pushed">Đẩy vận chuyển</button>':''}${can('xu_ly_don')&&o.status==='pushed'?'<button class="btn pri" data-ns="shipping">Đang giao hàng</button>':''}${can('xu_ly_don')&&o.status==='shipping'?`<button class="btn pri" data-ns="done">${isPaid(o)?'Đã giao xong':'Đã giao, đã thu tiền'}</button>`:''}`}${o.status!=='draft'&&o.status!=='cancelled'&&!justPaid&&(can('xu_ly_don')||o.staffId===(ME&&ME.id)||!SERVER)?'<button class="btn" id="editO">Sửa đơn</button>':''}<button class="btn" id="copyR">Sao chép</button><button class="btn" id="printR">In hóa đơn</button><button class="btn pri" data-close>${justPaid?'Đơn mới':'Đóng'}</button></div>`,
+      :`${(!SERVER||can('quan_tri'))&&!justPaid?'<button class="btn danger" id="delO">Xóa đơn</button>':''}${can('xu_ly_don')&&!justPaid&&o.status!=='cancelled'?'<button class="btn danger" id="cancelO" style="margin-right:auto">Hủy đơn, trả hàng về kho</button>':'<span style="margin-right:auto"></span>'}${can('xu_ly_don')&&!['done','cancelled'].includes(o.status)&&!isPaid(o)?'<button class="btn" id="payO">Đã thanh toán</button>':''}${can('xu_ly_don')&&o.status==='pending'?'<button class="btn" data-ns="shipping">Đang giao hàng</button><button class="btn pri" data-ns="pushed">Đẩy vận chuyển</button>':''}${can('xu_ly_don')&&o.status==='pushed'?'<button class="btn pri" data-ns="shipping">Đang giao hàng</button>':''}${can('xu_ly_don')&&o.status==='shipping'?`<button class="btn pri" data-ns="done">${isPaid(o)?'Đã giao xong':'Đã giao, đã thu tiền'}</button>`:''}`}${o.status!=='draft'&&o.status!=='cancelled'&&!justPaid&&(can('xu_ly_don')||o.staffId===(ME&&ME.id)||!SERVER)?'<button class="btn" id="editO">Sửa đơn</button>':''}<button class="btn" id="copyR">Sao chép</button><button class="btn" id="lensR">Phiếu đặt tròng</button><button class="btn" id="printR">In hóa đơn</button><button class="btn pri" data-close>${justPaid?'Đơn mới':'Đóng'}</button></div>`,
   {onMount:(m,close)=>{
     $('#copyR',m).onclick=()=>{const txt=$('#rcpt',m).innerText;navigator.clipboard.writeText(txt).then(()=>toast('Đã sao chép hóa đơn')).catch(()=>{const r=document.createRange();r.selectNodeContents($('#rcpt',m));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Đã chọn nội dung, nhấn Ctrl+C để sao chép')})};
     $$('[data-ns]',m).forEach(b=>b.onclick=()=>{close();setOrderStatus(o,b.dataset.ns)});
     $('#printR',m).onclick=printReceipt;
+    $('#lensR',m).onclick=()=>{close();lensOrder(o,()=>showReceipt(o))};
     const dl=$('#delO',m);dl&&(dl.onclick=()=>{close();deleteOrder(o)});
     const eo=$('#editO',m);eo&&(eo.onclick=()=>{close();editOrder(o)});
     const od=$('#openDraft',m);od&&(od.onclick=()=>{close();loadDraft(o)});
     const po=$('#payO',m);po&&(po.onclick=()=>{close();payOrder(o)});
     const c=$('#cancelO',m);c&&(c.onclick=()=>{close();confirmBox(o.status==='draft'?`Xóa đơn nháp ${o.code}?`:`Hủy đơn ${o.code}? Hàng sẽ được cộng lại vào kho.`,o.status==='draft'?'Xóa nháp':'Hủy đơn',()=>setOrderStatus(o,'cancelled'))});
+  }});
+}
+
+/* Phiếu đặt tròng: gửi lab / nhà cung cấp tròng. Chỉ tên khách (không SĐT, địa chỉ), toa kính, gọng và tròng không có giá */
+const FRAME_CATS=['Gọng kính','Kính thời trang','Kính râm'];
+function lensOrder(o,back){
+  const cu=cust(o.customerId),rx=o.rx||(cu&&cu.rx);
+  const cat=i=>i.cat||(prod(i.pid)||{}).cat||'';
+  const line=i=>{const p=prod(i.pid)||{};return `<tr><td style="padding:4px 6px">${esc(i.name)}${i.sku?`<div class="small muted">Mã: ${esc(i.sku)}${p.brand?' · '+esc(p.brand):''}</div>`:''}</td><td class="r num" style="padding:4px 6px">${i.qty}</td></tr>`};
+  const block=(title,list,empty)=>`<div style="margin-top:10px"><div class="small" style="font-weight:600;margin-bottom:4px">${title}</div>${list.length?`<table class="rx"><thead><tr><th style="text-align:left">Sản phẩm</th><th class="r">SL</th></tr></thead><tbody>${list.map(line).join('')}</tbody></table>`:`<div class="small muted">${empty}</div>`}</div>`;
+  const frames=o.items.filter(i=>FRAME_CATS.includes(cat(i))),lenses=o.items.filter(i=>cat(i)==='Tròng kính');
+  const br=BR().find(b=>b.id===o.branchId)||{};
+  modal(`<h2>Phiếu đặt tròng · ${esc(o.code)}</h2>
+    <div class="receipt" id="rcpt">
+      <div class="c"><b style="font-size:15px">EYEMEDI</b><div class="small">PHIẾU ĐẶT TRÒNG · ${esc(o.code)}</div>${br.name?`<div class="small">${esc(br.name)}</div>`:''}<div class="small">Ngày đặt: ${fmtDate(o.date)}</div></div>
+      <div style="margin:10px 0" class="small">Khách hàng: <b>${cu?esc(cu.name):'Khách lẻ'}</b></div>
+      <div><div class="small" style="font-weight:600;margin-bottom:4px">Toa kính</div>${rx?rxTable(rx):'<div class="small muted">Chưa có toa kính, cập nhật ở thông tin khách hàng.</div>'}</div>
+      ${block('Tròng đặt',lenses,'Đơn chưa có tròng kính.')}
+      ${block('Gọng',frames,'Không có gọng trong đơn (khách mang gọng hoặc gọng gửi kèm).')}
+      <div class="small" id="ln_show" style="margin-top:8px"></div>
+    </div>
+    <label class="f">Ghi chú gửi lab (in trên phiếu)<input id="ln_note" placeholder="VD: chiết suất 1.67, mài vát, hẹn lấy ngày..."></label>
+    <div class="acts">${back?'<button class="btn" id="ln_back">Quay lại đơn</button>':''}<button class="btn" id="ln_copy">Sao chép</button><button class="btn pri" id="ln_print">In phiếu</button></div>`,
+  {onMount:(m,close)=>{
+    const nt=$('#ln_note',m);nt.oninput=()=>{$('#ln_show',m).textContent=nt.value.trim()?'Ghi chú: '+nt.value.trim():''};
+    $('#ln_print',m).onclick=printReceipt;
+    $('#ln_copy',m).onclick=()=>navigator.clipboard.writeText($('#rcpt',m).innerText).then(()=>toast('Đã sao chép phiếu đặt tròng')).catch(()=>toast('Không sao chép được'));
+    const b=$('#ln_back',m);b&&(b.onclick=()=>{close();back()});
   }});
 }
 
