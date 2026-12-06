@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-04e';
+var POS_CODE_VERSION = '2026-12-06a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1186,10 +1186,13 @@ function posCustOk_(nv, c) {
   if (!c || posSeeAllCust_(nv)) return true;
   return posCustomersFor_(nv, [c]).length > 0;
 }
+function posOrderBrCheck_(nv, row) {
+  if (!posCan_(nv, 'moi_chi_nhanh') && posMyBranches_(nv).indexOf(row.branch) < 0) throw new Error('Đơn này thuộc chi nhánh khác');
+}
 function posOrders_(nv) {
   var all = posTable_('PosDon').all();
   if (!posCan_(nv, 'don_tat_ca')) all = all.filter(function (o) { return o.staff_id === nv.id; });
-  if (!posCan_(nv, 'moi_chi_nhanh')) { var mine = posMyBranches_(nv); all = all.filter(function (o) { return mine.indexOf(o.branch) >= 0 || o.staff_id === nv.id; }); }
+  if (!posCan_(nv, 'moi_chi_nhanh')) { var mine = posMyBranches_(nv); all = all.filter(function (o) { return mine.indexOf(o.branch) >= 0; }); }
   if (all.length > 3000) all = all.slice(all.length - 3000);
   return all.map(function (o) { try { return JSON.parse(o.json); } catch (e) { return null; } }).filter(Boolean);
 }
@@ -1557,6 +1560,7 @@ API.posOrderPay = function (r) {
   var nv = posAuth_(r, 'xu_ly_don');
   var t = posTable_('PosDon'), row = t.find('id', String(r.id || ''));
   if (!row) throw new Error('Không tìm thấy đơn');
+  posOrderBrCheck_(nv, row);
   if (!posCan_(nv, 'don_tat_ca') && row.staff_id !== nv.id) throw new Error('Đơn này do nhân viên khác phụ trách');
   var o = JSON.parse(row.json);
   if (o.status === 'cancelled' || o.status === 'draft') throw new Error('Đơn chưa chốt hoặc đã hủy');
@@ -1595,6 +1599,7 @@ API.posOrderUpdate = function (r) {
   var nv = posAuth_(r, 'ban_hang');
   var t = posTable_('PosDon'), row = t.find('id', String(r.id || ''));
   if (!row) throw new Error('Không tìm thấy đơn');
+  posOrderBrCheck_(nv, row);
   if (!posCan_(nv, 'don_tat_ca') && row.staff_id !== nv.id) throw new Error('Đơn này do nhân viên khác phụ trách');
   var o = JSON.parse(row.json), n = r.order || {}, updated = [];
   if (o.status === 'cancelled' || o.status === 'draft') throw new Error('Đơn đã hủy hoặc là đơn nháp');
@@ -1647,6 +1652,7 @@ API.posOrderDelete = function (r) {
   var nv = posAuth_(r, 'ban_hang');
   var t = posTable_('PosDon'), row = t.find('id', String(r.id || ''));
   if (!row) throw new Error('Không tìm thấy đơn');
+  posOrderBrCheck_(nv, row);
   var o = JSON.parse(row.json), updated = [];
   if (o.status === 'draft') { if (!posCan_(nv, 'don_tat_ca') && row.staff_id !== nv.id) throw new Error('Đơn nháp này do nhân viên khác tạo'); }
   else if (!posCan_(nv, 'quan_tri')) throw new Error('Chỉ Admin được xóa đơn đã chốt. Nhân viên dùng Hủy đơn.');
@@ -1734,8 +1740,8 @@ API.posOrderStatus = function (r) {
   if (POS_STATUS.indexOf(r.status) < 0) throw new Error('Trạng thái không hợp lệ');
   var t = posTable_('PosDon'), row = t.find('id', String(r.id || ''));
   if (!row) throw new Error('Không tìm thấy đơn');
+  posOrderBrCheck_(nv, row);
   if (!posCan_(nv, 'don_tat_ca') && row.staff_id !== nv.id) throw new Error('Đơn này do nhân viên khác phụ trách');
-  if (!posCan_(nv, 'moi_chi_nhanh') && row.staff_id !== nv.id && posMyBranches_(nv).indexOf(row.branch) < 0) throw new Error('Đơn này thuộc chi nhánh khác');
   var o = JSON.parse(row.json), updated = [], prev = o.status;
   if (o.status === 'cancelled') throw new Error('Đơn đã hủy');
   if (o.status === r.status) throw new Error('Đơn đã ở trạng thái này');
@@ -1782,7 +1788,7 @@ API.posStock = function (r) {
 API.posNotices = function (r) {
   var nv = posAuth_(r), all = posCan_(nv, 'don_tat_ca');
   var mineB = posMyBranches_(nv), allB = posCan_(nv, 'moi_chi_nhanh');
-  var rows = posTable_('PosDon').all().filter(function (o) { return (all || o.staff_id === nv.id) && (allB || mineB.indexOf(o.branch) >= 0 || o.staff_id === nv.id) && (!r.branch || o.branch === r.branch); });
+  var rows = posTable_('PosDon').all().filter(function (o) { return (all || o.staff_id === nv.id) && (allB || mineB.indexOf(o.branch) >= 0) && (!r.branch || o.branch === r.branch); });
   var out = { pending: 0, shipping: 0, today: 0, todayRevenue: 0, latest: [], ctvNew: 0, ctvConfirmed: 0, staffPending: 0, me: posPublic_(nv) };
   var today = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   rows.forEach(function (o) {
@@ -2037,7 +2043,7 @@ API.posFundSave = function (r) {
 
 /* ---------------- CHI NHÁNH: kho riêng, đơn và sổ quỹ theo chi nhánh ---------------- */
 POS_PERMS.push('moi_chi_nhanh');
-POS_ROLES.quan_ly.push('moi_chi_nhanh');
+// Quản lý chi nhánh chỉ thấy chi nhánh được phân công; xem mọi chi nhánh: Admin hoặc cấp riêng quyền moi_chi_nhanh
 var DEFAULT_BRANCHES = [
   { id: 'cn1', name: '63C Lạc Long Quân', address: '63C Lạc Long Quân, P. Hòa Bình, TP.HCM', phone: '0967 190 005', active: true },
   { id: 'cn2', name: '169 Nguyễn Đức Thiệu', address: '169 Nguyễn Đức Thiệu, P. Dĩ An, TP.HCM', phone: '0967 190 005', active: true },
