@@ -823,11 +823,12 @@ function viewProducts(el){
   const draw=()=>{
     const q=norm(prodFilter.q);
     const list=S.products.filter(p=>(prodFilter.cat==='Tất cả'||p.cat===prodFilter.cat||(prodFilter.cat==='Chờ bảng giá'&&p.pricePending))&&(!q||norm(p.name+' '+p.sku+' '+p.brand).includes(q)));
-    $('#plist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Nhóm</th><th class="r">Giá bán</th><th class="r">Giá vốn</th><th class="r">Lãi gộp</th><th>Tồn kho</th><th></th></tr></thead><tbody>${list.map(p=>`<tr class="click" data-pid="${p.id}"><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}${p.brand?' · '+esc(p.brand):''}</div></td><td>${esc(p.cat)}</td><td class="r num">${money(p.price)}${p.pricePending?'<div><span class="pill warn">Chờ bảng giá</span></div>':''}</td><td class="r num muted">${money(p.cost)}</td><td class="r num">${p.price?Math.round((p.price-p.cost)/p.price*100)+'%':'—'}</td><td>${stockPill(p)}</td><td class="r"><button class="btn sm" data-tem="${p.id}">In tem</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">Không có sản phẩm nào.${!S.products.length&&can('san_pham')?'<div style="margin-top:10px"><button class="btn pri" data-webp>Lấy toàn bộ sản phẩm từ trang web</button></div>':''}</div>`;
+    $('#plist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Nhóm</th><th class="r">Giá bán</th><th class="r">Giá vốn</th><th class="r">Lãi gộp</th><th>Tồn kho</th><th></th></tr></thead><tbody>${list.map(p=>`<tr class="click" data-pid="${p.id}"><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}${p.brand?' · '+esc(p.brand):''}</div></td><td>${esc(p.cat)}</td><td class="r num">${money(p.price)}${p.pricePending?'<div><span class="pill warn">Chờ bảng giá</span></div>':''}</td><td class="r num muted">${money(p.cost)}</td><td class="r num">${p.price?Math.round((p.price-p.cost)/p.price*100)+'%':'—'}</td><td>${stockPill(p)}</td><td class="r" style="white-space:nowrap">${FRAME_CATS.includes(p.cat)?`<button class="btn sm${p.frameSize?'':' ghost'}" data-fs="${p.id}" title="${p.frameSize?esc(p.frameSize):'Chưa nhập thông số'}">Thông số</button> `:''}<button class="btn sm" data-tem="${p.id}">In tem</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">Không có sản phẩm nào.${!S.products.length&&can('san_pham')?'<div style="margin-top:10px"><button class="btn pri" data-webp>Lấy toàn bộ sản phẩm từ trang web</button></div>':''}</div>`;
     $$('[data-webp]',el).forEach(b=>b.onclick=importWebForm);
     $$('[data-pid]',el).forEach(r=>r.onclick=()=>editProduct(prod(r.dataset.pid)));
     const ta=$('#temAll',el);ta&&(ta.onclick=()=>printTem());
     $$('[data-tem]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();printTem(prod(b.dataset.tem))});
+    $$('[data-fs]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();frameSpec(prod(b.dataset.fs))});
   };
   $('#pq',el).oninput=e=>{prodFilter.q=e.target.value;draw()};
   $('#pc',el).onchange=e=>{prodFilter.cat=e.target.value;draw()};
@@ -893,6 +894,71 @@ function printTem(p){
     };
   }});
 }
+/* ============ Thông số gọng: hình minh họa lòng kính - cầu - càng để gửi khách ============ */
+function parseFS(v){const m=String(v||'').match(/(\d{2}(?:[.,]\d)?)\D+(\d{1,2}(?:[.,]\d)?)\D+(\d{3})/);return m?[m[1].replace(',','.'),m[2].replace(',','.'),m[3]]:null}
+function frameSvg(p,fs){
+  const [a,b,c]=fs||['','',''];
+  const S1='#3a3f44',AR='#1f9e78',AC='#0f6b6b';
+  const arrow=(x1,y1,x2,y2)=>{const id='ah';return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${AR}" stroke-width="3.5" stroke-dasharray="9 7" marker-start="url(#${id}s)" marker-end="url(#${id})"/>`};
+  const front=(ox,oy)=>{const r=92,cl=ox+105,cr=ox+335;
+    const lens=cx=>`<circle cx="${cx}" cy="${oy}" r="${r}" fill="none" stroke="${S1}" stroke-width="3"/><circle cx="${cx}" cy="${oy}" r="${r-9}" fill="none" stroke="${S1}" stroke-width="1.6"/>`;
+    return `${lens(cl)}${lens(cr)}
+      <path d="M${cl+r-4} ${oy-38} Q${ox+220} ${oy-64} ${cr-r+4} ${oy-38}" fill="none" stroke="${S1}" stroke-width="3"/>
+      <path d="M${cl+r-10} ${oy-20} Q${ox+220} ${oy-44} ${cr-r+10} ${oy-20}" fill="none" stroke="${S1}" stroke-width="1.6"/>
+      <rect x="${cl-r-12}" y="${oy-32}" width="14" height="30" rx="4" fill="#fff" stroke="${S1}" stroke-width="2.4"/>
+      <rect x="${cr+r-2}" y="${oy-32}" width="14" height="30" rx="4" fill="#fff" stroke="${S1}" stroke-width="2.4"/>
+      <path d="M${cl-r+22} ${oy-48} Q${cl-40} ${oy-82} ${cl+10} ${oy-40}" fill="none" stroke="${S1}" stroke-width="1.6"/>
+      <path d="M${cr+r-22} ${oy-48} Q${cr+40} ${oy-82} ${cr-10} ${oy-40}" fill="none" stroke="${S1}" stroke-width="1.6"/>`};
+  const side=(ox,oy)=>`<ellipse cx="${ox+95}" cy="${oy-20}" rx="72" ry="92" fill="none" stroke="${S1}" stroke-width="3"/><ellipse cx="${ox+95}" cy="${oy-20}" rx="64" ry="83" fill="none" stroke="${S1}" stroke-width="1.6"/>
+      <ellipse cx="${ox+225}" cy="${oy+12}" rx="80" ry="100" fill="none" stroke="${S1}" stroke-width="3"/><ellipse cx="${ox+225}" cy="${oy+12}" rx="71" ry="91" fill="none" stroke="${S1}" stroke-width="1.6"/>
+      <path d="M${ox+163} ${oy-38} Q${ox+170} ${oy-58} ${ox+150} ${oy-70}" fill="none" stroke="${S1}" stroke-width="2.6"/>
+      <path d="M${ox+40} ${oy-70} L${ox+150} ${oy-96}" stroke="${S1}" stroke-width="2.6"/>
+      <rect x="${ox+298}" y="${oy-12}" width="16" height="26" rx="4" fill="#fff" stroke="${S1}" stroke-width="2.4"/>
+      <path d="M${ox+312} ${oy-4} L${ox+440} ${oy-62} Q${ox+478} ${oy-74} ${ox+478} ${oy-36} Q${ox+474} ${oy-16} ${ox+460} ${oy-22}" fill="none" stroke="${S1}" stroke-width="3"/>
+      <path d="M${ox+312} ${oy+6} L${ox+442} ${oy-52}" fill="none" stroke="${S1}" stroke-width="1.6"/>`;
+  const label=(y,t,d,v)=>`<text x="560" y="${y-30}" font-size="28" font-weight="700" fill="${AC}">${t}</text>${d.map((l,i)=>`<text x="560" y="${y+6+i*30}" font-size="22" fill="#4a5056">${l}</text>`).join('')}
+      <rect x="835" y="${y-62}" width="150" height="62" rx="6" fill="#fff" stroke="${AR}" stroke-width="2.5"/><text x="910" y="${y-18}" text-anchor="middle" font-size="36" font-weight="700" fill="#111">${esc(v||'—')}</text><text x="910" y="${y+24}" text-anchor="middle" font-size="18" fill="#6b7177">mm</text>`;
+  const name=esc((p&&p.name)||''),sku=esc((p&&p.sku)||'');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 1180" width="1020" height="1180" font-family="Arial, Helvetica, sans-serif">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${AR}"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10 0L0 5L10 10z" fill="${AR}"/></marker></defs>
+    <rect width="1020" height="1180" fill="#fff"/>
+    <text x="40" y="70" font-size="40" font-weight="800" fill="${AC}" letter-spacing="3">EYEMEDI</text>
+    <text x="40" y="104" font-size="22" fill="#6b7177">Thông số gọng kính</text>
+    <text x="980" y="64" text-anchor="end" font-size="26" font-weight="700" fill="#111">${name.length>40?name.slice(0,39)+'…':name}</text>
+    <text x="980" y="98" text-anchor="end" font-size="22" fill="#6b7177">${sku}${a?' · '+esc(a+'-'+b+'-'+c):''}</text>
+    <line x1="40" y1="130" x2="980" y2="130" stroke="#e3e6e8" stroke-width="2"/>
+    <g>${front(40,300)}${arrow(292,330,458,330)}${label(300,'Chiều ngang tròng',['Độ rộng theo chiều ngang','của một bên tròng kính.'],a)}</g>
+    <g>${front(40,620)}${arrow(239,630,281,630)}${label(620,'Cầu kính',['Khoảng cách giữa hai','tròng, nằm trên mũi.'],b)}</g>
+    <g>${side(20,950)}${arrow(332,1000,452,962)}${label(940,'Chiều dài càng',['Đo từ bản lề đến đầu cuối','của càng kính.'],c)}</g>
+    <text x="510" y="1160" text-anchor="middle" font-size="18" fill="#9aa0a6">eyemedi.vn</text>
+  </svg>`;
+}
+function svgPng(svg,scale){return new Promise((ok,no)=>{const img=new Image();const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+  img.onload=()=>{const cv=document.createElement('canvas');cv.width=1020*scale;cv.height=1180*scale;const x=cv.getContext('2d');x.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?ok(b):no(new Error('Không tạo được ảnh')),'image/png')};
+  img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('Không vẽ được hình'))};img.src=u})}
+function frameSpec(p){
+  if(!p)return;
+  modal(`<h2>Thông số gọng · ${esc(p.name)}</h2>
+    <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px"><label class="f" style="flex:1;min-width:200px">Thông số (lòng kính - cầu - càng)<input id="fs_v" value="${esc(p.frameSize||'')}" placeholder="VD: 54-17-144" inputmode="numeric"></label>${can('san_pham')?'<button class="btn" id="fs_save">Lưu vào sản phẩm</button>':''}</div>
+    <div id="fs_img" style="border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;max-width:560px;margin:0 auto"></div>
+    <div class="small muted" style="margin-top:6px">Trên điện thoại có thể nhấn giữ vào hình để lưu, hoặc bấm Gửi ảnh để chia sẻ qua Zalo.</div>
+    <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn" id="fs_share" hidden>Gửi ảnh</button><button class="btn pri" id="fs_dl">Tải ảnh PNG</button></div>`,{wide:true,onMount:(m,close)=>{
+    const cur=()=>parseFS($('#fs_v',m).value);
+    const draw=()=>{$('#fs_img',m).innerHTML=frameSvg(p,cur()).replace('<svg ','<svg style="width:100%;height:auto;display:block" ')};draw();
+    $('#fs_v',m).oninput=draw;
+    const fname=()=>'thong-so-'+String(p.sku||p.name||'gong').replace(/[^\w-]+/g,'-')+'.png';
+    $('#fs_dl',m).onclick=async()=>{if(!cur()){toast('Nhập thông số dạng 54-17-144');return}
+      try{const b=await svgPng(frameSvg(p,cur()),2);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}catch(e){toast(e.message)}};
+    const sh=$('#fs_share',m);
+    if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){sh.hidden=false;
+      sh.onclick=async()=>{if(!cur()){toast('Nhập thông số dạng 54-17-144');return}try{const b=await svgPng(frameSvg(p,cur()),2);await navigator.share({files:[new File([b],fname(),{type:'image/png'})],title:p.name})}catch(e){if(e.name!=='AbortError')toast(e.message)}}}
+    const sv=$('#fs_save',m);sv&&(sv.onclick=()=>{const q=cur();if(!q){toast('Nhập thông số dạng 54-17-144');return}
+      const item={...p,frameSize:q.join('-')};delete item.sample;
+      if(SERVER)bgSave(S.products,item,'product',{branch:CUR_BR==='all'?'':CUR_BR},JSON.parse(JSON.stringify(p)));else{Object.assign(p,item);save()}
+      p=prod(p.id)||item;toast('Đã lưu thông số '+item.frameSize);route()});
+  }});
+}
 function editProduct(p){
   const isNew=!p;p=p||{name:'',sku:'',cat:'Gọng kính',brand:'',price:0,cost:0,stock:0,barcode:''};
   modal(`<h2>${isNew?'Thêm sản phẩm':'Sửa sản phẩm'}</h2>
@@ -900,8 +966,9 @@ function editProduct(p){
       <label class="f">Tên sản phẩm *<input id="p_name" required value="${esc(p.name)}"></label>
       <div class="grid2"><label class="f">Mã SKU *<input id="p_sku" required value="${esc(p.sku)}"></label><label class="f">Mã vạch<input id="p_bar" value="${esc(p.barcode)}"></label></div>
       <div class="grid2"><label class="f">Nhóm hàng<select id="p_cat">${CATS.map(c=>`<option${c===p.cat?' selected':''}>${c}</option>`).join('')}</select></label><label class="f">Thương hiệu<input id="p_brand" value="${esc(p.brand)}"></label></div>
+      <label class="f" id="p_fsW"${FRAME_CATS.includes(p.cat)?'':' hidden'}>Thông số gọng (lòng kính - cầu - càng, mm)<input id="p_fs" value="${esc(p.frameSize||'')}" placeholder="VD: 54-17-144" inputmode="numeric"></label>
       <div class="grid3"><label class="f">Giá bán (₫)<input id="p_price" inputmode="numeric" value="${p.price||''}"></label><label class="f">Giá vốn (₫)<input id="p_cost" inputmode="numeric" value="${p.cost||''}"></label><label class="f">${isNew?'Tồn ban đầu tại '+esc(brName(CUR_BR&&CUR_BR!=='all'?CUR_BR:firstBr())):'Tồn kho (sửa ở Kho hàng)'}<input id="p_stock" inputmode="numeric" value="${p.service?'':p.stock??0}" ${isNew?'':'disabled'}></label></div>
-      <div class="acts">${isNew?'':'<button type="button" class="btn danger" id="delP" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="temP">In tem</button>'}<button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
+      <div class="acts">${isNew?'':'<button type="button" class="btn danger" id="delP" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="temP">In tem</button>'+(FRAME_CATS.includes(p.cat)?'<button type="button" class="btn" id="fsP">Thông số gọng</button>':'')}<button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
     </form>`,{onMount:(m,close)=>{
       $('#pf',m).onsubmit=async e=>{e.preventDefault();
         if(!can('san_pham')){toast('Bạn chưa được cấp quyền sửa sản phẩm');return}
@@ -909,6 +976,7 @@ function editProduct(p){
         if(S.products.some(x=>x.id!==p.id&&x.sku.toLowerCase()===sku.toLowerCase())){toast('Mã SKU đã tồn tại');return}
         const cat=$('#p_cat',m).value;
         const item={...p,name:$('#p_name',m).value.trim(),sku,barcode:$('#p_bar',m).value.trim(),cat,brand:$('#p_brand',m).value.trim(),price:parseNum($('#p_price',m).value),cost:parseNum($('#p_cost',m).value),service:cat==='Dịch vụ'};
+        const fsv=$('#p_fs',m).value.trim();if(FRAME_CATS.includes(cat)&&fsv){const q=parseFS(fsv);if(!q){toast('Thông số gọng nhập dạng 54-17-144');return}item.frameSize=q.join('-')}else if(FRAME_CATS.includes(cat))delete item.frameSize;
         delete item.sample;
         if(p.pricePending&&item.price!==p.price)item.pricePending=false;
         if(isNew){item.id=uid();item.stock=item.service?null:parseNum($('#p_stock',m).value)}
@@ -918,6 +986,8 @@ function editProduct(p){
         close();route();toast('Đã lưu sản phẩm');
       };
       const tp=$('#temP',m);tp&&(tp.onclick=()=>{close();printTem(p)});
+      $('#p_cat',m).onchange=e=>{$('#p_fsW',m).hidden=!FRAME_CATS.includes(e.target.value)};
+      const fb=$('#fsP',m);fb&&(fb.onclick=()=>{close();frameSpec(p)});
       const d=$('#delP',m);d&&(d.onclick=()=>{close();confirmBox(`Xóa sản phẩm "${p.name}"? Đơn hàng cũ vẫn giữ nguyên.`,'Xóa',async()=>{if(SERVER){try{await api('posDelete',{kind:'product',id:p.id})}catch(err){toast(err.message);return}}S.products=S.products.filter(x=>x.id!==p.id);save();route();toast('Đã xóa sản phẩm')})});
     }});
 }
