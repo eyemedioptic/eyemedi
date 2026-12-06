@@ -264,7 +264,7 @@ a.btn{color:var(--fg)}a.btn.pri{color:var(--accent-fg)}
 const KEY='eyemedi-pos-v1';
 const CATS=['Gọng kính','Tròng kính','Kính thời trang','Kính râm','Kính áp tròng','Phụ kiện','Thiết bị','Dịch vụ'];
 const METHODS={cash:'Tiền mặt',bank:'Chuyển khoản',card:'Quẹt thẻ',cod:'Thu hộ (COD)'};
-const CHANNELS={pos:'Tại quầy',facebook:'Facebook',zalo:'Zalo',chatbot:'Chatbot',ctv:'Cộng tác viên',web:'Website'};
+const CHANNELS={pos:'Tại quầy',facebook:'Facebook',zalo:'Zalo',chatbot:'Chatbot',ctv:'Cộng tác viên',web:'Website',shopee:'Shopee'};
 const STATUS={draft:['Đơn nháp','neu'],pending:['Chờ xác nhận','warn'],pushed:['Đã đẩy vận chuyển','neu'],shipping:['Đang giao hàng','neu'],done:['Hoàn thành','good'],cancelled:['Đã hủy','bad']};
 const PAY_METHODS={cash:'Tiền mặt',bank:'Chuyển khoản',cod:'COD (thu hộ)'};
 let BANK=null;
@@ -703,7 +703,7 @@ async function checkout(asDraft){
 function rxTable(rx){
   if(!rx)return '';
   const row=(lb,e)=>`<tr><th>${lb}</th><td>${esc(e.sph)}</td><td>${esc(e.cyl)}</td><td>${esc(e.ax)}</td><td>${esc(e.add)}</td></tr>`;
-  return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">PD: ${esc(rx.pd||'—')} mm</div>`;
+  return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">PD: ${esc(rx.pd||'—')} mm</div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}`;
 }
 function showReceipt(o,justPaid){
   const cu=cust(o.customerId);
@@ -711,7 +711,7 @@ function showReceipt(o,justPaid){
     ${justPaid?'<h2 style="color:var(--good)">Đã thanh toán thành công</h2>':`<h2>Đơn ${esc(o.code)} ${statusPill(o.status)} <span class="pill neu">${CHANNELS[o.channel||'pos']}</span></h2>`}
     <div class="receipt" id="rcpt">
       <div class="c"><b style="font-size:15px">EYEMEDI</b><div class="small">Hóa đơn bán lẻ · ${esc(o.code)}</div>${o.branchId?`<div class="small">${esc(brName(o.branchId))}${(BR().find(b=>b.id===o.branchId)||{}).address?' · '+esc(BR().find(b=>b.id===o.branchId).address):''}</div>`:''}<div class="small">${fmtDT(o.date)}</div>${o.staffName?`<div class="small">Nhân viên: ${esc(o.staffName)}</div>`:''}</div>
-      <div style="margin:10px 0" class="small">Khách: <b>${cu?esc(cu.name)+' · '+esc(cu.phone):'Khách lẻ'}</b>${o.address?`<div>Giao đến: ${esc(o.address)}</div>`:''}${o.carrier||o.trackingCode?`<div>Vận chuyển: ${esc(CARRIERS[o.carrier]||'')}${o.trackingCode?' · Mã vận đơn '+esc(o.trackingCode):''}</div>`:''}${o.ctvId?`<div>Cộng tác viên: ${esc(S.ctvs.find(x=>x.id===o.ctvId)?.name||'(đã xóa)')} · hoa hồng ${money(o.commission)}</div>`:''}</div>
+      <div style="margin:10px 0" class="small">Khách: <b>${cu?esc(cu.name)+' · '+esc(cu.phone):o.customerName?esc(o.customerName):'Khách lẻ'}</b>${o.address?`<div>Giao đến: ${esc(o.address)}</div>`:''}${o.carrier||o.trackingCode?`<div>Vận chuyển: ${esc(CARRIERS[o.carrier]||'')}${o.trackingCode?' · Mã vận đơn '+esc(o.trackingCode):''}</div>`:''}${o.ctvId?`<div>Cộng tác viên: ${esc(S.ctvs.find(x=>x.id===o.ctvId)?.name||'(đã xóa)')} · hoa hồng ${money(o.commission)}</div>`:''}</div>
       <table class="num"><tbody>${o.items.map(i=>`<tr><td style="padding:4px 0;border:0">${esc(i.name)}<div class="small muted">${i.qty} × ${money(i.price)}</div></td><td class="r" style="padding:4px 0;border:0">${money(i.qty*i.price)}</td></tr>`).join('')}</tbody></table>
       <div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px" class="num">
         <div class="sumrow"><span>Tạm tính</span><span>${money(o.subtotal)}</span></div>
@@ -722,7 +722,7 @@ function showReceipt(o,justPaid){
         ${o.paid>o.total?`<div class="sumrow small"><span>Tiền thừa</span><span>${money(o.paid-o.total)}</span></div>`:''}
       </div>
       ${o.rx||(cu&&cu.rx)?`<div style="margin-top:10px"><div class="small" style="font-weight:600;margin-bottom:4px">Đơn kính</div>${rxTable(o.rx||cu.rx)}</div>`:''}
-      ${o.note?`<div class="small" style="margin-top:8px">Ghi chú: ${esc(o.note)}</div>`:''}
+      ${o.note&&!(o.rx&&o.rx.note===o.note)?`<div class="small" style="margin-top:8px">Ghi chú: ${esc(o.note)}</div>`:''}
       ${o.history&&o.history.length>1?`<div class="small" style="margin-top:8px">Xử lý: ${o.history.map(h=>`${fmtDT(h.t)} ${esc(h.by)}: ${STATUS[h.status]?STATUS[h.status][0]:''}`).join(' → ')}</div>`:''}
       ${bankQrBlock(o)}
       <div class="c small" style="margin-top:10px">Cảm ơn quý khách!</div>
@@ -754,7 +754,7 @@ function lensOrder(o,back){
   modal(`<h2>Phiếu đặt tròng · ${esc(o.code)}</h2>
     <div class="receipt" id="rcpt">
       <div class="c"><b style="font-size:15px">EYEMEDI</b><div class="small">PHIẾU ĐẶT TRÒNG · ${esc(o.code)}</div>${br.name?`<div class="small">${esc(br.name)}</div>`:''}<div class="small">Ngày đặt: ${fmtDate(o.date)}</div></div>
-      <div style="margin:10px 0" class="small">Khách hàng: <b>${cu?esc(cu.name):'Khách lẻ'}</b></div>
+      <div style="margin:10px 0" class="small">Khách hàng: <b>${cu?esc(cu.name):o.customerName?esc(o.customerName):'Khách lẻ'}</b></div>
       <div><div class="small" style="font-weight:600;margin-bottom:4px">Toa kính</div>${rx?rxTable(rx):'<div class="small muted">Chưa có toa kính, cập nhật ở thông tin khách hàng.</div>'}</div>
       ${block('Tròng đặt',lenses,'Đơn chưa có tròng kính.')}
       ${block('Gọng',frames,'Không có gọng trong đơn (khách mang gọng hoặc gọng gửi kèm).')}
@@ -774,7 +774,7 @@ function lensOrder(o,back){
 let ordFilter={q:'',range:'7',status:'all',ch:'all'};
 function ordersTable(list){
   if(!list.length)return '<div class="empty">Chưa có đơn hàng.</div>';
-  return `<table><thead><tr><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th>${CUR_BR==='all'?'<th>Chi nhánh</th>':''}<th>Kênh</th>${SERVER?'<th>Nhân viên</th>':''}<th class="r">Tổng tiền</th><th>Trạng thái</th></tr></thead><tbody>${list.map(o=>{const c=cust(o.customerId);return `<tr class="click" data-oid="${o.id}"><td><b>${esc(o.code)}</b></td><td class="num">${fmtDT(o.date)}</td><td>${c?esc(c.name):'<span class="muted">Khách lẻ</span>'}</td>${CUR_BR==='all'?`<td class="small">${esc(brName(o.branchId||firstBr()))}</td>`:''}<td>${CHANNELS[o.channel||'pos']}</td>${SERVER?`<td>${esc(o.staffName||'')}</td>`:''}<td class="r num"><b>${money(o.total)}</b></td><td>${statusPill(o.status)}</td></tr>`}).join('')}</tbody></table>`;
+  return `<table><thead><tr><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th>${CUR_BR==='all'?'<th>Chi nhánh</th>':''}<th>Kênh</th>${SERVER?'<th>Nhân viên</th>':''}<th class="r">Tổng tiền</th><th>Trạng thái</th></tr></thead><tbody>${list.map(o=>{const c=cust(o.customerId);return `<tr class="click" data-oid="${o.id}"><td><b>${esc(o.code)}</b></td><td class="num">${fmtDT(o.date)}</td><td>${c?esc(c.name):o.customerName?esc(o.customerName):'<span class="muted">Khách lẻ</span>'}</td>${CUR_BR==='all'?`<td class="small">${esc(brName(o.branchId||firstBr()))}</td>`:''}<td>${CHANNELS[o.channel||'pos']}</td>${SERVER?`<td>${esc(o.staffName||'')}</td>`:''}<td class="r num"><b>${money(o.total)}</b></td><td>${statusPill(o.status)}</td></tr>`}).join('')}</tbody></table>`;
 }
 function bindOrderRows(el){$$('[data-oid]',el).forEach(r=>r.onclick=()=>showReceipt(S.orders.find(o=>o.id===r.dataset.oid)))}
 function viewOrders(el){
@@ -1249,9 +1249,9 @@ function editCustomer(c,after){
       $('#cf',m).onsubmit=async e=>{e.preventDefault();
         const phone=$('#c_phone',m).value.trim();
         if(S.customers.some(x=>x.id!==c.id&&x.phone===phone)){toast('Số điện thoại này đã có khách hàng');return}
-        const nrx={od:{},os:{},pd:$('#c_pd',m).value.trim()};
+        const nrx={od:{},os:{},pd:$('#c_pd',m).value.trim()};if(c.rx&&c.rx.note)nrx.note=c.rx.note;
         $$('[data-e]',m).forEach(i=>nrx[i.dataset.e][i.dataset.k]=i.value.trim());
-        const has=[...Object.values(nrx.od),...Object.values(nrx.os),nrx.pd].some(Boolean);
+        const has=[...Object.values(nrx.od),...Object.values(nrx.os),nrx.pd,nrx.note].some(Boolean);
         const item={...c,name:$('#c_name',m).value.trim(),phone,note:$('#c_note',m).value.trim(),rx:has?nrx:null};
         const cbs=$('#c_br',m);if(cbs&&cbs.value)item.branchId=cbs.value;
         if(isNew){item.id=uid();item.createdAt=Date.now();if(!item.branchId)item.branchId=custBr()}
@@ -1435,8 +1435,40 @@ const SHEET_COLS={
   ship:['phi ship','phi giao','ship','phi van chuyen'],
   note:['ghi chu','note'],
 };
+/* Đọc toa kính từ ghi chú tự do: lấy dòng MP / MT / PD / ADD đầu tiên, giữ nguyên ghi chú gốc */
+function parseRxNote(note){
+  note=String(note||'').trim();if(!/\b(MP|MT)\b/i.test(note))return note?{od:{sph:'',cyl:'',ax:'',add:''},os:{sph:'',cyl:'',ax:'',add:''},pd:'',note}:null;
+  const eye=s=>{s=s.replace(/^\s*(MP|MT)\s*(&\s*(MP|MT))?\s*:?/i,'').replace(/sph/ig,'').replace(/plan[o]?/ig,'0.00 ').replace(/--/g,'-').replace(/(\d),(\d)/g,'$1.$2').replace(/,/g,' ');
+    let ax='';s=s.replace(/(?:AX|A|x)\s*(\d{1,3})\b/i,(m,a)=>{ax=a;return ' '});
+    const n=s.match(/[+-]?\d+(?:\.\d+)?/g)||[];return {sph:n[0]||'',cyl:n[1]||'',ax,add:''}};
+  const lines=note.split(/\n/);const f=re=>lines.find(l=>re.test(l));
+  const both=f(/^\s*MP\s*&\s*MT/i),mp=both||f(/^\s*MP\b/i),mt=both||f(/^\s*MT\b/i);
+  const od=mp?eye(mp):{sph:'',cyl:'',ax:'',add:''},os=mt?eye(mt):{sph:'',cyl:'',ax:'',add:''};
+  const ad=(note.match(/add\s*:?\s*([+-]?\d+(?:[.,]\d+)?)/i)||[])[1];if(ad){od.add=ad;os.add=ad}
+  const pd=((note.match(/PD\s*:?\s*(\d+(?:[.,]\d+)?)/i)||[])[1]||'').replace(',','.');
+  return {od,os,pd,note};
+}
+const EXP_CH={'pos':'pos','truc tiep':'pos','admin':'pos','shopee':'shopee','facebook':'facebook','cong tac vien':'ctv','zalo':'zalo','website':'web','web':'web'};
+function parseExport(rows){
+  const hi=rows.findIndex(r=>r.some(v=>norm(v).trim()==='ma don hang')&&r.some(v=>norm(v).trim()==='ten khach hang'));
+  if(hi<0)return null;
+  const H=rows[hi].map(h=>norm(h).trim()),c=k=>H.indexOf(k);
+  const C={code:c('ma don hang'),date:c('ngay dat hang'),src:c('nguon'),staff:c('nhan vien tao don'),st:c('trang thai don hang'),name:c('ten khach hang'),phone:c('so dien thoai'),
+    prod:c('ten san pham'),sku:c('ma sku'),price:c('gia san pham'),qty:c('so luong san pham'),total:c('tong tien'),note:c('ghi chu')};
+  const map=new Map();
+  rows.slice(hi+1).forEach(r=>{const g=k=>C[k]>=0?String(r[C[k]]??'').replace(/\u2028/g,'\n').trim():'';const code=g('code').replace(/\u2028/g,' ');if(!code)return;
+    if(!map.has(code)){const m=g('date').match(/(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+      const st=norm(g('st'));
+      map.set(code,{extCode:code,date:m?new Date(+m[3],+m[2]-1,+m[1],+(m[4]||12),+(m[5]||0)).getTime():Date.now(),channel:EXP_CH[norm(g('src')).trim()]||'pos',
+        staff:g('staff'),status:/huy/.test(st)?'cancelled':/hoan thanh/.test(st)?'done':'pending',name:g('name'),phone:normPhone(g('phone'))||'',total:parseNum(g('total')),note:g('note'),rx:parseRxNote(g('note')),items:[]})}
+    const o=map.get(code);o.items.push({name:g('prod').split('\n')[0],sku:g('sku'),price:parseNum(g('price')),qty:parseNum(g('qty'))||1})});
+  const list=[...map.values()].filter(o=>o.status!=='cancelled');
+  list.forEach(o=>{o.dup=S.orders.some(x=>x.extCode===o.extCode||x.code===o.extCode)});
+  return {exp:true,list};
+}
 function parseSheet(txt){
   const rows=txt.replace(/\r/g,'').split('\n').filter(l=>l.trim()).map(l=>l.includes('\t')?l.split('\t'):splitCSV(l));
+  const ex=parseExport(rows);if(ex)return ex;
   if(rows.length<2)return {err:'Cần ít nhất dòng tiêu đề và một dòng đơn.'};
   const head=rows[0].map(h=>norm(h).trim());const map={};
   for(const [k,names] of Object.entries(SHEET_COLS)){const i=head.findIndex(h=>names.includes(h));if(i<0){const j=head.findIndex(h=>names.some(n=>n.length>3&&h.includes(n)));if(j>=0)map[k]=j}else map[k]=i}
@@ -1489,6 +1521,9 @@ function importSheet(){
       const txt=$('#sh_txt',m).value;if(!txt.trim()){$('#sh_res',m).innerHTML='';$('#sh_ok',m).disabled=true;return}
       res=parseSheet(txt);
       if(res.err){$('#sh_res',m).innerHTML=`<div class="banner" style="margin:0">${esc(res.err)}${res.head?' Tiêu đề đang có: '+res.head.map(esc).join(', '):''}</div>`;$('#sh_ok',m).disabled=true;return}
+      if(res.exp){const ok=res.list.filter(o=>!o.dup);
+        $('#sh_res',m).innerHTML=`<div class="small" style="margin-bottom:6px"><b>File xuất đơn hàng từ phần mềm cũ.</b> ${ok.length} đơn sẽ nhập vào chi nhánh <b>${esc(brName(CUR_BR))}</b> · ${res.list.length-ok.length} đơn đã có, bỏ qua. Đơn cũ không trừ kho, không ghi sổ quỹ. Ghi chú đưa vào đơn kính.</div><table><thead><tr><th>Mã đơn</th><th>Ngày</th><th>Khách</th><th>Sản phẩm</th><th class="r">Tổng</th><th>Đơn kính</th><th></th></tr></thead><tbody>${res.list.map(o=>`<tr><td>${esc(o.extCode)}</td><td class="num">${fmtDate(o.date)}</td><td>${esc(o.name)}${o.phone?`<div class="small muted">${esc(o.phone)}</div>`:''}</td><td class="small">${o.items.map(i=>esc(i.name)+' × '+i.qty).join('<br>')}</td><td class="r num">${money(o.total)}</td><td class="small">${o.rx&&o.rx.od.sph?`MP ${esc(o.rx.od.sph)} ${esc(o.rx.od.cyl)}${o.rx.od.ax?' x'+esc(o.rx.od.ax):''}<br>MT ${esc(o.rx.os.sph)} ${esc(o.rx.os.cyl)}${o.rx.os.ax?' x'+esc(o.rx.os.ax):''}${o.rx.pd?'<br>PD '+esc(o.rx.pd):''}`:o.note?'Có ghi chú':''}</td><td>${o.dup?'<span class="pill neu">Đã có</span>':'<span class="pill good">Nhập</span>'}</td></tr>`).join('')}</tbody></table>`;
+        $('#sh_ok',m).disabled=!ok.length||(SERVER&&!can('quan_tri'));$('#sh_ok',m).textContent='Nhập '+ok.length+' đơn';return}
       const ok=res.list.filter(o=>!o.errs.length&&!o.dup);
       $('#sh_res',m).innerHTML=`<div class="small" style="margin-bottom:6px">${ok.length} đơn sẽ được nhập · ${res.list.length-ok.length} đơn bỏ qua</div><table><thead><tr><th>Mã đơn</th><th>CTV</th><th>Khách</th><th>Sản phẩm</th><th class="r">Tổng</th><th>Kiểm tra</th></tr></thead><tbody>${res.list.map(o=>{const tot=o.lines.reduce((a,l)=>a+l.price*l.qty,0)+o.ship;return `<tr><td>${o.ext?esc(o.code):'<span class="muted">dòng '+o.row+'</span>'}</td><td>${esc(o.ctv||'—')}</td><td>${esc(o.name)}<div class="small muted num">${esc(o.phone)}</div></td><td class="small">${o.lines.map(l=>esc(l.p.name)+' × '+l.qty).join('<br>')}</td><td class="r num">${money(tot)}</td><td>${o.dup?'<span class="pill neu">Đã nhập rồi</span>':o.errs.length?`<span class="pill bad">Lỗi</span><div class="small" style="color:var(--bad)">${o.errs.map(esc).join('<br>')}</div>`:'<span class="pill good">Hợp lệ</span>'}</td></tr>`}).join('')}</tbody></table>`;
       $('#sh_ok',m).disabled=!ok.length;
@@ -1498,13 +1533,14 @@ function importSheet(){
     $('#sh_tpl',m).onclick=tplDl;
     $('#sh_file',m).onchange=async e=>{const f=e.target.files[0];if(!f)return;
       try{let txt;if(/\.(xlsx|xls)$/i.test(f.name)){const X=await loadXlsx();const wb=X.read(await f.arrayBuffer(),{type:'array'});
-          txt=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''}).filter(r=>r.some(v=>String(v).trim())).map(r=>r.map(v=>String(v).replace(/[\t\n]/g,' ')).join('\t')).join('\n')}
+          txt=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''}).filter(r=>r.some(v=>String(v).trim())).map(r=>r.map(v=>String(v).replace(/\t/g,' ').replace(/\r?\n/g,'\u2028')).join('\t')).join('\n')}
         else txt=(await f.text()).replace(/^\ufeff/,'');
         $('#sh_txt',m).value=txt;run();toast('Đã đọc file '+f.name)}catch(err){toast('Không đọc được file: '+err.message)}};
     const srv=$('#sh_srv',m);srv&&(srv.onclick=async()=>{srv.disabled=true;srv.textContent='Đang tải…';
       try{const d=await api('posOrderSheet',{limit:300});if(!d.tsv){toast('Sheet đơn hàng đang trống')}else{$('#sh_txt',m).value=d.tsv;run();toast(`Đã lấy ${d.rows} dòng gần nhất từ tab ${d.name}`)}}
       catch(err){toast(err.message)}srv.disabled=false;srv.textContent='Lấy từ Sheet đơn hàng'});
     $('#sh_ok',m).onclick=async()=>{
+      if(res&&res.exp){await importHistory(res,close,$('#sh_ok',m));return}
       if(SERVER){await importSheetServer(res,close);return}
       const ok=res.list.filter(o=>!o.errs.length&&!o.dup);let n=0;const short=[];
       ok.forEach(g=>{
@@ -1762,7 +1798,7 @@ function deleteOrder(o){
       S.cash=(S.cash||[]).filter(e=>!(e.ref===o.code&&e.auto));save()}
     S.orders=S.orders.filter(x=>x.id!==o.id);seenOrders&&seenOrders.delete(o.id);route();renderNotice();toast('Đã xóa đơn '+o.code)});
 }
-const NEED_SERVER='2026-12-06a';let SRV_VER=null;
+const NEED_SERVER='2026-12-06b';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}
@@ -1802,6 +1838,19 @@ async function ctvSiteOrders(){
 }
 
 /* ---- Nhập đơn Sheet khi có máy chủ ---- */
+async function importHistory(res,close,btn){
+  const ok=res.list.filter(o=>!o.dup);btn.disabled=true;let add=0,skip=0,nc=0;
+  if(SERVER){try{for(let i=0;i<ok.length;i+=100){btn.textContent=`Đang nhập ${i+1}/${ok.length}…`;
+      const d=await api('posImportHistory',{branch:CUR_BR,orders:ok.slice(i,i+100)});add+=d.added;skip+=d.skipped;nc+=d.newCustomers;S.orders=(d.orders||[]).sort((a,b)=>a.date-b.date);S.customers=d.customers||S.customers}}
+    catch(e){oldServerToast(e);btn.disabled=false;btn.textContent='Nhập lại';return}}
+  else{ok.sort((a,b)=>a.date-b.date).forEach(g=>{let cu=null;if(g.phone){cu=S.customers.find(x=>x.phone===g.phone);if(!cu){cu={id:uid(),name:g.name||'Khách '+g.phone,phone:g.phone,note:'',rx:null,createdAt:g.date,branchId:CUR_BR};S.customers.push(cu);nc++}if(g.rx&&(g.rx.od.sph||g.rx.os.sph||!cu.rx))cu.rx=g.rx}
+      const items=g.items.map(i=>{const p=S.products.find(x=>x.sku.toLowerCase()===String(i.sku).toLowerCase());return {pid:'',name:i.name,sku:i.sku,cat:p?p.cat:'',price:i.price,cost:p?p.cost:0,qty:i.qty}});
+      const sub=items.reduce((a,i)=>a+i.price*i.qty,0);
+      S.orders.push({id:uid(),code:g.extCode,extCode:g.extCode,date:g.date,status:g.status,channel:g.channel,method:'cash',customerId:cu?cu.id:'',customerName:cu?'':g.name,items,subtotal:sub,discount:Math.max(0,sub-g.total),shipFee:Math.max(0,g.total-sub),total:g.total||sub,paid:g.status==='done'?g.total:0,staffName:g.staff,branchId:CUR_BR,note:g.note,rx:g.rx,imported:true});add++});
+    S.orders.sort((a,b)=>a.date-b.date);save()}
+  close();ordFilter={q:'',range:'all',status:'all',ch:'all'};route();
+  toast(`Đã nhập ${add} đơn cũ`+(nc?`, thêm ${nc} khách mới`:'')+(skip?`, bỏ qua ${skip} đơn đã có`:''));
+}
 async function importSheetServer(res,close){
   const ok=res.list.filter(o=>!o.errs.length&&!o.dup);let n=0,dup=0;const errs=[];
   const btn=$('#sh_ok');btn.disabled=true;

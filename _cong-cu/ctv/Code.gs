@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-06a';
+var POS_CODE_VERSION = '2026-12-06b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1410,6 +1410,63 @@ API.posSave = function (r) {
 
 // Nhập / cập nhật hàng loạt khách hàng từ file (khớp theo số điện thoại).
 // Khách đã có: cập nhật tên; ghi chú, đơn kính chỉ ghi đè khi file có giá trị.
+// Nhập lịch sử đơn từ phần mềm cũ (file xuất đơn hàng). Đơn cũ: không trừ kho, không ghi sổ quỹ; bỏ qua mã đơn đã nhập.
+// Khách có SĐT: tạo / cập nhật khách (đơn kính lấy theo đơn mới nhất). Khách không SĐT: chỉ ghi tên trên đơn.
+API.posImportHistory = function (r) {
+  var nv = posAuth_(r, 'quan_tri');
+  var br = String(r.branch || '');
+  if (!posBranches_().some(function (b) { return b.id === br; })) throw new Error('Chọn chi nhánh nhận đơn');
+  var list = r.orders || [];
+  if (!list.length || list.length > 300) throw new Error('Danh sách đơn không hợp lệ (tối đa 300 đơn mỗi lần)');
+  var sh = posSheet_('PosDon'), head = SHEETS.PosDon, n = sh.getLastRow() - 1, have = {};
+  if (n > 0) sh.getRange(2, head.indexOf('json') + 1, n, 1).getValues().forEach(function (v) { try { var j = JSON.parse(v[0]); if (j.extCode) have[j.extCode] = 1; if (j.code) have[j.code] = 1; } catch (e) {} });
+  var prods = {}; posData_('product').forEach(function (p) { prods[String(p.sku).toLowerCase()] = p; });
+  var byPhone = {}; posData_('customer').forEach(function (c) { if (c.phone) byPhone[c.phone] = c; });
+  var touched = {}, rows = [], skip = 0, newC = 0, now = now_(), brName = posBranchName_(br);
+  // nằm trong JSON nên giữ dấu + - và xuống dòng
+  var txt = function (v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, n); };
+  var cleanRx = function (x) {
+    if (!x || typeof x !== 'object') return null;
+    var e = function (o) { o = o || {}; return { sph: txt(o.sph, 12), cyl: txt(o.cyl, 12), ax: txt(o.ax, 6), add: txt(o.add, 12) }; };
+    return { od: e(x.od), os: e(x.os), pd: txt(x.pd, 12), note: txt(x.note, 1000) };
+  };
+  list.slice().sort(function (a, b) { return num_(a.date) - num_(b.date); }).forEach(function (g) {
+    var ext = clean_(g.extCode, 40);
+    if (!ext || have[ext]) { skip++; return; }
+    have[ext] = 1;
+    var items = (g.items || []).slice(0, 50).map(function (i) {
+      var p = prods[String(i.sku || '').toLowerCase()];
+      return { pid: '', name: clean_(i.name, 200)   // đơn cũ: không gắn mã SP để hủy / xóa đơn không cộng kho
+             , sku: clean_(i.sku, 60), cat: p ? p.cat || '' : '', price: Math.round(num_(i.price)),
+               cost: p ? Math.round(num_(p.cost)) : 0, qty: Math.max(1, Math.round(num_(i.qty))) };
+    });
+    if (!items.length) { skip++; return; }
+    var date = num_(g.date) || Date.now(), rx = cleanRx(g.rx), phone = normPhone_(g.phone) || '', cu = null;
+    if (phone) {
+      cu = byPhone[phone];
+      if (!cu) { cu = { id: Utilities.getUuid().slice(0, 12), name: clean_(g.name, 80) || 'Khách ' + phone, phone: phone, note: '', rx: null, createdAt: date, branchId: br }; byPhone[phone] = cu; newC++; }
+      if (rx && (rx.od.sph || rx.os.sph || !cu.rx)) cu.rx = rx;   // ghi chú không có độ thì không đè toa cũ
+      touched[cu.id] = cu;
+    }
+    var sub = items.reduce(function (a, i) { return a + i.price * i.qty; }, 0), total = Math.round(num_(g.total)) || sub;
+    var st = g.status === 'pending' ? 'pending' : 'done';
+    var o = { id: Utilities.getUuid().slice(0, 12), code: ext, extCode: ext, date: date, status: st,
+      channel: CHANNELS_OK_.indexOf(g.channel) >= 0 ? g.channel : 'pos', method: 'cash',
+      customerId: cu ? cu.id : '', customerName: cu ? '' : clean_(g.name, 80), items: items,
+      subtotal: sub, discount: Math.max(0, sub - total), shipFee: Math.max(0, total - sub), total: total,
+      paid: st === 'done' ? total : 0, cashed: st === 'done', staffId: '', staffName: clean_(g.staff, 80) || 'Hệ thống cũ',
+      branchId: br, branchName: brName, note: txt(g.note, 1000), rx: rx, imported: true,
+      history: [{ t: date, by: 'Nhập từ phần mềm cũ', status: st }] };
+    if (st === 'done') { o.paidAt = date; o.doneAt = date; }
+    var rec = { code: o.code, id: o.id, created_at: now, staff_id: '', staff_name: o.staffName, channel: o.channel, status: o.status,
+                customer_id: o.customerId, total: o.total, updated_at: now, json: JSON.stringify(o), branch: br };
+    rows.push(head.map(function (h) { return rec[h] === undefined ? '' : String(rec[h]); }));
+  });
+  if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, head.length).setValues(rows);
+  posPutMany_(Object.keys(touched).map(function (k) { return touched[k]; }), nv, 'customer');
+  return { added: rows.length, skipped: skip, newCustomers: newC, orders: posOrders_(nv), customers: posCustomersFor_(nv) };
+};
+
 API.posImportCustomers = function (r) {
   var nv = posAuth_(r, 'khach_hang');
   var items = r.items || [];
@@ -1553,7 +1610,7 @@ API.posCreateOrder = function (r) {
   if (o.cashed) posCashForOrder_(nv, o, 'done');
   return { order: o, products: updated };
 };
-var CHANNELS_OK_ = ['pos', 'facebook', 'zalo', 'chatbot', 'ctv', 'web'];
+var CHANNELS_OK_ = ['pos', 'facebook', 'zalo', 'chatbot', 'ctv', 'web', 'shopee'];
 
 // Ghi nhận khách đã thanh toán (tiền mặt / chuyển khoản) trước khi giao xong
 API.posOrderPay = function (r) {
