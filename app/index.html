@@ -778,7 +778,7 @@ function ordersTable(list){
 }
 function bindOrderRows(el){$$('[data-oid]',el).forEach(r=>r.onclick=()=>showReceipt(S.orders.find(o=>o.id===r.dataset.oid)))}
 function viewOrders(el){
-  el.innerHTML=`<div class="head"><h1>Đơn hàng</h1><span class="grow"></span>${SERVER&&can('don_tat_ca')?'<button class="btn" id="ctvSite">Đơn trên trang CTV</button>':''}${can('ban_hang')?'<button class="btn" id="impSheet">Nhập đơn CTV từ Google Sheet</button>':''}<a class="btn pri" href="#ban-hang">+ Tạo đơn</a></div>
+  el.innerHTML=`<div class="head"><h1>Đơn hàng</h1><span class="grow"></span>${SERVER&&can('don_tat_ca')?'<button class="btn" id="ctvSite">Đơn trên trang CTV</button>':''}${can('ban_hang')?'<button class="btn" id="impSheet">Nhập đơn từ Sheet / Excel</button>':''}<a class="btn pri" href="#ban-hang">+ Tạo đơn</a></div>
   <div class="card">
     <div class="grid4" style="margin-bottom:12px">
       <input id="oq" placeholder="Tìm mã đơn, khách, SĐT hoặc nhân viên" value="${esc(ordFilter.q)}">
@@ -1468,8 +1468,17 @@ function importSheet(){
     'CTV-0001\t26/11/2026\tĐỗ Thị Mai (CTV)\tNguyễn Văn Bình\t0901234567\t8 Hai Bà Trưng, Hoàn Kiếm, Hà Nội\tGK-AC-002\t1\t30000\tCắt tròng -1.50',
     'CTV-0001\t26/11/2026\tĐỗ Thị Mai (CTV)\tNguyễn Văn Bình\t0901234567\t8 Hai Bà Trưng, Hoàn Kiếm, Hà Nội\tTK-156-AS\t1\t\t',
     'CTV-0002\t26/11/2026\tVũ Đức Long (CTV)\tTrần Thị Hoa\t0977888999\t21 Trần Phú, Hải Châu, Đà Nẵng\tLens 1 ngày hộp 30 miếng\t2\t25000\t'].join('\n');
-  modal(`<h2>Nhập đơn cộng tác viên từ Google Sheet</h2>
-    <div class="small muted">Mở Google Sheet đơn hàng, chọn các dòng cần nhập (kèm dòng tiêu đề), bấm Ctrl+C rồi dán vào ô dưới. Phần mềm tự nhận các cột Mã đơn, CTV, Tên khách, SĐT, Địa chỉ, Sản phẩm (tên hoặc mã SKU), Số lượng, Phí ship, Ghi chú. Các dòng cùng Mã đơn gộp thành một đơn, mã đơn đã nhập trước đó sẽ được bỏ qua.</div>
+  const tplDl=async()=>{const rows=sample.split('\n').map(l=>l.split('\t'));const name='mau-nhap-don-eyemedi';
+    try{const X=await loadXlsx();const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=rows[0].map((c,i)=>({wch:[10,11,20,20,13,34,24,9,9,18][i]||12}));
+      rows.forEach((r,i)=>{if(i){const a=X.utils.encode_cell({r:i,c:4});if(ws[a]){ws[a].t='s';ws[a].z='@'}}});
+      const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'DonHang');X.writeFile(wb,name+'.xlsx')}
+    catch(e){const csv='\ufeff'+rows.map(r=>r.map(v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v).join(',')).join('\n');
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+    toast('Đã tải file mẫu. Điền đơn rồi tải file lên hoặc dán vào đây')};
+  modal(`<h2>Nhập đơn từ Sheet / Excel</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn sm" id="sh_tpl">Tải file mẫu</button><span class="small muted">Điền đơn vào file mẫu (mỗi dòng 1 sản phẩm, cùng Mã đơn là cùng 1 đơn), rồi tải lên hoặc dán vào ô dưới.</span></div>
+    <label class="f">Tải file lên (Excel .xlsx hoặc .csv, từ Google Sheet: Tệp › Tải xuống)<input type="file" id="sh_file" accept=".xlsx,.xls,.csv,.tsv,.txt"></label>
+    <div class="small muted">Hoặc mở Google Sheet, chọn các dòng cần nhập (kèm dòng tiêu đề), bấm Ctrl+C rồi dán vào ô dưới. Phần mềm tự nhận các cột Mã đơn, CTV, Tên khách, SĐT, Địa chỉ, Sản phẩm (tên hoặc mã SKU), Số lượng, Phí ship, Ghi chú. Các dòng cùng Mã đơn gộp thành một đơn, mã đơn đã nhập trước đó sẽ được bỏ qua.</div>
     <textarea id="sh_txt" rows="6" placeholder="Dán dữ liệu từ Google Sheet vào đây"></textarea>
     <div style="display:flex;gap:8px;flex-wrap:wrap">${SERVER?'<button class="btn sm pri" id="sh_srv">Lấy từ Sheet đơn hàng</button>':''}<button class="btn sm" id="sh_try">Dùng dữ liệu ví dụ</button></div>
     <div id="sh_res" class="tbl-wrap"></div>
@@ -1486,6 +1495,12 @@ function importSheet(){
     };
     $('#sh_txt',m).oninput=run;
     $('#sh_try',m).onclick=()=>{$('#sh_txt',m).value=sample;run()};
+    $('#sh_tpl',m).onclick=tplDl;
+    $('#sh_file',m).onchange=async e=>{const f=e.target.files[0];if(!f)return;
+      try{let txt;if(/\.(xlsx|xls)$/i.test(f.name)){const X=await loadXlsx();const wb=X.read(await f.arrayBuffer(),{type:'array'});
+          txt=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''}).filter(r=>r.some(v=>String(v).trim())).map(r=>r.map(v=>String(v).replace(/[\t\n]/g,' ')).join('\t')).join('\n')}
+        else txt=(await f.text()).replace(/^\ufeff/,'');
+        $('#sh_txt',m).value=txt;run();toast('Đã đọc file '+f.name)}catch(err){toast('Không đọc được file: '+err.message)}};
     const srv=$('#sh_srv',m);srv&&(srv.onclick=async()=>{srv.disabled=true;srv.textContent='Đang tải…';
       try{const d=await api('posOrderSheet',{limit:300});if(!d.tsv){toast('Sheet đơn hàng đang trống')}else{$('#sh_txt',m).value=d.tsv;run();toast(`Đã lấy ${d.rows} dòng gần nhất từ tab ${d.name}`)}}
       catch(err){toast(err.message)}srv.disabled=false;srv.textContent='Lấy từ Sheet đơn hàng'});
