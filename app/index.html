@@ -814,7 +814,7 @@ function viewOrders(el){
 /* ============ Sản phẩm ============ */
 let prodFilter={q:'',cat:'Tất cả'};
 function viewProducts(el){
-  el.innerHTML=`<div class="head"><h1>Sản phẩm</h1><span class="grow"></span><button class="btn" id="temAll">In tem</button>${can('san_pham')?'<button class="btn" id="webP">Lấy sản phẩm từ web</button><button class="btn pri" id="addP">+ Thêm sản phẩm</button>':''}</div>
+  el.innerHTML=`<div class="head"><h1>Sản phẩm</h1><span class="grow"></span><button class="btn" id="temAll">In tem</button>${can('san_pham')?'<button class="btn" id="webP">Lấy sản phẩm từ web</button><button class="btn" id="imgP">Thêm từ ảnh</button><button class="btn pri" id="addP">+ Thêm sản phẩm</button>':''}</div>
   ${S.products.some(p=>p.pricePending)?`<div class="banner"><span class="grow"><b>${S.products.filter(p=>p.pricePending).length}</b> mã tròng kính đang tạm dùng giá web, chờ cập nhật theo bảng báo giá.</span><button class="btn sm" id="pendP">Xem danh sách</button></div>`:''}
   <div class="card">
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><input id="pq" placeholder="Tìm tên, SKU, thương hiệu" style="flex:1;min-width:200px" value="${esc(prodFilter.q)}"><select id="pc" style="width:auto">${['Tất cả',...CATS,...(S.products.some(p=>p.pricePending)?['Chờ bảng giá']:[])].map(c=>`<option${c===prodFilter.cat?' selected':''}>${c}</option>`).join('')}</select></div>
@@ -827,6 +827,7 @@ function viewProducts(el){
     $$('[data-webp]',el).forEach(b=>b.onclick=importWebForm);
     $$('[data-pid]',el).forEach(r=>r.onclick=()=>editProduct(prod(r.dataset.pid)));
     const ta=$('#temAll',el);ta&&(ta.onclick=()=>printTem());
+    const ip=$('#imgP',el);ip&&(ip.onclick=productFromImage);
     $$('[data-tem]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();printTem(prod(b.dataset.tem))});
     $$('[data-fs]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();frameSpec(prod(b.dataset.fs))});
   };
@@ -959,8 +960,63 @@ function frameSpec(p){
       p=prod(p.id)||item;toast('Đã lưu thông số '+item.frameSize);route()});
   }});
 }
-function editProduct(p){
-  const isNew=!p;p=p||{name:'',sku:'',cat:'Gọng kính',brand:'',price:0,cost:0,stock:0,barcode:''};
+/* ============ Thêm sản phẩm từ ảnh: đọc chữ trên càng kính / hộp / tem bằng Tesseract (chạy trên máy, miễn phí) ============ */
+const OCR_BRANDS=['Ray-Ban','Oakley','Gucci','Prada','Miu Miu','Dior','Chanel','Versace','Tom Ford','Burberry','Celine','Gentle Monster','Lindberg','Silhouette','Montblanc','Cartier','Persol','Police','Carrera','Coach','Michael Kors','Calvin Klein','Hugo Boss','Boss','Lacoste','Emporio Armani','Giorgio Armani','Armani','Dolce & Gabbana','Fendi','Balenciaga','Saint Laurent','Bvlgari','Chloe','Polo','Ralph Lauren','Moscot','Oliver Peoples','Maui Jim','Charmant','Seiko','Nikon','Essilor','Molsion','Parim','Helen Keller','Bolon','Exfash','Owndays','Eyemedi'];
+const OCR_PREFIX={RB:'Ray-Ban',RX:'Ray-Ban',OO:'Oakley',OX:'Oakley',OY:'Oakley',GG:'Gucci',PR:'Prada',VPR:'Prada',SPR:'Prada',MU:'Miu Miu',VE:'Versace',FT:'Tom Ford',TF:'Tom Ford',BE:'Burberry',PO:'Persol',DG:'Dolce & Gabbana',EA:'Emporio Armani',AR:'Giorgio Armani',CH:'Chanel',BV:'Bvlgari',MK:'Michael Kors',HC:'Coach',PH:'Polo',BL:'Bolon',BJ:'Bolon',BH:'Bolon',MJ:'Molsion',MS:'Molsion',PA:'Parim',PS:'Parim'};
+function parseFrameText(txt){
+  const raw=String(txt||'').replace(/[|]/g,'I'),up=raw.toUpperCase(),r={brand:'',model:'',color:'',size:'',cat:'Gọng kính'};
+  const sm=up.match(/(?:^|[^\d])(\d{2})\s*(?:[^\s]|[^\d\s]{2})?\s*(\d{2})\s*[-–—~_.\s]\s*(1[1-6]\d)(?!\d)/);
+  let rest=up;if(sm){r.size=sm[1]+'-'+sm[2]+'-'+sm[3];rest=up.replace(sm[0],' ')}
+  const brands=[...new Set([...S.products.map(p=>p.brand).filter(Boolean),...OCR_BRANDS])].sort((a,b)=>b.length-a.length);
+  const flat=up.replace(/[^A-Z0-9&]/g,'');
+  r.brand=brands.find(b=>b.length>2&&flat.includes(b.toUpperCase().replace(/[^A-Z0-9&]/g,'')))||'';
+  const mm=rest.match(/\bMOD(?:EL|\.)?\s*[:.]?\s*([A-Z0-9][A-Z0-9-]{2,12})/)||rest.match(/\b([A-Z]{1,4}-?\d{3,5}[A-Z]{0,2})\b/)||rest.match(/\b(\d{4,5}[A-Z]?)\b/);
+  if(mm){r.model=mm[1];rest=rest.replace(mm[0],' ')}
+  if(!r.brand&&r.model){const pf=(r.model.match(/^[A-Z]+/)||[''])[0];r.brand=OCR_PREFIX[pf]||OCR_PREFIX[pf.slice(0,2)]||''}
+  const cm=rest.match(/\bC(?:OL(?:OR)?)?\.?\s*[:.]?\s*([A-Z]?\d{1,4}(?:\/\d{1,3}[A-Z]?\d?)?)\b/)||rest.match(/\b(\d{3,4}(?:\/\d{1,3}[A-Z]?\d?)?)\b/);
+  if(cm)r.color=cm[1];
+  if(/\b(SUN|POLAR|POLARIZED|UV ?400|CAT\.? ?[1-4]|3N|2N)\b/.test(up))r.cat='Kính râm';
+  return r;
+}
+function loadOcr(){return window.Tesseract?Promise.resolve(window.Tesseract):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=()=>ok(window.Tesseract);sc.onerror=()=>no(new Error('Không tải được bộ đọc chữ, kiểm tra mạng'));document.head.appendChild(sc)})}
+/* ảnh nhỏ thì phóng to, chuyển xám để đọc chữ khắc trên càng dễ hơn */
+function ocrPrep(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{const k=Math.min(3,Math.max(1,1600/Math.max(img.width,img.height)));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);const x=cv.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv)};img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('Không mở được ảnh'))};img.src=u})}
+function productFromImage(){
+  modal(`<h2>Thêm sản phẩm từ ảnh</h2>
+    <div class="small muted">Chụp hoặc tải ảnh mặt trong càng kính, hộp hoặc tem có in mã. Phần mềm đọc chữ trên ảnh, lấy thương hiệu, mã, màu, thông số rồi điền sẵn để kiểm tra trước khi lưu. Ô nào ảnh không có thì nhập tay.</div>
+    <label class="f" style="margin-top:10px">Ảnh (có thể chọn nhiều ảnh)<input type="file" id="oc_f" accept="image/*" multiple></label>
+    <div id="oc_prev" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+    <div id="oc_st" class="small" style="margin-top:8px"></div>
+    <label class="f" style="margin-top:8px">Chữ đọc được (sửa lại nếu đọc sai, kết quả bên dưới tự cập nhật)<textarea id="oc_t" rows="4" placeholder="VD: RB5154 2000 51□21 145"></textarea></label>
+    <div class="grid2" style="margin-top:8px">
+      <label class="f">Thương hiệu<input id="oc_brand"></label><label class="f">Mã mẫu<input id="oc_model"></label>
+      <label class="f">Mã màu<input id="oc_color"></label><label class="f">Thông số gọng<input id="oc_size" placeholder="54-17-144"></label>
+      <label class="f">Nhóm hàng<select id="oc_cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label><label class="f">Tên sản phẩm<input id="oc_name"></label>
+    </div>
+    <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="oc_go">Tiếp tục tạo sản phẩm</button></div>`,{wide:true,onMount:(m,close)=>{
+    const v=id=>$('#'+id,m);let nameTouched=false;
+    const mkName=()=>{if(nameTouched)return;v('oc_name').value=[v('oc_cat').value==='Kính râm'?'Kính râm':'Gọng',v('oc_brand').value,v('oc_model').value,v('oc_color').value?'màu '+v('oc_color').value:''].filter(Boolean).join(' ')};
+    const touched={};['oc_brand','oc_model','oc_color','oc_size','oc_cat'].forEach(id=>v(id).addEventListener('input',()=>touched[id]=1));
+    const fill=()=>{const r=parseFrameText(v('oc_t').value);[['oc_brand',r.brand],['oc_model',r.model],['oc_color',r.color],['oc_size',r.size],['oc_cat',r.cat]].forEach(([id,x])=>{if(!touched[id])v(id).value=x});mkName()};
+    v('oc_t').oninput=fill;v('oc_name').oninput=()=>nameTouched=true;
+    ['oc_brand','oc_model','oc_color','oc_cat'].forEach(id=>v(id).addEventListener('input',mkName));v('oc_cat').onchange=mkName;
+    v('oc_f').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;
+      v('oc_prev').innerHTML=fs.map(f=>`<img src="${URL.createObjectURL(f)}" style="height:90px;border-radius:6px;border:1px solid var(--line)">`).join('');
+      const st=v('oc_st');st.textContent='Đang tải bộ đọc chữ (lần đầu mất khoảng 10 giây)…';
+      try{const T=await loadOcr();const w=await T.createWorker('eng',1,{logger:x=>{if(x.status==='recognizing text')st.textContent='Đang đọc chữ… '+Math.round(x.progress*100)+'%'}});
+        let out=[];for(const f of fs){const cv=await ocrPrep(f);const r=await w.recognize(cv);out.push(r.data.text.trim())}
+        await w.terminate();v('oc_t').value=out.filter(Boolean).join('\n');fill();
+        st.innerHTML=v('oc_t').value?'<span style="color:var(--good)">Đã đọc xong. Kiểm tra lại các ô bên dưới.</span>':'<span style="color:var(--warn)">Không đọc được chữ. Thử chụp gần hơn, đủ sáng, chữ nằm ngang; hoặc gõ vào ô chữ.</span>'}
+      catch(err){st.innerHTML='<span style="color:var(--bad)">'+esc(err.message)+'</span>'}};
+    v('oc_go').onclick=()=>{const model=v('oc_model').value.trim(),color=v('oc_color').value.trim(),size=parseFS(v('oc_size').value);
+      let sku=[model,color].filter(Boolean).join('-').replace(/[\s/]+/g,'-').toUpperCase();
+      if(sku&&S.products.some(x=>x.sku.toLowerCase()===sku.toLowerCase())){let i=2;while(S.products.some(x=>x.sku.toLowerCase()===(sku+'-'+i).toLowerCase()))i++;sku+='-'+i}
+      const cat=v('oc_cat').value;close();
+      editProduct(null,{name:v('oc_name').value.trim(),sku,brand:v('oc_brand').value.trim(),cat,frameSize:size&&FRAME_CATS.includes(cat)?size.join('-'):''})};
+  }});
+}
+function editProduct(p,pre){
+  const isNew=!p;p=p||{name:'',sku:'',cat:'Gọng kính',brand:'',price:0,cost:0,stock:0,barcode:'',...(pre||{})};
   modal(`<h2>${isNew?'Thêm sản phẩm':'Sửa sản phẩm'}</h2>
     <form id="pf" style="display:flex;flex-direction:column;gap:12px">
       <label class="f">Tên sản phẩm *<input id="p_name" required value="${esc(p.name)}"></label>
