@@ -196,7 +196,9 @@ main a:not(.btn){color:var(--accent)}
 .nmeta{font-size:12px;color:var(--muted)}.nwarn{color:var(--warn);font-weight:500}
 .brsel{display:inline-flex;align-items:center;gap:6px}.brsel select{width:auto;padding:4px 8px}
 .nlatest{flex-basis:100%;font-size:12px;color:var(--muted)}
-.login{max-width:420px;margin:40px auto;display:flex;flex-direction:column;gap:14px;padding:24px}
+#nav[hidden]~#main{grid-column:1/-1}
+#main:has(>.login){display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh}
+.login{width:100%;max-width:420px;margin:40px auto;display:flex;flex-direction:column;gap:14px;padding:24px}
 .lbrand{display:flex;gap:10px;align-items:center;color:var(--accent)}.lbrand b{font-size:18px;color:var(--fg)}
 .lform{display:flex;flex-direction:column;gap:12px}
 .sacts{display:flex;flex-wrap:wrap;gap:4px}
