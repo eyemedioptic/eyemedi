@@ -700,9 +700,11 @@ async function checkout(asDraft){
   if(st!=='done'){toast('Đã tạo đơn '+fin.code+': '+STATUS[st][0].toLowerCase());showReceipt(fin)}else showReceipt(fin,true);
   if(preSold)setTimeout(()=>toast(`Có ${preSold} mã bán trước khi có hàng, xem ở Kho hàng › Cần nhập bổ sung`),online?2600:300);
 }
+/* Độ kính nhập thiếu dấu chấm: -225 -> -2.25, 100 -> 1.00 */
+function fmtDio(v){v=String(v??'').trim();const m=v.match(/^([+-]?)(\d{3,4})$/);if(!m)return v;return m[1]+(+m[2]/100).toFixed(2)}
 function rxTable(rx){
   if(!rx)return '';
-  const row=(lb,e)=>`<tr><th>${lb}</th><td>${esc(e.sph)}</td><td>${esc(e.cyl)}</td><td>${esc(e.ax)}</td><td>${esc(e.add)}</td></tr>`;
+  const row=(lb,e)=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`};
   return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">PD: ${esc(rx.pd||'—')} mm</div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}`;
 }
 function showReceipt(o,justPaid){
@@ -1219,14 +1221,48 @@ function printCustomer(c){
     $('#backC',m).onclick=()=>{close();customerDetail(c)};
   }});
 }
+/* Lịch sử đơn kính của khách: c.rxHistory [{id,date,by,rx}], mới nhất trước. Khách cũ chỉ có c.rx thì coi như 1 lần đo. */
+function rxHist(c){const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:'cur',date:0,by:'',rx:c.rx});return h}
+function newRxForm(c,after){
+  const cell=(e,k)=>`<td><input data-e="${e}" data-k="${k}" aria-label="${e} ${k}"${k==='ax'?' inputmode="numeric"':''}></td>`;
+  modal(`<h2>Đơn kính mới · ${esc(c.name)}</h2>
+    <form id="rxf" style="display:flex;flex-direction:column;gap:12px">
+      <div class="small muted">Đơn kính mới sẽ thành đơn kính gần nhất của khách. Đơn kính cũ vẫn giữ trong lịch sử.</div>
+      <label class="f" style="max-width:200px">Ngày đo<input type="date" id="rx_date" value="${new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)}"></label>
+      <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>
+        <tr><th>MP (OD)</th>${cell('od','sph')}${cell('od','cyl')}${cell('od','ax')}${cell('od','add')}</tr>
+        <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}${cell('os','add')}</tr>
+      </tbody></table></div>
+      <label class="f" style="max-width:200px">Khoảng cách đồng tử PD (mm)<input id="rx_pd" inputmode="decimal"></label>
+      <label class="f">Ghi chú<textarea id="rx_note" rows="3" placeholder="VD: kính nhìn xa, đổi màu, người đo, bệnh viện..."></textarea></label>
+      ${c.rx?'<button type="button" class="btn sm" id="rx_copy" style="align-self:flex-start">Chép từ đơn kính gần nhất để sửa</button>':''}
+      <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu đơn kính</button></div>
+    </form>`,{wide:true,onMount:(m,close)=>{
+      const cp=$('#rx_copy',m);cp&&(cp.onclick=()=>{$$('[data-e]',m).forEach(i=>{const v=((c.rx||{})[i.dataset.e]||{})[i.dataset.k]||'';i.value=i.dataset.k==='ax'?v:fmtDio(v)});$('#rx_pd',m).value=c.rx.pd||''});
+      $$('[data-e]',m).forEach(i=>i.onblur=()=>{if(i.dataset.k!=='ax')i.value=fmtDio(i.value)});
+      $('#rxf',m).onsubmit=e=>{e.preventDefault();
+        const rx={od:{},os:{},pd:$('#rx_pd',m).value.trim(),note:$('#rx_note',m).value.trim()};
+        $$('[data-e]',m).forEach(i=>rx[i.dataset.e][i.dataset.k]=i.dataset.k==='ax'?i.value.trim():fmtDio(i.value));
+        if(![...Object.values(rx.od),...Object.values(rx.os),rx.pd,rx.note].some(Boolean)){toast('Nhập độ kính hoặc ghi chú');return}
+        const d=$('#rx_date',m).value,date=d?new Date(d+'T12:00').getTime():Date.now();
+        const hist=(c.rxHistory||[]).slice();if(!hist.length&&c.rx)hist.push({id:uid(),date:c.createdAt||0,by:'',rx:c.rx});
+        hist.push({id:uid(),date,by:(ME&&ME.full_name)||'',rx});hist.sort((a,b)=>(b.date||0)-(a.date||0));
+        const item={...c,rx:hist[0].rx,rxHistory:hist.slice(0,30)};
+        if(SERVER){bgSave(S.customers,item,'customer',{},JSON.parse(JSON.stringify(c)))}else{Object.assign(c,item);save()}
+        close();toast('Đã lưu đơn kính mới');after&&after(cust(c.id)||item);
+      };
+    }});
+}
 function customerDetail(c){
   const os=S.orders.filter(o=>o.customerId===c.id).sort((a,b)=>b.date-a.date);
   modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${c.note?' · '+esc(c.note):''}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="prC">In thông tin & đơn kính</button><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div></div>
-    <div><div class="small" style="font-weight:600;margin-bottom:6px">Đơn kính gần nhất</div>${c.rx?rxTable(c.rx):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
+    <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="small" style="font-weight:600;flex:1">Đơn kính gần nhất</div><button class="btn sm pri" id="newRx">+ Đơn kính mới</button></div>${c.rx?rxTable(c.rx):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
+    ${rxHist(c).length>1?`<details><summary class="small" style="font-weight:600;cursor:pointer">Lịch sử đơn kính (${rxHist(c).length})</summary>${rxHist(c).map((h,k)=>`<div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px"><div class="small muted" style="margin-bottom:4px">${k===0?'<b>Mới nhất</b> · ':''}${h.date?fmtDate(h.date):'Không rõ ngày'}${h.by?' · '+esc(h.by):''}</div>${rxTable(h.rx)}</div>`).join('')}</details>`:''}
     <div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử mua (${os.length})</div><div class="tbl-wrap">${ordersTable(os)}</div></div>
     <div class="acts"><button class="btn" data-close>Đóng</button></div>`,
   {wide:true,onMount:(m,close)=>{
     $('#editC',m).onclick=()=>{close();editCustomer(c,()=>route())};
+    $('#newRx',m).onclick=()=>{close();newRxForm(c,nc=>customerDetail(nc||c))};
     $('#prC',m).onclick=()=>{close();printCustomer(c)};
     $$('[data-oid]',m).forEach(r=>r.onclick=()=>{close();showReceipt(S.orders.find(o=>o.id===r.dataset.oid))});
   }});
@@ -1254,6 +1290,7 @@ function editCustomer(c,after){
         const has=[...Object.values(nrx.od),...Object.values(nrx.os),nrx.pd,nrx.note].some(Boolean);
         const item={...c,name:$('#c_name',m).value.trim(),phone,note:$('#c_note',m).value.trim(),rx:has?nrx:null};
         const cbs=$('#c_br',m);if(cbs&&cbs.value)item.branchId=cbs.value;
+        if(item.rxHistory&&item.rxHistory.length&&item.rx){item.rxHistory=item.rxHistory.slice();item.rxHistory[0]={...item.rxHistory[0],rx:item.rx}}
         if(isNew){item.id=uid();item.createdAt=Date.now();if(!item.branchId)item.branchId=custBr()}
         if(SERVER){bgSave(S.customers,item,'customer',{},isNew?null:JSON.parse(JSON.stringify(c)));c=item}
         else{Object.assign(c,item);if(isNew)S.customers.push(c);save()}
