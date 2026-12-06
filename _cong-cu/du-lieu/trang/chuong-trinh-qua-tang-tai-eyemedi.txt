@@ -1,0 +1,41 @@
+TIEU_DE: Chương trình quà tặng tại EYEMEDI: 3 deal đo mắt, tặng gọng, tặng tròng
+TITLE: Chương trình quà tặng tại EYEMEDI: 3 deal hấp dẫn | EYEMEDI
+SLUG: chuong-trinh-qua-tang-tai-eyemedi
+TU_KHOA_CHINH: chương trình quà tặng EYEMEDI
+TU_KHOA_PHU: đo thị lực miễn phí, cắt tròng tặng gọng, mua gọng tặng tròng, miễn phí công mài lắp, ưu đãi mắt kính TP.HCM
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh
+MO_TA_SEO: Chương trình quà tặng tại EYEMEDI: đo thị lực, thay đệm mũi, ốc gọng miễn phí; cắt tròng tặng gọng, mua gọng tặng tròng, miễn phí mài lắp. Ghé ngay.
+NGAY_DANG: 2026-12-06
+DOAN_MO_DAU: Chương trình quà tặng tại EYEMEDI gồm 3 deal dành cho mọi khách hàng: miễn phí kiểm tra thị lực và chăm sóc gọng kính; cắt tròng mới tặng gọng kính; hoặc mua gọng kính tặng cặp tròng. Cả hai deal làm kính đều miễn phí công mài lắp. Ghé Store EYEMEDI hoặc đặt lịch trước để được phục vụ nhanh.
+ANH_RIENG:
+anh-rieng/chuong-trinh-qua-tang-tai-eyemedi-1.jpg | Chương trình quà tặng EYEMEDI: đo thị lực miễn phí, nhận quà gọng kính hoặc tròng kính
+kho-anh/EYEMEDI-2.webp | Kiểm tra thị lực miễn phí bằng máy đo khúc xạ tại EYEMEDI
+kho-anh/EYEMEDI-4.webp | Khu trưng bày gọng kính để khách chọn gọng tặng tại EYEMEDI
+kho-anh/EYEMEDI-7.webp | Chuyên viên EYEMEDI tư vấn chọn tròng, chọn gọng tặng cho khách
+kho-anh/EYEMEDI-9.webp | Khách hàng nhận kính hoàn thiện tại Store EYEMEDI
+H2_1: Deal 1: Miễn phí kiểm tra thị lực và chăm sóc gọng kính
+NOI_DUNG_1: <p>Mọi khách hàng đến EYEMEDI đều được miễn phí:</p>
+<ul><li><b>Kiểm tra thị lực:</b> đo khúc xạ bằng máy, thử kính để xác định độ cận, viễn, loạn trước khi làm kính.</li><li><b>Thay đệm mũi</b> khi đệm cũ bị ố vàng, cứng hoặc rách.</li><li><b>Thay ốc và xiết ốc càng gọng</b> khi kính bị lỏng, xệ, rơi ốc.</li></ul>
+<p>Khách không bắt buộc mua hàng. Nên <a href="/dat-lich-do-mat.html">đặt lịch đo mắt miễn phí</a> trước để không phải chờ.</p>
+H2_2: Deal 2: Cắt tròng kính mới – tặng gọng kính
+NOI_DUNG_2: <p>Khách cắt tròng kính mới tại EYEMEDI được <b>tặng 1 gọng kính có giá trị tương đương giá tròng đặt mua</b> và <b>miễn phí công mài lắp</b>. Ví dụ: chọn tròng 650.000đ thì được chọn gọng tặng trị giá tương đương 650.000đ.</p>
+<p>Tham khảo các <a href="/trong-kinh-can-vien-loan-da-trong-chinh-hang-tot-nhat-hien-nay-tren-thi-truong.html">dòng tròng kính cận, viễn, loạn chính hãng</a> và <a href="/gong-kinh-can-hoc-sinh.html">ưu đãi tặng gọng kính khi thay tròng</a>.</p>
+H2_3: Deal 3: Mua gọng kính – tặng cặp tròng
+NOI_DUNG_3: <p>Nếu chọn gọng trước, khách mua gọng kính được <b>tặng 1 cặp tròng có giá trị tương đương</b> và <b>miễn phí công cắt lắp tròng</b>. Khách chọn Deal 2 hoặc Deal 3, không áp dụng đồng thời.</p>
+<ul><li><b>Bước 1:</b> đến Store EYEMEDI hoặc đặt lịch online.</li><li><b>Bước 2:</b> kiểm tra thị lực miễn phí, chọn tròng hoặc gọng.</li><li><b>Bước 3:</b> chọn quà tặng tương ứng, nhận kính hoàn thiện đã canh tâm và kiểm tra độ.</li></ul>
+<p>Sau khi nhận kính, khách được hưởng <a href="/che-do-bao-hanh.html">chế độ bảo hành gọng kính và tròng kính</a> của EYEMEDI.</p>
+LOI_KEU_GOI: Ghé Store EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM để kiểm tra thị lực, thay đệm mũi, ốc gọng miễn phí và nhận quà gọng kính hoặc tròng kính, 08:30 – 21:30 hằng ngày. Hotline/Zalo 0967 190 005.
+HOI_1: Thay đệm mũi, ốc gọng tại EYEMEDI có mất phí không?
+DAP_1: Không. EYEMEDI miễn phí kiểm tra thị lực, thay đệm mũi, thay ốc và xiết ốc càng gọng cho mọi khách hàng.
+HOI_2: Cắt tròng được tặng gọng giá bao nhiêu?
+DAP_2: Gọng tặng có giá trị tương đương giá tròng kính khách đặt mua, và được miễn phí công mài lắp.
+HOI_3: Có được nhận cả Deal 2 và Deal 3 cùng lúc không?
+DAP_3: Không. Khách chọn một trong hai: cắt tròng tặng gọng hoặc mua gọng tặng tròng. Cả hai đều miễn phí công mài lắp.
+SAN_PHAM: trong-phu-vang-156, trong-156-uv420-blue-cut, trong-160-as-blue-control, trong-160-x-drive, mayblass-24030, swallow-m2027, vidic-8840, p-sufiar-fc9885
+LIEN_QUAN: gong-kinh-can-hoc-sinh | Tặng gọng kính khi thay tròng kính mới; dat-lich-do-mat | Đặt lịch đo mắt miễn phí; che-do-bao-hanh | Chế độ bảo hành gọng kính và tròng kính
+LINK_TRONG_BAI: đặt lịch đo mắt miễn phí → dat-lich-do-mat; ưu đãi tặng gọng kính khi thay tròng → gong-kinh-can-hoc-sinh; dòng tròng kính cận, viễn, loạn chính hãng → trong-kinh-can-vien-loan-da-trong-chinh-hang-tot-nhat-hien-nay-tren-thi-truong; chế độ bảo hành → che-do-bao-hanh
+LINK_VAO_TU: gong-kinh-can-hoc-sinh, gia-thay-trong-kinh-can-vien-loan-chinh-hang, dat-lich-do-mat
+KIEM_TRA_TRUNG: không trùng slug; gần nhất "Tặng gọng kính khi thay tròng kính mới" Jaccard < 0,4; từ khóa chính mới
+NGUON_ANH: Poster "Đo thị lực miễn phí" của EYEMEDI; ảnh kho EYEMEDI-2, 4, 6, 8
+NGUON_THAM_KHAO: Nội dung chương trình do EYEMEDI cung cấp.
