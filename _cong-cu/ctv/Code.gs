@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-06b';
+var POS_CODE_VERSION = '2026-12-06c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1214,6 +1214,15 @@ function posStock_(nv, lines, sign, type, note, br) {
   posPutMany_(out, nv); posLogMany_(nv, logs);
   return out;
 }
+/* Thêm toa vào lịch sử đơn kính của khách (c.rxHistory, mới nhất trước), c.rx = toa mới nhất */
+function posRxPush_(c, rx, date, by) {
+  var h = (c.rxHistory || []).slice();
+  if (!h.length && c.rx) h.push({ id: Utilities.getUuid().slice(0, 12), date: c.createdAt || 0, by: '', rx: c.rx });
+  var j = JSON.stringify(rx);
+  if (!h.some(function (x) { return JSON.stringify(x.rx) === j; })) h.push({ id: Utilities.getUuid().slice(0, 12), date: date || Date.now(), by: by || '', rx: rx });
+  h.sort(function (a, b) { return (b.date || 0) - (a.date || 0); });
+  c.rxHistory = h.slice(0, 30); c.rx = c.rxHistory[0].rx;
+}
 function posCleanItem_(kind, o) {
   o = JSON.parse(JSON.stringify(o || {}));
   if (!o.id) o.id = Utilities.getUuid().slice(0, 12);
@@ -1445,7 +1454,7 @@ API.posImportHistory = function (r) {
     if (phone) {
       cu = byPhone[phone];
       if (!cu) { cu = { id: Utilities.getUuid().slice(0, 12), name: clean_(g.name, 80) || 'Khách ' + phone, phone: phone, note: '', rx: null, createdAt: date, branchId: br }; byPhone[phone] = cu; newC++; }
-      if (rx && (rx.od.sph || rx.os.sph || !cu.rx)) cu.rx = rx;   // ghi chú không có độ thì không đè toa cũ
+      if (rx && (rx.od.sph || rx.os.sph || !cu.rx)) posRxPush_(cu, rx, date, 'Nhập file');   // toa mới vào lịch sử, không đè toa cũ
       touched[cu.id] = cu;
     }
     var sub = items.reduce(function (a, i) { return a + i.price * i.qty; }, 0), total = Math.round(num_(g.total)) || sub;

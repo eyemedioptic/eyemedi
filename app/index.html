@@ -180,7 +180,7 @@ main a:not(.btn){color:var(--accent)}
 .modal.wide{max-width:760px}
 .modal .acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .rx{width:100%;border-collapse:collapse}
-.rx th,.rx td{border:1px solid var(--line);padding:4px;text-align:center}
+.rx.rxcmp th,.rx.rxcmp td{padding:6px 8px;font-size:13px}.rx th,.rx td{border:1px solid var(--line);padding:4px;text-align:center}
 .rx td input{border:0;text-align:center;padding:4px;box-shadow:none}
 .rx th{background:var(--surface-2);font-size:11px}
 .receipt{font-size:13px;border:1px dashed var(--line);padding:16px;border-radius:6px;background:var(--surface-2)}
@@ -1222,6 +1222,14 @@ function printCustomer(c){
   }});
 }
 /* Lịch sử đơn kính của khách: c.rxHistory [{id,date,by,rx}], mới nhất trước. Khách cũ chỉ có c.rx thì coi như 1 lần đo. */
+function rxCompare(h){
+  const d=(e,k)=>{const v=((e||{})[k])||'';return esc(k==='ax'?v:fmtDio(v))};
+  const cells=e=>['sph','cyl','ax','add'].map(k=>`<td>${d(e,k)}</td>`).join('');
+  return `<div class="tbl-wrap"><table class="rx num rxcmp"><thead><tr><th rowspan="2">Ngày đo</th><th colspan="4">MP (OD)</th><th colspan="4">MT (OS)</th><th rowspan="2">PD</th><th rowspan="2" style="text-align:left">Ghi chú</th></tr><tr><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${h.map((x,k)=>{const r=x.rx||{};return `<tr${k===0?' style="font-weight:700"':''}><th style="white-space:nowrap">${x.date?fmtDate(x.date):'Không rõ ngày'}${k===0?'<div class="small">Mới nhất</div>':''}${x.by?`<div class="small muted" style="font-weight:400">${esc(x.by)}</div>`:''}</th>${cells(r.od)}${cells(r.os)}<td>${esc(r.pd||'')}</td><td style="text-align:left;white-space:pre-line;min-width:140px;font-weight:400">${esc(r.note||'')}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+function rxPush(c,rx,date,by){const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:uid(),date:c.createdAt||0,by:'',rx:c.rx});
+  const j=JSON.stringify(rx);if(!h.some(x=>JSON.stringify(x.rx)===j))h.push({id:uid(),date:date||Date.now(),by:by||'',rx});
+  h.sort((a,b)=>(b.date||0)-(a.date||0));c.rxHistory=h.slice(0,30);c.rx=c.rxHistory[0].rx}
 function rxHist(c){const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:'cur',date:0,by:'',rx:c.rx});return h}
 function newRxForm(c,after){
   const cell=(e,k)=>`<td><input data-e="${e}" data-k="${k}" aria-label="${e} ${k}"${k==='ax'?' inputmode="numeric"':''}></td>`;
@@ -1257,7 +1265,7 @@ function customerDetail(c){
   const os=S.orders.filter(o=>o.customerId===c.id).sort((a,b)=>b.date-a.date);
   modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${c.note?' · '+esc(c.note):''}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="prC">In thông tin & đơn kính</button><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div></div>
     <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="small" style="font-weight:600;flex:1">Đơn kính gần nhất</div><button class="btn sm pri" id="newRx">+ Đơn kính mới</button></div>${c.rx?rxTable(c.rx):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
-    ${rxHist(c).length>1?`<details><summary class="small" style="font-weight:600;cursor:pointer">Lịch sử đơn kính (${rxHist(c).length})</summary>${rxHist(c).map((h,k)=>`<div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px"><div class="small muted" style="margin-bottom:4px">${k===0?'<b>Mới nhất</b> · ':''}${h.date?fmtDate(h.date):'Không rõ ngày'}${h.by?' · '+esc(h.by):''}</div>${rxTable(h.rx)}</div>`).join('')}</details>`:''}
+    ${rxHist(c).length>1?`<div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử đơn kính (${rxHist(c).length} lần đo) · so sánh</div>${rxCompare(rxHist(c))}</div>`:''}
     <div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử mua (${os.length})</div><div class="tbl-wrap">${ordersTable(os)}</div></div>
     <div class="acts"><button class="btn" data-close>Đóng</button></div>`,
   {wide:true,onMount:(m,close)=>{
@@ -1280,6 +1288,7 @@ function editCustomer(c,after){
         <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}${cell('os','add')}</tr>
       </tbody></table></div>
       <label class="f" style="margin-top:8px;max-width:160px">Khoảng cách đồng tử PD (mm)<input id="c_pd" value="${esc(rx.pd)}" inputmode="decimal"></label>
+      ${c.rx?'<div class="small muted" style="margin-top:6px">Sửa ở đây là sửa toa gần nhất. Khách đo lại thì dùng nút <b>+ Đơn kính mới</b> để giữ toa cũ trong lịch sử.</div>':''}
       <label class="f" style="margin-top:8px">Ghi chú đơn kính<textarea id="c_rxnote" rows="2" placeholder="VD: kính nhìn xa, đổi màu, người đo...">${esc(rx.note)}</textarea></label></div>
       <label class="f">Ghi chú khách hàng<input id="c_note" value="${esc(c.note)}" placeholder="VD: dị ứng gọng kim loại"></label>
       <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
@@ -1882,7 +1891,7 @@ async function importHistory(res,close,btn){
   if(SERVER){try{for(let i=0;i<ok.length;i+=100){btn.textContent=`Đang nhập ${i+1}/${ok.length}…`;
       const d=await api('posImportHistory',{branch:CUR_BR,orders:ok.slice(i,i+100)});add+=d.added;skip+=d.skipped;nc+=d.newCustomers;S.orders=(d.orders||[]).sort((a,b)=>a.date-b.date);S.customers=d.customers||S.customers}}
     catch(e){oldServerToast(e);btn.disabled=false;btn.textContent='Nhập lại';return}}
-  else{ok.sort((a,b)=>a.date-b.date).forEach(g=>{let cu=null;if(g.phone){cu=S.customers.find(x=>x.phone===g.phone);if(!cu){cu={id:uid(),name:g.name||'Khách '+g.phone,phone:g.phone,note:'',rx:null,createdAt:g.date,branchId:CUR_BR};S.customers.push(cu);nc++}if(g.rx&&(g.rx.od.sph||g.rx.os.sph||!cu.rx))cu.rx=g.rx}
+  else{ok.sort((a,b)=>a.date-b.date).forEach(g=>{let cu=null;if(g.phone){cu=S.customers.find(x=>x.phone===g.phone);if(!cu){cu={id:uid(),name:g.name||'Khách '+g.phone,phone:g.phone,note:'',rx:null,createdAt:g.date,branchId:CUR_BR};S.customers.push(cu);nc++}if(g.rx&&(g.rx.od.sph||g.rx.os.sph||!cu.rx))rxPush(cu,g.rx,g.date,'Nhập file')}
       const items=g.items.map(i=>{const p=S.products.find(x=>x.sku.toLowerCase()===String(i.sku).toLowerCase());return {pid:'',name:i.name,sku:i.sku,cat:p?p.cat:'',price:i.price,cost:p?p.cost:0,qty:i.qty}});
       const sub=items.reduce((a,i)=>a+i.price*i.qty,0);
       S.orders.push({id:uid(),code:g.extCode,extCode:g.extCode,date:g.date,status:g.status,channel:g.channel,method:'cash',customerId:cu?cu.id:'',customerName:cu?'':g.name,items,subtotal:sub,discount:Math.max(0,sub-g.total),shipFee:Math.max(0,g.total-sub),total:g.total||sub,paid:g.status==='done'?g.total:0,staffName:g.staff,branchId:CUR_BR,note:g.note,rx:g.rx,imported:true});add++});
