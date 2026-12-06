@@ -259,6 +259,15 @@ footer#contact #footerEmail{overflow-wrap:normal;word-break:normal}
 <section class="hero pb-slider" id="pbSlider" aria-roledescription="carousel" aria-label="Video và ưu đãi EYEMEDI">
 <div class="pb-track" id="pbTrack"></div>
 </section>
+<div id="uuDaiPanel" class="uu-dai" hidden>
+<div class="uu-dai-grid">
+<img src="/images/quang-cao/uu-dai-thay-trong-tang-gong.gif" alt="Thay tròng kính mới tặng gọng kính tại EYEMEDI" width="434" height="393" loading="lazy">
+<img src="/images/quang-cao/uu-dai-mua-gong-tang-trong.gif" alt="Mua gọng tặng tròng tại EYEMEDI" width="436" height="391" loading="lazy">
+<img src="/images/quang-cao/dich-vu-mien-phi.gif" alt="Dịch vụ miễn phí tại EYEMEDI: kiểm tra thị lực, thay đệm mũi, thay ốc, thu gọng cũ" width="508" height="507" loading="lazy">
+</div>
+<div class="uu-dai-nut"><button type="button" class="uu-dat" id="uuDaiDat">Đặt lịch đo mắt</button><button type="button" class="uu-thu" id="uuDaiThu">▲ Thu gọn</button></div>
+</div>
+<style>.uu-dai{scroll-margin-top:110px;margin:16px auto 0;padding:16px 5% 4px;max-width:1240px}.uu-dai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}.uu-dai-grid img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 8px 24px rgba(7,58,60,.16)}.uu-dai-nut{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px}.uu-dai-nut button{border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer}.uu-dat{background:#073a3c;color:#fff}.uu-thu{background:#e6f1f3;color:#073a3c}@media(max-width:600px){.uu-dai{padding:12px 4% 4px}.uu-dai-grid{grid-template-columns:1fr;gap:12px}}</style>
 <h1 style="margin:18px 5% 6px;font-size:clamp(20px,2.6vw,28px);line-height:1.3;text-align:center;color:#073a3c">EYEMEDI – Trung tâm thị lực nhãn kính chuyên sâu tại TP.HCM</h1>
 <div class="benefits"><div class="benefit"><strong>Sản phẩm chất lượng tốt</strong>Dịch vụ bảo hành trọn thời gian sử dụng</div><div class="benefit"><strong>Tư vấn tận tâm</strong>Hỗ trợ chọn sản phẩm phù hợp đúng nhu cầu</div><div class="benefit"><strong>Cắt lắp tròng kính theo toa</strong>Nhận cắt lắp, gia công tròng kính độ theo toa BS</div></div>
 <section class="products" id="products">
@@ -590,8 +599,9 @@ function pbInit(){var tr=document.getElementById('pbTrack');if(!tr||tr.children.
  var list=PRODUCTS.filter(function(p){return p.image&&(p.category||window.PAGE_CATEGORY)===window.PAGE_CATEGORY});
  var vc=document.createElement('div');vc.className='pb-cell pb-video';vc.innerHTML='<div id="pbYT"></div><button type="button" class="pv-nav pv-prev" aria-label="Video trước">‹</button><button type="button" class="pv-nav pv-next" aria-label="Video tiếp">›</button><div class="pv-dots"></div>';tr.appendChild(vc);pbVideo(vc);
  var ad=document.createElement('a');ad.className='pb-cell pb-ad';ad.href='/ctv/tham-gia.html';ad.setAttribute('aria-label','Tuyển cộng tác viên EYEMEDI – đăng ký tham gia');ad.innerHTML='<div class="pb-bg" style="background-image:url(\'/images/ctv/banner-ctv.webp\')"></div><video src="/images/ctv/banner-ctv.mp4" poster="/images/ctv/banner-ctv.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>';
- var dl=document.createElement('a');dl.className='pb-cell pb-ad';dl.href='/dat-lich-do-mat.html';dl.setAttribute('aria-label','Đo thị lực miễn phí – đặt lịch đo mắt');dl.innerHTML='<div class="pb-bg" style="background-image:url(\'/images/quang-cao/do-thi-luc.webp\')"></div><video src="/images/quang-cao/do-thi-luc.mp4" poster="/images/quang-cao/do-thi-luc.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>';dl.onclick=function(e){if(typeof window.moDatLich==='function'){e.preventDefault();window.moDatLich()}};tr.appendChild(dl);tr.appendChild(ad);
+ var dl=document.createElement('a');dl.className='pb-cell pb-ad';dl.href='/dat-lich-do-mat.html';dl.setAttribute('aria-label','Đo thị lực miễn phí – đặt lịch đo mắt');dl.innerHTML='<div class="pb-bg" style="background-image:url(\'/images/quang-cao/do-thi-luc.webp\')"></div><video src="/images/quang-cao/do-thi-luc.mp4" poster="/images/quang-cao/do-thi-luc.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>';dl.setAttribute('aria-controls','uuDaiPanel');dl.setAttribute('aria-expanded','false');dl.onclick=function(e){var p=document.getElementById('uuDaiPanel');if(!p)return;e.preventDefault();var mo=p.hidden;p.hidden=!mo;dl.setAttribute('aria-expanded',mo?'true':'false');if(mo)p.scrollIntoView({behavior:'smooth',block:'start'})};tr.appendChild(dl);tr.appendChild(ad);
  pbN=1;window.pbGo=function(){};
+ (function(){var p=document.getElementById('uuDaiPanel');if(!p)return;document.getElementById('uuDaiDat').onclick=function(){if(typeof window.moDatLich==='function')window.moDatLich();else location.href='/dat-lich-do-mat.html'};document.getElementById('uuDaiThu').onclick=function(){p.hidden=true;dl.setAttribute('aria-expanded','false');document.getElementById('pbSlider').scrollIntoView({behavior:'smooth',block:'start'})};})();
 }
 pbInit();
 </script>
