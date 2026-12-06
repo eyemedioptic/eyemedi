@@ -1198,10 +1198,13 @@ function viewCustomers(el){
   draw();
 }
 /* Phiếu in thông tin khách hàng kèm đơn kính */
-function printCustomer(c){
+function printCustomer(c,hi){
+  const H=rxHist(c);hi=Math.min(Math.max(0,hi|0),Math.max(0,H.length-1));
+  const rxBlk=k=>{const h=H[k];return h?`${H.length>1?`<div class="small" style="margin-bottom:4px">Ngày đo: ${h.date?fmtDate(h.date):'Không rõ'}</div>`:''}${rxTable(h.rx)}`:'<div class="small muted">Chưa có đơn kính.</div>'};
   const os=S.orders.filter(o=>o.customerId===c.id&&o.status!=='cancelled'&&o.status!=='draft').sort((a,b)=>b.date-a.date);
   const last=os[0],br=BR().find(b=>b.id===CUR_BR)||{};
   modal(`<h2>Phiếu thông tin khách hàng</h2>
+    ${H.length>1?`<label class="f" style="margin-bottom:10px">Chọn đơn kính để in<select id="pr_rx">${H.map((h,k)=>`<option value="${k}"${k===hi?' selected':''}>${h.date?fmtDate(h.date):'Không rõ ngày'}${k===0?' (mới nhất)':''} · MP ${esc(fmtDio((h.rx.od||{}).sph)||'—')} / MT ${esc(fmtDio((h.rx.os||{}).sph)||'—')}${h.rx.note?' · '+esc(String(h.rx.note).slice(0,30)):''}</option>`).join('')}</select></label>`:''}
     <div class="receipt" id="rcpt">
       <div class="c"><b style="font-size:15px">EYEMEDI</b><div class="small">Phiếu thông tin khách hàng & đơn kính</div>${br.name?`<div class="small">${esc(br.name)}${br.address?' · '+esc(br.address):''}</div>`:''}<div class="small">Ngày in: ${fmtDT(Date.now())}</div></div>
       <div style="margin:10px 0" class="small">
@@ -1211,13 +1214,14 @@ function printCustomer(c){
         ${c.note?`<div>Ghi chú: ${esc(c.note)}</div>`:''}
         ${os.length?`<div>Số lần mua: ${os.length} · Lần gần nhất: ${fmtDate(last.date)}</div>`:''}
       </div>
-      <div style="border-top:1px dashed var(--line);padding-top:8px"><div class="small" style="font-weight:600;margin-bottom:4px">Đơn kính</div>${c.rx?rxTable(c.rx):'<div class="small muted">Chưa có đơn kính.</div>'}</div>
+      <div style="border-top:1px dashed var(--line);padding-top:8px"><div class="small" style="font-weight:600;margin-bottom:4px">Đơn kính</div><div id="pr_rxblk">${rxBlk(hi)}</div></div>
       ${last?`<div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px" class="small"><div style="font-weight:600;margin-bottom:4px">Sản phẩm mua gần nhất (${esc(last.code)})</div>${last.items.map(i=>`<div>${esc(i.name)} × ${i.qty}</div>`).join('')}</div>`:''}
       <div class="c small" style="margin-top:10px">Cảm ơn quý khách!</div>
     </div>
     <div class="acts"><button class="btn" id="backC">Quay lại</button><button class="btn pri" id="printC">In phiếu</button></div>`,
   {onMount:(m,close)=>{
     $('#printC',m).onclick=printReceipt;
+    const sel=$('#pr_rx',m);sel&&(sel.onchange=()=>{$('#pr_rxblk',m).innerHTML=rxBlk(+sel.value)});
     $('#backC',m).onclick=()=>{close();customerDetail(c)};
   }});
 }
