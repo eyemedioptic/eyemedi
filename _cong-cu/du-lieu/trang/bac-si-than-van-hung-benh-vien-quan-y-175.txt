@@ -1,0 +1,38 @@
+TIEU_DE: BS Thân Văn Hùng – Khoa Bỏng, Tạo hình Bệnh viện Quân y 175
+TITLE: Bác sĩ Thân Văn Hùng – vi phẫu tạo hình BV 175 | EYEMEDI
+SLUG: bac-si-than-van-hung-benh-vien-quan-y-175
+TU_KHOA_CHINH: bác sĩ Thân Văn Hùng Bệnh viện 175
+TU_KHOA_PHU: khoa Bỏng tạo hình 175, vi phẫu tạo hình, vạt da tự do, 786 Nguyễn Kiệm, di chứng bỏng
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS Thân Văn Hùng, Phó chủ nhiệm khoa Bỏng – Tạo hình BV Quân y 175: kỹ thuật vi phẫu, dịch vụ của khoa, địa chỉ 786 Nguyễn Kiệm và cách liên hệ đặt khám.
+NGAY_DANG: 2026-12-06
+DOAN_MO_DAU: Tái tạo phần cơ thể bị mất sau bỏng điện hay tai nạn cần đến kỹ thuật vi phẫu – nối mạch máu và thần kinh dưới kính hiển vi. Tại Bệnh viện Quân y 175, BS Thân Văn Hùng là Phó chủ nhiệm khoa Bỏng – Tạo hình theo tin báo chí. Bài viết tóm tắt thông tin công khai về bác sĩ và khoa.
+ANH_RIENG:
+anh-rieng/bac-si-than-van-hung-benh-vien-quan-y-175-1.jpg | BS Thân Văn Hùng – Khoa Bỏng, Tạo hình BV Quân y 175
+anh-rieng/bac-si-than-van-hung-benh-vien-quan-y-175-2.jpg | Khách hàng chọn kính tại EYEMEDI
+anh-rieng/bac-si-than-van-hung-benh-vien-quan-y-175-3.jpg | Đo khúc xạ bằng máy tự động tại EYEMEDI
+H2_1: Bác sĩ và kỹ thuật vi phẫu tạo hình
+NOI_DUNG_1: <p>Theo Báo Thanh Niên (06/2026), <b>BS Thân Văn Hùng</b> là Phó chủ nhiệm khoa Bỏng – Tạo hình, Bệnh viện Quân y 175. Bài báo mô tả ê kíp của khoa phối hợp Khoa Ngoại niệu, dùng vạt da vi phẫu tự do lấy từ cánh tay để tái tạo vùng tổn thương do bỏng điện cao thế, đồng thời chủ động bảo tồn mạch máu và thần kinh ngay từ giai đoạn xử lý ban đầu.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://www.benhvien175.vn/vi/doi-ngu-bac-si/than-van-hung" target="_blank" rel="noopener">trang chính thức của Bệnh viện Quân y 175</a>.</p>
+H2_2: Dịch vụ thực hiện và địa chỉ
+NOI_DUNG_2: <ul><li>Điều trị bỏng, bỏng điện.</li><li>Vi phẫu tạo hình, chuyển vạt da tự do.</li><li>Điều trị di chứng bỏng, tái tạo vùng khuyết hổng.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Quân y 175, 786 Nguyễn Kiệm, Phường Hạnh Thông (Quận Gò Vấp cũ), TP.HCM; cổng phụ đường Nguyễn Thái Sơn. Số tổng đài xem trên website chính thức benhvien175.vn trước khi đến.</p>
+H2_3: Khi nào nên khám tạo hình sau bỏng?
+NOI_DUNG_3: <p>Sẹo co kéo làm hạn chế cử động, vết thương lâu lành hoặc vùng da mất chức năng là các dấu hiệu nên đi khám chuyên khoa. Hãy mang theo giấy ra viện, phim chụp và đơn thuốc cũ để bác sĩ đánh giá.</p>
+<p>Tham khảo thêm <a href="/bac-si-nguyen-huu-hieu-benh-vien-trung-vuong.html">BS Nguyễn Hữu Hiếu – Bỏng, tạo hình Trưng Vương</a> và <a href="/bac-si-phau-thuat-tham-my-gioi-tai-tphcm.html">bác sĩ phẫu thuật thẩm mỹ TP.HCM</a>. Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Người có sẹo vùng mặt thường cần che chắn nắng gió cho mắt. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn kính mát chống UV, kính đổi màu và đo thị lực miễn phí.
+HOI_1: BS Thân Văn Hùng giữ chức vụ gì?
+DAP_1: Theo Báo Thanh Niên, bác sĩ là Phó chủ nhiệm khoa Bỏng – Tạo hình, Bệnh viện Quân y 175.
+HOI_2: Vi phẫu tạo hình là gì?
+DAP_2: Là kỹ thuật chuyển mô từ vùng khác của cơ thể, nối mạch máu và thần kinh dưới kính hiển vi để tái tạo vùng bị tổn thương.
+HOI_3: Bệnh viện Quân y 175 ở đâu?
+DAP_3: Số 786 Nguyễn Kiệm, Phường Hạnh Thông (Gò Vấp cũ), TP.HCM.
+SAN_PHAM: da-trong-158-kts-vien, kinh-mat-nam-rb-deo, kinh-mat-nam-rb-tam, kinh-mat-nu-kmtt, p-ormegar-2207, p-sufiar-fc9909, shengdluo-62203, trong-trang-cung-156
+LIEN_QUAN: bac-si-nguyen-huu-hieu-benh-vien-trung-vuong | BS Nguyễn Hữu Hiếu – BV Trưng Vương; bac-si-pham-van-dam-benh-vien-da-lieu | BS.CKII Phạm Văn Đảm – BV Da liễu; bac-si-phau-thuat-tham-my-gioi-tai-tphcm | Bác sĩ phẫu thuật thẩm mỹ TP.HCM
+LINK_TRONG_BAI: BS Nguyễn Hữu Hiếu – Bỏng, tạo hình Trưng Vương → bac-si-nguyen-huu-hieu-benh-vien-trung-vuong; bác sĩ phẫu thuật thẩm mỹ TP.HCM → bac-si-phau-thuat-tham-my-gioi-tai-tphcm
+LINK_VAO_TU: bac-si-nguyen-huu-hieu-benh-vien-trung-vuong, bac-si-pham-van-dam-benh-vien-da-lieu
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9091, IMG_6015)
+NGUON_THAM_KHAO: Báo Thanh Niên, 09/06/2026 (https://thanhnien.vn/tai-tao-duong-vat-cho-nguoi-dan-ong-bi-bong-dien-cao-the-khi-hai-tieu-185260609084241143.htm); Báo Người Lao Động (https://tuoitre.vn/nld/tai-tao-thanh-cong-duong-vat-cho-nguoi-dan-ong-bi-bong-dien-cao-the-19626060908534211.htm); Bệnh viện Quân y 175 – Đội ngũ bác sĩ (https://www.benhvien175.vn/vi/doi-ngu-bac-si/than-van-hung); Medpro – Bệnh viện Quân y 175 (https://medpro.vn/tin-tuc/benh-vien-quan-y-175)

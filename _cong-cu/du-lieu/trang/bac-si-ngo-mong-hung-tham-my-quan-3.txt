@@ -1,0 +1,38 @@
+TIEU_DE: BS Ngô Mộng Hùng – Bệnh viện Thẩm mỹ Ngô Mộng Hùng, Nguyễn Đình Chiểu
+TITLE: Bác sĩ Ngô Mộng Hùng – thẩm mỹ Quận 3 cũ | EYEMEDI
+SLUG: bac-si-ngo-mong-hung-tham-my-quan-3
+TU_KHOA_CHINH: bác sĩ Ngô Mộng Hùng
+TU_KHOA_PHU: bệnh viện thẩm mỹ Ngô Mộng Hùng, 219 Nguyễn Đình Chiểu, nâng mông nội soi, nâng ngực, ISAPS
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS Ngô Mộng Hùng, Giám đốc chuyên môn BV Thẩm mỹ Ngô Mộng Hùng: đào tạo, hội viên ISAPS, dịch vụ mũi, mắt, ngực, mông và địa chỉ 219 Nguyễn Đình Chiểu.
+NGAY_DANG: 2026-12-06
+DOAN_MO_DAU: Nhiều bệnh viện thẩm mỹ tư nhân mang tên chính bác sĩ sáng lập. Bệnh viện Thẩm mỹ Ngô Mộng Hùng trên đường Nguyễn Đình Chiểu là một ví dụ: BS Ngô Mộng Hùng vừa là người thành lập vừa giữ vai trò Giám đốc chuyên môn. Bài viết tổng hợp thông tin công khai để bạn tham khảo.
+ANH_RIENG:
+anh-rieng/bac-si-ngo-mong-hung-tham-my-quan-3-1.jpg | BS Ngô Mộng Hùng – Bệnh viện Thẩm mỹ Ngô Mộng Hùng
+anh-rieng/bac-si-ngo-mong-hung-tham-my-quan-3-2.jpg | Khách hàng đo mắt tại EYEMEDI
+anh-rieng/bac-si-ngo-mong-hung-tham-my-quan-3-3.jpg | Đội ngũ EYEMEDI ngày khai trương
+H2_1: Đào tạo và hoạt động chuyên môn
+NOI_DUNG_1: <p>Theo thông tin công bố trên Hello Bacsi, <b>BS Ngô Mộng Hùng</b> từng du học tại Hoa Kỳ theo chuyên ngành phẫu thuật thẩm mỹ, sau đó tu nghiệp tại Hàn Quốc. Bác sĩ là hội viên Hội Thẩm mỹ TP.HCM và Hội Phẫu thuật Thẩm mỹ Quốc tế (ISAPS). Bệnh viện chính thức hoạt động từ năm 2013. Báo Quốc tế (01/2025) từng đăng bài bác sĩ cảnh báo các sai lầm khi phẫu thuật thẩm mỹ.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://hellobacsi.com/care/benh-vien/benh-vien-tham-my-ngo-mong-hung-2141/" target="_blank" rel="noopener">trang thông tin bệnh viện trên Hello Bacsi</a>.</p>
+H2_2: Dịch vụ thực hiện và địa chỉ
+NOI_DUNG_2: <ul><li>Nâng mũi.</li><li>Thẩm mỹ mắt.</li><li>Nâng ngực.</li><li>Nâng mông nội soi.</li><li>Thẩm mỹ vùng kín.</li></ul>
+<p><b>Địa chỉ:</b> 219 Nguyễn Đình Chiểu, Phường Xuân Hòa (Quận 3 cũ), TP.HCM. Giờ làm việc công bố: 8h00–18h00 hằng ngày. Nên gọi số chính thức của bệnh viện để xác nhận lịch tư vấn với bác sĩ.</p>
+H2_3: Lưu ý về giá và quảng cáo
+NOI_DUNG_3: <p>Mức giá "từ ..." trên các trang trung gian chỉ là giá khởi điểm; chi phí thực tế phụ thuộc kỹ thuật, chất liệu và gây mê. Hãy yêu cầu bảng báo giá chi tiết và hỏi rõ chế độ tái khám.</p>
+<p>Đọc thêm <a href="/cach-chon-tham-my-vien-uy-tin-tai-tphcm.html">cách chọn thẩm mỹ viện uy tín</a> và hồ sơ <a href="/bac-si-pham-hieu-liem-benh-vien-da-lieu.html">PGS.TS.BS Phạm Hiếu Liêm</a>. Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật mắt, nên bảo vệ mắt khỏi nắng gió và bụi. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn kính mát chống UV, gọng nhẹ và đo thị lực miễn phí.
+HOI_1: BS Ngô Mộng Hùng giữ vai trò gì?
+DAP_1: Theo Hello Bacsi, bác sĩ là người thành lập và Giám đốc chuyên môn Bệnh viện Thẩm mỹ Ngô Mộng Hùng.
+HOI_2: Bệnh viện thực hiện dịch vụ nào?
+DAP_2: Theo thông tin công bố: nâng mũi, thẩm mỹ mắt, nâng ngực, nâng mông nội soi và thẩm mỹ vùng kín.
+HOI_3: Bệnh viện mở cửa giờ nào?
+DAP_3: Theo thông tin công bố, từ 8h00 đến 18h00 hằng ngày; nên gọi trước để xác nhận.
+SAN_PHAM: king-braver-61006-9670, p-sufiar-2804, p-sufiar-lv28018, santino-one-0124, shengdluo-62203, trong-phu-vang-156, trong-trang-cung-156, vidic-p9602
+LIEN_QUAN: cach-chon-tham-my-vien-uy-tin-tai-tphcm | Cách chọn thẩm mỹ viện uy tín; bac-si-pham-hieu-liem-benh-vien-da-lieu | PGS.TS.BS Phạm Hiếu Liêm – BV Da liễu; bac-si-phau-thuat-tham-my-gioi-tai-tphcm | Bác sĩ phẫu thuật thẩm mỹ TP.HCM
+LINK_TRONG_BAI: cách chọn thẩm mỹ viện uy tín → cach-chon-tham-my-vien-uy-tin-tai-tphcm; PGS.TS.BS Phạm Hiếu Liêm → bac-si-pham-hieu-liem-benh-vien-da-lieu
+LINK_VAO_TU: cach-chon-tham-my-vien-uy-tin-tai-tphcm, bac-si-pham-hieu-liem-benh-vien-da-lieu
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9096, IMG_5982)
+NGUON_THAM_KHAO: Hello Bacsi – Bệnh viện Thẩm mỹ Ngô Mộng Hùng (https://hellobacsi.com/care/benh-vien/benh-vien-tham-my-ngo-mong-hung-2141/); Báo Quốc tế, 05/01/2025 (https://baoquocte.vn/bac-si-ngo-mong-hung-canh-bao-3-sai-lam-nghiem-trong-khi-phau-thuat-tham-my-306348.html)

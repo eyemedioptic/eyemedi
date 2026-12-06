@@ -1,0 +1,38 @@
+TIEU_DE: TS.BS Ngô Đức Hiệp – Khoa Phỏng, Phẫu thuật Tạo hình Bệnh viện Chợ Rẫy
+TITLE: TS.BS Ngô Đức Hiệp – Bỏng, tạo hình BV Chợ Rẫy | EYEMEDI
+SLUG: bac-si-ngo-duc-hiep-bong-tao-hinh-cho-ray
+TU_KHOA_CHINH: bác sĩ Ngô Đức Hiệp Chợ Rẫy
+TU_KHOA_PHU: khoa Phỏng Chợ Rẫy, phẫu thuật tạo hình sau bỏng, 201B Nguyễn Chí Thanh, sơ cứu bỏng, biến chứng thẩm mỹ
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: TS.BS Ngô Đức Hiệp, Trưởng khoa Phỏng – Phẫu thuật Tạo hình BV Chợ Rẫy: dịch vụ của khoa, địa chỉ 201B Nguyễn Chí Thanh, tổng đài và lưu ý sơ cứu bỏng.
+NGAY_DANG: 2026-12-06
+DOAN_MO_DAU: Bỏng nặng và các tổn thương cần tái tạo là nhóm bệnh đòi hỏi điều trị dài ngày ở bệnh viện tuyến cuối. Tại Bệnh viện Chợ Rẫy, Khoa Phỏng – Phẫu thuật Tạo hình do TS.BS Ngô Đức Hiệp làm trưởng khoa theo thông tin báo chí công bố. Bài viết tổng hợp thông tin công khai về bác sĩ, dịch vụ và cách liên hệ.
+ANH_RIENG:
+anh-rieng/bac-si-ngo-duc-hiep-bong-tao-hinh-cho-ray-1.jpg | TS.BS Ngô Đức Hiệp – Khoa Phỏng, Phẫu thuật Tạo hình BV Chợ Rẫy
+anh-rieng/bac-si-ngo-duc-hiep-bong-tao-hinh-cho-ray-2.jpg | Khách hàng đo khúc xạ tại EYEMEDI
+anh-rieng/bac-si-ngo-duc-hiep-bong-tao-hinh-cho-ray-3.jpg | Mặt tiền cửa hàng EYEMEDI tại TP.HCM
+H2_1: Vai trò của bác sĩ tại Chợ Rẫy
+NOI_DUNG_1: <p>Theo VnExpress (10/2024), <b>TS.BS Ngô Đức Hiệp</b> là Trưởng khoa Phỏng – Phẫu thuật Tạo hình, Bệnh viện Chợ Rẫy. Trong các ca bỏng nặng được báo chí đưa tin, bác sĩ trực tiếp trao đổi về hướng điều trị và phối hợp với bệnh viện chuyên khoa khác khi người bệnh có thêm vấn đề sản khoa.</p>
+<p>Xem thông tin và hình ảnh bác sĩ trên <a href="https://vnexpress.net/thai-phu-bi-bong-gas-mat-con-4806625.html" target="_blank" rel="noopener">bài viết của VnExpress</a>.</p>
+H2_2: Dịch vụ thực hiện và địa chỉ khám
+NOI_DUNG_2: <ul><li>Điều trị bỏng nhiệt, bỏng gas và hồi sức bỏng nặng.</li><li>Phẫu thuật tạo hình sau bỏng, chấn thương.</li><li>Phẫu thuật tạo hình, xử trí biến chứng sau làm đẹp.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Chợ Rẫy, 201B Nguyễn Chí Thanh, Phường Chợ Lớn (Quận 5 cũ), TP.HCM. <b>Tổng đài:</b> (028) 3855 4137. Người bệnh nên gọi trước để hỏi lịch khám của khoa.</p>
+H2_3: Sơ cứu bỏng đúng cách trước khi đến viện
+NOI_DUNG_3: <p>Theo khuyến cáo được bác sĩ chia sẻ trên báo chí: đưa người bị nạn ra khỏi nguồn nhiệt, xối nước sạch lên vùng bỏng rồi chuyển đi cấp cứu. Không chườm đá lạnh, không bôi kem đánh răng, nước mắm, giấm hay lá cây lên vết bỏng vì dễ làm tổn thương sâu và nhiễm trùng hơn.</p>
+<p>Với sẹo sau bỏng hoặc sau thẩm mỹ, bạn có thể đọc thêm <a href="/bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm.html">bác sĩ da liễu trị sẹo tại TP.HCM</a> và hồ sơ <a href="/bac-si-tran-van-duong-benh-vien-cho-ray.html">TS.BS Trần Văn Dương – Chợ Rẫy</a>. Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Bỏng vùng mặt có thể ảnh hưởng mí và mắt. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM đo thị lực miễn phí, tư vấn kính mát chống UV và kính bảo hộ cho mắt nhạy cảm.
+HOI_1: TS.BS Ngô Đức Hiệp công tác ở khoa nào?
+DAP_1: Theo VnExpress, bác sĩ là Trưởng khoa Phỏng – Phẫu thuật Tạo hình, Bệnh viện Chợ Rẫy.
+HOI_2: Khoa Phỏng Chợ Rẫy tiếp nhận những trường hợp nào?
+DAP_2: Theo thông tin công bố, khoa điều trị bỏng, hồi sức bỏng nặng và phẫu thuật tạo hình sau bỏng, chấn thương hoặc biến chứng làm đẹp.
+HOI_3: Có nên chườm đá khi bị bỏng?
+DAP_3: Không. Nên xối nước sạch lên vùng bỏng, không chườm đá và đưa người bệnh đến cơ sở y tế sớm.
+SAN_PHAM: kingbraver-6413, kinh-mat-nu-oval, mayblass-s11890, p-rrolexr, p-sufiar-2804, p-sufiar-fc7721, swallow-s12019, vidic-8840
+LIEN_QUAN: bac-si-tran-van-duong-benh-vien-cho-ray | TS.BS Trần Văn Dương – Tạo hình thẩm mỹ Chợ Rẫy; bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm | Bác sĩ da liễu trị sẹo tại TP.HCM; bac-si-pham-minh-qui-bong-tao-hinh-trung-vuong | BS Phạm Minh Quí – Bỏng, tạo hình Trưng Vương
+LINK_TRONG_BAI: bác sĩ da liễu trị sẹo tại TP.HCM → bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm; TS.BS Trần Văn Dương – Chợ Rẫy → bac-si-tran-van-duong-benh-vien-cho-ray
+LINK_VAO_TU: bac-si-tran-van-duong-benh-vien-cho-ray, bac-si-pham-minh-qui-bong-tao-hinh-trung-vuong
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9095, IMG_5857)
+NGUON_THAM_KHAO: VnExpress – Thai phụ bị bỏng gas mất con, 21/10/2024 (https://vnexpress.net/thai-phu-bi-bong-gas-mat-con-4806625.html); VnExpress (https://vnexpress.net/hoa-tu-tiem-thuoc-tan-mo-4454373.html); Medpro – Bệnh viện Chợ Rẫy (https://medpro.vn/cho-ray)

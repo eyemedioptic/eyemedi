@@ -1,0 +1,38 @@
+TIEU_DE: BS Phạm Xuân Khiêm – Giám đốc Bệnh viện Thẩm mỹ EMCAS, Hòa Hưng
+TITLE: Bác sĩ Phạm Xuân Khiêm – BV Thẩm mỹ EMCAS | EYEMEDI
+SLUG: bac-si-pham-xuan-khiem-tham-my-emcas
+TU_KHOA_CHINH: bác sĩ Phạm Xuân Khiêm EMCAS
+TU_KHOA_PHU: bệnh viện thẩm mỹ EMCAS, 14/27 Hoàng Dư Khương, nâng ngực, tạo hình thành bụng, Quận 10 cũ
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS Phạm Xuân Khiêm, Giám đốc BV Thẩm mỹ EMCAS: giấy phép hoạt động, danh sách dịch vụ, địa chỉ 14/27 Hoàng Dư Khương (Q.10 cũ) và hotline chính thức.
+NGAY_DANG: 2026-12-06
+DOAN_MO_DAU: Trước khi chọn một bệnh viện thẩm mỹ, người bệnh nên tra cứu giấy phép hoạt động và người phụ trách chuyên môn. Bệnh viện Thẩm mỹ EMCAS trong hẻm Hoàng Dư Khương do BS Phạm Xuân Khiêm làm giám đốc, theo trang giới thiệu chính thức. Bài viết tóm tắt những thông tin được công bố.
+ANH_RIENG:
+anh-rieng/bac-si-pham-xuan-khiem-tham-my-emcas-1.jpg | BS Phạm Xuân Khiêm – Bệnh viện Thẩm mỹ EMCAS
+anh-rieng/bac-si-pham-xuan-khiem-tham-my-emcas-2.jpg | Thử gọng đo thị lực tại EYEMEDI
+anh-rieng/bac-si-pham-xuan-khiem-tham-my-emcas-3.jpg | Khách hàng nhận kính tại EYEMEDI
+H2_1: Người phụ trách và giấy phép
+NOI_DUNG_1: <p>Theo website EMCAS, <b>BS Phạm Xuân Khiêm</b> là Giám đốc bệnh viện, đứng đầu đơn vị từ khi còn là công ty tư vấn phẫu thuật thẩm mỹ Emcas (2009). Bệnh viện hoạt động theo giấy phép khám bệnh, chữa bệnh số 37/BYT-GPHĐ do Bộ Y tế cấp ngày 08/02/2013. Trang giới thiệu nêu bác sĩ tập trung vào tạo hình cơ thể, nâng ngực và nâng mũi.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://www.emcas.vn/ve-emcas" target="_blank" rel="noopener">trang chính thức của Bệnh viện Thẩm mỹ EMCAS</a>.</p>
+H2_2: Dịch vụ thực hiện tại EMCAS
+NOI_DUNG_2: <ul><li>Nâng ngực, nâng mông, hút mỡ, tạo hình thành bụng.</li><li>Nâng mũi, sửa mũi, thẩm mỹ mắt, độn cằm.</li><li>Căng da mặt bằng chỉ, điều trị da.</li><li>Nha khoa thẩm mỹ, trồng răng implant.</li></ul>
+<p><b>Địa chỉ:</b> 14/27 Hoàng Dư Khương, Phường Hòa Hưng (Quận 10 cũ), TP.HCM. <b>Hotline:</b> 0903 082 836 – 0979 223 636 (theo website bệnh viện).</p>
+H2_3: Tự kiểm tra trước khi phẫu thuật
+NOI_DUNG_3: <p>Hỏi xem giấy phép của bệnh viện có bao gồm kỹ thuật bạn định làm, ai là bác sĩ trực tiếp mổ và bệnh viện có phòng hồi sức hay không. Lời quảng cáo "không đau", "không sưng" chỉ là thông tin tham khảo; mỗi cơ địa hồi phục khác nhau.</p>
+<p>Xem thêm <a href="/bac-si-phau-thuat-tham-my-quan-10-tphcm.html">bác sĩ phẫu thuật thẩm mỹ Quận 10</a> và <a href="/tiem-filler-co-an-toan-khong.html">tiêm filler có an toàn không</a>. Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau bấm mí hoặc căng da, mắt dễ khô và chói. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn kính mát chống UV, nước nhỏ mắt phù hợp kính áp tròng và đo thị lực miễn phí.
+HOI_1: BS Phạm Xuân Khiêm là ai?
+DAP_1: Theo website EMCAS, bác sĩ là Giám đốc Bệnh viện Thẩm mỹ EMCAS tại 14/27 Hoàng Dư Khương, TP.HCM.
+HOI_2: EMCAS có giấy phép của Bộ Y tế không?
+DAP_2: Website bệnh viện công bố giấy phép số 37/BYT-GPHĐ cấp ngày 08/02/2013; bạn nên xem bản gốc tại bệnh viện.
+HOI_3: Liên hệ EMCAS bằng số nào?
+DAP_3: Hotline công bố trên website: 0903 082 836 hoặc 0979 223 636.
+SAN_PHAM: eyemedi-korea-metal-style, kinh-mat-nam-rb-tam, miusen-tr88095, swallow-s12019, ventor-g, vidic-8840, vidic-ems, vidic-night-view-p8602
+LIEN_QUAN: bac-si-phau-thuat-tham-my-quan-10-tphcm | Bác sĩ phẫu thuật thẩm mỹ Quận 10; bac-si-vuong-khanh-long-tham-my-asia-saigon | BS Vương Khánh Long – thẩm mỹ Lê Hồng Phong; tiem-filler-co-an-toan-khong | Tiêm filler có an toàn không?
+LINK_TRONG_BAI: bác sĩ phẫu thuật thẩm mỹ Quận 10 → bac-si-phau-thuat-tham-my-quan-10-tphcm; tiêm filler có an toàn không → tiem-filler-co-an-toan-khong
+LINK_VAO_TU: bac-si-phau-thuat-tham-my-quan-10-tphcm, bac-si-vuong-khanh-long-tham-my-asia-saigon
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9102, IMG_6107)
+NGUON_THAM_KHAO: Bệnh viện Thẩm mỹ EMCAS – Về EMCAS (https://www.emcas.vn/ve-emcas); Docosan – Bệnh viện Thẩm mỹ EMCAS (https://www.docosan.com/phong-kham/benh-vien-tham-my-emcas-965)
