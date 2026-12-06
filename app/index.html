@@ -949,7 +949,7 @@ function svgPng(svg,scale){return new Promise((ok,no)=>{const img=new Image();co
 function frameSpec(p){
   if(!p)return;
   modal(`<h2>Thông số gọng · ${esc(p.name)}</h2>
-    <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px"><div style="flex:1;min-width:240px"><div class="small" style="margin-bottom:4px">Thông số gọng (mm)</div>${fsBox('fs_v',p.frameSize)}</div>${can('san_pham')?'<button class="btn" id="fs_save">Lưu vào sản phẩm</button>':''}</div>
+    <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px"><div style="flex:1;min-width:240px"><div class="small" style="margin-bottom:4px">Thông số gọng (mm)</div>${fsBox('fs_v',p.frameSize)}</div>${can('san_pham')?'<button class="btn pri" id="fs_save">Lưu vào sản phẩm</button>':''}</div>
     <div id="fs_img" style="border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;max-width:560px;margin:0 auto"></div>
     <div class="small muted" style="margin-top:6px">Trên điện thoại có thể nhấn giữ vào hình để lưu, hoặc bấm Gửi ảnh để chia sẻ qua Zalo.</div>
     <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn" id="fs_share" hidden>Gửi ảnh</button><button class="btn pri" id="fs_dl">Tải ảnh PNG</button></div>`,{wide:true,onMount:(m,close)=>{
