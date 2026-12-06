@@ -218,6 +218,7 @@ footer#contact #footerEmail{overflow-wrap:normal;word-break:normal}
 <div class="benefits"><div class="benefit"><strong>Sản phẩm chất lượng tốt</strong>Dịch vụ bảo hành trọn thời gian sử dụng</div><div class="benefit"><strong>Tư vấn tận tâm</strong>Hỗ trợ chọn sản phẩm phù hợp đúng nhu cầu</div><div class="benefit"><strong>Cắt lắp tròng kính theo toa</strong>Nhận cắt lắp, gia công tròng kính độ theo toa BS</div></div>
 <section class="products" id="products">
 <div class="section-head"><div><div class="eyebrow">Chọn mẫu kính của bạn</div><h2 id="productsHeading">Bộ sưu tập sản phẩm</h2></div><p id="productsIntro">Bấm vào ảnh để xem chi tiết và lựa chọn sản phẩm phù hợp.</p></div>
+<a id="dealBox" class="deal-box" href="/chuong-trinh-qua-tang-tai-eyemedi.html" style="display:none"><img src="/images/chuong-trinh-qua-tang-tai-eyemedi-1.webp" alt="Chương trình quà tặng tại EYEMEDI" loading="lazy"><span class="deal-txt"><span class="deal-tag">🎁 Chương trình quà tặng</span><strong>3 deal tại EYEMEDI</strong><span class="deal-li">① Miễn phí đo thị lực, thay đệm mũi, thay và xiết ốc gọng</span><span class="deal-li">② Cắt tròng mới – tặng gọng cùng giá trị, miễn phí mài lắp</span><span class="deal-li">③ Mua gọng – tặng cặp tròng cùng giá trị, miễn phí cắt lắp</span><span class="deal-more">Xem chi tiết ›</span></span></a>
 <div class="grid" id="productGrid"></div>
 
 </section>
@@ -578,6 +579,8 @@ function done(){var ok=document.querySelector('.order-success');if(!ok||ok.__coc
  var b=window.emQrBox(m[1]+' COC',last.c),t=b.querySelector('.qr-title');if(t)t.textContent='Quét mã QR để đặt cọc đơn hàng';var tot=window.__emAmt||0;if(tot>last.c){var l=document.createElement('div');l.className='coc-left';l.innerHTML='Còn lại <b>'+f(tot-last.c)+'</b> thanh toán khi nhận hàng (COD).';b.insertBefore(l,b.querySelector('.qr-dl'))}ok.appendChild(b);}
 var tm=0;new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){tm=0;note();done()},60)}).observe(document.body,{childList:true,subtree:true});note();
 })();</script>
+<style id="deal-box-css">.deal-box{display:flex;gap:16px;align-items:center;margin:0 0 18px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#0d2350,#1b3a7a);color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(13,35,80,.25)}.deal-box img{width:150px;height:100px;object-fit:cover;border-radius:10px;flex:none}.deal-txt{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.4}.deal-tag{color:#f5c76b;font-weight:700;font-size:13px}.deal-txt strong{font-size:18px}.deal-more{color:#f5c76b;font-weight:700;margin-top:4px}@media(max-width:600px){.deal-box{flex-direction:column;align-items:stretch}.deal-box img{width:100%;height:auto;aspect-ratio:3/2}}</style>
+<script id="deal-box-js">(function(){function t(){var b=document.getElementById('dealBox');if(b)b.style.display=(typeof activeCategory!=='undefined'&&activeCategory==='Sale & Deal')?'':'none'}var r=window.renderProducts;if(typeof r==='function'){window.renderProducts=function(){var x=r.apply(this,arguments);t();return x};renderProducts=window.renderProducts}document.addEventListener('DOMContentLoaded',t);setTimeout(t,800)})();</script>
 </body>
 </html>
 
