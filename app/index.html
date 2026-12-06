@@ -1273,19 +1273,21 @@ function editCustomer(c,after){
   modal(`<h2>${isNew?'Thêm khách hàng':'Sửa khách hàng'}</h2>
     <form id="cf" style="display:flex;flex-direction:column;gap:12px">
       <div class="grid2"><label class="f">Họ tên *<input id="c_name" required value="${esc(c.name)}"></label><label class="f">Số điện thoại *<input id="c_phone" required inputmode="tel" value="${esc(c.phone)}"></label></div>
-      ${!SERVER||canAllBr()?`<div class="grid2"><label class="f">Ghi chú<input id="c_note" value="${esc(c.note)}" placeholder="VD: dị ứng gọng kim loại"></label><label class="f">Chi nhánh của khách<select id="c_br">${BR().map(b=>`<option value="${b.id}"${(c.branchId||(isNew?custBr():''))===b.id?' selected':''}>${esc(b.name)}</option>`).join('')}${!isNew&&!c.branchId?'<option value="" selected>Chưa gắn chi nhánh</option>':''}</select></label></div>`:`<label class="f">Ghi chú<input id="c_note" value="${esc(c.note)}" placeholder="VD: dị ứng gọng kim loại"></label>`}
+      ${!SERVER||canAllBr()?`<label class="f" style="max-width:320px">Chi nhánh của khách<select id="c_br">${BR().map(b=>`<option value="${b.id}"${(c.branchId||(isNew?custBr():''))===b.id?' selected':''}>${esc(b.name)}</option>`).join('')}${!isNew&&!c.branchId?'<option value="" selected>Chưa gắn chi nhánh</option>':''}</select></label>`:''}
       <div><div class="small" style="font-weight:600;margin-bottom:6px">Đơn kính (để trống nếu chưa đo)</div>
       <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>
         <tr><th>MP (OD)</th>${cell('od','sph')}${cell('od','cyl')}${cell('od','ax')}${cell('od','add')}</tr>
         <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}${cell('os','add')}</tr>
       </tbody></table></div>
-      <label class="f" style="margin-top:8px;max-width:160px">Khoảng cách đồng tử PD (mm)<input id="c_pd" value="${esc(rx.pd)}" inputmode="decimal"></label></div>
+      <label class="f" style="margin-top:8px;max-width:160px">Khoảng cách đồng tử PD (mm)<input id="c_pd" value="${esc(rx.pd)}" inputmode="decimal"></label>
+      <label class="f" style="margin-top:8px">Ghi chú đơn kính<textarea id="c_rxnote" rows="2" placeholder="VD: kính nhìn xa, đổi màu, người đo...">${esc(rx.note)}</textarea></label></div>
+      <label class="f">Ghi chú khách hàng<input id="c_note" value="${esc(c.note)}" placeholder="VD: dị ứng gọng kim loại"></label>
       <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
     </form>`,{wide:true,onMount:(m,close)=>{
       $('#cf',m).onsubmit=async e=>{e.preventDefault();
         const phone=$('#c_phone',m).value.trim();
         if(S.customers.some(x=>x.id!==c.id&&x.phone===phone)){toast('Số điện thoại này đã có khách hàng');return}
-        const nrx={od:{},os:{},pd:$('#c_pd',m).value.trim()};if(c.rx&&c.rx.note)nrx.note=c.rx.note;
+        const nrx={od:{},os:{},pd:$('#c_pd',m).value.trim(),note:$('#c_rxnote',m).value.trim()};
         $$('[data-e]',m).forEach(i=>nrx[i.dataset.e][i.dataset.k]=i.value.trim());
         const has=[...Object.values(nrx.od),...Object.values(nrx.os),nrx.pd,nrx.note].some(Boolean);
         const item={...c,name:$('#c_name',m).value.trim(),phone,note:$('#c_note',m).value.trim(),rx:has?nrx:null};
