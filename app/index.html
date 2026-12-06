@@ -1184,6 +1184,18 @@ function custLast(id){return validOrders().filter(o=>o.customerId===id).reduce((
 function careDue(c,last){last=last==null?custLast(c.id):last;if(!last)return false;const base=Math.max(last,c.careAt||0);return Date.now()-base>=CARE_MS}
 const telNum=p=>String(p||'').replace(/[^\d+]/g,'');
 const zaloNum=p=>{const d=String(p||'').replace(/\D/g,'');return d.startsWith('84')?'0'+d.slice(2):d};
+function careList(){const last={};validOrders().forEach(o=>{if(o.customerId)last[o.customerId]=Math.max(last[o.customerId]||0,o.date)});
+  return S.customers.filter(c=>careDue(c,last[c.id]||0)).map(c=>({c,last:last[c.id]})).sort((a,b)=>a.last-b.last)}
+function markCared(c){const item={...c,careAt:Date.now(),careBy:(typeof ME!=='undefined'&&ME&&ME.full_name)||''};
+  if(SERVER){bgSave(S.customers,item,'customer',{},JSON.parse(JSON.stringify(c)))}else{Object.assign(c,item);save()}
+  toast('Đã ghi nhận chăm sóc '+c.name);renderNotice()}
+function carePanel(){
+  const draw=m=>{const L=careList();$('#careBody',m).innerHTML=L.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th><th>Mua gần nhất</th><th></th></tr></thead><tbody>${L.map(({c,last})=>`<tr><td><a href="#" data-cv="${c.id}"><b>${esc(c.name)}</b></a>${c.branchId&&(!SERVER||canAllBr())?`<div class="small muted">${esc(brName(c.branchId))}</div>`:''}</td><td class="num" style="white-space:nowrap">${esc(c.phone)}${phoneLinks(c.phone)}</td><td class="num">${fmtDate(last)}<div class="small muted">${Math.floor((Date.now()-last)/(30*864e5))} tháng trước</div></td><td class="r"><button class="btn sm" data-cok="${c.id}">Đã chăm sóc</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Không có khách nào cần tái khám.</div>';
+    $('#careH',m).textContent='Khách cần tái khám ('+L.length+')';
+    $$('[data-cok]',m).forEach(b=>b.onclick=()=>{markCared(cust(b.dataset.cok));setTimeout(()=>draw(m),50)});
+    $$('[data-cv]',m).forEach(a=>a.onclick=e=>{e.preventDefault();m.closest('.ov')?.remove();customerDetail(cust(a.dataset.cv))})};
+  modal(`<h2 id="careH">Khách cần tái khám</h2><div class="small muted" style="margin-bottom:8px">Khách có đơn hoàn thành gần nhất đã quá 6 tháng. Gọi hoặc nhắn Zalo mời tái khám, xong bấm <b>Đã chăm sóc</b> để ẩn khách 6 tháng.</div><div id="careBody"></div><div class="acts"><button class="btn" data-close>Đóng</button></div>`,{wide:true,onMount:m=>draw(m)});
+}
 function phoneLinks(p,big){const t=telNum(p);if(!t)return '';
   return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" onclick="event.stopPropagation()" title="Gọi điện">📞${big?' Gọi':''}</a><a class="btn sm" href="https://zalo.me/${zaloNum(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Mở Zalo">Zalo</a></span>`}
 function viewCustomers(el){
@@ -1288,9 +1300,7 @@ function customerDetail(c){
     <div class="acts"><button class="btn" data-close>Đóng</button></div>`,
   {wide:true,onMount:(m,close)=>{
     $('#editC',m).onclick=()=>{close();editCustomer(c,()=>route())};
-    const co=$('#careOk',m);co&&(co.onclick=()=>{const item={...c,careAt:Date.now(),careBy:(typeof ME!=='undefined'&&ME&&ME.full_name)||''};
-      if(SERVER){bgSave(S.customers,item,'customer',{},JSON.parse(JSON.stringify(c)))}else{Object.assign(c,item);save()}
-      close();toast('Đã ghi nhận chăm sóc');route();customerDetail(cust(c.id)||item)});
+    const co=$('#careOk',m);co&&(co.onclick=()=>{markCared(c);close();route();customerDetail(cust(c.id)||c)});
     $('#newRx',m).onclick=()=>{close();newRxForm(c,nc=>customerDetail(nc||c))};
     $('#prC',m).onclick=()=>{close();printCustomer(c)};
     $$('[data-oid]',m).forEach(r=>r.onclick=()=>{close();showReceipt(S.orders.find(o=>o.id===r.dataset.oid))});
@@ -1834,7 +1844,7 @@ function noticeInner(){
   const pend=ords().filter(o=>o.status==='pending').length,ship=ords().filter(o=>o.status==='shipping').length;
   const ctvLink=SERVER&&can('don_tat_ca')?'/ctv/admin.html':'/ctv/';
   const chips=`<a class="nchip${pend?' warn':''}" href="#don-hang" data-go="pending">Chờ xác nhận <b class="num">${pend}</b></a>
-    <a class="nchip${ship?' info':''}" href="#don-hang" data-go="shipping">Đang giao <b class="num">${ship}</b></a>${ords().some(o=>o.status==='draft')?`<a class="nchip" href="#don-hang" data-go="draft">Đơn nháp <b class="num">${ords().filter(o=>o.status==='draft').length}</b></a>`:''}`;
+    <a class="nchip${ship?' info':''}" href="#don-hang" data-go="shipping">Đang giao <b class="num">${ship}</b></a>${ords().some(o=>o.status==='draft')?`<a class="nchip" href="#don-hang" data-go="draft">Đơn nháp <b class="num">${ords().filter(o=>o.status==='draft').length}</b></a>`:''}${!SERVER||can('khach_hang')||can('ban_hang')?(n=>`<a class="nchip${n?' warn':''}" href="#" id="careChip" title="Khách có đơn gần nhất quá 6 tháng">🔔 Tái khám <b class="num">${n}</b></a>`)(careList().length):''}`;
   if(!SERVER)return `${branchSelect()}<div class="nchips">${chips}</div><span class="nmeta${SERVER_NOTE?' nwarn':''}">${esc(SERVER_NOTE||'Chế độ một máy: dữ liệu lưu trên trình duyệt này.')}</span><span class="grow"></span>${installBtn()}<a class="btn sm" href="${ctvLink}" target="_blank" rel="noopener">Trang cộng tác viên ↗</a>`;
   const n=NOTICE||{};
   const latest=(n.latest||[]).slice(0,3);
@@ -1854,6 +1864,7 @@ function bindNotice(el){
   $$('[data-go]',el).forEach(a=>a.onclick=()=>{ordFilter={q:'',range:'all',status:a.dataset.go,ch:'all'};if(location.hash==='#don-hang')route()});
   $$('[data-oid2]',el).forEach(a=>a.onclick=e=>{e.preventDefault();const o=S.orders.find(x=>x.id===a.dataset.oid2);o?showReceipt(o):toast('Đơn này do nhân viên khác phụ trách')});
   const o=$('#btnOut',el);o&&(o.onclick=logout);
+  const cc=$('#careChip',el);cc&&(cc.onclick=e=>{e.preventDefault();carePanel()});
   const p=$('#btnPw',el);p&&(p.onclick=changePw);
 }
 function renderNotice(){const el=$('#noticeBar');if(el){el.innerHTML=noticeInner();bindNotice(el)}}
