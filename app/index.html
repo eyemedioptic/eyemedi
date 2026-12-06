@@ -475,6 +475,7 @@ function viewDashboard(el){
 }
 
 /* ============ Bán hàng (POS) ============ */
+const NO_CUST='Khách hàng không cung cấp thông tin';
 const EMPTY_CART=()=>({items:[],customerId:null,discount:0,discType:'vnd',method:'cash',given:'',note:'',rx:null,channel:'pos',address:'',shipFee:0,ctvId:'',status:'',paidNow:false,draftId:'',draftCode:'',carrier:'',editId:'',editCode:''});
 let cart=EMPTY_CART();
 let posCat='Tất cả',posQ='';
@@ -566,7 +567,7 @@ function renderCart(){
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Khách hàng</h2>${cu?'<button class="btn sm" id="rmCust">Bỏ chọn</button>':''}</div>
       ${cu?`<div style="margin-top:8px"><b>${esc(cu.name)}</b> <span class="muted num">${esc(cu.phone)}</span><div class="small muted">${cu.rx?'Có đơn kính · <a href="#" id="viewRx">Xem / sửa đơn kính</a>':'Chưa có đơn kính · <a href="#" id="viewRx">Thêm đơn kính</a>'}</div></div>`
-      :`<div style="margin-top:8px;position:relative"><input id="custQ" placeholder="Tìm SĐT hoặc tên khách (để trống = khách lẻ)" autocomplete="off"><div id="custSugg"></div></div>`}
+      :`<div style="margin-top:8px;position:relative"><input id="custQ" placeholder="Tìm SĐT hoặc tên khách (để trống = khách không cung cấp thông tin)" autocomplete="off"><div id="custSugg"></div></div>`}
     </div>
     <div>
       <h2 style="margin:0 0 4px">Giỏ hàng <span class="muted small">(${cart.items.reduce((a,i)=>a+i.qty,0)} món)</span></h2>
@@ -713,7 +714,7 @@ function showReceipt(o,justPaid){
     ${justPaid?'<h2 style="color:var(--good)">Đã thanh toán thành công</h2>':`<h2>Đơn ${esc(o.code)} ${statusPill(o.status)} <span class="pill neu">${CHANNELS[o.channel||'pos']}</span></h2>`}
     <div class="receipt" id="rcpt">
       <div class="c"><b style="font-size:15px">EYEMEDI</b><div class="small">Hóa đơn bán lẻ · ${esc(o.code)}</div>${o.branchId?`<div class="small">${esc(brName(o.branchId))}${(BR().find(b=>b.id===o.branchId)||{}).address?' · '+esc(BR().find(b=>b.id===o.branchId).address):''}</div>`:''}<div class="small">${fmtDT(o.date)}</div>${o.staffName?`<div class="small">Nhân viên: ${esc(o.staffName)}</div>`:''}</div>
-      <div style="margin:10px 0" class="small">Khách: <b>${cu?esc(cu.name)+' · '+esc(cu.phone):o.customerName?esc(o.customerName):'Khách lẻ'}</b>${o.address?`<div>Giao đến: ${esc(o.address)}</div>`:''}${o.carrier||o.trackingCode?`<div>Vận chuyển: ${esc(CARRIERS[o.carrier]||'')}${o.trackingCode?' · Mã vận đơn '+esc(o.trackingCode):''}</div>`:''}${o.ctvId?`<div>Cộng tác viên: ${esc(S.ctvs.find(x=>x.id===o.ctvId)?.name||'(đã xóa)')} · hoa hồng ${money(o.commission)}</div>`:''}</div>
+      <div style="margin:10px 0" class="small">Khách: <b>${cu?esc(cu.name)+' · '+esc(cu.phone):o.customerName?esc(o.customerName):NO_CUST}</b>${o.address?`<div>Giao đến: ${esc(o.address)}</div>`:''}${o.carrier||o.trackingCode?`<div>Vận chuyển: ${esc(CARRIERS[o.carrier]||'')}${o.trackingCode?' · Mã vận đơn '+esc(o.trackingCode):''}</div>`:''}${o.ctvId?`<div>Cộng tác viên: ${esc(S.ctvs.find(x=>x.id===o.ctvId)?.name||'(đã xóa)')} · hoa hồng ${money(o.commission)}</div>`:''}</div>
       <table class="num"><tbody>${o.items.map(i=>`<tr><td style="padding:4px 0;border:0">${esc(i.name)}<div class="small muted">${i.qty} × ${money(i.price)}</div></td><td class="r" style="padding:4px 0;border:0">${money(i.qty*i.price)}</td></tr>`).join('')}</tbody></table>
       <div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px" class="num">
         <div class="sumrow"><span>Tạm tính</span><span>${money(o.subtotal)}</span></div>
@@ -756,7 +757,7 @@ function lensOrder(o,back){
   modal(`<h2>Phiếu đặt tròng · ${esc(o.code)}</h2>
     <div class="receipt" id="rcpt">
       <div class="c"><b style="font-size:15px">EYEMEDI</b><div class="small">PHIẾU ĐẶT TRÒNG · ${esc(o.code)}</div>${br.name?`<div class="small">${esc(br.name)}</div>`:''}<div class="small">Ngày đặt: ${fmtDate(o.date)}</div></div>
-      <div style="margin:10px 0" class="small">Khách hàng: <b>${cu?esc(cu.name):o.customerName?esc(o.customerName):'Khách lẻ'}</b></div>
+      <div style="margin:10px 0" class="small">Khách hàng: <b>${cu?esc(cu.name):o.customerName?esc(o.customerName):NO_CUST}</b></div>
       <div><div class="small" style="font-weight:600;margin-bottom:4px">Toa kính</div>${rx?rxTable(rx):'<div class="small muted">Chưa có toa kính, cập nhật ở thông tin khách hàng.</div>'}</div>
       ${block('Tròng đặt',lenses,'Đơn chưa có tròng kính.')}
       ${block('Gọng',frames,'Không có gọng trong đơn (khách mang gọng hoặc gọng gửi kèm).')}
@@ -776,7 +777,7 @@ function lensOrder(o,back){
 let ordFilter={q:'',range:'7',status:'all',ch:'all'};
 function ordersTable(list){
   if(!list.length)return '<div class="empty">Chưa có đơn hàng.</div>';
-  return `<table><thead><tr><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th>${CUR_BR==='all'?'<th>Chi nhánh</th>':''}<th>Kênh</th>${SERVER?'<th>Nhân viên</th>':''}<th class="r">Tổng tiền</th><th>Trạng thái</th></tr></thead><tbody>${list.map(o=>{const c=cust(o.customerId);return `<tr class="click" data-oid="${o.id}"><td><b>${esc(o.code)}</b></td><td class="num">${fmtDT(o.date)}</td><td>${c?esc(c.name):o.customerName?esc(o.customerName):'<span class="muted">Khách lẻ</span>'}</td>${CUR_BR==='all'?`<td class="small">${esc(brName(o.branchId||firstBr()))}</td>`:''}<td>${CHANNELS[o.channel||'pos']}</td>${SERVER?`<td>${esc(o.staffName||'')}</td>`:''}<td class="r num"><b>${money(o.total)}</b></td><td>${statusPill(o.status)}</td></tr>`}).join('')}</tbody></table>`;
+  return `<table><thead><tr><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th>${CUR_BR==='all'?'<th>Chi nhánh</th>':''}<th>Kênh</th>${SERVER?'<th>Nhân viên</th>':''}<th class="r">Tổng tiền</th><th>Trạng thái</th></tr></thead><tbody>${list.map(o=>{const c=cust(o.customerId);return `<tr class="click" data-oid="${o.id}"><td><b>${esc(o.code)}</b></td><td class="num">${fmtDT(o.date)}</td><td>${c?esc(c.name):o.customerName?esc(o.customerName):'<span class="muted">'+NO_CUST+'</span>'}</td>${CUR_BR==='all'?`<td class="small">${esc(brName(o.branchId||firstBr()))}</td>`:''}<td>${CHANNELS[o.channel||'pos']}</td>${SERVER?`<td>${esc(o.staffName||'')}</td>`:''}<td class="r num"><b>${money(o.total)}</b></td><td>${statusPill(o.status)}</td></tr>`}).join('')}</tbody></table>`;
 }
 function bindOrderRows(el){$$('[data-oid]',el).forEach(r=>r.onclick=()=>showReceipt(S.orders.find(o=>o.id===r.dataset.oid)))}
 function viewOrders(el){
