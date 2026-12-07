@@ -203,6 +203,10 @@ main a:not(.btn){color:var(--accent)}
 .lbrand{display:flex;gap:10px;align-items:center;color:var(--accent)}.lbrand b{font-size:18px;color:var(--fg)}
 .lform{display:flex;flex-direction:column;gap:12px}
 .sacts{display:flex;flex-wrap:wrap;gap:4px}
+.sperm{min-width:150px}.sperm summary{cursor:pointer;color:var(--accent);font-weight:600;white-space:nowrap}.sperm ul{margin:6px 0 0;padding-left:16px}.sperm li{white-space:normal;margin:2px 0}
+@media (max-width:760px){.stbl thead{display:none}.stbl,.stbl tbody,.stbl tr,.stbl td{display:block;width:100%}
+  .stbl tr{border-bottom:1px solid var(--line);padding:10px 0}.stbl td{border:0!important;padding:3px 0 3px 104px!important;position:relative;text-align:left;min-height:22px}
+  .stbl td::before{content:attr(data-l);position:absolute;left:0;top:5px;width:96px;color:var(--muted);font-size:12px}.stbl td.sact{padding:6px 0 0!important}.stbl td.sact::before{display:none}.sperm{min-width:0}}
 .permgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
 .chk{display:flex;gap:8px;align-items:center;font-size:13px}.chk input{width:auto}
 @media (max-width:480px){.permgrid{grid-template-columns:1fr}}
@@ -2120,14 +2124,14 @@ async function viewStaff(el){
   const ns=$('#newStaff',el);ns&&(ns.onclick=()=>staffCreate(d,again));
   const skew=d.now?Date.now()-d.now:0;list.forEach(s=>{if(s.id===ME.id){s.seen=Date.now()-skew;s.seenBr=CUR_BR}});
   const onl=list.filter(s=>s.status==='active'&&isOnline(s,skew));
-  box.innerHTML=`<div class="onl-sum"><span class="dot on"></span><b>${onl.length}</b> đang online<span class="muted"> · ${list.filter(s=>s.status==='active').length-onl.length} offline</span><span class="grow"></span><span class="small muted">Tự cập nhật mỗi phút</span></div><div class="tbl-wrap"><table><thead><tr><th>Nhân viên</th><th>Online</th><th>Vai trò</th><th>Chi nhánh</th><th>Quyền</th><th>Trạng thái</th><th>Đăng nhập gần nhất</th><th></th></tr></thead><tbody>${list.map(s=>{const me=s.id===ME.id;return `<tr>
-    <td><b>${esc(s.full_name)}</b>${me?' <span class="small muted">(bạn)</span>':''}<div class="small muted num">${esc(s.phone||s.username||'')}${s.note?' · '+esc(s.note):''}</div></td>
-    <td class="small">${onlineCell(s,skew)}</td>
-    <td>${esc(ROLE_LABEL[s.role]||s.role)}</td><td class="small">${s.role==='admin'||s.perms.includes('moi_chi_nhanh')?'Mọi chi nhánh':(s.branches||[]).map(b=>esc(brName(b))).join('<br>')||'<span style="color:var(--warn)">Chưa phân công</span>'}</td>
-    <td class="small">${s.role==='admin'?'Toàn quyền':s.perms.map(p=>esc(PERM_LABEL[p]||p)).join('<br>')||'<span class="muted">Chưa có quyền</span>'}</td>
-    <td><span class="pill ${NV_STATUS[s.status][1]}">${NV_STATUS[s.status][0]}</span></td>
-    <td class="num small">${esc(s.last_login||'—')}</td>
-    <td><div class="sacts">${s.status==='pending'?`<button class="btn sm pri" data-a="approve" data-id="${s.id}">Duyệt</button>`:''}
+  box.innerHTML=`<div class="onl-sum"><span class="dot on"></span><b>${onl.length}</b> đang online<span class="muted"> · ${list.filter(s=>s.status==='active').length-onl.length} offline</span><span class="grow"></span><span class="small muted">Tự cập nhật mỗi phút</span></div><div class="tbl-wrap"><table class="stbl"><thead><tr><th>Nhân viên</th><th>Online</th><th>Vai trò</th><th>Chi nhánh</th><th>Quyền</th><th>Trạng thái</th><th>Đăng nhập gần nhất</th><th></th></tr></thead><tbody>${list.map(s=>{const me=s.id===ME.id;return `<tr>
+    <td data-l="Nhân viên"><b>${esc(s.full_name)}</b>${me?' <span class="small muted">(bạn)</span>':''}<div class="small muted num">${esc(s.phone||s.username||'')}${s.note?' · '+esc(s.note):''}</div></td>
+    <td class="small" data-l="Online">${onlineCell(s,skew)}</td>
+    <td data-l="Vai trò">${esc(ROLE_LABEL[s.role]||s.role)}</td><td class="small" data-l="Chi nhánh">${s.role==='admin'||s.perms.includes('moi_chi_nhanh')?'Mọi chi nhánh':(s.branches||[]).map(b=>esc(brName(b))).join('<br>')||'<span style="color:var(--warn)">Chưa phân công</span>'}</td>
+    <td class="small sperm" data-l="Quyền">${s.role==='admin'?'Toàn quyền':s.perms.length?`<details><summary>${s.perms.length} quyền · <u>Xem thêm</u></summary><ul>${s.perms.map(p=>`<li>${esc(PERM_LABEL[p]||p)}</li>`).join('')}</ul></details>`:'<span class="muted">Chưa có quyền</span>'}</td>
+    <td data-l="Trạng thái"><span class="pill ${NV_STATUS[s.status][1]}">${NV_STATUS[s.status][0]}</span></td>
+    <td class="num small" data-l="Đăng nhập">${esc(s.last_login||'—')}</td>
+    <td class="sact"><div class="sacts">${s.status==='pending'?`<button class="btn sm pri" data-a="approve" data-id="${s.id}">Duyệt</button>`:''}
       <button class="btn sm" data-a="perm" data-id="${s.id}">Phân quyền</button>
       ${!me&&s.status==='active'?`<button class="btn sm" data-a="lock" data-id="${s.id}">Hạn chế, khóa</button>`:''}
       ${s.status==='locked'?`<button class="btn sm" data-a="unlock" data-id="${s.id}">Mở khóa</button>`:''}
