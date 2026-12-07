@@ -1,0 +1,38 @@
+TIEU_DE: BS.CKI Võ Kế Đạt – Khoa Bỏng – Tạo hình thẩm mỹ, Bệnh viện Trưng Vương
+TITLE: Bác sĩ Võ Kế Đạt – tạo hình thẩm mỹ BV Trưng Vương | EYEMEDI
+SLUG: bac-si-vo-ke-dat-tao-hinh-trung-vuong
+TU_KHOA_CHINH: bác sĩ Võ Kế Đạt Trưng Vương
+TU_KHOA_PHU: tái tạo da đầu, túi giãn mô, khoa bỏng tạo hình Trưng Vương, sẹo sau tai nạn, Quận 10 cũ
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS.CKI Võ Kế Đạt, Khoa Bỏng – Tạo hình thẩm mỹ BV Trưng Vương: báo cáo tái tạo da đầu, dịch vụ của khoa, địa chỉ 266 Lý Thường Kiệt và điện thoại.
+NGAY_DANG: 2026-12-07
+DOAN_MO_DAU: BS.CKI Võ Kế Đạt là bác sĩ Khoa Bỏng – Tạo hình thẩm mỹ, Bệnh viện Trưng Vương (TP.HCM). Tên bác sĩ xuất hiện trên báo chí qua một báo cáo khoa học về tái tạo vùng da đầu bị mất sau tai nạn. Dưới đây là những thông tin đã được công bố.
+ANH_RIENG:
+anh-rieng/bac-si-vo-ke-dat-tao-hinh-trung-vuong-1.jpg | BS.CKI Võ Kế Đạt – Khoa Bỏng – Tạo hình thẩm mỹ, BV Trưng Vương
+anh-rieng/bac-si-vo-ke-dat-tao-hinh-trung-vuong-2.jpg | Chuyên viên EYEMEDI tư vấn kính áp tròng cho khách
+anh-rieng/bac-si-vo-ke-dat-tao-hinh-trung-vuong-3.jpg | Khách hàng cầm túi kính EYEMEDI tại quầy trưng bày
+H2_1: Báo cáo tại hội nghị khoa học của bệnh viện
+NOI_DUNG_1: <p>Báo Sài Gòn Giải Phóng (15/11/2023) đưa tin <b>BSCKI Võ Kế Đạt</b>, Khoa Bỏng – Tạo hình thẩm mỹ, trình bày một ca bệnh tại Hội nghị khoa học kỹ thuật năm 2023 của Bệnh viện Trưng Vương, dịp bệnh viện kỷ niệm 60 năm thành lập. Ca bệnh là một bé gái bị mất vùng da đầu do tai nạn, được điều trị bằng túi giãn mô đặt dưới vùng da lành để tạo thêm da có tóc che phủ chỗ khuyết.</p>
+<p>Bài tổng hợp của Medpro (01/07/2024) ghi bác sĩ có tên trong danh sách bác sĩ thẩm mỹ của khoa. Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bvtrungvuong.vn/gioi-thieu/khoi-lam-sang/khoa-bong-tao-hinh-tham-my" target="_blank" rel="noopener">trang chính thức của Bệnh viện Trưng Vương</a>.</p>
+H2_2: Dịch vụ thực hiện tại khoa
+NOI_DUNG_2: <ul><li>Tái tạo khuyết da sau chấn thương, bỏng; xử lý sẹo co kéo.</li><li>Sửa sẹo lồi, tạo hình tai.</li><li>Tạo hình mũi, mí; căng da mặt – cổ.</li><li>Nâng ngực, hút mỡ, cấy mỡ.</li><li>Điều trị vết loét, vết thương chậm lành.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Trưng Vương, 266 Lý Thường Kiệt, Phường Diên Hồng (Quận 10 cũ), TP.HCM. <b>Điện thoại:</b> (028) 3865 6744. Nên gọi trước để biết lịch khám của khoa.</p>
+H2_3: Sẹo vùng đầu – mặt: khi nào nên đi khám tạo hình?
+NOI_DUNG_3: <p>Sẹo sau tai nạn thường ổn định dần trong nhiều tháng. Nên đi khám sớm nếu sẹo co kéo làm lệch mí, khóe miệng, gây đau, ngứa kéo dài, hoặc vùng mất tóc rộng. Bác sĩ sẽ đánh giá thời điểm can thiệp và phương pháp phù hợp như ghép da, xoay vạt hay giãn mô; mời đọc thêm trường hợp <a href="/bac-si-ngo-pham-gia-huy-benh-vien-trung-vuong.html">giãn mô tại cùng khoa</a>.</p>
+<p>Với sẹo nông, sẹo mụn, có thể tham khảo <a href="/bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm.html">bác sĩ da liễu điều trị sẹo</a>. Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sẹo vùng quanh mắt có thể khiến gọng kính tì đau. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn gọng siêu nhẹ, đệm mũi mềm và đo thị lực miễn phí.
+HOI_1: Bác sĩ Võ Kế Đạt làm việc ở khoa nào?
+DAP_1: Theo SGGP và Medpro, bác sĩ thuộc Khoa Bỏng – Tạo hình thẩm mỹ, Bệnh viện Trưng Vương.
+HOI_2: Túi giãn mô dùng để làm gì?
+DAP_2: Túi được đặt dưới da lành và bơm dần để da giãn ra, tạo thêm da cùng tính chất dùng che phủ vùng khuyết.
+HOI_3: Khoa có nhận điều trị vết thương chậm lành không?
+DAP_3: Theo danh mục công bố, có; nên gọi (028) 3865 6744 để được hướng dẫn lịch khám.
+SAN_PHAM: p-sufiar-fc7721, kinh-mat-nam-rb-deo, vidic-sun-luxury-p29037, trong-160-as-blue-control, pk-nuoc-xit-ao, swallow-m2027, ventor-g, mayblass-s11890
+LIEN_QUAN: bac-si-ngo-pham-gia-huy-benh-vien-trung-vuong | BS Ngô Phạm Gia Huy – giãn mô, BV Trưng Vương; bac-si-hoang-van-ngoc-bong-tao-hinh-trung-vuong | BS Hoàng Văn Ngọc – Bỏng, tạo hình; bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm | Bác sĩ da liễu trị sẹo TP.HCM
+LINK_TRONG_BAI: giãn mô tại cùng khoa → bac-si-ngo-pham-gia-huy-benh-vien-trung-vuong; bác sĩ da liễu điều trị sẹo → bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm
+LINK_VAO_TU: bac-si-ngo-pham-gia-huy-benh-vien-trung-vuong, bac-si-pham-minh-qui-bong-tao-hinh-trung-vuong
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9077, IMG_9085)
+NGUON_THAM_KHAO: SGGP – Tái tạo da đầu mang tóc bằng kỹ thuật giãn mô, 15/11/2023 (https://www.sggp.org.vn/tai-tao-da-dau-mang-toc-bang-ky-thuat-gian-mo-post714220.html); Medpro – Khoa Thẩm mỹ Bệnh viện Trưng Vương, 01/07/2024 (https://medpro.vn/tin-tuc/khoa-tham-my-benh-vien-trung-vuong); Bệnh viện Trưng Vương – Khoa Bỏng – Tạo hình thẩm mỹ (https://bvtrungvuong.vn/gioi-thieu/khoi-lam-sang/khoa-bong-tao-hinh-tham-my)

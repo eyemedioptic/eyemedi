@@ -1,0 +1,39 @@
+TIEU_DE: ThS.BS.CKII Đinh Phương Đông – Trưởng khoa Bỏng – Tạo hình thẩm mỹ, BV Trưng Vương
+TITLE: Bác sĩ Đinh Phương Đông – Trưởng khoa Trưng Vương | EYEMEDI
+SLUG: bac-si-dinh-phuong-dong-benh-vien-trung-vuong
+TU_KHOA_CHINH: bác sĩ Đinh Phương Đông Trưng Vương
+TU_KHOA_PHU: khoa bỏng tạo hình thẩm mỹ Trưng Vương, 266 Lý Thường Kiệt, phẫu thuật thẩm mỹ bệnh viện công, Quận 10 cũ
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS.CKII Đinh Phương Đông, Trưởng khoa Bỏng – Tạo hình thẩm mỹ BV Trưng Vương: vai trò, dịch vụ của khoa, địa chỉ 266 Lý Thường Kiệt và số điện thoại.
+NGAY_DANG: 2026-12-07
+DOAN_MO_DAU: Muốn phẫu thuật thẩm mỹ ở bệnh viện công tại TP.HCM, nhiều người tìm đến Khoa Bỏng – Tạo hình thẩm mỹ của Bệnh viện Trưng Vương. Người đứng đầu khoa hiện nay là ThS.BS.CKII Đinh Phương Đông. Bài viết tóm tắt thông tin công khai về bác sĩ, các dịch vụ của khoa và cách liên hệ.
+ANH_RIENG:
+anh-rieng/bac-si-dinh-phuong-dong-benh-vien-trung-vuong-1.jpg | ThS.BS.CKII Đinh Phương Đông – Khoa Bỏng – Tạo hình thẩm mỹ, BV Trưng Vương
+anh-rieng/bac-si-dinh-phuong-dong-benh-vien-trung-vuong-2.jpg | Khách hàng nhận kính tại cửa hàng EYEMEDI
+anh-rieng/bac-si-dinh-phuong-dong-benh-vien-trung-vuong-3.jpg | Mặt tiền cửa hàng EYEMEDI trong hẻm
+H2_1: Vai trò tại Bệnh viện Trưng Vương
+NOI_DUNG_1: <p>Trang giới thiệu của Bệnh viện Trưng Vương ghi <b>ThS.BS.CKII Đinh Phương Đông</b> là trưởng Khoa Bỏng – Tạo hình thẩm mỹ. Khoa được hoàn thiện mô hình vào tháng 3/2012; người phụ trách đầu tiên là <a href="/bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong.html">TS.BS Phạm Trịnh Quốc Khanh</a>. Bài tổng hợp của Medpro (01/07/2024) cũng có tên bác sĩ trong danh sách bác sĩ thẩm mỹ của khoa, cùng các bác sĩ Nguyễn Ngọc Nhơn, Nguyễn Xuân Thiện, Võ Kế Đạt.</p>
+<p>Nguồn công khai không nêu chi tiết quá trình đào tạo hay thế mạnh riêng của bác sĩ, nên bài không đề cập thêm. Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bvtrungvuong.vn/gioi-thieu/khoi-lam-sang/khoa-bong-tao-hinh-tham-my" target="_blank" rel="noopener">trang chính thức của Bệnh viện Trưng Vương</a>.</p>
+H2_2: Dịch vụ của khoa và địa chỉ
+NOI_DUNG_2: <p>Theo danh mục bệnh viện và Medpro công bố, khoa thực hiện:</p>
+<ul><li>Tạo hình mũi bằng sụn tự thân, tạo mí, tạo hình tai.</li><li>Căng da mặt, thu gọn hàm – cằm.</li><li>Nâng ngực nội soi, treo vú sa trễ, tái tạo quầng – núm vú.</li><li>Hút mỡ, cấy mỡ.</li><li>Tiêm botulinum toxin, chất làm đầy; laser điều trị nám.</li><li>Điều trị bỏng, khe hở môi – vòm miệng, u da, vết bớt.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Trưng Vương, 266 Lý Thường Kiệt, Phường Diên Hồng (Quận 10 cũ), TP.HCM. <b>Điện thoại bệnh viện:</b> (028) 3865 6744.</p>
+H2_3: Phẫu thuật thẩm mỹ ở bệnh viện đa khoa có gì khác?
+NOI_DUNG_3: <p>Ở bệnh viện đa khoa, ca mổ được hỗ trợ bởi khoa gây mê hồi sức, xét nghiệm và hồi sức cấp cứu ngay trong viện. Đổi lại, lịch hẹn có thể phải chờ và quy trình khám ban đầu thường đi theo luồng chung. Nên mang theo kết quả khám sức khỏe gần nhất và danh sách thuốc đang dùng khi đến tư vấn.</p>
+<p>Tham khảo thêm danh sách <a href="/bac-si-phau-thuat-tham-my-quan-10-tphcm.html">bác sĩ phẫu thuật thẩm mỹ khu vực Quận 10 cũ</a>. Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật mí hay mũi, mắt thường nhạy cảm với nắng gió. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn kính mát chống UV, gọng nhẹ và đo thị lực miễn phí.
+HOI_1: Bác sĩ Đinh Phương Đông giữ chức vụ gì?
+DAP_1: Theo trang Bệnh viện Trưng Vương, bác sĩ là trưởng Khoa Bỏng – Tạo hình thẩm mỹ.
+HOI_2: Khoa có điều trị bỏng không hay chỉ làm thẩm mỹ?
+DAP_2: Có. Khoa vừa điều trị bỏng, dị tật như khe hở môi – vòm miệng, vừa thực hiện phẫu thuật và thủ thuật thẩm mỹ.
+HOI_3: Liên hệ khoa bằng cách nào?
+DAP_3: Gọi số bệnh viện (028) 3865 6744 hoặc đến 266 Lý Thường Kiệt, Phường Diên Hồng (Quận 10 cũ) để được hướng dẫn.
+SAN_PHAM: p-sufiar-2804, p-rrolexr, kinh-mat-nam-rb-tam, kinh-mat-nu-kmtt, trong-156-uv420-blue-cut, pk-boc-cang-silicon, tomy-9555, miusen-tr88095
+LIEN_QUAN: bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong | PGS.TS.BS Phạm Trịnh Quốc Khanh – BV Trưng Vương; bac-si-phau-thuat-tham-my-quan-10-tphcm | Bác sĩ phẫu thuật thẩm mỹ Quận 10 cũ; cach-chon-tham-my-vien-uy-tin-tai-tphcm | Cách chọn thẩm mỹ viện uy tín
+LINK_TRONG_BAI: TS.BS Phạm Trịnh Quốc Khanh → bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong; bác sĩ phẫu thuật thẩm mỹ khu vực Quận 10 cũ → bac-si-phau-thuat-tham-my-quan-10-tphcm
+LINK_VAO_TU: bac-si-nguyen-huu-hieu-benh-vien-trung-vuong, bac-si-phau-thuat-tham-my-quan-10-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9088, IMG_5857)
+NGUON_THAM_KHAO: Bệnh viện Trưng Vương – Khoa Bỏng – Tạo hình thẩm mỹ (https://bvtrungvuong.vn/gioi-thieu/khoi-lam-sang/khoa-bong-tao-hinh-tham-my); Medpro – Khoa Thẩm mỹ Bệnh viện Trưng Vương, 01/07/2024 (https://medpro.vn/tin-tuc/khoa-tham-my-benh-vien-trung-vuong)
