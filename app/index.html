@@ -818,11 +818,17 @@ function lensOrder(o,back){
       <div class="small" id="ln_show" style="margin-top:8px"></div>
     </div>
     <label class="f">Ghi chú gửi lab (in trên phiếu)<input id="ln_note" placeholder="VD: chiết suất 1.67, mài vát, hẹn lấy ngày..."></label>
-    <div class="acts">${back?'<button class="btn" id="ln_back">Quay lại đơn</button>':''}<button class="btn" id="ln_copy">Sao chép</button><button class="btn pri" id="ln_print">In phiếu</button></div>`,
+    <div class="acts">${back?'<button class="btn" id="ln_back">Quay lại đơn</button>':''}<button class="btn" id="ln_copy">Gửi ảnh qua Zalo</button><button class="btn pri" id="ln_print">In phiếu</button></div>`,
   {onMount:(m,close)=>{
     const nt=$('#ln_note',m);nt.oninput=()=>{$('#ln_show',m).textContent=nt.value.trim()?'Ghi chú: '+nt.value.trim():''};
     $('#ln_print',m).onclick=printReceipt;
-    $('#ln_copy',m).onclick=()=>navigator.clipboard.writeText($('#rcpt',m).innerText).then(()=>toast('Đã sao chép phiếu đặt tròng')).catch(()=>toast('Không sao chép được'));
+    // chụp sẵn ảnh phiếu để khi bấm gửi thì mở ngay bảng chia sẻ của máy (iPhone cần bấm là chia sẻ luôn)
+    const fname='phieu-dat-trong-'+o.code+'.png';let img=null,job=null,tm=0;
+    const shot=()=>{img=null;job=nodePng($('#rcpt',m)).then(b=>img=b).catch(()=>null);return job};
+    shot();nt.addEventListener('input',()=>{clearTimeout(tm);img=null;tm=setTimeout(shot,500)});
+    $('#ln_copy',m).onclick=async()=>{const b=$('#ln_copy',m);
+      if(!img){b.disabled=true;b.textContent='Đang tạo ảnh…';await (job||shot());b.disabled=false;b.textContent='Gửi ảnh qua Zalo';if(!img){toast('Không tạo được ảnh phiếu, kiểm tra mạng');return}}
+      shareImage(img,fname,'Phiếu đặt tròng '+o.code)};
     const b=$('#ln_back',m);b&&(b.onclick=()=>{close();back()});
   }});
 }
@@ -1086,6 +1092,16 @@ function parseFrameText(txt){
   if(/\b(SUN|POLAR|POLARIZED|UV ?400|CAT\.? ?[1-4]|3N|2N)\b/.test(up))r.cat='Kính râm';
   return r;
 }
+/* Chụp 1 khối trên màn hình thành ảnh PNG (dùng html2canvas, tải khi cần) */
+function loadH2c(){return window.html2canvas?Promise.resolve(window.html2canvas):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';sc.onload=()=>ok(window.html2canvas);sc.onerror=()=>no(new Error('Không tải được công cụ tạo ảnh, kiểm tra mạng'));document.head.appendChild(sc)})}
+async function nodePng(node){const h2c=await loadH2c();const cv=await h2c(node,{scale:Math.max(2,window.devicePixelRatio||1),backgroundColor:'#ffffff',logging:false,
+    onclone:d=>{const n=d.getElementById(node.id);if(n){n.style.background='#fff';n.style.maxHeight='none';n.style.overflow='visible'}}});
+  return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('Không tạo được ảnh')),'image/png'))}
+/* Gửi ảnh: điện thoại mở bảng chia sẻ (chọn Zalo); máy không hỗ trợ thì tải ảnh về */
+async function shareImage(blob,fname,title){const f=new File([blob],fname,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  toast('Đã tải ảnh phiếu về máy, mở Zalo và gửi ảnh này')}
 function loadOcr(){return window.Tesseract?Promise.resolve(window.Tesseract):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=()=>ok(window.Tesseract);sc.onerror=()=>no(new Error('Không tải được bộ đọc chữ, kiểm tra mạng'));document.head.appendChild(sc)})}
 /* ảnh nhỏ thì phóng to, chuyển xám để đọc chữ khắc trên càng dễ hơn */
 function ocrPrep(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{const k=Math.min(3,Math.max(1,1600/Math.max(img.width,img.height)));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);const x=cv.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv)};img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('Không mở được ảnh'))};img.src=u})}
