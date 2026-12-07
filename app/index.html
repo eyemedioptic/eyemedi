@@ -557,7 +557,7 @@ function variantPick(gid){
 function renderGrid(){
   const g=$('#pgrid');if(!g)return;const list=groupList(filterProducts());
   if(!S.products.length){g.innerHTML=`<div class="empty card" style="grid-column:1/-1">Chưa có sản phẩm nào. <a href="#san-pham">Thêm sản phẩm</a> để bắt đầu bán.</div>`;return}
-  g.innerHTML=list.length?list.map(p=>p._grp?`<button class="pcard" data-grp="${esc(p._grp)}" ${p.stock<=0?'style="opacity:.55"':''}><span class="meta">${esc(p.cat)} · ${esc(p.brand||'')}</span><span class="nm">${esc(p.name)}</span><span class="meta">${p.all.length} biến thể độ / màu · Tồn ${p.stock}</span><span class="pr num">${money(p.price)}${p.price2>p.price?' – '+money(p.price2):''}</span></button>`:`<button class="pcard" data-id="${p.id}" ${!p.service&&p.stock<=0?'style="opacity:.55"':''}><span class="meta">${esc(p.cat)} · ${esc(p.brand||'')}</span><span class="nm">${esc(p.name)}</span><span class="meta">${esc(p.sku)} · ${p.service?'Dịch vụ':'Tồn '+p.stock}</span><span class="pr num">${money(p.price)}</span></button>`).join(''):`<div class="empty" style="grid-column:1/-1">Không tìm thấy sản phẩm phù hợp.${posQ.trim()?`<div style="margin-top:10px"><button class="btn pri" id="qpNew">+ Tạo sản phẩm mới "${esc(posQ.trim())}" và thêm vào đơn</button></div>`:''}</div>`;
+  g.innerHTML=list.length?list.map(p=>p._grp?`<button class="pcard" data-grp="${esc(p._grp)}" ${p.stock<=0?'style="opacity:.55"':''}><span class="meta">${esc(p.cat)} · ${esc(p.brand||'')}</span><span class="nm">${esc(p.name)}</span><span class="meta">${p.all.length} màu · Tồn ${p.stock}</span><span class="pr num">${money(p.price)}${p.price2>p.price?' – '+money(p.price2):''}</span></button>`:`<button class="pcard" data-id="${p.id}" ${!p.service&&p.stock<=0?'style="opacity:.55"':''}><span class="meta">${esc(p.cat)} · ${esc(p.brand||'')}</span><span class="nm">${esc(p.name)}</span><span class="meta">${esc(p.sku)} · ${p.service?'Dịch vụ':'Tồn '+p.stock}</span><span class="pr num">${money(p.price)}</span></button>`).join(''):`<div class="empty" style="grid-column:1/-1">Không tìm thấy sản phẩm phù hợp.${posQ.trim()?`<div style="margin-top:10px"><button class="btn pri" id="qpNew">+ Tạo sản phẩm mới "${esc(posQ.trim())}" và thêm vào đơn</button></div>`:''}</div>`;
   const qn=$('#qpNew',g);qn&&(qn.onclick=()=>quickProduct(posQ));
   $$('.pcard',g).forEach(b=>b.onclick=()=>b.dataset.grp?variantPick(b.dataset.grp):addToCart(prod(b.dataset.id)));
 }
@@ -1122,23 +1122,18 @@ function variantForm(base){
   if(!can('san_pham')){toast('Bạn chưa được cấp quyền sửa sản phẩm');return}
   const gid=base.group||base.id,sibs=S.products.filter(p=>p.group===gid);
   const gName=base.gName||base.name.split(' – ')[0];
-  modal(`<h2>Thêm độ và màu · ${esc(gName)}</h2>
-    <div class="small muted" style="margin-bottom:8px">Mỗi tổ hợp màu × độ thành 1 mã riêng có tồn kho riêng (tồn ban đầu 0, nhập ở Kho hàng). Khi bán, sản phẩm hiện 1 thẻ, bấm vào để chọn màu và độ. ${sibs.length?`Nhóm này đang có <b>${sibs.length}</b> mã, tổ hợp đã có sẽ được bỏ qua.`:''}</div>
-    <label class="f">Màu (mỗi màu cách nhau bằng dấu phẩy, để trống nếu không có màu)<input id="vf_c" placeholder="VD: Nâu, Xám, Đen" value="${esc([...new Set(sibs.map(p=>p.vColor).filter(Boolean))].join(', '))}"></label>
-    <div style="margin-top:10px"><div class="small" style="font-weight:600;margin-bottom:4px">Độ</div>
-      <div class="grid3" style="gap:6px"><label class="f" style="font-size:12px">Từ<input id="vf_a" value="0.00" inputmode="decimal"></label><label class="f" style="font-size:12px">Đến<input id="vf_b" value="-6.00" inputmode="decimal"></label><label class="f" style="font-size:12px">Bước<input id="vf_s" value="0.25" inputmode="decimal"></label></div>
-      <button type="button" class="btn sm" id="vf_gen" style="margin-top:6px">Tạo dãy độ</button>
-      <label class="f" style="margin-top:6px">Danh sách độ (sửa tự do, cách nhau bằng dấu phẩy; để trống nếu không có độ)<textarea id="vf_p" rows="3" placeholder="VD: 0.00, -0.50, -1.00">${esc([...new Set(sibs.map(vPow).filter(Boolean))].join(', '))}</textarea></label></div>
+  modal(`<h2>Thêm màu · ${esc(gName)}</h2>
+    <div class="small muted" style="margin-bottom:8px">Mỗi màu thành 1 mã riêng có tồn kho riêng (tồn ban đầu 0, nhập ở Kho hàng). Khi bán, sản phẩm hiện 1 thẻ, bấm vào để chọn màu. ${sibs.length?`Nhóm này đang có <b>${sibs.length}</b> mã, màu đã có sẽ được bỏ qua.`:''}</div>
+    <label class="f">Các màu (cách nhau bằng dấu phẩy)<input id="vf_c" placeholder="VD: Nâu, Xám, Đen" value="${esc([...new Set(sibs.map(p=>p.vColor).filter(Boolean))].join(', '))}"></label>
     <div class="grid2" style="margin-top:10px"><label class="f">Giá bán mỗi mã (₫)<input id="vf_pr" inputmode="numeric" value="${base.price||''}"></label><label class="f">Giá vốn (₫)<input id="vf_co" inputmode="numeric" value="${base.cost||''}"></label></div>
     <div id="vf_sum" class="small" style="margin-top:8px"></div>
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="vf_ok">Tạo mã</button></div>`,{wide:true,onMount:(m,close)=>{
     const list=id=>$('#'+id,m).value.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
-    const combos=()=>{const cs=list('vf_c'),ps=list('vf_p').map(x=>{const n=parseFloat(x.replace(',','.'));return isNaN(n)?x:(n>0?'+':'')+n.toFixed(2)}).map(x=>x==='-0.00'||x==='+0.00'?'0.00':x);
+    const combos=()=>{const cs=list('vf_c'),ps=[];
       const C=cs.length?cs:[''],Pw=ps.length?ps:[''];const out=[];C.forEach(c=>Pw.forEach(w=>{if(c||w)out.push({c,w})}));
       const have=new Set(S.products.filter(p=>p.group===gid).map(p=>(p.vColor||'')+'|'+vPow(p)));return out.filter(x=>!have.has(x.c+'|'+x.w))};
-    const sum=()=>{const n=combos().length;$('#vf_sum',m).innerHTML=n?`Sẽ tạo <b>${n}</b> mã mới.`:'<span class="muted">Chưa có tổ hợp mới.</span>';$('#vf_ok',m).disabled=!n||n>400};
-    $('#vf_gen',m).onclick=()=>{$('#vf_p',m).value=powerRange($('#vf_a',m).value,$('#vf_b',m).value,$('#vf_s',m).value).join(', ');sum()};
-    ['vf_c','vf_p'].forEach(id=>$('#'+id,m).oninput=sum);sum();
+    const sum=()=>{const n=combos().length;$('#vf_sum',m).innerHTML=n?`Sẽ tạo <b>${n}</b> mã màu mới.`:'<span class="muted">Chưa có màu mới.</span>';$('#vf_ok',m).disabled=!n||n>400};
+    $('#vf_c',m).oninput=sum;sum();
     $('#vf_ok',m).onclick=async()=>{const cs=combos();if(!cs.length)return;const b=$('#vf_ok',m);b.disabled=true;b.textContent='Đang tạo…';
       const price=parseNum($('#vf_pr',m).value),cost=parseNum($('#vf_co',m).value);
       const slug=x=>String(x).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^\w.+-]+/g,'').toUpperCase().slice(0,8);
@@ -1149,7 +1144,7 @@ function variantForm(base){
       try{if(SERVER){if(baseUpd){const r=await api('posSave',{kind:'product',item:baseUpd,branch:CUR_BR==='all'?'':CUR_BR});Object.assign(base,r)}
           for(let i=0;i<items.length;i+=200){const res=await api('posImportProducts',{items:items.slice(i,i+200)});S.products=res.products}}
         else{if(baseUpd)Object.assign(base,baseUpd);items.forEach(it=>S.products.push({...it,stocks:{}}));save()}
-        applyStockView();close();route();toast('Đã tạo '+items.length+' mã độ / màu')}
+        applyStockView();close();route();toast('Đã tạo '+items.length+' mã màu')}
       catch(e){toast(e.message);b.disabled=false;b.textContent='Tạo mã'}};
   }});
 }
@@ -1162,7 +1157,7 @@ function editProduct(p,pre){
       <div class="grid2"><label class="f">Nhóm hàng<select id="p_cat">${catOpts(p.cat)}</select></label><label class="f">Thương hiệu<input id="p_brand" value="${esc(p.brand)}"></label></div>
       <div id="p_fsW"${FRAME_CATS.includes(p.cat)?'':' hidden'}><div class="small" style="margin-bottom:4px">Thông số gọng (mm)</div>${fsBox('p_fs',p.frameSize)}${isNew?'':webFsBtn('p_fs',p)}</div>
       <div class="grid3"><label class="f">Giá bán (₫)<input id="p_price" inputmode="numeric" value="${p.price||''}"></label><label class="f">Giá vốn (₫)<input id="p_cost" inputmode="numeric" value="${p.cost||''}"></label><label class="f">${isNew?'Tồn ban đầu tại '+esc(brName(CUR_BR&&CUR_BR!=='all'?CUR_BR:firstBr())):'Tồn kho (sửa ở Kho hàng)'}<input id="p_stock" inputmode="numeric" value="${p.service?'':p.stock??0}" ${isNew?'':'disabled'}></label></div>
-      <div class="acts">${isNew?'':'<button type="button" class="btn danger" id="delP" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="temP">In tem</button><button type="button" class="btn" id="varP">Thêm độ, màu</button>'+(FRAME_CATS.includes(p.cat)?'<button type="button" class="btn" id="fsP">Thông số gọng</button>':'')}<button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
+      <div class="acts">${isNew?'':'<button type="button" class="btn danger" id="delP" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="temP">In tem</button><button type="button" class="btn" id="varP">Thêm màu</button>'+(FRAME_CATS.includes(p.cat)?'<button type="button" class="btn" id="fsP">Thông số gọng</button>':'')}<button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
     </form>`,{onMount:(m,close)=>{
       $('#pf',m).onsubmit=async e=>{e.preventDefault();
         if(!can('san_pham')){toast('Bạn chưa được cấp quyền sửa sản phẩm');return}
