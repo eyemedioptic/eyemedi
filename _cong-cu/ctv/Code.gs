@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-06c';
+var POS_CODE_VERSION = '2026-12-07a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1531,6 +1531,7 @@ API.posImportProducts = function (r) {
     if (e) {
       var p = e.p, before = JSON.stringify(p);
       p.webId = o.webId; p.name = o.name; p.cat = o.cat; p.brand = o.brand; p.service = o.service;
+      if (o.frameSize) p.frameSize = o.frameSize;   // thông số gọng lấy từ mục Kích thước trên web
       if (!(it.keepPrice && p.price > 0 && !p.pricePending)) { p.price = o.price; if (o.pricePending) p.pricePending = true; }
       posNormStock_(p);
       var json = JSON.stringify(p);

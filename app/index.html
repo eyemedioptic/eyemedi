@@ -898,6 +898,15 @@ function printTem(p){
 /* ============ Thông số gọng: hình minh họa lòng kính - cầu - càng để gửi khách ============ */
 function parseFS(v){const m=String(v||'').match(/(\d{2}(?:[.,]\d)?)\D+(\d{1,2}(?:[.,]\d)?)\D+(\d{3})/);return m?[m[1].replace(',','.'),m[2].replace(',','.'),m[3]]:null}
 /* Ô nhập thông số gọng: 3 ô số riêng (bàn phím số điện thoại không có dấu gạch), ghép vào ô ẩn id dạng 54-17-144 */
+async function webFrameSize(p){const P=await fetchWebProducts();const wid=String(p.webId||'').split('#')[0];
+  const sku=String(p.sku||'').toLowerCase(),base=sku.replace(/-\d+$/,'');
+  const w=P.find(x=>wid&&x.id===wid)||P.find(x=>String(x.code||'').toLowerCase().replace(/\s+/g,'')===sku)||P.find(x=>String(x.code||'').toLowerCase().replace(/\s+/g,'')===base);
+  if(!w)throw new Error('Không tìm thấy sản phẩm này trên web');const q=parseFS(w.size);if(!q)throw new Error('Mục Kích thước trên web chưa có thông số ('+(w.size||'trống')+')');return q.join('-')}
+function webFsBtn(id,p){return p&&(p.webId||p.sku)?`<button type="button" class="btn sm" data-webfs="${id}" style="margin-top:6px">Lấy thông số từ web</button>`:''}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-webfs]');if(!b)return;const id=b.dataset.webfs,root=b.closest('.modal')||document;
+  const p=root.__prod;if(!p)return;b.disabled=true;const t=b.textContent;b.textContent='Đang lấy…';
+  try{const v=await webFrameSize(p);fsSet(root,id,v);$('#'+id,root).dispatchEvent(new Event('input'));toast('Đã lấy thông số '+v+' từ web')}catch(err){toast(err.message)}
+  b.disabled=false;b.textContent=t});
 function fsBox(id,val){const q=parseFS(val)||['','',''];const L=['Lòng kính','Cầu','Càng'],P=['54','17','144'];
   return `<input type="hidden" id="${id}" value="${esc(q[0]?q.join('-'):'')}"><span class="fsbox" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">${q.map((x,i)=>`<label class="f" style="font-size:12px">${L[i]}<input data-fsp="${id}" data-i="${i}" value="${esc(x)}" placeholder="${P[i]}" inputmode="decimal" maxlength="${i===2?3:4}" aria-label="${L[i]} (mm)"></label>`).join('')}</span>`}
 function fsSet(root,id,val){const h=$('#'+id,root);if(!h)return;const q=parseFS(val)||['','',''];h.value=q[0]?q.join('-'):'';$$(`[data-fsp="${id}"]`,root).forEach(i=>i.value=q[+i.dataset.i]||'')}
@@ -949,11 +958,11 @@ function svgPng(svg,scale){return new Promise((ok,no)=>{const img=new Image();co
 function frameSpec(p){
   if(!p)return;
   modal(`<h2>Thông số gọng · ${esc(p.name)}</h2>
-    <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px"><div style="flex:1;min-width:240px"><div class="small" style="margin-bottom:4px">Thông số gọng (mm)</div>${fsBox('fs_v',p.frameSize)}</div>${can('san_pham')?'<button class="btn pri" id="fs_save">Lưu vào sản phẩm</button>':''}</div>
+    <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px"><div style="flex:1;min-width:240px"><div class="small" style="margin-bottom:4px">Thông số gọng (mm)</div>${fsBox('fs_v',p.frameSize)}${webFsBtn('fs_v',p)}</div>${can('san_pham')?'<button class="btn pri" id="fs_save">Lưu vào sản phẩm</button>':''}</div>
     <div id="fs_img" style="border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;max-width:560px;margin:0 auto"></div>
     <div class="small muted" style="margin-top:6px">Trên điện thoại có thể nhấn giữ vào hình để lưu, hoặc bấm Gửi ảnh để chia sẻ qua Zalo.</div>
     <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn" id="fs_share" hidden>Gửi ảnh</button><button class="btn pri" id="fs_dl">Tải ảnh PNG</button></div>`,{wide:true,onMount:(m,close)=>{
-    const cur=()=>parseFS($('#fs_v',m).value);
+    m.__prod=p;const cur=()=>parseFS($('#fs_v',m).value);
     const draw=()=>{$('#fs_img',m).innerHTML=frameSvg(p,cur()).replace('<svg ','<svg style="width:100%;height:auto;display:block" ')};draw();
     $('#fs_v',m).oninput=draw;
     const fname=()=>'thong-so-'+String(p.sku||p.name||'gong').replace(/[^\w-]+/g,'-')+'.png';
@@ -1030,7 +1039,7 @@ function editProduct(p,pre){
       <label class="f">Tên sản phẩm *<input id="p_name" required value="${esc(p.name)}"></label>
       <div class="grid2"><label class="f">Mã SKU *<input id="p_sku" required value="${esc(p.sku)}"></label><label class="f">Mã vạch<input id="p_bar" value="${esc(p.barcode)}"></label></div>
       <div class="grid2"><label class="f">Nhóm hàng<select id="p_cat">${CATS.map(c=>`<option${c===p.cat?' selected':''}>${c}</option>`).join('')}</select></label><label class="f">Thương hiệu<input id="p_brand" value="${esc(p.brand)}"></label></div>
-      <div id="p_fsW"${FRAME_CATS.includes(p.cat)?'':' hidden'}><div class="small" style="margin-bottom:4px">Thông số gọng (mm)</div>${fsBox('p_fs',p.frameSize)}</div>
+      <div id="p_fsW"${FRAME_CATS.includes(p.cat)?'':' hidden'}><div class="small" style="margin-bottom:4px">Thông số gọng (mm)</div>${fsBox('p_fs',p.frameSize)}${isNew?'':webFsBtn('p_fs',p)}</div>
       <div class="grid3"><label class="f">Giá bán (₫)<input id="p_price" inputmode="numeric" value="${p.price||''}"></label><label class="f">Giá vốn (₫)<input id="p_cost" inputmode="numeric" value="${p.cost||''}"></label><label class="f">${isNew?'Tồn ban đầu tại '+esc(brName(CUR_BR&&CUR_BR!=='all'?CUR_BR:firstBr())):'Tồn kho (sửa ở Kho hàng)'}<input id="p_stock" inputmode="numeric" value="${p.service?'':p.stock??0}" ${isNew?'':'disabled'}></label></div>
       <div class="acts">${isNew?'':'<button type="button" class="btn danger" id="delP" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="temP">In tem</button>'+(FRAME_CATS.includes(p.cat)?'<button type="button" class="btn" id="fsP">Thông số gọng</button>':'')}<button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
     </form>`,{onMount:(m,close)=>{
@@ -1050,7 +1059,7 @@ function editProduct(p,pre){
         close();route();toast('Đã lưu sản phẩm');
       };
       const tp=$('#temP',m);tp&&(tp.onclick=()=>{close();printTem(p)});
-      $('#p_cat',m).onchange=e=>{$('#p_fsW',m).hidden=!FRAME_CATS.includes(e.target.value)};
+      m.__prod=p;$('#p_cat',m).onchange=e=>{$('#p_fsW',m).hidden=!FRAME_CATS.includes(e.target.value)};
       const fb=$('#fsP',m);fb&&(fb.onclick=()=>{close();frameSpec(p)});
       const d=$('#delP',m);d&&(d.onclick=()=>{close();confirmBox(`Xóa sản phẩm "${p.name}"? Đơn hàng cũ vẫn giữ nguyên.`,'Xóa',async()=>{if(SERVER){try{await api('posDelete',{kind:'product',id:p.id})}catch(err){toast(err.message);return}}S.products=S.products.filter(x=>x.id!==p.id);save();route();toast('Đã xóa sản phẩm')})});
     }});
@@ -2482,7 +2491,8 @@ function webItems(P,split){
     if(!base||used.has(base.toLowerCase()))base=String(p.id).toUpperCase();
     used.add(base.toLowerCase());
     const vs=[1,2,3,4,5,6,7,8].map(n=>p['variant'+n]?{n:String(p['variant'+n]).trim(),pr:Number(p['variant'+n+'Price'])||price}:null).filter(Boolean);
-    const mk=(sku,name,pr,wid)=>({id:'web-'+wid.replace(/[^\w-]/g,'-'),webId:wid,sku,name,cat,brand:p.brand||'',price:pr,cost:0,stock:0,barcode:'',service:false,
+    const fsz=FRAME_CATS.includes(cat)?parseFS(p.size):null;
+    const mk=(sku,name,pr,wid)=>({id:'web-'+wid.replace(/[^\w-]/g,'-'),webId:wid,sku,name,cat,brand:p.brand||'',price:pr,cost:0,stock:0,barcode:'',service:false,...(fsz?{frameSize:fsz.join('-')}:{}),
       ...(lens?{pricePending:true,keepPrice:true}:{})});
     if(split&&vs.length>1)vs.forEach((v,n)=>out.push(mk(base+'-'+(n+1),p.name+' – '+v.n,v.pr,p.id+'#'+(n+1))));
     else out.push(mk(base,p.name,price,p.id));
@@ -2498,13 +2508,13 @@ function webPlan(items){
     if(!p){plan.add.push(it);return}
     const keep=it.keepPrice&&p.price>0&&!p.pricePending;
     const newPrice=keep?p.price:it.price;
-    (p.name!==it.name||p.cat!==it.cat||p.price!==newPrice||(p.brand||'')!==it.brand||p.webId!==it.webId?plan.upd:plan.same).push({it,p,newPrice,keep});
+    (p.name!==it.name||p.cat!==it.cat||p.price!==newPrice||(p.brand||'')!==it.brand||p.webId!==it.webId||(it.frameSize&&p.frameSize!==it.frameSize)?plan.upd:plan.same).push({it,p,newPrice,keep});
   });
   return plan;
 }
 function webApplyLocal(plan){
   plan.add.forEach(it=>{const o={...it,stocks:{}};delete o.keepPrice;S.products.push(o)});
-  plan.upd.forEach(({it,p,newPrice,keep})=>{Object.assign(p,{webId:it.webId,name:it.name,cat:it.cat,brand:it.brand,price:newPrice});if(!keep&&it.pricePending)p.pricePending=true});
+  plan.upd.forEach(({it,p,newPrice,keep})=>{Object.assign(p,{webId:it.webId,name:it.name,cat:it.cat,brand:it.brand,price:newPrice});if(it.frameSize)p.frameSize=it.frameSize;if(!keep&&it.pricePending)p.pricePending=true});
   applyStockView();save();
 }
 async function importWebForm(){
@@ -2525,7 +2535,7 @@ async function importWebForm(){
       $('#wi_body',m).innerHTML=`<div class="small muted" style="margin-bottom:10px">Trang web đang có <b>${P.length}</b> sản phẩm, tạo thành <b>${items.length}</b> mã hàng với giá bán đang hiển thị trên web. Giá vốn và tồn kho để trống, nhập sau ở Kho hàng.</div>
         <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px">
           <div class="card stat"><div class="lb">Thêm mới</div><div class="v num">${plan.add.length}</div></div>
-          <div class="card stat"><div class="lb">Cập nhật giá, tên</div><div class="v num">${plan.upd.length}</div></div>
+          <div class="card stat"><div class="lb">Cập nhật giá, tên, thông số</div><div class="v num">${plan.upd.length}</div></div>
           <div class="card stat"><div class="lb">Đã đúng, giữ nguyên</div><div class="v num">${plan.same.length}</div></div></div>
         <div class="tbl-wrap"><table><thead><tr><th>Nhóm hàng</th><th class="r">Số mã</th></tr></thead><tbody>${Object.keys(cats).map(c=>`<tr><td>${esc(c)}${c==='Tròng kính'?' <span class="pill warn">Chờ bảng giá</span>':''}</td><td class="r num">${cats[c]}</td></tr>`).join('')}</tbody></table></div>
         ${lens?`<div class="small muted" style="margin-top:10px">${lens} mã tròng kính tạm lấy giá web và gắn nhãn “Chờ bảng giá”. Khi sửa giá một tròng kính, nhãn tự bỏ và lần lấy giá web sau sẽ không ghi đè giá đó.</div>`:''}
