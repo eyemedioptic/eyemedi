@@ -271,7 +271,7 @@ a.btn{color:var(--fg)}a.btn.pri{color:var(--accent-fg)}
 <script>
 /* ============ Dữ liệu ============ */
 const KEY='eyemedi-pos-v1';
-const CATS=['Gọng kính','Tròng kính','Kính thời trang','Kính râm','Kính áp tròng','Phụ kiện','Thiết bị','Dịch vụ'];
+const CATS=['Gọng kính','Tròng kính','Kính thời trang','Kính râm','Kính viễn','Kính áp tròng','Phụ kiện','Thiết bị','Dịch vụ'];
 const METHODS={cash:'Tiền mặt',bank:'Chuyển khoản',card:'Quẹt thẻ',cod:'Thu hộ (COD)'};
 const CHANNELS={pos:'Tại quầy',facebook:'Facebook',zalo:'Zalo',chatbot:'Chatbot',ctv:'Cộng tác viên',web:'Website',shopee:'Shopee'};
 const STATUS={draft:['Đơn nháp','neu'],pending:['Chờ xác nhận','warn'],pushed:['Đã đẩy vận chuyển','neu'],shipping:['Đang giao hàng','neu'],done:['Hoàn thành','good'],cancelled:['Đã hủy','bad']};
@@ -782,7 +782,7 @@ function showReceipt(o,justPaid){
 }
 
 /* Phiếu đặt tròng: gửi lab / nhà cung cấp tròng. Chỉ tên khách (không SĐT, địa chỉ), toa kính, gọng và tròng không có giá */
-const FRAME_CATS=['Gọng kính','Kính thời trang','Kính râm'];
+const FRAME_CATS=['Gọng kính','Kính thời trang','Kính râm','Kính viễn'];
 function lensOrder(o,back){
   const cu=cust(o.customerId),rx=o.rx||(cu&&cu.rx);
   const cat=i=>i.cat||(prod(i.pid)||{}).cat||'';
@@ -2576,7 +2576,7 @@ function branchForm(b,after){
 }
 
 /* ============ Lấy sản phẩm từ trang web eyemedi.vn ============ */
-const WEB_CAT={'Gọng kính cận':'Gọng kính','Kính thời trang':'Kính thời trang','Tròng kính mắt':'Tròng kính','Kính áp tròng':'Kính áp tròng','Phụ kiện mắt kính':'Phụ kiện','Thiết bị ngành mắt kính':'Thiết bị'};
+const WEB_CAT={'Gọng kính cận':'Gọng kính','Kính thời trang':'Kính thời trang','Tròng kính mắt':'Tròng kính','Kính áp tròng':'Kính áp tròng','Kính viễn':'Kính viễn','Kính lão':'Kính viễn','Phụ kiện mắt kính':'Phụ kiện','Thiết bị ngành mắt kính':'Thiết bị'};
 async function fetchWebProducts(){
   const r=await fetch('/index.html?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error('Không tải được trang web ('+r.status+')');
