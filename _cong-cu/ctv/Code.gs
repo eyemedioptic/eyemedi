@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-07a';
+var POS_CODE_VERSION = '2026-12-07b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2150,7 +2150,9 @@ API.posBranchSave = function (r) {
   if (!name) throw new Error('Nhập tên chi nhánh');
   var list = posBranches_();
   var item = { id: b.id || ('cn' + Utilities.getUuid().slice(0, 6)), name: name, address: clean_(b.address, 200), phone: clean_(b.phone, 30), active: b.active !== false,
-    commissionRate: posPct_(b.commissionRate), commissionByCat: {} };
+    commissionRate: posPct_(b.commissionRate), commissionByCat: {},
+    // danh mục được bán tại chi nhánh (rỗng = bán tất cả), chỉ Admin (quyền quản trị) đặt được
+    sellCats: (nv.role !== 'admin' ? ((posBranches_().filter(function (x) { return x.id === b.id; })[0] || {}).sellCats || []) : Array.isArray(b.sellCats) ? b.sellCats : []).slice(0, 60).map(function (c) { return clean_(c, 60); }).filter(String) };
   // % hoa hồng riêng theo danh mục sản phẩm (để trống = dùng % mặc định của chi nhánh)
   var bc = b.commissionByCat || {};
   Object.keys(bc).slice(0, 50).forEach(function (k) {

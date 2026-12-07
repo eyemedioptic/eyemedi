@@ -516,7 +516,7 @@ function viewPOS(el){
   <div class="pos">
     <div style="min-width:0">
       <input id="posQ" placeholder="Tìm theo tên, mã SKU hoặc quét mã vạch rồi Enter" value="${esc(posQ)}" autocomplete="off">
-      <div class="chips" style="margin-top:10px" id="posCats">${['Tất cả',...CATS.filter(c=>S.products.some(p=>p.cat===c))].map(c=>`<button class="chip${c===posCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <div class="chips" style="margin-top:10px" id="posCats">${['Tất cả',...CATS.filter(c=>S.products.some(p=>p.cat===c)&&(!sellCats()||sellCats().includes(c)))].map(c=>`<button class="chip${c===posCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
       <div class="pgrid" id="pgrid"></div>
     </div>
     <div class="card cart" id="cart"></div>
@@ -529,9 +529,12 @@ function viewPOS(el){
   $('#newProdPos',el).onclick=()=>quickProduct(posQ);
   renderGrid();renderCart();
 }
+/* danh mục được bán tại chi nhánh đang chọn (admin đặt trong Sửa chi nhánh); rỗng = bán tất cả */
+function sellCats(){if(!CUR_BR||CUR_BR==='all')return null;const b=BR().find(x=>x.id===CUR_BR);return b&&Array.isArray(b.sellCats)&&b.sellCats.length?b.sellCats:null}
+const sellOk=p=>{const sc=sellCats();return !sc||sc.includes(p.cat)};
 function filterProducts(){
   const q=norm(posQ);
-  return S.products.filter(p=>(p.inBr!==false||p.cat==='Tròng kính')&&(posCat==='Tất cả'||p.cat===posCat)&&(!q||norm(p.name+' '+p.sku+' '+p.brand+' '+(p.barcode||'')).includes(q)));
+  return S.products.filter(p=>sellOk(p)&&(p.inBr!==false||p.cat==='Tròng kính')&&(posCat==='Tất cả'||p.cat===posCat)&&(!q||norm(p.name+' '+p.sku+' '+p.brand+' '+(p.barcode||'')).includes(q)));
 }
 function groupList(list){if(posQ.trim())return list;const seen={},out=[];
   list.forEach(p=>{if(!p.group){out.push(p);return}if(seen[p.group])return;seen[p.group]=1;const all=list.filter(x=>x.group===p.group);
@@ -2660,13 +2663,17 @@ function branchForm(b,after){
     <div><div style="font-weight:600;margin-bottom:6px">% hoa hồng theo danh mục <span class="small muted" style="font-weight:400">(để trống = dùng % mặc định)</span></div>
     <div class="grid2" style="gap:8px">${CATS.map((c,k)=>{const v=(b.commissionByCat||{})[c];return `<label class="f" style="flex-direction:row;align-items:center;gap:8px"><span style="flex:1">${esc(c)}</span><input data-crc="${k}" value="${v!=null?v:''}" inputmode="decimal" placeholder="${b.commissionRate||0}" style="width:80px;text-align:right"> %</label>`}).join('')}</div></div>
     <div class="small muted">Hoa hồng cho nhân viên tạo đơn, tính trên tiền hàng sau giảm giá (không gồm phí giao) của các đơn hoàn thành tại chi nhánh này.</div>
+    <div><div style="font-weight:600;margin-bottom:6px">Danh mục được bán tại chi nhánh <span class="small muted" style="font-weight:400">(chỉ Admin chỉnh; bỏ tích danh mục không bán, màn Bán hàng của chi nhánh sẽ ẩn danh mục đó)</span></div>
+    <div class="grid2" style="gap:6px">${CATS.map((c,k)=>`<label class="chk"><input type="checkbox" data-sc="${k}"${!(b.sellCats||[]).length||(b.sellCats||[]).includes(c)?' checked':''}${SERVER&&ME&&ME.role!=='admin'?' disabled':''}> ${esc(c)}</label>`).join('')}</div></div>
     <label class="chk"><input type="checkbox" id="br_act"${b.active!==false?' checked':''}> Đang hoạt động (bỏ chọn để tạm ngưng, dữ liệu cũ vẫn giữ)</label>
     <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div></form>`,
   {onMount:(m,close)=>{$('#br_rate',m).oninput=e=>$$('[data-crc]',m).forEach(i=>i.placeholder=pct(e.target.value));
     $('#brf',m).onsubmit=async e=>{e.preventDefault();
     const item={id:b.id,name:$('#br_name',m).value.trim(),address:$('#br_addr',m).value.trim(),phone:$('#br_phone',m).value.trim(),active:$('#br_act',m).checked,commissionRate:pct($('#br_rate',m).value),commissionByCat:{}};
     $$('[data-crc]',m).forEach(inp=>{if(String(inp.value).trim()!=='')item.commissionByCat[CATS[inp.dataset.crc]]=pct(inp.value)});
-    if(SERVER){try{BRANCHES=await api('posBranchSave',{branch:item});await refreshData()}catch(err){toast(err.message);return}}
+    const scOn=$$('[data-sc]',m).filter(x=>x.checked).map(x=>CATS[x.dataset.sc]);if(!scOn.length){toast('Chọn ít nhất 1 danh mục được bán');return}
+    item.sellCats=scOn.length===CATS.length?[]:scOn;
+    if(SERVER){try{BRANCHES=await api('posBranchSave',{branch:item});const sv=BRANCHES.find(x=>x.name===item.name);if(item.sellCats.length&&sv&&!Array.isArray(sv.sellCats)){close();toast('Máy chủ chưa có bản mới để lưu danh mục bán, vui lòng thử lại sau khi cập nhật máy chủ');await refreshData();return}await refreshData()}catch(err){toast(err.message);return}}
     else{if(!item.active&&!BR().some(x=>x.active!==false&&x.id!==item.id)){toast('Cần giữ ít nhất 1 chi nhánh đang hoạt động');return}
       if(isNew){item.id='cn'+uid().slice(0,6);S.branches.push(item)}else Object.assign(b,item);save()}
     pickBranch();close();toast('Đã lưu chi nhánh');after&&after();
