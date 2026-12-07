@@ -165,6 +165,7 @@ main a:not(.btn){color:var(--accent)}
 .sugg div:hover{background:var(--surface-2)}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stats.s5{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:1100px){.stats.s5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat .lb{font-size:12px;color:var(--muted);font-weight:500}
 .stat .v{font-size:22px;font-weight:700;margin-top:4px}
 .stat .d{font-size:12px;margin-top:2px}
@@ -716,6 +717,11 @@ function rxTable(rx){
   const row=(lb,e)=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`};
   return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">PD: ${esc(rx.pd||'—')} mm</div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}`;
 }
+/* Hoa hồng nhân viên của 1 đơn: theo % chi nhánh / danh mục, trên tiền hàng sau giảm giá (không gồm phí giao) */
+function orderCom(o){if(!o||o.status==='cancelled'||o.status==='draft')return 0;if(o.staffCommission!=null)return Number(o.staffCommission)||0;
+  const st=o.subtotal||0,keep=st?(st-(o.discount||0))/st:0;
+  const iRate=i=>{const b=BR().find(x=>x.id===(o.branchId||firstBr()))||{},bc=b.commissionByCat||{},c=i.cat||(prod(i.pid)||{}).cat||'';return bc[c]!=null?Number(bc[c])||0:Number(b.commissionRate)||0};
+  return Math.round((o.items||[]).reduce((a,i)=>a+(i.price||0)*(i.qty||0)*keep*iRate(i)/100,0))}
 function showReceipt(o,justPaid){
   const cu=cust(o.customerId);
   modal(`
@@ -738,6 +744,7 @@ function showReceipt(o,justPaid){
       ${bankQrBlock(o)}
       <div class="c small" style="margin-top:10px">Cảm ơn quý khách!</div>
     </div>
+    ${o.status!=='draft'&&o.status!=='cancelled'?`<div class="small" style="margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--accent-soft)">Hoa hồng nhân viên${o.staffName?' ('+esc(o.staffName)+')':''}: <b class="num">${money(orderCom(o))}</b>${o.status!=='done'?' <span class="muted">· tính khi đơn hoàn thành</span>':''}</div>`:''}
     <div class="acts" style="flex-wrap:wrap">${o.status==='draft'?`${can('ban_hang')?'<button class="btn danger" id="delO" style="margin-right:auto">Xóa nháp</button><button class="btn pri" id="openDraft">Tiếp tục đơn nháp</button>':''}`
       :`${(!SERVER||can('quan_tri'))&&!justPaid?'<button class="btn danger" id="delO">Xóa đơn</button>':''}${can('xu_ly_don')&&!justPaid&&o.status!=='cancelled'?'<button class="btn danger" id="cancelO" style="margin-right:auto">Hủy đơn, trả hàng về kho</button>':'<span style="margin-right:auto"></span>'}${can('xu_ly_don')&&!['done','cancelled'].includes(o.status)&&!isPaid(o)?'<button class="btn" id="payO">Đã thanh toán</button>':''}${can('xu_ly_don')&&o.status==='pending'?'<button class="btn" data-ns="shipping">Đang giao hàng</button><button class="btn pri" data-ns="pushed">Đẩy vận chuyển</button>':''}${can('xu_ly_don')&&o.status==='pushed'?'<button class="btn pri" data-ns="shipping">Đang giao hàng</button>':''}${can('xu_ly_don')&&o.status==='shipping'?`<button class="btn pri" data-ns="done">${isPaid(o)?'Đã giao xong':'Đã giao, đã thu tiền'}</button>`:''}`}${o.status!=='draft'&&o.status!=='cancelled'&&!justPaid&&(can('xu_ly_don')||o.staffId===(ME&&ME.id)||!SERVER)?'<button class="btn" id="editO">Sửa đơn</button>':''}<button class="btn" id="copyR">Sao chép</button><button class="btn" id="lensR">Phiếu đặt tròng</button><button class="btn" id="printR">In hóa đơn</button><button class="btn pri" data-close>${justPaid?'Đơn mới':'Đóng'}</button></div>`,
   {onMount:(m,close)=>{
@@ -785,7 +792,7 @@ function lensOrder(o,back){
 let ordFilter={q:'',range:'7',status:'all',ch:'all'};
 function ordersTable(list){
   if(!list.length)return '<div class="empty">Chưa có đơn hàng.</div>';
-  return `<table><thead><tr><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th>${CUR_BR==='all'?'<th>Chi nhánh</th>':''}<th>Kênh</th>${SERVER?'<th>Nhân viên</th>':''}<th class="r">Tổng tiền</th><th>Trạng thái</th></tr></thead><tbody>${list.map(o=>{const c=cust(o.customerId);return `<tr class="click" data-oid="${o.id}"><td><b>${esc(o.code)}</b></td><td class="num">${fmtDT(o.date)}</td><td>${c?esc(c.name):o.customerName?esc(o.customerName):'<span class="muted">'+NO_CUST+'</span>'}</td>${CUR_BR==='all'?`<td class="small">${esc(brName(o.branchId||firstBr()))}</td>`:''}<td>${CHANNELS[o.channel||'pos']}</td>${SERVER?`<td>${esc(o.staffName||'')}</td>`:''}<td class="r num"><b>${money(o.total)}</b></td><td>${statusPill(o.status)}</td></tr>`}).join('')}</tbody></table>`;
+  return `<table><thead><tr><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th>${CUR_BR==='all'?'<th>Chi nhánh</th>':''}<th>Kênh</th>${SERVER?'<th>Nhân viên</th>':''}<th class="r">Tổng tiền</th><th class="r">Hoa hồng</th><th>Trạng thái</th></tr></thead><tbody>${list.map(o=>{const c=cust(o.customerId);return `<tr class="click" data-oid="${o.id}"><td><b>${esc(o.code)}</b></td><td class="num">${fmtDT(o.date)}</td><td>${c?esc(c.name):o.customerName?esc(o.customerName):'<span class="muted">'+NO_CUST+'</span>'}</td>${CUR_BR==='all'?`<td class="small">${esc(brName(o.branchId||firstBr()))}</td>`:''}<td>${CHANNELS[o.channel||'pos']}</td>${SERVER?`<td>${esc(o.staffName||'')}</td>`:''}<td class="r num"><b>${money(o.total)}</b></td><td class="r num small">${o.status==='cancelled'||o.status==='draft'?'—':`<span${o.status==='done'?'':' class="muted"'}>${money(orderCom(o))}</span>`}</td><td>${statusPill(o.status)}</td></tr>`}).join('')}</tbody></table>`;
 }
 function bindOrderRows(el){$$('[data-oid]',el).forEach(r=>r.onclick=()=>showReceipt(S.orders.find(o=>o.id===r.dataset.oid)))}
 function viewOrders(el){
@@ -1560,9 +1567,7 @@ function viewReports(el){
   const chMap={};os.forEach(o=>{const k=CHANNELS[o.channel||'pos'];chMap[k]=(chMap[k]||0)+o.total});
   const oCost=o=>o.items.reduce((b,i)=>b+(i.cost||0)*i.qty,0);
   const brRate=id=>Number((BR().find(b=>b.id===(id||firstBr()))||{}).commissionRate)||0;
-  const iRate=(br,i)=>{const b=BR().find(x=>x.id===(br||firstBr()))||{},bc=b.commissionByCat||{},c=i.cat||(prod(i.pid)||{}).cat||'';return bc[c]!=null?Number(bc[c])||0:Number(b.commissionRate)||0};
-  const sCom=o=>{if(o.staffCommission!=null)return Number(o.staffCommission)||0;const st=o.subtotal||0,keep=st?(st-(o.discount||0))/st:0;
-    return Math.round((o.items||[]).reduce((a,i)=>a+(i.price||0)*(i.qty||0)*keep*iRate(o.branchId,i)/100,0))};
+  const sCom=orderCom;
   const stMap={};os.forEach(o=>{const k=o.staffId||o.staffName||'_';const x=stMap[k]=stMap[k]||{name:o.staffName||(SERVER?'Chưa rõ':'Máy này'),n:0,rev:0,gp:0};x.n++;x.com=(x.com||0)+sCom(o);x.rev+=o.total;x.gp+=o.total-oCost(o)});
   const staffRows=Object.values(stMap).sort((a,b)=>b.rev-a.rev);
   const allOs=S.orders.filter(o=>o.status==='done'&&inR(o));
@@ -1570,11 +1575,12 @@ function viewReports(el){
   const brRows=Object.values(brMap).sort((a,b)=>b.rev-a.rev),brTotal=brRows.reduce((a,x)=>a+x.rev,0);
   const ctvMap={};os.filter(o=>o.ctvId).forEach(o=>{const x=ctvMap[o.ctvId]=ctvMap[o.ctvId]||{n:0,rev:0,com:0};x.n++;x.rev+=o.total;x.com+=o.commission||0});
   el.innerHTML=`<div class="head"><h1>Báo cáo doanh thu${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><div class="chips" id="rr">${[['d0','Hôm nay'],['d1','Hôm qua'],[7,'7 ngày'],[30,'30 ngày'],[curM,'Tháng này'],[prevM,'Tháng trước'],[curY,'Năm nay'],['custom','Tùy chọn']].map(([v,l])=>`<button class="chip${v===repRange?' on':''}" data-v="${v}">${l}</button>`).join('')}<select id="rrSel" style="width:auto"><option value="">Chọn tháng, năm…</option><optgroup label="Theo tháng">${opts.map(([v,l])=>`<option value="${v}"${v===repRange?' selected':''}>${l}</option>`).join('')}</optgroup><optgroup label="Theo năm">${years.map(([v,l])=>`<option value="${v}"${v===repRange?' selected':''}>${l}</option>`).join('')}</optgroup></select></div>${isC?`<div style="flex-basis:100%;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap"><span class="small muted">Từ ngày</span><input type="date" id="rpD1" value="${repD1}" style="width:auto"><span class="small muted">đến ngày</span><input type="date" id="rpD2" value="${repD2}" style="width:auto"></div>`:''}</div>
-  <div class="stats">
+  <div class="stats s5">
     <div class="card stat"><div class="lb">Doanh thu thuần</div><div class="v num">${money(rev)}</div><div class="d muted">${os.length} đơn hoàn thành</div></div>
     <div class="card stat"><div class="lb">Lợi nhuận gộp</div><div class="v num" style="color:var(--good)">${money(rev-cost)}</div><div class="d muted">Biên ${rev?Math.round((rev-cost)/rev*100):0}%</div></div>
     <div class="card stat"><div class="lb">Giảm giá đã áp</div><div class="v num">${money(disc)}</div><div class="d muted">Trên ${os.filter(o=>o.discount).length} đơn</div></div>
     <div class="card stat"><div class="lb">Giá trị TB / đơn</div><div class="v num">${money(os.length?rev/os.length:0)}</div><div class="d muted">${rangeLb}</div></div>
+    <div class="card stat"><div class="lb">Tổng hoa hồng nhân viên</div><div class="v num" style="color:var(--accent)">${money(os.reduce((a,o)=>a+orderCom(o),0))}</div><div class="d muted">${os.length} đơn hoàn thành${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</div></div>
   </div>
   <div class="two">
     <div class="card chart"><h2>Doanh thu theo ${oneDay?'giờ':isY?'tháng':'ngày'}${isM||isY||isC||oneDay?' · '+rangeLb.toLowerCase():''}</h2>${barChart(days)}</div>
