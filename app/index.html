@@ -862,7 +862,7 @@ function viewOrders(el){
 /* ============ Sản phẩm ============ */
 let prodFilter={q:'',cat:'Tất cả'};
 function viewProducts(el){
-  el.innerHTML=`<div class="head"><h1>Sản phẩm</h1><span class="grow"></span><button class="btn" id="temAll">In tem</button>${can('san_pham')?'<button class="btn" id="webP">Lấy sản phẩm từ web</button><button class="btn" id="imgP">Thêm từ ảnh</button><button class="btn" id="bwfs">Cập nhật thông số gọng</button><button class="btn pri" id="addP">+ Thêm sản phẩm</button>':''}</div>
+  el.innerHTML=`<div class="head"><h1>Sản phẩm</h1><span class="grow"></span><button class="btn" id="temAll">In tem</button>${can('san_pham')?'<button class="btn" id="webP">Lấy sản phẩm từ web</button><button class="btn" id="imgP">Thêm từ ảnh</button><button class="btn" id="bwfs">Cập nhật thông số gọng</button><button class="btn" id="mergeC">Gom màu</button><button class="btn pri" id="addP">+ Thêm sản phẩm</button>':''}</div>
   ${S.products.some(p=>p.pricePending)?`<div class="banner"><span class="grow"><b>${S.products.filter(p=>p.pricePending).length}</b> mã tròng kính đang tạm dùng giá web, chờ cập nhật theo bảng báo giá.</span><button class="btn sm" id="pendP">Xem danh sách</button></div>`:''}
   <div class="card">
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><input id="pq" placeholder="Tìm tên, SKU, thương hiệu" style="flex:1;min-width:200px" value="${esc(prodFilter.q)}"><select id="pc" style="width:auto">${['Tất cả',...CATS,...(S.products.some(p=>p.pricePending)?['Chờ bảng giá']:[])].map(c=>`<option${c===prodFilter.cat?' selected':''}>${c}</option>`).join('')}</select></div>
@@ -871,12 +871,12 @@ function viewProducts(el){
   const draw=()=>{
     const q=norm(prodFilter.q);
     const list=S.products.filter(p=>(prodFilter.cat==='Tất cả'||p.cat===prodFilter.cat||(prodFilter.cat==='Chờ bảng giá'&&p.pricePending))&&(!q||norm(p.name+' '+p.sku+' '+p.brand).includes(q)));
-    $('#plist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Nhóm</th><th class="r">Giá bán</th><th class="r">Giá vốn</th><th class="r">Lãi gộp</th><th>Tồn kho</th><th></th></tr></thead><tbody>${list.map(p=>`<tr class="click" data-pid="${p.id}"><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}${p.brand?' · '+esc(p.brand):''}${p.frameSize?` · <span title="Thông số gọng: lòng kính - cầu - càng" style="color:var(--accent);font-weight:600">${esc(p.frameSize)}</span>`:''}</div></td><td>${esc(p.cat)}</td><td class="r num">${money(p.price)}${p.pricePending?'<div><span class="pill warn">Chờ bảng giá</span></div>':''}</td><td class="r num muted">${money(p.cost)}</td><td class="r num">${p.price?Math.round((p.price-p.cost)/p.price*100)+'%':'—'}</td><td>${stockPill(p)}</td><td class="r" style="white-space:nowrap">${FRAME_CATS.includes(p.cat)?`<button class="btn sm${p.frameSize?' pri':''}" data-fs="${p.id}" title="${p.frameSize?esc(p.frameSize):'Chưa nhập thông số'}">Thông số</button> `:''}<button class="btn sm" data-tem="${p.id}">In tem</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">Không có sản phẩm nào.${!S.products.length&&can('san_pham')?'<div style="margin-top:10px"><button class="btn pri" data-webp>Lấy toàn bộ sản phẩm từ trang web</button></div>':''}</div>`;
+    $('#plist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Nhóm</th><th class="r">Giá bán</th><th class="r">Giá vốn</th><th class="r">Lãi gộp</th><th>Tồn kho</th><th></th></tr></thead><tbody>${list.map(p=>`<tr class="click" data-pid="${p.id}"><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}${p.brand?' · '+esc(p.brand):''}${p.vColor?` · Màu <b>${esc(p.vColor)}</b>`:''}${p.frameSize?` · <span title="Thông số gọng: lòng kính - cầu - càng" style="color:var(--accent);font-weight:600">${esc(p.frameSize)}</span>`:''}</div></td><td>${esc(p.cat)}</td><td class="r num">${money(p.price)}${p.pricePending?'<div><span class="pill warn">Chờ bảng giá</span></div>':''}</td><td class="r num muted">${money(p.cost)}</td><td class="r num">${p.price?Math.round((p.price-p.cost)/p.price*100)+'%':'—'}</td><td>${stockPill(p)}</td><td class="r" style="white-space:nowrap">${FRAME_CATS.includes(p.cat)?`<button class="btn sm${p.frameSize?' pri':''}" data-fs="${p.id}" title="${p.frameSize?esc(p.frameSize):'Chưa nhập thông số'}">Thông số</button> `:''}<button class="btn sm" data-tem="${p.id}">In tem</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">Không có sản phẩm nào.${!S.products.length&&can('san_pham')?'<div style="margin-top:10px"><button class="btn pri" data-webp>Lấy toàn bộ sản phẩm từ trang web</button></div>':''}</div>`;
     $$('[data-webp]',el).forEach(b=>b.onclick=importWebForm);
     $$('[data-pid]',el).forEach(r=>r.onclick=()=>editProduct(prod(r.dataset.pid)));
     const ta=$('#temAll',el);ta&&(ta.onclick=()=>printTem());
     const ip=$('#imgP',el);ip&&(ip.onclick=productFromImage);
-    const bw=$('#bwfs',el);bw&&(bw.onclick=bulkWebFS);
+    const bw=$('#bwfs',el);bw&&(bw.onclick=bulkWebFS);const mc=$('#mergeC',el);mc&&(mc.onclick=mergeColorsForm);
     $$('[data-tem]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();printTem(prod(b.dataset.tem))});
     $$('[data-fs]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();frameSpec(prod(b.dataset.fs))});
   };
@@ -1249,6 +1249,46 @@ function viewStock(el){
   $$('[data-kdel]',el).forEach(b=>b.onclick=()=>stockDelete(prod(b.dataset.kdel),sub&&CUR_BR!=='all'));const rs=$('#resetSub',el);rs&&(rs.onclick=resetSubForm);
   if(stockCat!=='Tất cả'&&!goods.length&&stockTab==='ton')$('#sbody',el).innerHTML=`<div class="empty">Danh mục <b>${esc(stockCat)}</b> chưa có sản phẩm trong kho này.${canCat()?'<div style="margin-top:10px"><button class="btn pri" id="catPick">Chọn sản phẩm vào danh mục</button></div>':''}</div>`,($('#catPick',el)||{}).onclick=()=>catForm(stockCat,()=>viewStock(el));
   else if(sub&&!goods.length&&stockTab==='ton')$('#sbody',el).innerHTML='<div class="empty">Kho này chưa có sản phẩm. Bấm <b>+ Thêm sản phẩm vào kho</b> để chọn từng mã từ danh mục (danh mục lấy từ web, có đủ ở kho chính).</div>';
+}
+/* Gom các mã cùng tên, cùng mã gốc nhưng khác màu thành 1 sản phẩm có mục màu sắc */
+function colorGroups(){
+  const cand=S.products.filter(p=>!p.service&&!p.group),G={};
+  cand.forEach(p=>{const sku=String(p.sku||'').trim(),mm=sku.match(/^(.+?)[-_.](\d{1,2})$/);
+    const w=String(p.webId||'');const key=w.includes('#')?'w:'+w.split('#')[0]:mm?'s:'+mm[1].toLowerCase()+'|'+p.cat:null;if(!key)return;(G[key]=G[key]||[]).push(p)});
+  const out=[];
+  Object.values(G).forEach(L=>{if(L.length<2)return;
+    let gName,cols;
+    const N=L.map(p=>p.name.trim());let pre=N[0];N.forEach(n=>{let k=0;while(k<pre.length&&k<n.length&&pre[k]===n[k])k++;pre=pre.slice(0,k)});const cut=pre.lastIndexOf(' – ');
+    if(cut>0){gName=pre.slice(0,cut).trim();cols=N.map(n=>n.slice(cut+3).trim())}
+    else{const W=L.map(p=>p.name.trim().split(/\s+/));let k=0;while(W.every(w=>w[k]!=null&&w[k].toLowerCase()===W[0][k].toLowerCase()))k++;
+      if(k<2)return;gName=W[0].slice(0,k).join(' ').replace(/[\s–\-·:,]+$/,'');cols=W.map(w=>w.slice(k).join(' ').replace(/^[\s–\-·:,]+/,'').trim())}
+    cols=cols.map(c=>{c=c.replace(/^màu\s+/i,'').trim();return c.charAt(0).toUpperCase()+c.slice(1)});
+    if(!gName||cols.some(c=>!c)||new Set(cols.map(c=>c.toLowerCase())).size!==cols.length)return;
+    const sorted=L.map((p,i)=>({p,c:cols[i]})).sort((a,b)=>String(a.p.sku).localeCompare(String(b.p.sku),'vi',{numeric:true}));
+    out.push({gid:'g-'+sorted[0].p.id,gName,cat:L[0].cat,items:sorted,on:FRAME_CATS.includes(L[0].cat)})});
+  return out.sort((a,b)=>a.gName.localeCompare(b.gName,'vi'));
+}
+function mergeColorsForm(){
+  if(!can('san_pham')){toast('Bạn chưa được cấp quyền sửa sản phẩm');return}
+  const GS=colorGroups();
+  if(!GS.length){toast('Không còn mã nào cùng tên, cùng mã gốc mà khác màu cần gom');return}
+  modal(`<h2>Gom màu cho sản phẩm</h2>
+    <div class="small muted" style="margin-bottom:8px">Tìm thấy <b>${GS.length}</b> sản phẩm có nhiều mã cùng tên, cùng mã gốc nhưng khác màu. Sau khi gom, mỗi sản phẩm hiện 1 thẻ khi bán và bấm vào để chọn màu. Mã SKU, tên, giá, tồn kho từng chi nhánh và lịch sử đơn giữ nguyên, chỉ thêm thông tin màu. Bỏ tích những dòng không muốn gom.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button type="button" class="btn sm" id="mg_bk">Tải bản sao lưu sản phẩm</button><button type="button" class="btn sm" id="mg_all">Chọn tất cả</button><button type="button" class="btn sm" id="mg_none">Bỏ chọn tất cả</button></div>
+    <div id="mg_l" style="max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px">${GS.map((g,k)=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" data-mg="${k}"${g.on?' checked':''} style="width:auto;margin-top:3px"><span style="flex:1"><b>${esc(g.gName)}</b> <span class="small muted">· ${esc(g.cat)} · ${g.items.length} ${g.on?'màu':'loại'}</span><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${g.items.map(x=>`<span class="pill neu" title="${esc(x.p.sku)}">${esc(x.c)} · ${x.p.stock||0}</span>`).join('')}</div><div class="small muted" style="margin-top:2px">${g.items.map(x=>esc(x.p.sku)).join(', ')}</div></span></label>`).join('')}</div>
+    <div class="acts"><span class="small muted" id="mg_c" style="margin-right:auto"></span><button type="button" class="btn" data-close>Thôi</button><button type="button" class="btn pri" id="mg_ok">Gom màu</button></div>`,{wide:true,onMount:(m,close)=>{
+    const sel=()=>$$('[data-mg]',m).filter(x=>x.checked).map(x=>GS[x.dataset.mg]);
+    const cnt=()=>{const S2=sel();$('#mg_c',m).textContent=`${S2.length} sản phẩm · ${S2.reduce((a,g)=>a+g.items.length,0)} mã được chọn`;$('#mg_ok',m).disabled=!S2.length};
+    $('#mg_l',m).onchange=cnt;cnt();
+    $('#mg_all',m).onclick=()=>{$$('[data-mg]',m).forEach(x=>x.checked=true);cnt()};$('#mg_none',m).onclick=()=>{$$('[data-mg]',m).forEach(x=>x.checked=false);cnt()};
+    $('#mg_bk',m).onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.products,null,1)],{type:'application/json'}));a.download='eyemedi-san-pham-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+    $('#mg_ok',m).onclick=async()=>{const GSel=sel();if(!GSel.length)return;const b=$('#mg_ok',m);b.disabled=true;
+      const jobs=[];GSel.forEach(g=>g.items.forEach(x=>jobs.push({p:x.p,upd:{group:g.gid,gName:g.gName,vColor:x.c}})));
+      let ok=0,bad=0;
+      for(const j of jobs){b.textContent=`Đang gom ${ok+bad+1}/${jobs.length}…`;
+        try{if(SERVER){const r=await api('posSave',{kind:'product',item:{...j.p,...j.upd},branch:CUR_BR==='all'?'':CUR_BR});Object.assign(j.p,r&&r.id?r:j.upd)}else Object.assign(j.p,j.upd);ok++}catch(e){bad++}}
+      if(!SERVER)save();applyStockView();close();route();toast(`Đã gom ${GSel.length} sản phẩm (${ok} mã)${bad?` · ${bad} mã lỗi, bấm Gom màu để thử lại`:''}`)};
+  }});
 }
 function catForm(name,done){
   const pool=S.products.filter(p=>!p.service);let pick=new Set(name?pool.filter(p=>p.cat===name).map(p=>p.id):[]);
@@ -2652,7 +2692,7 @@ function webItems(P,split){
     const fsOf=n=>FRAME_CATS.includes(cat)?webSizeOf(p,n):'';
     const mk=(sku,name,pr,wid)=>({id:'web-'+wid.replace(/[^\w-]/g,'-'),webId:wid,sku,name,cat,brand:p.brand||'',price:pr,cost:0,stock:0,barcode:'',service:false,...(fsOf(String(wid).includes('#')?+String(wid).split('#')[1]:0)?{frameSize:fsOf(String(wid).includes('#')?+String(wid).split('#')[1]:0)}:{}),
       ...(lens?{pricePending:true,keepPrice:true}:{})});
-    if(split&&vs.length>1)vs.forEach((v,n)=>out.push(mk(base+'-'+(n+1),p.name+' – '+v.n,v.pr,p.id+'#'+(n+1))));
+    if(split&&vs.length>1)vs.forEach((v,n)=>out.push({...mk(base+'-'+(n+1),p.name+' – '+v.n,v.pr,p.id+'#'+(n+1)),...(FRAME_CATS.includes(cat)?{group:'g-'+p.id,gName:p.name,vColor:v.n}:{})}));
     else out.push(mk(base,p.name,price,p.id));
   });
   return out;
