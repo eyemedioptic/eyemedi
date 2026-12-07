@@ -819,7 +819,7 @@ function viewOrders(el){
 /* ============ Sản phẩm ============ */
 let prodFilter={q:'',cat:'Tất cả'};
 function viewProducts(el){
-  el.innerHTML=`<div class="head"><h1>Sản phẩm</h1><span class="grow"></span><button class="btn" id="temAll">In tem</button>${can('san_pham')?'<button class="btn" id="webP">Lấy sản phẩm từ web</button><button class="btn" id="imgP">Thêm từ ảnh</button><button class="btn pri" id="addP">+ Thêm sản phẩm</button>':''}</div>
+  el.innerHTML=`<div class="head"><h1>Sản phẩm</h1><span class="grow"></span><button class="btn" id="temAll">In tem</button>${can('san_pham')?'<button class="btn" id="webP">Lấy sản phẩm từ web</button><button class="btn" id="imgP">Thêm từ ảnh</button><button class="btn" id="bwfs">Cập nhật thông số gọng</button><button class="btn pri" id="addP">+ Thêm sản phẩm</button>':''}</div>
   ${S.products.some(p=>p.pricePending)?`<div class="banner"><span class="grow"><b>${S.products.filter(p=>p.pricePending).length}</b> mã tròng kính đang tạm dùng giá web, chờ cập nhật theo bảng báo giá.</span><button class="btn sm" id="pendP">Xem danh sách</button></div>`:''}
   <div class="card">
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><input id="pq" placeholder="Tìm tên, SKU, thương hiệu" style="flex:1;min-width:200px" value="${esc(prodFilter.q)}"><select id="pc" style="width:auto">${['Tất cả',...CATS,...(S.products.some(p=>p.pricePending)?['Chờ bảng giá']:[])].map(c=>`<option${c===prodFilter.cat?' selected':''}>${c}</option>`).join('')}</select></div>
@@ -833,6 +833,7 @@ function viewProducts(el){
     $$('[data-pid]',el).forEach(r=>r.onclick=()=>editProduct(prod(r.dataset.pid)));
     const ta=$('#temAll',el);ta&&(ta.onclick=()=>printTem());
     const ip=$('#imgP',el);ip&&(ip.onclick=productFromImage);
+    const bw=$('#bwfs',el);bw&&(bw.onclick=bulkWebFS);
     $$('[data-tem]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();printTem(prod(b.dataset.tem))});
     $$('[data-fs]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();frameSpec(prod(b.dataset.fs))});
   };
@@ -903,10 +904,43 @@ function printTem(p){
 /* ============ Thông số gọng: hình minh họa lòng kính - cầu - càng để gửi khách ============ */
 function parseFS(v){const m=String(v||'').match(/(\d{2}(?:[.,]\d)?)\D+(\d{1,2}(?:[.,]\d)?)\D+(\d{3})/);return m?[m[1].replace(',','.'),m[2].replace(',','.'),m[3]]:null}
 /* Ô nhập thông số gọng: 3 ô số riêng (bàn phím số điện thoại không có dấu gạch), ghép vào ô ẩn id dạng 54-17-144 */
-async function webFrameSize(p){const P=await fetchWebProducts();const wid=String(p.webId||'').split('#')[0];
-  const sku=String(p.sku||'').toLowerCase(),base=sku.replace(/-\d+$/,'');
-  const w=P.find(x=>wid&&x.id===wid)||P.find(x=>String(x.code||'').toLowerCase().replace(/\s+/g,'')===sku)||P.find(x=>String(x.code||'').toLowerCase().replace(/\s+/g,'')===base);
-  if(!w)throw new Error('Không tìm thấy sản phẩm này trên web');const q=parseFS(w.size);if(!q)throw new Error('Mục Kích thước trên web chưa có thông số ('+(w.size||'trống')+')');return q.join('-')}
+/* Thông số gọng của 1 sản phẩm web: ưu tiên size ghi trong tên màu/phiên bản (mỗi mẫu một size), rồi mục Kích thước / Size,
+   rồi size ghi trong mô tả (khi chỉ có 1 size) */
+function webSizeOf(w,n){
+  if(n){const q=parseFS(w['variant'+n]);if(q)return q.join('-')}
+  const q=parseFS(w.size);if(q)return q.join('-');
+  const txt=[w.description,w.short,...(w.features||[])].join(' \n ');const all=new Set();
+  (txt.match(/size\s*[:\-]?\s*\d{2}\s*\S{0,3}\s*\d{1,2}\s*\S{0,3}\s*\d{3}/gi)||[]).forEach(t=>{const r=parseFS(t.replace(/^size/i,''));r&&all.add(r.join('-'))});
+  return all.size===1?[...all][0]:''}
+function webMatch(P,p){const [wid,n]=String(p.webId||'').split('#');const sku=String(p.sku||'').toLowerCase(),base=sku.replace(/-\d+$/,'');
+  const norm=x=>String(x.code||'').toLowerCase().replace(/\s+/g,'');
+  const w=P.find(x=>wid&&x.id===wid)||P.find(x=>norm(x)===sku)||P.find(x=>norm(x)===base);
+  return w?{w,n:n?+n:(sku!==base?+sku.slice(base.length+1):0)}:null}
+async function webFrameSize(p){const P=await fetchWebProducts();const m=webMatch(P,p);
+  if(!m)throw new Error('Không tìm thấy sản phẩm này trên web');const v=webSizeOf(m.w,m.n);
+  if(!v)throw new Error('Trên web chưa có đủ 3 số thông số ('+(m.w.size||'trống')+')');return v}
+/* Cập nhật hàng loạt: điền thông số cho mọi gọng / kính mát lấy được từ web */
+async function bulkWebFS(){
+  if(!can('san_pham')){toast('Bạn chưa được cấp quyền sửa sản phẩm');return}
+  let P;toast('Đang tải thông số từ trang web…');try{P=await fetchWebProducts()}catch(e){toast(e.message);return}
+  const frames=S.products.filter(p=>FRAME_CATS.includes(p.cat));const ch=[],none=[];
+  frames.forEach(p=>{const m=webMatch(P,p);const v=m?webSizeOf(m.w,m.n):'';if(!v){if(!p.frameSize)none.push(p);return}if(v!==p.frameSize)ch.push({p,v})});
+  modal(`<h2>Cập nhật thông số gọng từ web</h2>
+    <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px">
+      <div class="card stat"><div class="lb">Sẽ điền / sửa</div><div class="v num">${ch.length}</div></div>
+      <div class="card stat"><div class="lb">Đã đúng</div><div class="v num">${frames.length-ch.length-none.length}</div></div>
+      <div class="card stat"><div class="lb">Web chưa có số</div><div class="v num">${none.length}</div></div></div>
+    ${ch.length?`<details><summary class="small">Xem ${ch.length} mã sẽ cập nhật</summary><div class="tbl-wrap"><table><tbody>${ch.map(({p,v})=>`<tr><td>${esc(p.sku)} · ${esc(p.name)}</td><td class="num">${p.frameSize?esc(p.frameSize)+' → ':''}<b>${esc(v)}</b></td></tr>`).join('')}</tbody></table></div></details>`:''}
+    ${none.length?`<details style="margin-top:8px"><summary class="small">Xem ${none.length} mã web chưa ghi đủ thông số (nhập tay)</summary><div class="small muted" style="margin-top:6px">${none.map(p=>esc(p.sku)+' · '+esc(p.name)).join('<br>')}</div></details>`:''}
+    <div id="bw_st" class="small" style="margin-top:8px"></div>
+    <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn pri" id="bw_ok"${ch.length?'':' disabled'}>Cập nhật ${ch.length} mã</button></div>`,{wide:true,onMount:(m,close)=>{
+    $('#bw_ok',m).onclick=async()=>{const b=$('#bw_ok',m);b.disabled=true;let ok=0,bad=0;
+      for(const {p,v} of ch){const item={...p,frameSize:v};delete item.sample;
+        try{if(SERVER){const r=await api('posSave',{kind:'product',item,branch:CUR_BR==='all'?'':CUR_BR});Object.assign(p,r)}else Object.assign(p,item);ok++}catch(e){bad++}
+        $('#bw_st',m).textContent=`Đã cập nhật ${ok}/${ch.length}${bad?' · lỗi '+bad:''}`}
+      if(!SERVER)save();applyStockView();close();route();toast(`Đã cập nhật thông số cho ${ok} mã${bad?', lỗi '+bad+' mã':''}`)};
+  }});
+}
 function webFsBtn(id,p){return p&&(p.webId||p.sku)?`<button type="button" class="btn sm" data-webfs="${id}" style="margin-top:6px">Lấy thông số từ web</button>`:''}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-webfs]');if(!b)return;const id=b.dataset.webfs,root=b.closest('.modal')||document;
   const p=root.__prod;if(!p)return;b.disabled=true;const t=b.textContent;b.textContent='Đang lấy…';
@@ -2496,8 +2530,8 @@ function webItems(P,split){
     if(!base||used.has(base.toLowerCase()))base=String(p.id).toUpperCase();
     used.add(base.toLowerCase());
     const vs=[1,2,3,4,5,6,7,8].map(n=>p['variant'+n]?{n:String(p['variant'+n]).trim(),pr:Number(p['variant'+n+'Price'])||price}:null).filter(Boolean);
-    const fsz=FRAME_CATS.includes(cat)?parseFS(p.size):null;
-    const mk=(sku,name,pr,wid)=>({id:'web-'+wid.replace(/[^\w-]/g,'-'),webId:wid,sku,name,cat,brand:p.brand||'',price:pr,cost:0,stock:0,barcode:'',service:false,...(fsz?{frameSize:fsz.join('-')}:{}),
+    const fsOf=n=>FRAME_CATS.includes(cat)?webSizeOf(p,n):'';
+    const mk=(sku,name,pr,wid)=>({id:'web-'+wid.replace(/[^\w-]/g,'-'),webId:wid,sku,name,cat,brand:p.brand||'',price:pr,cost:0,stock:0,barcode:'',service:false,...(fsOf(String(wid).includes('#')?+String(wid).split('#')[1]:0)?{frameSize:fsOf(String(wid).includes('#')?+String(wid).split('#')[1]:0)}:{}),
       ...(lens?{pricePending:true,keepPrice:true}:{})});
     if(split&&vs.length>1)vs.forEach((v,n)=>out.push(mk(base+'-'+(n+1),p.name+' – '+v.n,v.pr,p.id+'#'+(n+1))));
     else out.push(mk(base,p.name,price,p.id));
