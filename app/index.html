@@ -272,6 +272,21 @@ a.btn{color:var(--fg)}a.btn.pri{color:var(--accent-fg)}
 /* ============ Dữ liệu ============ */
 const KEY='eyemedi-pos-v1';
 const CATS=['Gọng kính','Tròng kính','Kính thời trang','Kính râm','Kính viễn','Kính áp tròng','Phụ kiện','Thiết bị','Dịch vụ'];
+const CAT_X=[];   // danh mục vừa tạo, chưa có sản phẩm
+function syncCats(){const add=c=>{c=String(c||'').trim();if(c&&!CATS.includes(c))CATS.splice(CATS.length-1,0,c)};((typeof S!=='undefined'&&S&&S.products)||[]).forEach(p=>add(p.cat));CAT_X.forEach(add)}
+const canCat=()=>!SERVER||can('san_pham');
+function catOpts(sel,list){return (list||CATS).map(c=>`<option${c===sel?' selected':''}>${esc(c)}</option>`).join('')+(canCat()?'<option value="__new">+ Tạo danh mục mới…</option>':'')}
+function addCat(name){name=String(name||'').trim().replace(/\s+/g,' ');if(!name)return '';const ex=CATS.find(c=>c.toLowerCase()===name.toLowerCase());if(ex)return ex;CAT_X.push(name);syncCats();return name}
+document.addEventListener('change',e=>{const sl=e.target;if(!(sl instanceof HTMLSelectElement)||sl.value!=='__new')return;
+  const prev=sl.dataset.prev||sl.options[0].value;sl.value=prev;
+  let row=sl.parentNode.parentNode.querySelector('.catnew[data-for="'+sl.id+'"]');if(row){row.querySelector('input').focus();return}
+  row=document.createElement('div');row.className='catnew';row.dataset.for=sl.id;row.style.cssText='display:flex;gap:6px;margin:6px 0 8px;grid-column:1/-1';
+  row.innerHTML='<input placeholder="Tên danh mục mới, VD: Kính bơi" style="flex:1"><button type="button" class="btn pri sm">Thêm</button><button type="button" class="btn sm">Thôi</button>';
+  sl.closest('label').after(row);const inp=row.querySelector('input');inp.focus();
+  const ok=()=>{const n=addCat(inp.value);if(!n){inp.focus();return}if(![...sl.options].some(o=>o.value===n)){const o=document.createElement('option');o.textContent=n;sl.insertBefore(o,sl.querySelector('option[value="__new"]'))}sl.value=n;sl.dataset.prev=n;row.remove();sl.dispatchEvent(new Event('change',{bubbles:true}));toast('Đã thêm danh mục '+n)};
+  row.querySelectorAll('button')[0].onclick=ok;row.querySelectorAll('button')[1].onclick=()=>row.remove();
+  inp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();ok()}}});
+document.addEventListener('focusin',e=>{const sl=e.target;if(sl instanceof HTMLSelectElement&&sl.value!=='__new')sl.dataset.prev=sl.value});
 const METHODS={cash:'Tiền mặt',bank:'Chuyển khoản',card:'Quẹt thẻ',cod:'Thu hộ (COD)'};
 const CHANNELS={pos:'Tại quầy',facebook:'Facebook',zalo:'Zalo',chatbot:'Chatbot',ctv:'Cộng tác viên',web:'Website',shopee:'Shopee'};
 const STATUS={draft:['Đơn nháp','neu'],pending:['Chờ xác nhận','warn'],pushed:['Đã đẩy vận chuyển','neu'],shipping:['Đang giao hàng','neu'],done:['Hoàn thành','good'],cancelled:['Đã hủy','bad']};
@@ -449,7 +464,7 @@ function route(){
   const main=$('#main');main.innerHTML=(key==='them'?'<div hidden id="noticeBar"></div>':noticeBar())+(S.sample&&!SERVER?sampleBanner():'');
   bindNotice($('#noticeBar'));
   const box=document.createElement('div');main.appendChild(box);
-  ROUTES[key](box);
+  syncCats();ROUTES[key](box);
   const cl=$('#clearSample');cl&&(cl.onclick=()=>confirmBox('Xóa toàn bộ dữ liệu mẫu và bắt đầu với dữ liệu thật?','Xóa dữ liệu mẫu',()=>{S={products:[],customers:[],orders:[],stockLog:[],ctvs:[],cash:[],cashSeq:{thu:0,chi:0},funds:DEFAULT_FUNDS.map(f=>({...f})),branches:DEFAULT_BRANCHES.map(b=>({...b})),seq:1000,sample:false};save();route();toast('Đã xóa dữ liệu mẫu')}));
   const kp=$('#keepSample');kp&&(kp.onclick=()=>{S.sample=false;S.products.forEach(p=>delete p.sample);save();route()});
 }
@@ -554,7 +569,7 @@ function quickProduct(q,onDone){
     <label class="f">Tên sản phẩm *<input id="qp_name" required value="${looksSku?'':esc(q)}"></label>
     <div class="grid3"><label class="f">Mã sản phẩm<input id="qp_sku" value="${looksSku?esc(q):''}" placeholder="Để trống tự tạo"></label>
     <label class="f">Giá bán *<input id="qp_price" inputmode="numeric" required></label>
-    <label class="f">Nhóm hàng<select id="qp_cat">${CATS.map(c=>`<option${c===(onDone?'Gọng kính':posCat!=='Tất cả'?posCat:'Tròng kính')?' selected':''}>${c}</option>`).join('')}</select></label></div>
+    <label class="f">Nhóm hàng<select id="qp_cat">${catOpts(onDone?'Gọng kính':posCat!=='Tất cả'?posCat:'Tròng kính')}</select></label></div>
     <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri" id="qp_ok">${onDone?'Tạo sản phẩm':'Tạo và thêm vào đơn'}</button></div></form>`,
   {onMount:(m,close)=>{
     if(looksSku)setTimeout(()=>$('#qp_name',m).focus(),30);
@@ -1075,7 +1090,7 @@ function productFromImage(){
     <div class="grid2" style="margin-top:8px">
       <label class="f">Thương hiệu<input id="oc_brand"></label><label class="f">Mã mẫu<input id="oc_model"></label>
       <label class="f">Mã màu<input id="oc_color"></label><div><div class="small" style="margin-bottom:4px">Thông số gọng (mm)</div>${fsBox('oc_size','')}</div>
-      <label class="f">Nhóm hàng<select id="oc_cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label><label class="f">Tên sản phẩm<input id="oc_name"></label>
+      <label class="f">Nhóm hàng<select id="oc_cat">${catOpts()}</select></label><label class="f">Tên sản phẩm<input id="oc_name"></label>
     </div>
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="oc_go">Tiếp tục tạo sản phẩm</button></div>`,{wide:true,onMount:(m,close)=>{
     const v=id=>$('#'+id,m);let nameTouched=false;
@@ -1144,7 +1159,7 @@ function editProduct(p,pre){
     <form id="pf" style="display:flex;flex-direction:column;gap:12px">
       <label class="f">Tên sản phẩm *<input id="p_name" required value="${esc(p.name)}"></label>
       <div class="grid2"><label class="f">Mã SKU *<input id="p_sku" required value="${esc(p.sku)}"></label><label class="f">Mã vạch<input id="p_bar" value="${esc(p.barcode)}"></label></div>
-      <div class="grid2"><label class="f">Nhóm hàng<select id="p_cat">${CATS.map(c=>`<option${c===p.cat?' selected':''}>${c}</option>`).join('')}</select></label><label class="f">Thương hiệu<input id="p_brand" value="${esc(p.brand)}"></label></div>
+      <div class="grid2"><label class="f">Nhóm hàng<select id="p_cat">${catOpts(p.cat)}</select></label><label class="f">Thương hiệu<input id="p_brand" value="${esc(p.brand)}"></label></div>
       <div id="p_fsW"${FRAME_CATS.includes(p.cat)?'':' hidden'}><div class="small" style="margin-bottom:4px">Thông số gọng (mm)</div>${fsBox('p_fs',p.frameSize)}${isNew?'':webFsBtn('p_fs',p)}</div>
       <div class="grid3"><label class="f">Giá bán (₫)<input id="p_price" inputmode="numeric" value="${p.price||''}"></label><label class="f">Giá vốn (₫)<input id="p_cost" inputmode="numeric" value="${p.cost||''}"></label><label class="f">${isNew?'Tồn ban đầu tại '+esc(brName(CUR_BR&&CUR_BR!=='all'?CUR_BR:firstBr())):'Tồn kho (sửa ở Kho hàng)'}<input id="p_stock" inputmode="numeric" value="${p.service?'':p.stock??0}" ${isNew?'':'disabled'}></label></div>
       <div class="acts">${isNew?'':'<button type="button" class="btn danger" id="delP" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="temP">In tem</button><button type="button" class="btn" id="varP">Thêm độ, màu</button>'+(FRAME_CATS.includes(p.cat)?'<button type="button" class="btn" id="fsP">Thông số gọng</button>':'')}<button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
@@ -1173,7 +1188,7 @@ function editProduct(p,pre){
 }
 
 /* ============ Kho hàng ============ */
-let stockTab='ton';
+let stockTab='ton',stockCat='Tất cả';
 /* Xóa sản phẩm ngay ở trang Kho: kho phụ thì bỏ mã khỏi kho đó, kho chính thì xóa hẳn khỏi danh mục */
 function stockDelete(p,sub){
   if(!p)return;
@@ -1189,7 +1204,9 @@ function stockDelete(p,sub){
   });
 }
 function viewStock(el){
-  const goods=S.products.filter(p=>!p.service&&p.inBr!==false);const sub=!isMainBr(CUR_BR);
+  const goods0=S.products.filter(p=>!p.service&&p.inBr!==false);const sub=!isMainBr(CUR_BR);
+  const kcats=CATS.filter(c=>c!=='Dịch vụ'&&(goods0.some(p=>p.cat===c)||CAT_X.includes(c)));if(stockCat!=='Tất cả'&&!kcats.includes(stockCat))stockCat='Tất cả';
+  const goods=stockCat==='Tất cả'?goods0:goods0.filter(p=>p.cat===stockCat);
   const val=goods.reduce((a,p)=>a+p.stock*p.cost,0);
   el.innerHTML=`<div class="head"><h1>Kho hàng${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span>${sub?'<button class="btn pri" id="addToBr">+ Thêm sản phẩm vào kho</button>':''}${(!SERVER||can('quan_tri'))&&BR().length>1?'<button class="btn" id="resetSub">Đặt lại kho phụ</button>':''}<button class="btn" id="bulkKho">Đặt tồn hàng loạt</button><button class="btn" id="chuyenKho">Chuyển kho</button><button class="btn" id="kiem">Chỉnh kho</button><button class="btn pri" id="nhap">+ Nhập hàng</button></div>
   <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
@@ -1197,8 +1214,10 @@ function viewStock(el){
     <div class="card stat"><div class="lb">Giá trị tồn (giá vốn)</div><div class="v num">${money(val)}</div></div>
     <div class="card stat"><div class="lb">Hết / sắp hết</div><div class="v num" style="color:var(--warn)">${goods.filter(p=>p.stock<=3).length}</div></div>
   </div>
-  <div class="card"><div class="tabs"><button data-t="ton" class="${stockTab==='ton'?'on':''}">Tồn kho</button><button data-t="am" class="${stockTab==='am'?'on':''}">Cần nhập bổ sung${goods.some(p=>p.stock<0)?' ('+goods.filter(p=>p.stock<0).length+')':''}</button><button data-t="ls" class="${stockTab==='ls'?'on':''}">Lịch sử xuất nhập</button></div><div id="sbody"></div></div>`;
+  <div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><div class="chips" id="kcats" style="flex:1">${['Tất cả',...kcats].map(c=>`<button class="chip${c===stockCat?' on':''}" data-kc="${esc(c)}">${esc(c)} <span class="num" style="opacity:.7">${c==='Tất cả'?goods0.length:goods0.filter(p=>p.cat===c).length}</span></button>`).join('')}</div>${canCat()?'<button class="btn sm" id="newCat">+ Tạo danh mục</button>':''}</div><div class="tabs"><button data-t="ton" class="${stockTab==='ton'?'on':''}">Tồn kho</button><button data-t="am" class="${stockTab==='am'?'on':''}">Cần nhập bổ sung${goods.some(p=>p.stock<0)?' ('+goods.filter(p=>p.stock<0).length+')':''}</button><button data-t="ls" class="${stockTab==='ls'?'on':''}">Lịch sử xuất nhập</button></div><div id="sbody"></div></div>`;
   $$('.tabs button',el).forEach(b=>b.onclick=()=>{stockTab=b.dataset.t;viewStock(el)});
+  $$('[data-kc]',el).forEach(b=>b.onclick=()=>{stockCat=b.dataset.kc;viewStock(el)});
+  const nc=$('#newCat',el);nc&&(nc.onclick=()=>catForm(null,()=>viewStock(el)));
   const body=$('#sbody',el);
   if(stockTab==='am'){
     const negOf=p=>CUR_BR==='all'?activeBR().reduce((t,b)=>t+Math.min(0,Number((p.stocks||{})[b.id])||0),0):Math.min(0,p.stock);
@@ -1209,7 +1228,7 @@ function viewStock(el){
     body.innerHTML=goods.length?`<div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Nhóm</th>${CUR_BR==='all'?activeBR().map(b=>`<th class="r">${esc(b.name)}</th>`).join(''):''}<th class="r">${CUR_BR==='all'?'Tổng tồn':'Tồn'}</th><th class="r">Giá trị tồn</th><th>Trạng thái</th>${canDel?'<th></th>':''}</tr></thead><tbody>${[...goods].sort((a,b)=>a.stock-b.stock).map(p=>`<tr><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}</div></td><td>${esc(p.cat)}</td>${CUR_BR==='all'?activeBR().map(b=>`<td class="r num">${(p.stocks||{})[b.id]||0}</td>`).join(''):''}<td class="r num">${p.stock}</td><td class="r num">${money(p.stock*p.cost)}</td><td>${stockPill(p)}</td>${canDel?`<td class="r"><button class="btn sm danger" data-kdel="${p.id}">${sub?'Bỏ khỏi kho':'Xóa'}</button></td>`:''}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có hàng hóa.</div>';
   }else{
     const TY={nhap:['Nhập hàng','good'],ban:['Bán hàng','neu'],huy:['Hủy đơn','warn'],kiem:['Chỉnh kho','warn'],chuyen:['Chuyển kho','neu']};
-    const log=S.stockLog.filter(l=>CUR_BR==='all'||!l.branch||l.branch===CUR_BR).sort((a,b)=>b.date-a.date).slice(0,200);
+    const log=S.stockLog.filter(l=>(CUR_BR==='all'||!l.branch||l.branch===CUR_BR)&&(stockCat==='Tất cả'||(prod(l.pid)||{}).cat===stockCat)).sort((a,b)=>b.date-a.date).slice(0,200);
     body.innerHTML=log.length?`<div class="tbl-wrap"><table><thead><tr><th>Thời gian</th><th>Sản phẩm</th><th>Loại</th><th class="r">Số lượng</th><th>Ghi chú</th></tr></thead><tbody>${log.map(l=>{const p=prod(l.pid);return `<tr><td class="num">${fmtDT(l.date)}</td><td>${p?esc(p.name):'<span class="muted">(đã xóa)</span>'}</td><td><span class="pill ${TY[l.type][1]}">${TY[l.type][0]}</span></td><td class="r num" style="color:${l.qty>0?'var(--good)':'var(--bad)'}">${l.qty>0?'+':''}${l.qty}</td><td class="muted">${esc(l.note)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Chưa có phát sinh xuất nhập kho.</div>';
   }
   $('#nhap',el).onclick=()=>stockForm('nhap');
@@ -1217,7 +1236,29 @@ function viewStock(el){
   $('#chuyenKho',el).onclick=transferForm;$('#bulkKho',el).onclick=bulkStockForm;
   const ab=$('#addToBr',el);ab&&(ab.onclick=addToBranchForm);
   $$('[data-kdel]',el).forEach(b=>b.onclick=()=>stockDelete(prod(b.dataset.kdel),sub&&CUR_BR!=='all'));const rs=$('#resetSub',el);rs&&(rs.onclick=resetSubForm);
-  if(sub&&!goods.length&&stockTab==='ton')$('#sbody',el).innerHTML='<div class="empty">Kho này chưa có sản phẩm. Bấm <b>+ Thêm sản phẩm vào kho</b> để chọn từng mã từ danh mục (danh mục lấy từ web, có đủ ở kho chính).</div>';
+  if(stockCat!=='Tất cả'&&!goods.length&&stockTab==='ton')$('#sbody',el).innerHTML=`<div class="empty">Danh mục <b>${esc(stockCat)}</b> chưa có sản phẩm trong kho này.${canCat()?'<div style="margin-top:10px"><button class="btn pri" id="catPick">Chọn sản phẩm vào danh mục</button></div>':''}</div>`,($('#catPick',el)||{}).onclick=()=>catForm(stockCat,()=>viewStock(el));
+  else if(sub&&!goods.length&&stockTab==='ton')$('#sbody',el).innerHTML='<div class="empty">Kho này chưa có sản phẩm. Bấm <b>+ Thêm sản phẩm vào kho</b> để chọn từng mã từ danh mục (danh mục lấy từ web, có đủ ở kho chính).</div>';
+}
+function catForm(name,done){
+  const pool=S.products.filter(p=>!p.service);let pick=new Set(name?pool.filter(p=>p.cat===name).map(p=>p.id):[]);
+  modal(`<h2>${name?'Danh mục '+esc(name):'Tạo danh mục mới'}</h2>
+    <div class="small muted" style="margin-bottom:8px">Danh mục dùng chung cho tất cả chi nhánh. Đánh dấu các sản phẩm muốn chuyển vào danh mục này (có thể bỏ qua và chọn sau khi tạo, sửa sản phẩm).</div>
+    <label class="f">Tên danh mục<input id="cf_n" value="${esc(name||'')}" placeholder="VD: Kính bơi, Kính trẻ em"${name?' readonly':''}></label>
+    <input id="cf_q" placeholder="Tìm sản phẩm theo tên, mã, thương hiệu" style="margin:6px 0">
+    <div id="cf_l" style="max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:10px"></div>
+    <div class="acts"><span class="small muted" id="cf_c" style="margin-right:auto"></span><button type="button" class="btn" data-close>Thôi</button><button type="button" class="btn pri" id="cf_ok">Lưu danh mục</button></div>`,{onMount:(m,close)=>{
+  const draw=()=>{const q=norm($('#cf_q',m).value);const L=pool.filter(p=>!q||norm(p.name+' '+p.sku+' '+(p.brand||'')).includes(q)).slice(0,300);
+    $('#cf_l',m).innerHTML=L.length?L.map(p=>`<label style="display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" data-cp="${p.id}"${pick.has(p.id)?' checked':''} style="width:auto"><span style="flex:1"><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)} · ${esc(p.cat)}</div></span></label>`).join(''):'<div class="empty">Không thấy sản phẩm.</div>';
+    $('#cf_c',m).textContent=pick.size+' sản phẩm được chọn'};
+  $('#cf_l',m).onchange=e=>{const id=e.target.dataset.cp;if(!id)return;e.target.checked?pick.add(id):pick.delete(id);$('#cf_c',m).textContent=pick.size+' sản phẩm được chọn'};
+  $('#cf_q',m).oninput=draw;draw();
+  $('#cf_ok',m).onclick=async()=>{const n=addCat($('#cf_n',m).value);if(!n){toast('Nhập tên danh mục');$('#cf_n',m).focus();return}
+    if(n==='Dịch vụ'){toast('Không dùng tên này');return}
+    const ch=pool.filter(p=>pick.has(p.id)&&p.cat!==n);const btn=$('#cf_ok',m);btn.disabled=true;
+    let ok=0;for(const p of ch){btn.textContent=`Đang lưu ${ok+1}/${ch.length}…`;const item={...p,cat:n};
+      if(SERVER){try{const r=await api('posSave',{kind:'product',item});Object.assign(p,r&&r.id?r:item);ok++}catch(err){toast(err.message);break}}else{p.cat=n;ok++}}
+    if(!SERVER)save();close();stockCat=n;toast(`Đã lưu danh mục ${n}${ok?` · chuyển ${ok} sản phẩm`:''}`);done&&done()};
+  }});
 }
 function stockForm(type){
   if(needBranch('lập phiếu kho'))return;
@@ -1234,7 +1275,7 @@ function stockForm(type){
       <label class="f">Tên sản phẩm *<input id="n_name" list="n_dln" autocomplete="off" placeholder="VD: Gọng Sufiar 2804"></label>
       <label class="f">Giá bán<input id="n_price" inputmode="numeric" placeholder="0"></label>
       <label class="f">Số lượng<input id="n_qty" inputmode="numeric" value="1"></label>
-      <label class="f">Nhóm hàng<select id="n_cat">${CATS.filter(c=>c!=='Dịch vụ').map(c=>`<option>${c}</option>`).join('')}</select></label>
+      <label class="f">Nhóm hàng<select id="n_cat">${catOpts('',CATS.filter(c=>c!=='Dịch vụ'))}</select></label>
       <button class="btn pri" id="n_add" type="button">+ Thêm</button>
       <datalist id="n_dls">${goods.map(p=>`<option value="${esc(p.sku)}">${esc(p.name)}</option>`).join('')}</datalist>
       <datalist id="n_dln">${goods.map(p=>`<option value="${esc(p.name)}">${esc(p.sku)}</option>`).join('')}</datalist>
