@@ -305,22 +305,6 @@ function vietqrPayload(b,amount,info){
   return p+c.toString(16).toUpperCase().padStart(4,'0');
 }
 function qrSvg(text,size){if(typeof qrcode!=='function')return '';const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:Math.max(2,Math.floor((size||180)/(q.getModuleCount()+8))),margin:4,scalable:true})}
-/* Báo đã chuyển khoản: máy chủ nhận biến động số dư từ SePay, app hỏi theo mã đơn */
-let seenPay=null;
-const payMsg=p=>`Đã nhận chuyển khoản ${money(p.amount)}${p.code?' · đơn '+p.code:''}${p.at?' lúc '+new Date(p.at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):''}`;
-function payBanner(o,p){const ok=p.amount>=Math.round(o.total||0);return `<div class="paybn" style="margin:10px 0;padding:10px 12px;border-radius:8px;background:${ok?'#e5f6ec':'#fff4e0'};color:${ok?'#0b6b3a':'#8a5a00'};font-weight:600">✅ Khách đã chuyển khoản <span class="num">${money(p.amount)}</span>${p.at?' lúc '+new Date(p.at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):''}${ok?'':` · còn thiếu <span class="num">${money(Math.round(o.total)-p.amount)}</span>`}</div>`}
-function watchPay(o,m){
-  if(!SERVER||!o||o.method!=='bank'||!o.code||!bankInfo())return;
-  const box=document.createElement('div');$('.qrpay',m)?$('.qrpay',m).before(box):m.prepend(box);
-  let n=0,stop=false;const t0=Date.now();
-  const tick=async()=>{if(stop||!document.body.contains(m))return;
-    try{const r=await api('posPayCheck',{code:o.code});const L=(r&&r.list)||[];
-      if(L.length){const sum=L.reduce((a,x)=>a+x.amount,0);box.innerHTML=payBanner(o,{amount:sum,at:L[L.length-1].at});
-        if(n>=0){toast(payMsg({amount:sum,code:o.code}));n=-1}if(sum>=Math.round(o.total||0)){stop=true;return}}}
-    catch(e){if(/không hợp lệ/i.test(e.message)){stop=true;return}}
-    if(Date.now()-t0<20*60000)setTimeout(tick,n++<24?5000:15000)};
-  tick();
-}
 function bankQrBlock(o){
   const b=bankInfo();if(!b||o.method!=='bank')return '';
   const svg=qrSvg(vietqrPayload(b,o.total,o.code),180);
@@ -335,19 +319,11 @@ function bankForm(){
     <label class="f">Số tài khoản<input id="bk_acc" inputmode="numeric" value="${esc(b.account||'')}"></label>
     <label class="f">Tên chủ tài khoản<input id="bk_name" value="${esc(b.name||'')}" placeholder="VD: CONG TY TNHH EYEMEDI"></label>
     <div id="bk_prev" class="c"></div>
-    ${SERVER?`<div style="border-top:1px solid var(--line);padding-top:10px"><div style="font-weight:600">Báo "đã chuyển khoản" tự động (SePay)</div>
-      <div class="small muted" style="margin:4px 0 8px">Khi khách quét QR trên hóa đơn và chuyển tiền, hóa đơn trên màn hình hiện ngay "Khách đã chuyển khoản". Cần tài khoản SePay liên kết với tài khoản ngân hàng ở trên.</div>
-      <div id="sp_box"><button type="button" class="btn sm" id="sp_get">Lấy link Webhook cho SePay</button></div></div>`:''}
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="bk_save">Lưu</button></div>`,
   {onMount:(m,close)=>{
     const val=()=>{const sel=$('#bk_bin',m).value;const bin=sel||$('#bk_bin2',m).value.replace(/\D/g,'');return {bin,bankName:sel?BANKS.find(x=>x[0]===sel)[1]:'Ngân hàng '+bin,account:$('#bk_acc',m).value.replace(/[^0-9A-Za-z]/g,''),name:$('#bk_name',m).value.trim().toUpperCase()}};
     const prev=()=>{const v=val();$('#bk_binw',m).hidden=!!$('#bk_bin',m).value;$('#bk_prev',m).innerHTML=v.bin.length===6&&v.account.length>=4?`<div class="qrimg" style="margin:auto">${qrSvg(vietqrPayload(v,10000,'THU QR'),160)}</div><div class="small muted">Mã thử 10.000₫. Quét bằng app ngân hàng để kiểm tra tên chủ tài khoản trước khi lưu.</div>`:''};
     ['#bk_bin','#bk_bin2','#bk_acc','#bk_name'].forEach(k=>{$(k,m).oninput=prev;$(k,m).onchange=prev});prev();
-    const sg=$('#sp_get',m);sg&&(sg.onclick=async()=>{sg.disabled=true;let r;try{r=await api('posSepaySetup',{})}catch(e){sg.disabled=false;toast(/không hợp lệ/i.test(e.message)?'Máy chủ chưa có bản mới để kết nối SePay, cần cập nhật máy chủ trước':e.message);return}
-      $('#sp_box',m).innerHTML=`<label class="f">Link Webhook (dán vào SePay)<div style="display:flex;gap:6px"><input id="sp_url" readonly value="${esc(r.url)}" style="flex:1;font-size:12px"><button type="button" class="btn sm" id="sp_cp">Sao chép</button></div></label>
-        <ol class="small" style="margin:8px 0 0 18px;padding:0;line-height:1.6"><li>Vào <b>my.sepay.vn</b>, đăng ký và liên kết tài khoản ngân hàng ${esc((bankInfo()||{}).bankName||'')} ${esc((bankInfo()||{}).account||'')}.</li><li>Vào <b>Tích hợp WebHooks</b> → <b>+ Thêm webhooks</b>.</li><li>Sự kiện: <b>Có tiền vào</b>. Gọi đến URL: dán link ở trên. Chứng thực: <b>Không chứng thực</b> (link đã có mã bí mật riêng). Kiểu nội dung: <b>application/json</b>.</li><li>Lưu, rồi bấm <b>Gửi thử</b> hoặc chuyển thử 2.000₫ có nội dung là mã một đơn (VD: DH1001).</li></ol>
-        ${r.last?`<div class="small" style="margin-top:6px;color:var(--good)">Lần nhận gần nhất: ${esc(payMsg(r.last))}</div>`:'<div class="small muted" style="margin-top:6px">Chưa nhận giao dịch nào từ SePay.</div>'}`;
-      $('#sp_cp',m).onclick=()=>navigator.clipboard.writeText(r.url).then(()=>toast('Đã sao chép link')).catch(()=>{$('#sp_url',m).select();toast('Bấm giữ để sao chép')})});
     $('#bk_save',m).onclick=async()=>{const v=val();
       if(v.bin.length!==6){toast('Chọn ngân hàng hoặc nhập đủ 6 số BIN');return}if(v.account.length<4){toast('Nhập số tài khoản');return}
       if(SERVER){try{BANK=(await api('posBankSave',{bank:v})).bank}catch(e){oldServerToast(e);return}}
@@ -852,7 +828,6 @@ function showReceipt(o,justPaid){
     <div class="acts" style="flex-wrap:wrap">${o.status==='draft'?`${can('ban_hang')?'<button class="btn danger" id="delO" style="margin-right:auto">Xóa nháp</button><button class="btn pri" id="openDraft">Tiếp tục đơn nháp</button>':''}`
       :`${(!SERVER||can('quan_tri'))&&!justPaid?'<button class="btn danger" id="delO">Xóa đơn</button>':''}${can('xu_ly_don')&&!justPaid&&o.status!=='cancelled'?'<button class="btn danger" id="cancelO" style="margin-right:auto">Hủy đơn, trả hàng về kho</button>':'<span style="margin-right:auto"></span>'}${can('xu_ly_don')&&!['done','cancelled'].includes(o.status)&&!isPaid(o)?'<button class="btn" id="payO">Đã thanh toán</button>':''}${can('xu_ly_don')&&o.status==='pending'?'<button class="btn" data-ns="shipping">Đang giao hàng</button><button class="btn pri" data-ns="pushed">Đẩy vận chuyển</button>':''}${can('xu_ly_don')&&o.status==='pushed'?'<button class="btn pri" data-ns="shipping">Đang giao hàng</button>':''}${can('xu_ly_don')&&o.status==='shipping'?`<button class="btn pri" data-ns="done">${isPaid(o)?'Đã giao xong':'Đã giao, đã thu tiền'}</button>`:''}`}${o.status!=='draft'&&o.status!=='cancelled'&&!justPaid&&(can('xu_ly_don')||o.staffId===(ME&&ME.id)||!SERVER)?'<button class="btn" id="editO">Sửa đơn</button>':''}<button class="btn" id="copyR">Sao chép</button><button class="btn" id="lensR">Phiếu đặt tròng</button><button class="btn" id="printR">In hóa đơn</button><button class="btn pri" data-close>${justPaid?'Đơn mới':'Đóng'}</button></div>`,
   {onMount:(m,close)=>{
-    watchPay(o,m);
     $('#copyR',m).onclick=()=>{const txt=$('#rcpt',m).innerText;navigator.clipboard.writeText(txt).then(()=>toast('Đã sao chép hóa đơn')).catch(()=>{const r=document.createRange();r.selectNodeContents($('#rcpt',m));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Đã chọn nội dung, nhấn Ctrl+C để sao chép')})};
     $$('[data-ns]',m).forEach(b=>b.onclick=()=>{close();setOrderStatus(o,b.dataset.ns)});
     $('#printR',m).onclick=printReceipt;
@@ -2274,7 +2249,6 @@ async function pollNotices(){
   if(!SERVER||!ME)return;
   try{
     const n=await api('posNotices',{branch:CUR_BR==='all'?'':CUR_BR});NOTICE=n;
-    if(Array.isArray(n.payins)){if(!seenPay)seenPay=new Set(n.payins.map(p=>p.id));else{const nw=n.payins.filter(p=>!seenPay.has(p.id));nw.forEach(p=>seenPay.add(p.id));if(nw.length&&!$('.paybn'))toast(payMsg(nw[nw.length-1]))}}
     const permsChanged=n.me&&(n.me.role!==ME.role||n.me.perms.join()!==ME.perms.join());
     const fresh=(n.latest||[]).filter(o=>seenOrders&&!seenOrders.has(o.id));
     if((fresh.length||permsChanged)&&!$('.ov')){
