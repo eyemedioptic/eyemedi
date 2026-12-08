@@ -884,7 +884,7 @@ Tuổi chỉ là điểm bắt đầu. Để chính xác:
 ];
 function refractionGuide(){
   modal(`<h2>Kiến thức khúc xạ</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['rt','Kết quả soi bóng đồng tử'],['pd','Tính PD đọc sách'],['ad','ADD theo tuổi']].map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['rt','Kết quả soi bóng'],['pd','Tính PD đọc sách'],['ad','ADD theo tuổi']].map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
 
     <div id="kx_l">${KX.map(([t,h],k)=>`<details class="kx" data-k="${k}" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">${t}</summary><div class="small kxb" style="margin-top:8px;line-height:1.6">${h}</div></details>`).join('')}</div>
     <div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
@@ -957,7 +957,7 @@ function retinoCalc(n1,a1,n2,wd){const q=x=>Math.round(x*4)/4,w=100/wd;
 function retinoForm(){
   const sg=(e,k)=>`<select data-re="${e}" data-rk="${k}" style="margin-top:4px;width:100%"><option value="1">Thuận +</option><option value="-1">Nghịch −</option></select>`;
   const row=e=>`<tr><th>${e==='od'?'MP (OD)':'MT (OS)'}</th><td><input data-re="${e}" data-rk="a1" inputmode="numeric"></td><td><input data-re="${e}" data-rk="n1" inputmode="decimal">${sg(e,'s1')}</td><td class="small muted" data-re2="${e}">—</td><td><input data-re="${e}" data-rk="n2" inputmode="decimal">${sg(e,'s2')}</td></tr>`;
-  modal(`<h2>Kết quả soi bóng đồng tử</h2>
+  modal(`<h2>Kết quả soi bóng</h2>
     <div class="small muted" style="margin-bottom:8px">Nhập độ kính <b>trung hòa</b> ở 2 kinh tuyến chính của từng mắt. Công thức: <b>độ thật = độ trung hòa − 1 ÷ khoảng cách làm việc (m)</b> (67 cm bù -1.50, 50 cm bù -2.00). Kinh tuyến dương hơn là SPH, CYL = hiệu 2 kinh tuyến (trụ âm), trục = kinh tuyến dương hơn. Nhập số độ rồi chọn bóng <b>Thuận chuyển = +</b>, <b>Nghịch chuyển = −</b> (gõ dấu - thì tự chọn Nghịch chuyển). Không loạn thị thì chỉ cần nhập kinh tuyến 1. Có thể gõ 200 thay cho 2.00.</div>
     <label class="f" style="max-width:220px">Khoảng cách làm việc (cm)<input id="rt_wd" inputmode="decimal" value="67"></label>
     <div class="chips" style="margin:6px 0 10px">${[[50,'50 cm (-2.00)'],[67,'67 cm (-1.50)'],[100,'100 cm (-1.00)']].map(([v,l])=>`<button type="button" class="chip${v===67?' on':''}" data-wd="${v}">${l}</button>`).join('')}</div>
