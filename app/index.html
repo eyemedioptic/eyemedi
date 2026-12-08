@@ -861,6 +861,54 @@ function refractionGuide(){
     $('#kx_q',m).oninput=e=>{const q=norm(e.target.value.trim());$$('.kx',m).forEach(d=>{const hit=!q||norm(d.textContent).includes(q);d.hidden=!hit;if(q&&hit)d.open=true})};
     $('#kx_tr',m).onclick=()=>{close();rxConvertForm()}}});
 }
+/* Tính PD đọc sách: PD gần = PD xa × d ÷ (d + 27) */
+const DCHIPS=[[33,'Điện thoại 33 cm'],[40,'Sách 40 cm'],[60,'Máy tính 60 cm']];
+const half=v=>Math.round(v*2)/2;
+function pdNearForm(){
+  modal(`<h2>Tính PD đọc sách</h2>
+    <div class="small muted" style="margin-bottom:8px">Công thức: <b>PD gần = PD xa × d ÷ (d + 27)</b>, d là khoảng cách đọc (mm), 27 mm là khoảng từ tròng đến tâm xoay mắt.</div>
+    <div class="grid3" style="gap:8px"><label class="f">PD xa (tổng, mm)<input id="pn_pd" inputmode="decimal" placeholder="VD: 64"></label><label class="f">PD mắt phải (nếu có)<input id="pn_r" inputmode="decimal" placeholder="VD: 31.5"></label><label class="f">PD mắt trái (nếu có)<input id="pn_l" inputmode="decimal" placeholder="VD: 32.5"></label></div>
+    <label class="f" style="margin-top:8px">Khoảng cách đọc (cm)<input id="pn_d" inputmode="decimal" value="40"></label>
+    <div class="chips" style="margin-top:6px">${DCHIPS.map(([v,l])=>`<button type="button" class="chip${v===40?' on':''}" data-d="${v}">${l}</button>`).join('')}</div>
+    <div id="pn_out" style="margin-top:12px"></div>
+    <div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
+    const n=id=>parseFloat(String($('#'+id,m).value).replace(',','.'));
+    const draw=()=>{const d=n('pn_d')*10;let pd=n('pn_pd');const r=n('pn_r'),l=n('pn_l');if(!(pd>0)&&r>0&&l>0)pd=r+l;
+      $$('[data-d]',m).forEach(b=>b.classList.toggle('on',+b.dataset.d*10===d));
+      if(!(pd>0)||!(d>0)){$('#pn_out',m).innerHTML='<div class="small muted">Nhập PD xa và khoảng cách đọc.</div>';return}
+      const k=d/(d+27),f=x=>x.toFixed(1).replace('.0','');
+      $('#pn_out',m).innerHTML=`<div style="padding:12px;border-radius:10px;background:var(--accent-soft)"><div class="small">PD đọc sách ở ${f(d/10)} cm</div><div style="font-size:28px;font-weight:700" class="num">${f(half(pd*k))} mm</div>
+        ${r>0&&l>0?`<div class="num" style="margin-top:4px">Mắt phải <b>${f(half(r*k))}</b> · Mắt trái <b>${f(half(l*k))}</b> mm</div>`:`<div class="small" style="margin-top:4px">Từng mắt: trừ đều mỗi bên khoảng ${f((pd-pd*k)/2)} mm</div>`}
+        <div class="small muted" style="margin-top:6px">Chính xác: ${f(pd*k)} mm (làm tròn 0.5). Ước nhanh: PD xa − ${d<=350?'3.5 đến 4':d>=500?'2':'3'} mm = ${f(pd-(d<=350?3.5:d>=500?2:3))} mm.</div></div>`};
+    m.addEventListener('input',draw);$$('[data-d]',m).forEach(b=>b.onclick=()=>{$('#pn_d',m).value=b.dataset.d;draw()});draw();
+  }});
+}
+/* ADD gợi ý theo tuổi (đọc 40 cm), điều chỉnh theo khoảng cách đọc */
+const ADD_AGE=[[40,42,0.75,1.00],[43,45,1.00,1.25],[46,48,1.25,1.50],[49,51,1.50,1.75],[52,55,2.00,2.00],[56,60,2.25,2.50],[61,200,2.50,2.50]];
+function addAgeForm(){
+  modal(`<h2>ADD theo tuổi</h2>
+    <div class="small muted" style="margin-bottom:8px">Gợi ý cho khách đã chỉnh đúng độ xa. Tuổi chỉ là điểm bắt đầu, thử thực tế và ưu tiên ADD thấp nhất mà khách đọc rõ, thoải mái.</div>
+    <div class="grid2" style="gap:8px"><label class="f">Tuổi<input id="aa_age" inputmode="numeric" placeholder="VD: 50"></label><label class="f">Khoảng cách đọc (cm)<input id="aa_d" inputmode="decimal" value="40"></label></div>
+    <div class="chips" style="margin-top:6px">${DCHIPS.map(([v,l])=>`<button type="button" class="chip${v===40?' on':''}" data-d="${v}">${l}</button>`).join('')}</div>
+    <label class="f" style="margin-top:8px">Độ xa SPH (không bắt buộc, để tính độ nhìn gần)<input id="aa_sph" inputmode="decimal" placeholder="VD: -1.00 hoặc -100"></label>
+    <div id="aa_out" style="margin-top:12px"></div>
+    <div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
+    const fx=v=>(v>0?'+':'')+v.toFixed(2);
+    const draw=()=>{const age=parseInt($('#aa_age',m).value,10),d=parseFloat(String($('#aa_d',m).value).replace(',','.'));
+      $$('[data-d]',m).forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
+      if(!(age>0)){$('#aa_out',m).innerHTML='<div class="small muted">Nhập tuổi của khách.</div>';return}
+      if(age<40){$('#aa_out',m).innerHTML='<div style="padding:12px;border-radius:10px;background:var(--accent-soft)">Dưới 40 tuổi thường <b>chưa cần ADD</b>. Khách nhìn gần mờ thì kiểm tra lại độ xa (viễn thị chưa chỉnh đủ).</div>';return}
+      const r=ADD_AGE.find(x=>age>=x[0]&&age<=x[1]);let lo=r[2],hi=r[3],note='Đọc ở 40 cm.';
+      if(d>=50){lo=Math.max(0.5,lo-0.75);hi=Math.max(0.5,hi-0.5);note='Dùng máy tính khoảng 60 cm: giảm 0.50 đến 0.75 so với ADD đọc sách.'}
+      else if(d>0&&d<37){const ex=Math.round((100/d-2.5)*4)/4;lo+=ex;hi+=ex;note=`Đọc gần ${d} cm cần thêm khoảng ${fx(ex)} so với 40 cm (1 ÷ ${(d/100).toFixed(2)} m − 2.50).`}
+      const rng=lo===hi?fx(lo):fx(lo)+' đến '+fx(hi);
+      const sph=dioNum($('#aa_sph',m).value);
+      $('#aa_out',m).innerHTML=`<div style="padding:12px;border-radius:10px;background:var(--accent-soft)"><div class="small">ADD gợi ý cho ${age} tuổi</div><div style="font-size:28px;font-weight:700" class="num">${rng}</div><div class="small" style="margin-top:4px">${note}</div>
+        ${sph!=null?`<div class="num" style="margin-top:6px">Độ nhìn gần = SPH + ADD = <b>${dioStr(sph+lo)}</b>${hi!==lo?` đến <b>${dioStr(sph+hi)}</b>`:''} (CYL, trục giữ nguyên)</div>`:''}
+        <div class="small muted" style="margin-top:6px">Người viễn thường cần ADD cao hơn một chút, người cận nhẹ thì thấp hơn.</div></div>`};
+    m.addEventListener('input',draw);$$('[data-d]',m).forEach(b=>b.onclick=()=>{$('#aa_d',m).value=b.dataset.d;draw()});draw();
+  }});
+}
 function rxConvertForm(){
   const cell=(e,k)=>`<td><input data-te="${e}" data-tk="${k}"${k==='ax'?' inputmode="numeric"':''} placeholder="${k==='ax'?'180':'-2.50'}"></td>`;
   modal(`<h2>Đổi toa kính</h2>
@@ -3050,6 +3098,8 @@ function viewMore(el){
       ['truck','Đơn đang giao',ordGo('shipping'),1,ship],
       ['users','Khách hàng',()=>goTo('khach-hang'),1],
       ['swap','Đổi toa kính',rxConvertForm,1],
+      ['swap','Tính PD đọc sách',pdNearForm,1],
+      ['swap','ADD theo tuổi',addAgeForm,1],
       ['list','Kiến thức khúc xạ',refractionGuide,1],
       ['ctv','Đơn cộng tác viên',ctvLink,SERVER&&can('don_tat_ca'),(NOTICE||{}).ctvNew]]],
     ['Quản lý sản phẩm',[
