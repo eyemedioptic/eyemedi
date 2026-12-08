@@ -2,23 +2,21 @@
 (function () {
   var URL = window.EM_TK_URL || 'https://script.google.com/macros/s/AKfycbzTE8l007v5XfusO_8hSE1r1J83AA2-mK9CbuE9xdfChZkwBGRMEqYTlKuPgPThX6NtBw/exec';
   /* Footer: "Đang truy cập" = số khách thật 5 phút gần nhất (tối thiểu 1 = chính người đang xem).
-     "Lượt truy cập" = tổng thật + 3 số cuối ngẫu nhiên 111–999, tự đổi mỗi 3 giây. */
+     "Lượt truy cập" = 1.369.000 + tổng lượt xem thật (3 số cuối nhảy theo bộ đếm). */
   (function () {
     var el = document.getElementById('tongTruyCap'), on = document.getElementById('online');
     if (!URL || (!el && !on)) return;
     var tong = 0;
     try { tong = Number(localStorage.getItem('em-tong')) || 0; } catch (e) {}
-    function show() {
-      if (!el) return;
-      var r = 111 + Math.floor(Math.random() * 889);
-      el.textContent = (tong * 1000 + r).toLocaleString('vi-VN');
-    }
-    show(); if (el) setInterval(show, 3000);
-    fetch(URL).then(function (r) { return r.json(); }).then(function (d) {
+    var GOC = 1369000;
+    function show() { if (el) el.textContent = (GOC + tong).toLocaleString('vi-VN'); }
+    show();
+    function load() { fetch(URL).then(function (r) { return r.json(); }).then(function (d) {
       if (!d) return;
       if (d.tong >= 0) { tong = Number(d.tong) || 0; show(); try { localStorage.setItem('em-tong', tong); } catch (e) {} }
       if (on && d.dangXem >= 0) on.textContent = Math.max(1, Number(d.dangXem) || 0);
-    }).catch(function () {});
+    }).catch(function () {}); }
+    load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
   })();
   if (!URL || navigator.webdriver || /bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return;
   function id() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
