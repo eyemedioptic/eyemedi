@@ -12,4 +12,5 @@ function walk(n){if(!n)return;if(n.nodeType===3)return cv(n);if(n.nodeType!==1||
 function go(){walk(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')cv(m.target);else m.addedNodes.forEach(walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();</script>
 <script src="/ctv/ref.js" defer></script>
+<script src="/thong-ke/dem.js" defer></script>
 </body></html>
