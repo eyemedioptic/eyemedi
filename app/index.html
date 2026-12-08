@@ -864,6 +864,14 @@ function refractionGuide(){
 /* Tính PD đọc sách: PD gần = PD xa × d ÷ (d + 27) */
 const DCHIPS=[[33,'Điện thoại 33 cm'],[40,'Sách 40 cm'],[60,'Máy tính 60 cm']];
 const half=v=>Math.round(v*2)/2;
+const pdNearCalc=(pd,dcm)=>pd*dcm*10/(dcm*10+27);
+const fxD=v=>(v>0?'+':'')+v.toFixed(2);
+/* ADD gợi ý theo tuổi và khoảng cách đọc (cm). null: chưa có tuổi; {none:true}: dưới 40 */
+function addAgeCalc(age,d){if(!(age>0))return null;if(age<40)return {none:true};
+  const r=ADD_AGE.find(x=>age>=x[0]&&age<=x[1]);let lo=r[2],hi=r[3],note='Đọc ở 40 cm.';
+  if(d>=50){lo=Math.max(0.5,lo-0.75);hi=Math.max(0.5,hi-0.5);note='Dùng máy tính khoảng 60 cm: giảm 0.50 đến 0.75 so với ADD đọc sách.'}
+  else if(d>0&&d<37){const ex=Math.round((100/d-2.5)*4)/4;lo+=ex;hi+=ex;note=`Đọc gần ${d} cm cần thêm khoảng ${fxD(ex)} so với 40 cm (1 ÷ ${(d/100).toFixed(2)} m − 2.50).`}
+  return {lo,hi,note}}
 function pdNearForm(){
   modal(`<h2>Tính PD đọc sách</h2>
     <div class="small muted" style="margin-bottom:8px">Công thức: <b>PD gần = PD xa × d ÷ (d + 27)</b>, d là khoảng cách đọc (mm), 27 mm là khoảng từ tròng đến tâm xoay mắt.</div>
@@ -898,9 +906,7 @@ function addAgeForm(){
       $$('[data-d]',m).forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
       if(!(age>0)){$('#aa_out',m).innerHTML='<div class="small muted">Nhập tuổi của khách.</div>';return}
       if(age<40){$('#aa_out',m).innerHTML='<div style="padding:12px;border-radius:10px;background:var(--accent-soft)">Dưới 40 tuổi thường <b>chưa cần ADD</b>. Khách nhìn gần mờ thì kiểm tra lại độ xa (viễn thị chưa chỉnh đủ).</div>';return}
-      const r=ADD_AGE.find(x=>age>=x[0]&&age<=x[1]);let lo=r[2],hi=r[3],note='Đọc ở 40 cm.';
-      if(d>=50){lo=Math.max(0.5,lo-0.75);hi=Math.max(0.5,hi-0.5);note='Dùng máy tính khoảng 60 cm: giảm 0.50 đến 0.75 so với ADD đọc sách.'}
-      else if(d>0&&d<37){const ex=Math.round((100/d-2.5)*4)/4;lo+=ex;hi+=ex;note=`Đọc gần ${d} cm cần thêm khoảng ${fx(ex)} so với 40 cm (1 ÷ ${(d/100).toFixed(2)} m − 2.50).`}
+      const {lo,hi,note}=addAgeCalc(age,d);
       const rng=lo===hi?fx(lo):fx(lo)+' đến '+fx(hi);
       const sph=dioNum($('#aa_sph',m).value);
       $('#aa_out',m).innerHTML=`<div style="padding:12px;border-radius:10px;background:var(--accent-soft)"><div class="small">ADD gợi ý cho ${age} tuổi</div><div style="font-size:28px;font-weight:700" class="num">${rng}</div><div class="small" style="margin-top:4px">${note}</div>
@@ -910,22 +916,44 @@ function addAgeForm(){
   }});
 }
 function rxConvertForm(){
-  const cell=(e,k)=>`<td><input data-te="${e}" data-tk="${k}"${k==='ax'?' inputmode="numeric"':''} placeholder="${k==='ax'?'180':'-2.50'}"></td>`;
+  const cell=(e,k)=>`<td><input data-te="${e}" data-tk="${k}"${k==='ax'?' inputmode="numeric"':''} ></td>`;
   modal(`<h2>Đổi toa kính</h2>
     <div class="small muted" style="margin-bottom:8px">Đổi toa trụ dương sang trụ âm và ngược lại. Công thức: <b>SPH mới = SPH + CYL</b>, <b>CYL đổi dấu</b>, <b>trục ± 90</b> (trục trên 90 thì trừ 90, từ 90 trở xuống thì cộng 90). Có thể gõ -250 thay cho -2.50.</div>
     <div id="tr_cap" style="padding:2px"><div class="tr_hd" data-caponly hidden style="text-align:center;margin-bottom:8px"><b style="font-size:15px">EYEMEDI</b><div class="small">ĐỔI TOA KÍNH · ${fmtDate(Date.now())}</div></div><div class="small" style="font-weight:600;margin-bottom:4px">Toa gốc</div>
     <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>
       <tr><th>MP (OD)</th>${cell('od','sph')}${cell('od','cyl')}${cell('od','ax')}</tr>
       <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}</tr></tbody></table></div>
-    <div class="small" style="font-weight:600;margin:12px 0 4px">Toa sau khi đổi</div><div id="tr_out"></div></div>
+    <div class="small" style="font-weight:600;margin:12px 0 4px">Toa sau khi đổi</div><div id="tr_out"></div>
+    <div data-capskip style="margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)">
+      <div class="small" style="font-weight:600;margin-bottom:6px">Kính đọc sách: PD gần và ADD (không bắt buộc)</div>
+      <div class="grid3" style="gap:8px"><label class="f">PD xa (mm)<input id="tr_pd" inputmode="decimal"></label><label class="f">Tuổi<input id="tr_age" inputmode="numeric"></label><label class="f">ADD (để trống: theo tuổi)<input id="tr_add" inputmode="decimal"></label></div>
+      <div class="chips" style="margin-top:6px">${DCHIPS.map(([v,l])=>`<button type="button" class="chip${v===40?' on':''}" data-trd="${v}">${l}</button>`).join('')}</div>
+      <div class="small muted" id="tr_hint" style="margin-top:6px"></div>
+    </div>
+    <div id="tr_near"></div></div>
     <div class="acts"><button type="button" class="btn" id="tr_clear" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="tr_copy">Gửi hình qua Zalo</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
     const get=e=>{const o={};$$(`[data-te="${e}"]`,m).forEach(i=>o[i.dataset.tk]=i.value);return o};
     let res={};
     const draw=()=>{res={od:rxTranspose(get('od')),os:rxTranspose(get('os'))};
       const row=(lb,e)=>{const r=res[e];return `<tr><th>${lb}</th><td><b>${esc(r.sph||'')}</b></td><td><b>${esc(r.cyl||'')}</b></td><td><b>${esc(r.ax||'')}</b></td></tr>`};
       $('#tr_out',m).innerHTML=`<div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${row('MP (OD)','od')}${row('MT (OS)','os')}</tbody></table></div><div class="small muted" style="margin-top:4px;visibility:${['od','os'].some(e=>res[e].same&&get(e).sph)?'visible':'hidden'}">Mắt không có độ loạn (CYL trống hoặc 0) thì toa giữ nguyên.</div>`};
+    let dcm=40;
+    const drawNear=()=>{const pd=parseFloat(String($('#tr_pd',m).value).replace(',','.')),age=parseInt($('#tr_age',m).value,10);
+      const sug=addAgeCalc(age,dcm),manual=dioNum($('#tr_add',m).value);
+      $$('[data-trd]',m).forEach(b=>b.classList.toggle('on',+b.dataset.trd===dcm));
+      $('#tr_hint',m).innerHTML=!sug?'':sug.none?'Dưới 40 tuổi thường chưa cần ADD.':`Gợi ý theo tuổi: <b>${sug.lo===sug.hi?fxD(sug.lo):fxD(sug.lo)+' đến '+fxD(sug.hi)}</b>. ${sug.note}${manual==null?' Đang dùng mức thấp, gõ ADD để đổi.':''}`;
+      const add=manual!=null?manual:sug&&!sug.none?sug.lo:null;const out=$('#tr_near',m);
+      if(!(pd>0)&&add==null){out.innerHTML='';return}
+      const f=x=>x.toFixed(1).replace('.0','');
+      const near=e=>{const o=get(e);if(add==null||![o.sph,o.cyl,o.ax].some(x=>String(x).trim()))return null;return {sph:dioStr((dioNum(o.sph)||0)+add),cyl:dioNum(o.cyl)?dioStr(dioNum(o.cyl)):'',ax:dioNum(o.cyl)?o.ax:''}};
+      const nr={od:near('od'),os:near('os')};
+      const row=(lb,e)=>{const r=nr[e]||{};return `<tr><th>${lb}</th><td><b>${esc(r.sph||'')}</b></td><td><b>${esc(r.cyl||'')}</b></td><td><b>${esc(r.ax||'')}</b></td></tr>`};
+      out.innerHTML=`<div class="small" style="font-weight:600;margin:12px 0 4px">Kính đọc sách · ${dcm} cm</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap" class="num">${pd>0?`<div>PD gần: <b>${f(half(pdNearCalc(pd,dcm)))} mm</b> <span class="small muted">(PD xa ${f(pd)})</span></div>`:''}${add!=null?`<div>ADD: <b>${fxD(add)}</b></div>`:''}</div>
+        ${nr.od||nr.os?`<div class="small muted" style="margin:6px 0 4px">Toa nhìn gần = SPH toa gốc + ADD, CYL và trục giữ nguyên</div><div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${row('MP (OD)','od')}${row('MT (OS)','os')}</tbody></table></div>`:''}`};
+    m.addEventListener('input',drawNear);$$('[data-trd]',m).forEach(b=>b.onclick=()=>{dcm=+b.dataset.trd;drawNear();m.dispatchEvent(new Event('input'))});
     m.addEventListener('input',draw);draw();$$('[data-te]',m).forEach(i=>{if(i.dataset.tk!=='ax')i.addEventListener('blur',()=>{const v=fmtDio(i.value);if(v!==i.value){i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))}})});
-    $('#tr_clear',m).onclick=()=>{$$('[data-te]',m).forEach(i=>i.value='');draw();$('[data-te]',m).focus()};
+    $('#tr_clear',m).onclick=()=>{$$('[data-te],#tr_pd,#tr_age,#tr_add',m).forEach(i=>i.value='');draw();drawNear();$('[data-te]',m).focus()};
     let img=null,job=null,tm=0;const cap=$('#tr_cap',m);
     const shot=()=>{img=null;job=nodePng(cap).then(b=>img=b).catch(()=>null);return job};
     m.addEventListener('input',()=>{clearTimeout(tm);img=null;tm=setTimeout(shot,600)});
@@ -1285,7 +1313,7 @@ function parseFrameText(txt){
 /* Chụp 1 khối trên màn hình thành ảnh PNG (dùng html2canvas, tải khi cần) */
 function loadH2c(){return window.html2canvas?Promise.resolve(window.html2canvas):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';sc.onload=()=>ok(window.html2canvas);sc.onerror=()=>no(new Error('Không tải được công cụ tạo ảnh, kiểm tra mạng'));document.head.appendChild(sc)})}
 async function nodePng(node){const h2c=await loadH2c();const cv=await h2c(node,{scale:Math.max(2,window.devicePixelRatio||1),backgroundColor:'#ffffff',logging:false,
-    onclone:d=>{const n=d.getElementById(node.id);if(n){n.style.background='#fff';n.style.maxHeight='none';n.style.overflow='visible';n.querySelectorAll('[data-caponly]').forEach(e=>e.hidden=false)}}});
+    onclone:d=>{const n=d.getElementById(node.id);if(n){n.style.background='#fff';n.style.maxHeight='none';n.style.overflow='visible';n.querySelectorAll('[data-caponly]').forEach(e=>e.hidden=false);n.querySelectorAll('[data-capskip]').forEach(e=>e.remove())}}});
   return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('Không tạo được ảnh')),'image/png'))}
 /* Gửi ảnh: điện thoại mở bảng chia sẻ (chọn Zalo); máy không hỗ trợ thì tải ảnh về */
 async function shareImage(blob,fname,title){const f=new File([blob],fname,{type:'image/png'});
