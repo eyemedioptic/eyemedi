@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-07b';
+var POS_CODE_VERSION = '2026-12-08a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -110,6 +110,7 @@ function posDiag_(ten) {
 function kiemTraBanHang() { Logger.log(JSON.stringify(posDiag_('eyemedi.group@gmail.com'), null, 1)); }
 
 function doPost(e) {
+  if (e && e.parameter && e.parameter.sepay) return posSepayHook_(e);
   var req = {};
   try { req = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (x) {}
   var action = String(req.action || '');
@@ -1702,6 +1703,41 @@ API.posOrderUpdate = function (r) {
 };
 
 // Tài khoản ngân hàng in mã VietQR trên hóa đơn chuyển khoản (Admin cài đặt)
+/* ---- Báo đã chuyển khoản qua SePay (webhook "Có tiền vào") ----
+   Link webhook = URL web app + ?sepay=<mã bí mật> (Apps Script không đọc được header nên mã nằm trên link).
+   Lưu 40 giao dịch gần nhất trong Script Properties (POS_PAYIN); app hỏi theo mã đơn để hiện "Khách đã chuyển khoản". */
+function posPayins_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('POS_PAYIN') || '[]'); } catch (e) { return []; } }
+function posSepayHook_(e) {
+  var key = PropertiesService.getScriptProperties().getProperty('POS_SEPAY_KEY');
+  if (!key || String(e.parameter.sepay) !== key) return json_({ success: false });
+  var d = {}; try { d = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (x) {}
+  if (String(d.transferType || 'in') !== 'in') return json_({ success: true });
+  var amount = Math.round(num_(d.transferAmount)); if (!(amount > 0)) return json_({ success: true });
+  var text = String(d.code || '') + ' ' + String(d.content || '') + ' ' + String(d.description || '');
+  var m = text.toUpperCase().match(/DH\s*-?\s*(\d{3,})/);
+  var at = Date.parse(String(d.transactionDate || '').replace(' ', 'T') + '+07:00'); if (isNaN(at)) at = Date.now();
+  var p = { id: String(d.id || d.referenceCode || Utilities.getUuid().slice(0, 12)), at: at, got: Date.now(), amount: amount, code: m ? 'DH' + m[1] : '',
+            content: clean_(String(d.content || ''), 120), bank: clean_(String(d.gateway || ''), 30), acc: clean_(String(d.accountNumber || ''), 30) };
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    var L = posPayins_();
+    if (!L.some(function (x) { return x.id === p.id; })) { L.push(p); L = L.slice(-40); PropertiesService.getScriptProperties().setProperty('POS_PAYIN', JSON.stringify(L)); }
+  } catch (x) {} finally { try { lock.releaseLock(); } catch (y) {} }
+  return json_({ success: true });
+}
+API.posSepaySetup = function (r) {
+  posAuth_(r, 'quan_tri');
+  var pr = PropertiesService.getScriptProperties(), key = pr.getProperty('POS_SEPAY_KEY');
+  if (!key || r.reset) { key = Utilities.getUuid().replace(/-/g, ''); pr.setProperty('POS_SEPAY_KEY', key); }
+  var L = posPayins_();
+  return { url: ScriptApp.getService().getUrl() + '?sepay=' + key, last: L.length ? L[L.length - 1] : null };
+};
+API.posPayCheck = function (r) {
+  posAuth_(r);
+  var code = String(r.code || '').toUpperCase().replace(/\s+/g, '');
+  return { list: code ? posPayins_().filter(function (x) { return x.code === code; }) : [] };
+};
 function posBank_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('POS_BANK') || 'null'); } catch (e) { return null; } }
 API.posBankSave = function (r) {
   posAuth_(r, 'quan_tri');
@@ -1872,6 +1908,8 @@ API.posNotices = function (r) {
     } catch (e) {}
   }
   if (posCan_(nv, 'quan_tri')) out.staffPending = posTable_('NhanVien').all().filter(function (x) { return x.status === 'pending'; }).length;
+  var since = Date.now() - 86400000;
+  out.payins = posPayins_().filter(function (x) { return (x.got || x.at) > since; }).map(function (x) { return { id: x.id, at: x.at, amount: x.amount, code: x.code }; });
   return out;
 };
 
