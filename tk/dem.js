@@ -1,7 +1,7 @@
 /* Bộ đếm lượt truy cập & thời gian xem – EYEMEDI. Gửi về Google Sheet qua Apps Script. */
 (function () {
   var URL = window.EM_TK_URL || 'https://script.google.com/macros/s/AKfycbzTE8l007v5XfusO_8hSE1r1J83AA2-mK9CbuE9xdfChZkwBGRMEqYTlKuPgPThX6NtBw/exec';
-  /* Footer: "Đang truy cập" = số khách thật 5 phút gần nhất (tối thiểu 1 = chính người đang xem).
+  /* Footer: "Đang truy cập" = số thiết bị đang mở web (2 phút gần nhất) (tối thiểu 1 = chính người đang xem).
      "Lượt truy cập" = 1.369.000 + tổng lượt xem thật (3 số cuối nhảy theo bộ đếm). */
   (function () {
     var el = document.getElementById('tongTruyCap'), on = document.getElementById('online');
@@ -16,7 +16,7 @@
       if (d.tong >= 0) { tong = Number(d.tong) || 0; show(); try { localStorage.setItem('em-tong', tong); } catch (e) {} }
       if (on && d.dangXem >= 0) on.textContent = Math.max(1, Number(d.dangXem) || 0);
     }).catch(function () {}); }
-    load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
+    setTimeout(load, 2500); setInterval(function () { if (!document.hidden) load(); }, 3000);
   })();
   if (!URL || navigator.webdriver || /bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return;
   function id() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
@@ -30,8 +30,8 @@
   var dev = /iPad|Tablet/i.test(navigator.userAgent) ? 'Máy tính bảng' : (/Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Điện thoại' : 'Máy tính');
   function send(o) {
     var b = new URLSearchParams(o);
-    if (navigator.sendBeacon && navigator.sendBeacon(URL, b)) return;
-    try { fetch(URL, { method: 'POST', body: b, mode: 'no-cors', keepalive: true }); } catch (e) {}
+    try { fetch(URL, { method: 'POST', body: b, mode: 'no-cors', credentials: 'omit', keepalive: true }).catch(function () { if (navigator.sendBeacon) navigator.sendBeacon(URL, b); }); }
+    catch (e) { if (navigator.sendBeacon) navigator.sendBeacon(URL, b); }
   }
   function tick() { if (vis) seen += Date.now() - last; last = Date.now(); }
   function scrollPct() {
@@ -40,21 +40,24 @@
   }
   function end() {
     tick(); if (seen < 1000) return;
-    send({ t: 'end', pv: pv, dur: Math.round(seen / 1000), scroll: Math.min(100, maxScroll) });
+    send({ t: 'end', pv: pv, vid: vid, dur: Math.round(seen / 1000), scroll: Math.min(100, maxScroll) });
     sentEnd = 1;
   }
-  send({ t: 'pv', pv: pv, vid: vid, sid: sid, moi: moi, page: location.pathname + location.search, title: document.title, ref: document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : '', dev: dev });
+  send({ t: 'pv', pv: pv, vid: vid, phien: sid, khmoi: moi, page: location.pathname + location.search, title: document.title, ref: document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : '', dev: dev });
   window.addEventListener('scroll', scrollPct, { passive: true }); scrollPct();
   document.addEventListener('visibilitychange', function () {
     tick(); vis = !document.hidden;
     if (document.hidden) end();
   });
   window.addEventListener('pagehide', end);
+  /* Báo còn mở web mỗi 45 giây để đếm "Đang truy cập" đúng số thiết bị */
+  setInterval(function () { if (!document.hidden) send({ t: 'hb', vid: vid }); }, 45000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) send({ t: 'hb', vid: vid }); });
 
   /* Lượt bấm mua: bọc addToCart (Thêm vào giỏ / Mua) và submitOrder (Gửi đơn hàng) */
   var src = get(sessionStorage, 'em-ref');
   if (src === null) { src = document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : ''; set(sessionStorage, 'em-ref', src); }
-  function base(t) { return { t: t, vid: vid, sid: sid, page: location.pathname, ref: src, dev: dev }; }
+  function base(t) { return { t: t, vid: vid, phien: sid, page: location.pathname, ref: src, dev: dev }; }
   function sp(id) { try { return (typeof PRODUCTS !== 'undefined' && PRODUCTS.find(function (x) { return x.id === id; })) || {}; } catch (e) { return {}; } }
   function cartQty() { try { var n = 0; for (var k in cart) n += Number(cart[k]) || 0; return n; } catch (e) { return 0; } }
   function hook() {
