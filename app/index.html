@@ -884,7 +884,7 @@ Tuổi chỉ là điểm bắt đầu. Để chính xác:
 ];
 function refractionGuide(){
   modal(`<h2>Kiến thức khúc xạ</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['rt','Kết quả soi bóng'],['pd','Tính PD đọc sách'],['ad','ADD theo tuổi']].map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['rt','Kết quả soi bóng'],['pd','Tính PD nhìn gần'],['ad','ADD theo tuổi']].map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
 
     <div id="kx_l">${KX.map(([t,h],k)=>`<details class="kx" data-k="${k}" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">${t}</summary><div class="small kxb" style="margin-top:8px;line-height:1.6">${h}</div></details>`).join('')}</div>
     <div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
@@ -892,7 +892,7 @@ function refractionGuide(){
       /* đóng công cụ (kể cả khi chuyển tiếp sang công cụ khác rồi đóng) thì quay lại Kiến thức khúc xạ */
       const ob=new MutationObserver(()=>{if(!document.querySelector('.ov')){ob.disconnect();refractionGuide()}});ob.observe(document.body,{childList:true})})}});
 }
-/* Tính PD đọc sách: PD gần = PD xa × d ÷ (d + 27) */
+/* Tính PD nhìn gần: PD gần = PD xa × d ÷ (d + 27) */
 const DCHIPS=[[33,'Điện thoại 33 cm'],[40,'Sách 40 cm'],[60,'Máy tính 60 cm']];
 const half=v=>Math.round(v*2)/2;
 const pdNearCalc=(pd,dcm)=>pd*dcm*10/(dcm*10+27);
@@ -904,7 +904,7 @@ function addAgeCalc(age,d){if(!(age>0))return null;if(age<40)return {none:true};
   else if(d>0&&d<37){const ex=Math.round((100/d-2.5)*4)/4;lo+=ex;hi+=ex;note=`Đọc gần ${d} cm cần thêm khoảng ${fxD(ex)} so với 40 cm (1 ÷ ${(d/100).toFixed(2)} m − 2.50).`}
   return {lo,hi,note}}
 function pdNearForm(){
-  modal(`<h2>Tính PD đọc sách</h2>
+  modal(`<h2>Tính PD nhìn gần</h2>
     <div class="small muted" style="margin-bottom:8px">Công thức: <b>PD gần = PD xa × d ÷ (d + 27)</b>, d là khoảng cách đọc (mm), 27 mm là khoảng từ tròng đến tâm xoay mắt.</div>
     <div class="grid3" style="gap:8px"><label class="f">PD xa (tổng, mm)<input id="pn_pd" inputmode="decimal" placeholder="VD: 64"></label><label class="f">PD mắt phải (nếu có)<input id="pn_r" inputmode="decimal" placeholder="VD: 31.5"></label><label class="f">PD mắt trái (nếu có)<input id="pn_l" inputmode="decimal" placeholder="VD: 32.5"></label></div>
     <label class="f" style="margin-top:8px">Khoảng cách đọc (cm)<input id="pn_d" inputmode="decimal" value="40"></label>
