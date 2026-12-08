@@ -762,66 +762,57 @@ function rxTranspose(e){const sph=dioNum(e.sph),cyl=dioNum(e.cyl);let ax=parseIn
   if(!isNaN(ax)){ax=ax%180||180;out.ax=String(ax>90?ax-90:ax+90)}return out}
 /* Kiến thức khúc xạ: tra cứu nhanh cho nhân viên */
 const KX=[
-['Các tật khúc xạ',`<p><b>Cận thị (Myopia):</b> nhìn gần rõ, nhìn xa mờ. Ảnh hội tụ trước võng mạc. Chỉnh bằng <b>tròng phân kỳ, SPH âm (−)</b>.</p>
-<p><b>Viễn thị (Hyperopia):</b> ảnh hội tụ sau võng mạc. Nhẹ thì mắt tự điều tiết bù được, nặng thì nhìn gần mờ, mỏi mắt, nhức đầu. Chỉnh bằng <b>tròng hội tụ, SPH dương (+)</b>.</p>
-<p><b>Loạn thị (Astigmatism):</b> giác mạc hoặc thể thủy tinh cong không đều, ánh sáng hội tụ ở hai tiêu tuyến. Nhìn mờ, nhòe, bóng đôi ở cả xa và gần. Chỉnh bằng <b>tròng trụ (CYL)</b> đặt theo <b>trục (AXIS)</b>.</p>
-<p><b>Lão thị (Presbyopia):</b> thường từ khoảng 40 tuổi, thể thủy tinh kém đàn hồi nên khó nhìn gần. Chỉnh bằng <b>độ cộng thêm (ADD)</b> cho nhìn gần: kính đọc sách, hai tròng hoặc đa tròng.</p>
-<p><b>Lệch khúc xạ (Anisometropia):</b> hai mắt chênh độ nhiều (thường từ 2.00D trở lên), dễ khó chịu khi đeo kính do hai ảnh khác kích thước. Cần tư vấn kỹ, có thể cần kính áp tròng.</p>`],
-['Đọc toa kính',`<table class="rx"><tbody>
-<tr><th>MP / OD</th><td style="text-align:left">Mắt phải (Oculus Dexter)</td></tr>
-<tr><th>MT / OS</th><td style="text-align:left">Mắt trái (Oculus Sinister)</td></tr>
-<tr><th>SPH</th><td style="text-align:left">Độ cầu: − là cận, + là viễn. Đơn vị Diop (D), bước 0.25</td></tr>
-<tr><th>CYL</th><td style="text-align:left">Độ loạn (trụ), bước 0.25. Có thể ghi âm hoặc dương</td></tr>
-<tr><th>AXIS</th><td style="text-align:left">Trục loạn, từ 1 đến 180 độ. Chỉ có ý nghĩa khi có CYL</td></tr>
-<tr><th>ADD</th><td style="text-align:left">Độ cộng thêm khi nhìn gần, luôn dương, thường +0.75 đến +3.00</td></tr>
-<tr><th>PD</th><td style="text-align:left">Khoảng cách đồng tử (mm). Người lớn thường 54 đến 74 mm. Có thể ghi từng mắt (VD 31/32)</td></tr>
-<tr><th>VA</th><td style="text-align:left">Thị lực, VD 10/10 hoặc 20/20</td></tr>
-<tr><th>PRISM</th><td style="text-align:left">Lăng kính (Δ) và hướng đáy (BI, BO, BU, BD), dùng khi lác, song thị</td></tr></tbody></table>
-<p style="margin-top:8px"><b>Plano / PL / 0.00:</b> không độ. <b>DS:</b> chỉ có độ cầu, không loạn.</p>
-<p><b>Cách viết tắt:</b> -250 nghĩa là -2.50D. Ví dụ "-2.00 / -0.75 x 180" là cận 2 độ, loạn 0.75 độ, trục 180.</p>`],
-['Đổi toa (CYL âm ↔ dương)',`<p>Cùng một toa có thể viết theo trụ âm hoặc trụ dương. Phòng khám thường ghi trụ dương, lab mài tròng thường dùng trụ âm.</p>
-<ol style="margin:6px 0 6px 18px;padding:0"><li><b>SPH mới = SPH + CYL</b></li><li><b>CYL mới = đổi dấu CYL</b></li><li><b>Trục mới = trục ± 90</b>: trục trên 90 thì trừ 90, từ 90 trở xuống thì cộng 90 (luôn trong khoảng 1 đến 180)</li></ol>
-<p>Ví dụ: -2.50 / +1.50 x 180 → <b>-1.00 / -1.50 x 90</b>.</p>
-<p>Dùng mục <b>Đổi toa kính</b> trong menu Thêm để tính nhanh.</p>`],
-['Độ cầu tương đương (SE)',`<p><b>SE = SPH + CYL ÷ 2.</b> Dùng khi chọn kính áp tròng không loạn cho người loạn nhẹ, hoặc so sánh nhanh độ giữa hai toa.</p>
-<p>Ví dụ: -3.00 / -1.00 x 180 → SE = -3.50.</p>
-<p>Kính áp tròng cận thường không có loạn: nếu CYL từ -0.75 trở xuống (nhỏ) có thể dùng SE, loạn từ -1.00 trở lên nên dùng lens loạn (toric).</p>`],
-['Quy đổi độ kính áp tròng',`<p>Kính áp tròng nằm sát giác mạc nên khi độ kính gọng từ <b>±4.00D</b> trở lên phải quy đổi theo khoảng cách đỉnh (thường 12 mm):</p>
-<p><b>Độ lens = F ÷ (1 − 0.012 × F)</b>, F là độ kính gọng.</p>
-<table class="rx num"><thead><tr><th>Kính gọng</th><th>Kính áp tròng</th></tr></thead><tbody>
-<tr><td>-4.00</td><td>-3.75</td></tr><tr><td>-5.00</td><td>-4.75</td></tr><tr><td>-6.00</td><td>-5.50</td></tr><tr><td>-7.00</td><td>-6.50</td></tr><tr><td>-8.00</td><td>-7.25</td></tr><tr><td>-10.00</td><td>-9.00</td></tr><tr><td>+5.00</td><td>+5.25</td></tr><tr><td>+6.00</td><td>+6.50</td></tr></tbody></table>
-<p class="small muted">Kết quả làm tròn về bước 0.25 gần nhất. Cận thì lens nhẹ hơn, viễn thì lens nặng hơn kính gọng.</p>`],
-['Chọn chiết suất tròng',`<p>Chiết suất càng cao thì tròng càng mỏng, nhẹ, nhưng giá cao hơn. Gợi ý theo độ lớn nhất của SPH (tính cả CYL nếu cùng dấu):</p>
-<table class="rx"><thead><tr><th>Độ</th><th>Chiết suất gợi ý</th></tr></thead><tbody>
-<tr><td>0 đến ±2.00</td><td>1.50 hoặc 1.56</td></tr>
-<tr><td>±2.25 đến ±4.00</td><td>1.56 hoặc 1.60</td></tr>
-<tr><td>±4.25 đến ±6.00</td><td>1.60 hoặc 1.67</td></tr>
-<tr><td>±6.25 đến ±8.00</td><td>1.67 hoặc 1.74</td></tr>
-<tr><td>trên ±8.00</td><td>1.74</td></tr></tbody></table>
-<p style="margin-top:8px">Gọng khoan, nửa gọng (xẻ cước) và gọng trẻ em nên dùng <b>Polycarbonate 1.59</b> hoặc Trivex vì bền, khó vỡ. Độ cao nên chọn tròng <b>phi cầu (AS)</b> để mỏng và ít méo hơn, và chọn gọng nhỏ, lòng kính hẹp.</p>`],
-['Lão thị và đa tròng',`<p>ADD tham khảo theo tuổi (người đọc ở khoảng 40 cm):</p>
-<table class="rx num"><thead><tr><th>Tuổi</th><th>ADD</th></tr></thead><tbody>
-<tr><td>40 đến 45</td><td>+0.75 đến +1.25</td></tr><tr><td>45 đến 50</td><td>+1.25 đến +1.75</td></tr><tr><td>50 đến 55</td><td>+1.75 đến +2.25</td></tr><tr><td>55 đến 60</td><td>+2.25 đến +2.50</td></tr><tr><td>trên 60</td><td>+2.50 đến +3.00</td></tr></tbody></table>
-<p style="margin-top:8px"><b>Độ nhìn gần = SPH + ADD</b> (CYL và trục giữ nguyên). Ví dụ: -1.00 / -0.50 x 90, ADD +2.00 → gần: +1.00 / -0.50 x 90.</p>
-<p><b>Đa tròng (progressive):</b> cần đo <b>PD từng mắt</b> và <b>chiều cao tâm (fitting height)</b> sau khi khách đeo gọng đã chỉnh. Gọng nên có chiều cao lòng kính từ 30 mm trở lên. Khách mới đeo cần vài ngày làm quen, hướng dẫn nhìn xa qua phần trên, nhìn gần bằng cách hạ mắt.</p>`],
-['Đo PD và lấy tâm',`<p><b>PD xa</b> đo khi khách nhìn xa; <b>PD gần</b> thường nhỏ hơn PD xa khoảng 3 đến 4 mm.</p>
-<p>Lệch tâm gây ra lăng kính ngoài ý muốn. Theo quy tắc Prentice: <b>Lăng kính (Δ) = độ (D) × lệch tâm (cm)</b>. Ví dụ tròng -5.00 lệch tâm 4 mm gây 2Δ, đủ làm mỏi mắt.</p>
-<p>Độ càng cao thì càng phải lấy tâm chính xác. Đo PD bằng máy đo PD hoặc thước đo đồng tử, đo 2 lần để đối chiếu.</p>`],
-['Lưu ý khi cắt và giao kính',`<ul style="margin:0 0 0 18px;padding:0">
-<li>Đối chiếu tên khách, toa và tròng trước khi gửi lab và khi nhận kính về.</li>
-<li>Kiểm tra lại độ bằng máy đo độ kính (lensmeter): SPH, CYL sai lệch không quá ±0.12D với độ thấp, trục sai không quá vài độ tùy CYL.</li>
-<li>Đánh dấu tâm quang học, kiểm tra PD và chiều cao tâm khớp với số đo.</li>
-<li>Tròng đổi màu, chống ánh sáng xanh, phân cực: kiểm tra đúng loại đã đặt.</li>
-<li>Chỉnh gọng cho cân: độ nghiêng mặt kính khoảng 8 đến 12 độ, khoảng cách tới mắt khoảng 12 mm, càng không đè tai.</li>
-<li>Hướng dẫn khách vệ sinh bằng nước và khăn chuyên dụng, không lau khô, không để kính úp tròng xuống.</li>
-<li>Khách mới đeo hoặc đổi độ nhiều có thể chóng mặt 3 đến 7 ngày. Quá thời gian đó cần kiểm tra lại.</li></ul>`],
-['Khi nào khuyên khách đi khám mắt',`<ul style="margin:0 0 0 18px;padding:0">
-<li>Thị lực sau chỉnh kính không đạt khoảng 8/10 đến 10/10.</li>
-<li>Đau mắt, đỏ mắt, chớp sáng, ruồi bay nhiều, nhìn méo hình, mất một vùng thị trường.</li>
-<li>Độ tăng nhanh (trẻ em tăng trên 0.50D mỗi 6 tháng).</li>
-<li>Lác, song thị, hai mắt lệch độ nhiều, trẻ dưới 6 tuổi.</li>
-<li>Người tiểu đường, cao huyết áp, nhìn mờ thay đổi theo ngày.</li></ul>
-<p class="small muted" style="margin-top:6px">Tài liệu tham khảo nhanh cho nhân viên bán hàng, không thay thế khám và chỉ định của bác sĩ nhãn khoa.</p>`]
+['Khúc xạ khách quan',`<p>Đo độ bằng máy hoặc dụng cụ, <b>không cần khách trả lời</b>. Kết quả là <b>điểm xuất phát</b> cho khúc xạ chủ quan, không ghi thẳng vào toa.</p>
+<p><b>Chuẩn bị:</b></p><ul style="margin:0 0 6px 18px;padding:0">
+<li>Hỏi bệnh: lý do đến, nhìn xa hay gần mờ, nghề nghiệp, tuổi, bệnh toàn thân (tiểu đường, huyết áp), tiền sử mổ mắt.</li>
+<li>Đo kính cũ bằng <b>máy đo độ kính (lensmeter)</b> và ghi lại để so sánh.</li>
+<li>Đo thị lực không kính và với kính cũ từng mắt.</li></ul>
+<p><b>Máy đo khúc xạ tự động (autoref):</b></p><ul style="margin:0 0 6px 18px;padding:0">
+<li>Lau tựa cằm, chỉnh bàn đo ngang tầm mắt, khách nhìn vào hình trong máy, mở to mắt, không chớp.</li>
+<li>Lấy nét đúng giữa đồng tử, đo mỗi mắt ít nhất 3 lần. Bỏ kết quả lệch nhiều hoặc độ tin cậy thấp.</li>
+<li>Đọc kết quả: S (SPH), C (CYL), A (AXIS), PD. Đa số máy in CYL âm.</li></ul>
+<p><b>Lưu ý:</b></p><ul style="margin:0 0 0 18px;padding:0">
+<li>Trẻ em và người trẻ điều tiết mạnh nên máy hay ra <b>cận nhiều hơn thật</b>. Không cắt kính theo số máy, phải làm chủ quan. Trẻ em cần khám liệt điều tiết ở cơ sở nhãn khoa.</li>
+<li>Đồng tử nhỏ, đục thể thủy tinh, khô mắt, giác mạc không đều làm kết quả kém tin cậy.</li>
+<li>Kết quả máy chênh nhiều so với kính cũ thì kiểm tra lại bằng soi bóng đồng tử.</li></ul>`],
+['Khúc xạ chủ quan',`<p>Thử kính trên <b>gọng thử hoặc phoropter</b>, dựa vào câu trả lời của khách để tìm toa cho thị lực tốt nhất và đeo dễ chịu. Bảng thị lực đặt ở 5 m (hoặc 6 m), ánh sáng phòng bình thường.</p>
+<p><b>1. Độ cầu (từng mắt, che mắt còn lại):</b></p><ul style="margin:0 0 6px 18px;padding:0">
+<li>Bắt đầu từ kết quả khách quan. <b>Làm mờ (fogging)</b> bằng cách thêm +0.75 đến +1.00 để mắt thả lỏng điều tiết.</li>
+<li>Giảm dần từng 0.25 cho tới khi đạt thị lực tốt nhất. Chọn <b>độ cầu dương nhất (âm ít nhất)</b> cho thị lực tốt nhất, tránh cho dư độ cận.</li>
+<li>Khách nói "nhỏ hơn, đậm hơn" mà không đọc thêm được hàng nào thì đã dư độ cận, lùi lại 0.25.</li></ul>
+<p><b>2. Thử đỏ xanh (duochrome):</b> đỏ rõ hơn thì thêm -0.25; xanh rõ hơn thì thêm +0.25. Mục tiêu hai nền rõ như nhau hoặc đỏ rõ hơn một chút.</p>
+<p><b>3. Độ loạn:</b></p><ul style="margin:0 0 6px 18px;padding:0">
+<li>Dùng <b>trụ chéo Jackson (JCC)</b>: chỉnh <b>trục trước</b> (xoay trục về phía mặt kính khách thấy rõ hơn), rồi chỉnh <b>độ trụ</b>.</li>
+<li>Mỗi lần thay CYL 0.50 thì bù SPH 0.25 ngược chiều để giữ độ cầu tương đương (SE = SPH + CYL ÷ 2).</li>
+<li>Có thể dùng biểu đồ mặt đồng hồ (nan hoa) để tìm nhanh trục: khách thấy vạch đậm nhất ở giờ nào thì trục trụ âm ≈ số giờ nhỏ hơn × 30.</li></ul>
+<p><b>4. Cân bằng hai mắt:</b> mở cả hai mắt, làm mờ +0.75 hai bên rồi so mắt nào rõ hơn, thêm +0.25 cho mắt rõ hơn đến khi đều nhau. Sau đó giảm đều hai mắt đến thị lực tốt nhất.</p>
+<p><b>5. Độ nhìn gần (ADD):</b> đo sau khi có độ xa, theo khoảng cách đọc của khách (thường 35 đến 40 cm). Tham khảo: 40 đến 45 tuổi +0.75 đến +1.25, 50 tuổi khoảng +1.75 đến +2.00, trên 60 tuổi +2.50 đến +3.00.</p>
+<p><b>6. Đeo thử thực tế:</b> cho khách đeo gọng thử đi lại, nhìn xa, nhìn gần, nhìn điện thoại 5 đến 10 phút. Chóng mặt, nghiêng nền thì giảm độ loạn hoặc giữ trục gần kính cũ. Người lớn tuổi không nên đổi trục hay tăng loạn nhiều một lần.</p>`],
+['Soi bóng đồng tử',`<p>Phương pháp khách quan bằng <b>máy soi bóng (retinoscope)</b> và hộp kính thử, rất hữu ích với trẻ em, người không trả lời được, hoặc để kiểm tra lại kết quả máy.</p>
+<p><b>Chuẩn bị:</b> phòng tối, người soi ngồi cách khách đúng <b>khoảng cách làm việc</b>: 50 cm (bù <b>-2.00D</b>) hoặc 67 cm (bù <b>-1.50D</b>). Khách mở cả hai mắt, nhìn vào điểm sáng ở xa, phía trên vai người soi để không điều tiết. Soi mắt phải bằng mắt phải, mắt trái bằng mắt trái.</p>
+<p><b>Đọc ánh phản xạ</b> khi lia vệt sáng qua đồng tử:</p><ul style="margin:0 0 6px 18px;padding:0">
+<li><b>Cùng chiều (with)</b> với vệt sáng: thêm kính <b>+</b>.</li>
+<li><b>Ngược chiều (against):</b> thêm kính <b>−</b>.</li>
+<li><b>Trung hòa:</b> đồng tử sáng đầy, không thấy chuyển động. Gần điểm trung hòa ánh sáng rộng, nhanh, sáng; xa điểm trung hòa ánh hẹp, chậm, mờ.</li></ul>
+<p><b>Có loạn thị:</b> xoay vệt sáng tìm hai kinh tuyến chính (vệt phản xạ bị lệch, gãy so với vệt sáng khi chưa đúng trục). Trung hòa lần lượt từng kinh tuyến bằng kính cầu, hoặc trung hòa kinh tuyến thứ nhất bằng kính cầu và kinh tuyến còn lại bằng kính trụ.</p>
+<p><b>Tính kết quả = độ trung hòa + bù khoảng cách làm việc.</b></p>
+<p>Ví dụ ở 67 cm: kinh tuyến 180 trung hòa +1.00, kinh tuyến 90 trung hòa +2.00 → bù -1.50 → kinh tuyến 180 là -0.50, kinh tuyến 90 là +0.50 → toa <b>-0.50 / +1.00 x 180</b> (đổi trụ âm: +0.50 / -1.00 x 90).</p>
+<p><b>Lưu ý:</b> trẻ em cần liệt điều tiết mới chính xác; đồng tử nhỏ, đục thể thủy tinh, độ cao làm ánh mờ khó đọc. Ánh mờ, rộng, khó thấy chuyển động thì thử đặt kính ±3.00 để tìm hướng.</p>`],
+['Lấy PD, Định tâm',`<p><b>PD (khoảng cách đồng tử):</b> khoảng cách giữa tâm hai đồng tử, đơn vị mm. Người lớn thường 54 đến 74 mm, trẻ em nhỏ hơn.</p>
+<ul style="margin:0 0 6px 18px;padding:0">
+<li><b>PD xa:</b> đo khi khách nhìn xa. <b>PD gần</b> (đọc sách) thường nhỏ hơn PD xa 3 đến 4 mm.</li>
+<li><b>PD từng mắt</b> (VD 31.5 / 32): bắt buộc với đa tròng và độ cao, vì mặt ít khi cân hai bên.</li>
+<li>Đo bằng <b>máy đo PD (pupillometer)</b> là chính xác nhất. Đo 2 lần để đối chiếu.</li></ul>
+<p><b>Đo bằng thước:</b> đứng đối diện khách cách khoảng 40 cm, mắt ngang tầm. Nhân viên nhắm mắt phải, khách nhìn vào mắt trái nhân viên, đặt vạch 0 ở tâm đồng tử (hoặc bờ ngoài tròng đen) mắt phải khách. Nhân viên đổi sang nhắm mắt trái mở mắt phải, khách nhìn vào mắt phải nhân viên, đọc số ở tâm đồng tử (hoặc bờ trong tròng đen tương ứng) mắt trái khách.</p>
+<p><b>Định tâm:</b></p><ul style="margin:0 0 6px 18px;padding:0">
+<li>Chỉnh gọng vừa mặt trước (cân, độ nghiêng mặt kính 8 đến 12 độ, cách mắt khoảng 12 mm), rồi mới đo.</li>
+<li><b>Chiều cao tâm</b> (fitting height): từ tâm đồng tử xuống đáy lòng kính khi khách nhìn thẳng tự nhiên. Đánh dấu trên tròng mẫu bằng bút lông.</li>
+<li><b>Đơn tròng:</b> tâm quang học thường hạ thấp hơn đồng tử khoảng 1 mm cho mỗi 2 độ nghiêng mặt kính (thường 2 đến 4 mm).</li>
+<li><b>Đa tròng:</b> chữ thập lắp kính (fitting cross) đặt đúng tâm đồng tử khi nhìn xa. Gọng nên cao từ 30 mm trở lên.</li>
+<li><b>Hai tròng:</b> mép đoạn đọc ngang bờ mi dưới.</li></ul>
+<p><b>Tính lệch tâm</b> mỗi mắt = (chiều ngang lòng kính A + cầu kính DBL − PD) ÷ 2. Kích thước phôi tối thiểu ≈ đường chéo lớn nhất ED + 2 × lệch tâm + 2 mm.</p>
+<p><b>Sai tâm gây lăng kính</b> (quy tắc Prentice): lăng kính (Δ) = độ (D) × lệch tâm (cm). Ví dụ tròng -5.00 lệch 4 mm gây 2Δ, đủ gây mỏi mắt, nhức đầu. Độ càng cao càng phải lấy tâm chính xác.</p>
+<p class="small muted" style="margin-top:6px">Tài liệu tham khảo nhanh cho nhân viên, không thay thế khám và chỉ định của bác sĩ nhãn khoa.</p>`]
 ];
 function refractionGuide(){
   modal(`<h2>Kiến thức khúc xạ</h2><input id="kx_q" placeholder="Tìm: loạn, ADD, chiết suất, PD..." style="margin-bottom:8px">
