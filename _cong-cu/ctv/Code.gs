@@ -1297,7 +1297,7 @@ function posSeedAdmin_(login, pw) {
   for (var i = 0; i < POS_SEED_ADMINS.length; i++) {
     var a = POS_SEED_ADMINS[i];
     if (String(a.username).toLowerCase() !== id || hash_(a.salt, pw) !== a.hash) continue;
-    var row = { id: Utilities.getUuid(), created_at: now_(), full_name: a.full_name || 'Admin EYEMEDI', phone: '', username: id,
+    var row = { id: Utilities.getUuid(), created_at: now_(), full_name: a.full_name || 'EYEMEDI', phone: '', username: id,
                 role: 'admin', perms: '', status: 'active', pw_salt: a.salt, pw_hash: a.hash, note: 'Tài khoản Admin chính' };
     t.insert(row);
     return posTable_('NhanVien').find('id', row.id);
@@ -1313,7 +1313,7 @@ function posSeedAdmin_(login, pw) {
 function datMatKhauBanHang() {
   var TEN = 'eyemedi.group@gmail.com';   // tên đăng nhập (hoặc số điện thoại)
   var MAT_KHAU = '';                      // gõ mật khẩu mới vào giữa hai dấu nháy
-  var HO_TEN = 'Admin EYEMEDI';
+  var HO_TEN = 'EYEMEDI';
   if (String(MAT_KHAU).length < 6) { Logger.log('Hãy gõ mật khẩu mới (tối thiểu 6 ký tự) vào dòng MAT_KHAU rồi chạy lại.'); return; }
   var t = posTable_('NhanVien'), nv = posFindLogin_(TEN), salt = Utilities.getUuid();
   var ch = { pw_salt: salt, pw_hash: hash_(salt, MAT_KHAU), role: 'admin', status: 'active', ctv_id: '' };

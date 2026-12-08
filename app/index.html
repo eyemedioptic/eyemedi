@@ -2165,6 +2165,8 @@ function afterStock(d,type,note){
 async function refreshData(){
   const d=await api('posLoad');ME=d.me;
   S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
+  S.orders.forEach(o=>{if(o.staffName==='Admin EYEMEDI')o.staffName='EYEMEDI'});
+  if(ME&&ME.role==='admin'&&ME.full_name==='Admin EYEMEDI'){ME.full_name='EYEMEDI';api('posStaffSet',{id:ME.id,full_name:'EYEMEDI'}).catch(()=>{})}
   seenOrders=new Set(S.orders.map(o=>o.id));
   BRANCHES=d.branches||DEFAULT_BRANCHES;MY_BR=d.myBranches||[];BANK=d.bank||null;pickBranch();applyStockView();
   if(!S.products.length&&can('san_pham')&&!AUTO_WEB){AUTO_WEB=true;setTimeout(autoImportWeb,300)}
@@ -2452,6 +2454,7 @@ function staffCreate(d,after){
 function staffPerm(s,d,approve,after){
   const roles=d.roles;let role=s.role,perms=s.role==='admin'?roles.admin.slice():s.perms.slice();
   modal(`<h2>${approve?'Duyệt và cấp quyền':'Phân quyền'}: ${esc(s.full_name)}</h2>
+    <label class="f">Tên hiển thị (in trên đơn, hóa đơn)<input id="sp_name" value="${esc(s.full_name||'')}"></label>
     <label class="f">Vai trò<select id="sp_role">${Object.keys(roles).map(r=>`<option value="${r}"${r===role?' selected':''}>${ROLE_LABEL[r]||r}</option>`).join('')}</select></label>
     <div><div class="small" style="font-weight:600;margin-bottom:6px">Quyền chi tiết (chọn vai trò để điền sẵn, sau đó bật tắt từng quyền)</div><div id="sp_perms" class="permgrid"></div></div>
     <div><div class="small" style="font-weight:600;margin-bottom:6px">Chi nhánh làm việc (không cần chọn nếu có quyền làm việc ở mọi chi nhánh)</div><div id="sp_br" class="permgrid">${(d.branches||BR()).filter(b=>b.active!==false).map(b=>`<label class="chk"><input type="checkbox" value="${b.id}"${(s.branches||[]).includes(b.id)?' checked':''}> ${esc(b.name)}</label>`).join('')}</div></div>
@@ -2464,7 +2467,7 @@ function staffPerm(s,d,approve,after){
     $('#sp_ok',m).onclick=async()=>{const b=$('#sp_ok',m);b.disabled=true;
       try{const brs=$$('#sp_br input:checked',m).map(x=>x.value);
       if(role!=='admin'&&!perms.includes('moi_chi_nhanh')&&!brs.length){toast('Chọn ít nhất 1 chi nhánh cho nhân viên');b.disabled=false;return}
-      const ch={id:s.id,role,note:$('#sp_note',m).value,branches:brs};if(role!=='admin')ch.perms=perms;if(approve)ch.status='active';await api('posStaffSet',ch);close();toast(approve?'Đã duyệt '+s.full_name:'Đã lưu quyền');after()}
+      const ch={id:s.id,role,note:$('#sp_note',m).value,branches:brs};const nm=$('#sp_name',m).value.trim();if(nm&&nm!==s.full_name)ch.full_name=nm;if(role!=='admin')ch.perms=perms;if(approve)ch.status='active';await api('posStaffSet',ch);close();toast(approve?'Đã duyệt '+s.full_name:'Đã lưu quyền');after()}
       catch(e){toast(e.message);b.disabled=false}};
     draw();
   }});
