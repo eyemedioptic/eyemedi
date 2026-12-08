@@ -859,8 +859,8 @@ Tuổi chỉ là điểm bắt đầu. Để chính xác:
 ['Soi bóng đồng tử',`<p>Phương pháp khách quan bằng <b>máy soi bóng (retinoscope)</b> và hộp kính thử, rất hữu ích với trẻ em, người không trả lời được, hoặc để kiểm tra lại kết quả máy.</p>
 <p><b>Chuẩn bị:</b> phòng tối, người soi ngồi cách khách đúng <b>khoảng cách làm việc</b>: 50 cm (bù <b>-2.00D</b>) hoặc 67 cm (bù <b>-1.50D</b>). Khách mở cả hai mắt, nhìn vào điểm sáng ở xa, phía trên vai người soi để không điều tiết. Soi mắt phải bằng mắt phải, mắt trái bằng mắt trái.</p>
 <p><b>Đọc ánh phản xạ</b> khi lia vệt sáng qua đồng tử:</p><ul style="margin:0 0 6px 18px;padding:0">
-<li><b>Cùng chiều (with)</b> với vệt sáng: thêm kính <b>+</b>.</li>
-<li><b>Ngược chiều (against):</b> thêm kính <b>−</b>.</li>
+<li><b>Thuận chuyển</b> (cùng chiều vệt sáng, with) = <b>+</b>: thêm kính <b>+</b>.</li>
+<li><b>Nghịch chuyển</b> (ngược chiều, against) = <b>−</b>: thêm kính <b>−</b>.</li>
 <li><b>Trung hòa:</b> đồng tử sáng đầy, không thấy chuyển động. Gần điểm trung hòa ánh sáng rộng, nhanh, sáng; xa điểm trung hòa ánh hẹp, chậm, mờ.</li></ul>
 <p><b>Có loạn thị:</b> xoay vệt sáng tìm hai kinh tuyến chính (vệt phản xạ bị lệch, gãy so với vệt sáng khi chưa đúng trục). Trung hòa lần lượt từng kinh tuyến bằng kính cầu, hoặc trung hòa kinh tuyến thứ nhất bằng kính cầu và kinh tuyến còn lại bằng kính trụ.</p>
 <p><b>Tính kết quả = độ trung hòa + bù khoảng cách làm việc.</b></p>
@@ -952,9 +952,10 @@ function retinoCalc(n1,a1,n2,wd){const q=x=>Math.round(x*4)/4,w=100/wd;
   const hi=Math.max(p1,p2),lo=Math.min(p1,p2),axHi=p1>=p2?b:b2;
   return {sph:dioStr(hi),cyl:dioStr(lo-hi),ax:String(axHi),p1,p2,b,b2}}
 function retinoForm(){
-  const row=e=>`<tr><th>${e==='od'?'MP (OD)':'MT (OS)'}</th><td><input data-re="${e}" data-rk="a1" inputmode="numeric"></td><td><input data-re="${e}" data-rk="n1" inputmode="decimal"></td><td class="small muted" data-re2="${e}">—</td><td><input data-re="${e}" data-rk="n2" inputmode="decimal"></td></tr>`;
+  const sg=(e,k)=>`<select data-re="${e}" data-rk="${k}" style="margin-top:4px;width:100%"><option value="1">Thuận +</option><option value="-1">Nghịch −</option></select>`;
+  const row=e=>`<tr><th>${e==='od'?'MP (OD)':'MT (OS)'}</th><td><input data-re="${e}" data-rk="a1" inputmode="numeric"></td><td><input data-re="${e}" data-rk="n1" inputmode="decimal">${sg(e,'s1')}</td><td class="small muted" data-re2="${e}">—</td><td><input data-re="${e}" data-rk="n2" inputmode="decimal">${sg(e,'s2')}</td></tr>`;
   modal(`<h2>Kết quả soi bóng đồng tử</h2>
-    <div class="small muted" style="margin-bottom:8px">Nhập độ kính <b>trung hòa</b> ở 2 kinh tuyến chính của từng mắt. Công thức: <b>độ thật = độ trung hòa − 1 ÷ khoảng cách làm việc (m)</b> (67 cm bù -1.50, 50 cm bù -2.00). Kinh tuyến dương hơn là SPH, CYL = hiệu 2 kinh tuyến (trụ âm), trục = kinh tuyến dương hơn. Không loạn thị thì chỉ cần nhập kinh tuyến 1. Có thể gõ +200 thay cho +2.00.</div>
+    <div class="small muted" style="margin-bottom:8px">Nhập độ kính <b>trung hòa</b> ở 2 kinh tuyến chính của từng mắt. Công thức: <b>độ thật = độ trung hòa − 1 ÷ khoảng cách làm việc (m)</b> (67 cm bù -1.50, 50 cm bù -2.00). Kinh tuyến dương hơn là SPH, CYL = hiệu 2 kinh tuyến (trụ âm), trục = kinh tuyến dương hơn. Nhập số độ rồi chọn bóng <b>Thuận chuyển = +</b>, <b>Nghịch chuyển = −</b> (gõ dấu - thì tự chọn Nghịch chuyển). Không loạn thị thì chỉ cần nhập kinh tuyến 1. Có thể gõ 200 thay cho 2.00.</div>
     <label class="f" style="max-width:220px">Khoảng cách làm việc (cm)<input id="rt_wd" inputmode="decimal" value="67"></label>
     <div class="chips" style="margin:6px 0 10px">${[[50,'50 cm (-2.00)'],[67,'67 cm (-1.50)'],[100,'100 cm (-1.00)']].map(([v,l])=>`<button type="button" class="chip${v===67?' on':''}" data-wd="${v}">${l}</button>`).join('')}</div>
     <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>Kinh tuyến 1 (độ)</th><th>Trung hòa KT1</th><th>Kinh tuyến 2</th><th>Trung hòa KT2</th></tr></thead><tbody>${row('od')}${row('os')}</tbody></table></div>
@@ -966,7 +967,8 @@ function retinoForm(){
       $$('[data-wd]',m).forEach(b=>b.classList.toggle('on',+b.dataset.wd===wd));
       if(!(wd>0)){$('#rt_out',m).innerHTML='<div class="small muted">Nhập khoảng cách làm việc.</div>';return}
       ['od','os'].forEach(e=>{const a=parseInt(v(e,'a1'),10);$(`[data-re2="${e}"]`,m).textContent=isNaN(a)?'—':String((a%180||180)>90?(a%180||180)-90:(a%180||180)+90);
-        res[e]=retinoCalc(dioNum(v(e,'n1')),a,dioNum(v(e,'n2')),wd)});
+        const sn=k=>{const x=dioNum(v(e,'n'+k));return x==null?null:Math.abs(x)*(+v(e,'s'+k)||1)};
+        res[e]=retinoCalc(sn(1),a,sn(2),wd)});
       const f=x=>x==null?'':dioStr(x);
       const line=(lb,e)=>{const r=res[e];if(!r)return `<tr><th>${lb}</th><td></td><td></td><td></td><td class="small muted"></td></tr>`;
         return `<tr><th>${lb}</th><td><b>${esc(r.sph)}</b></td><td><b>${esc(r.cyl)}</b></td><td><b>${esc(r.ax)}</b></td><td class="small muted">${r.b!=null?`KT ${r.b}: ${f(r.p1)} · KT ${r.b2}: ${f(r.p2)}`:`${f(r.p1!=null?r.p1:r.p2)}`}</td></tr>`};
@@ -977,9 +979,10 @@ function retinoForm(){
         <div class="small" style="font-weight:600;margin:10px 0 4px">Toa tương đương (trụ dương)</div>
         <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${[['MP (OD)','od'],['MT (OS)','os']].map(([lb,e])=>{const x=tr(e);return `<tr><th>${lb}</th><td>${esc(x.sph||'')}</td><td>${esc(x.cyl||'')}</td><td>${esc(x.ax||'')}</td></tr>`}).join('')}</tbody></table></div>
         <div class="small muted" style="margin-top:6px">Kết quả soi bóng là điểm xuất phát, cần thử kính chủ quan trước khi cho toa.</div>`:'<div class="small muted">Nhập độ trung hòa để xem toa.</div>'};
-    m.addEventListener('input',draw);$$('[data-wd]',m).forEach(b=>b.onclick=()=>{$('#rt_wd',m).value=b.dataset.wd;draw()});draw();
-    $$('[data-rk="n1"],[data-rk="n2"]',m).forEach(i=>i.addEventListener('blur',()=>{const x=fmtDio(i.value);if(x!==i.value){i.value=x;draw()}}));
-    $('#rt_clear',m).onclick=()=>{$$('[data-re]',m).forEach(i=>i.value='');draw()};
+    $$('[data-rk="n1"],[data-rk="n2"]',m).forEach(i=>i.addEventListener('input',()=>{const t=i.value.trim(),sel=$(`[data-re="${i.dataset.re}"][data-rk="s${i.dataset.rk.slice(1)}"]`,m);if(/^-/.test(t))sel.value='-1';else if(/^\+/.test(t))sel.value='1'}));
+    m.addEventListener('input',draw);m.addEventListener('change',draw);$$('[data-wd]',m).forEach(b=>b.onclick=()=>{$('#rt_wd',m).value=b.dataset.wd;draw()});draw();
+    $$('[data-rk="n1"],[data-rk="n2"]',m).forEach(i=>i.addEventListener('blur',()=>{const x=fmtDio(i.value.replace(/^[+-]/,''));if(x!==i.value){i.value=x;draw()}}));
+    $('#rt_clear',m).onclick=()=>{$$('input[data-re]',m).forEach(i=>i.value='');$$('select[data-re]',m).forEach(i=>i.value='1');draw()};
     $('#rt_tr',m).onclick=()=>{const r=res;close();rxConvertForm();setTimeout(()=>{['od','os'].forEach(e=>{const x=r[e];if(!x)return;[['sph',x.sph],['cyl',x.cyl],['ax',x.ax]].forEach(([k,val])=>{const i=document.querySelector(`[data-te="${e}"][data-tk="${k}"]`);if(i)i.value=val||''})});const i=document.querySelector('[data-te]');i&&i.dispatchEvent(new Event('input',{bubbles:true}))},50)};
   }});
 }
