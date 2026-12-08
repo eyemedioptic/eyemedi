@@ -1674,6 +1674,7 @@ const RX_KEYS=[['od','sph'],['od','cyl'],['od','ax'],['od','add'],['os','sph'],[
 function loadXlsx(){return window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const s=document.createElement('script');s.src='xlsx.mini.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>no(new Error('Không tải được bộ đọc Excel, kiểm tra mạng'));document.head.appendChild(s)})}
 const custRow=c=>{const rx=c.rx||{};return [c.name||'',c.phone||'',c.note||'',...RX_KEYS.map(([e,k])=>(rx[e]||{})[k]||''),rx.pd||'']};
 async function custFile(tpl){
+  if(!tpl&&!can('kh_tai')){toast('Bạn chưa được cấp quyền tải danh sách khách hàng');return}
   const rows=[CUST_COLS,...(tpl?[['Nguyễn Văn A','0901234567','Khách quen','-2.00','-0.50','180','','-1.75','-0.75','170','','62']]:S.customers.map(custRow))];
   const name=tpl?'mau-khach-hang-eyemedi':'khach-hang-eyemedi-'+new Date().toISOString().slice(0,10);
   try{const X=await loadXlsx();const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=CUST_COLS.map((c,i)=>({wch:i===0?24:i===1?14:i===2?28:9}));
@@ -1804,7 +1805,7 @@ function carePanel(){
 function phoneLinks(p,big){const t=telNum(p);if(!t)return '';
   return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" onclick="event.stopPropagation()" title="Gọi điện">📞${big?' Gọi':''}</a><a class="btn sm" href="https://zalo.me/${zaloNum(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Mở Zalo">Zalo</a></span>`}
 function viewCustomers(el){
-  el.innerHTML=`<div class="head"><h1>Khách hàng</h1><span class="grow"></span>${custTab==='kh'?'<button class="btn" id="tplC">Tải file mẫu</button><button class="btn" id="expC">Tải danh sách</button>'+(!SERVER||can('khach_hang')?'<button class="btn" id="impC">Nhập từ Sheet / Excel</button>':'')+'<button class="btn pri" id="addC">+ Thêm khách hàng</button>':''}</div>
+  el.innerHTML=`<div class="head"><h1>Khách hàng</h1><span class="grow"></span>${custTab==='kh'?(can('kh_sua')?'<button class="btn" id="tplC">Tải file mẫu</button>':'')+(can('kh_tai')?'<button class="btn" id="expC">Tải danh sách</button>':'')+(can('kh_sua')?'<button class="btn" id="impC">Nhập từ Sheet / Excel</button>':'')+'<button class="btn pri" id="addC">+ Thêm khách hàng</button>':''}</div>
   <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng</button><button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên</button></div><div id="ctab"></div></div>`;
   $$('.tabs button',el).forEach(b=>b.onclick=()=>{custTab=b.dataset.t;viewCustomers(el)});
   if(custTab==='ctv'){viewCtvs($('#ctab',el));return}
@@ -1824,7 +1825,7 @@ function viewCustomers(el){
   };
   $('#cq',el).oninput=e=>{custQ=e.target.value;draw()};
   $('#addC',el).onclick=()=>editCustomer(null,()=>route());
-  $('#tplC',el).onclick=()=>custFile(true);$('#expC',el).onclick=()=>custFile(false);
+  const tc=$('#tplC',el),ec=$('#expC',el);tc&&(tc.onclick=()=>custFile(true));ec&&(ec.onclick=()=>custFile(false));
   const ic=$('#impC',el);ic&&(ic.onclick=importCustomers);
   draw();
 }
@@ -1937,7 +1938,11 @@ function customerDetail(c){
     <div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử mua (${os.length})</div><div class="tbl-wrap">${ordersTable(os)}</div></div>
     <div class="acts"><button class="btn" data-close>Đóng</button></div>`,
   {wide:true,onMount:(m,close)=>{
-    $('#editC',m).onclick=()=>{close();editCustomer(c,()=>route())};
+    const ecb=$('#editC',m);ecb&&(can('kh_sua')?ecb.onclick=()=>{close();editCustomer(c,()=>route())}:ecb.remove());
+    if(can('kh_xoa')){const db=document.createElement('button');db.className='btn sm danger';db.textContent='Xóa khách';ecb&&ecb.parentNode?ecb.parentNode.appendChild(db):$('#prC',m).parentNode.appendChild(db);
+      db.onclick=()=>confirmBox(`Xóa khách hàng ${c.name} (${c.phone})? Đơn hàng cũ vẫn giữ nguyên.`,'Xóa khách',async()=>{
+        if(SERVER){try{await api('posDelete',{kind:'customer',id:c.id})}catch(err){toast(err.message);return}}
+        S.customers=S.customers.filter(x=>x.id!==c.id);if(!SERVER)save();close();route();toast('Đã xóa khách '+c.name)})}
     const co=$('#careOk',m);co&&(co.onclick=()=>{markCared(c);close();route();customerDetail(cust(c.id)||c)});
     $('#newRx',m).onclick=()=>{close();newRxForm(c,nc=>customerDetail(nc||c))};
     $$('[data-rxh]',m).forEach(b=>b.onclick=()=>{const H=rxHist(c),x=H[+b.dataset.i];if(!x)return;
@@ -1953,10 +1958,12 @@ function customerDetail(c){
 function editCustomer(c,after){
   const isNew=!c||!c.id;c=c||{};const rx=c.rx||{od:{sph:'',cyl:'',ax:'',add:''},os:{sph:'',cyl:'',ax:'',add:''},pd:''};
   const cell=(e,k)=>`<td><input data-e="${e}" data-k="${k}" value="${esc(rx[e][k])}" aria-label="${e} ${k}"></td>`;
-  modal(`<h2>${isNew?'Thêm khách hàng':'Sửa khách hàng'}</h2>
+  const lock=!isNew&&!can('kh_sua'),ro=lock?' readonly style="background:var(--bg2,#f3f4f6)"':'';
+  modal(`<h2>${isNew?'Thêm khách hàng':lock?'Đơn kính của khách':'Sửa khách hàng'}</h2>
+    ${lock?'<div class="small muted" style="margin-bottom:8px">Bạn chưa được cấp quyền sửa tên, số điện thoại, ghi chú và chi nhánh của khách. Bạn vẫn sửa được đơn kính.</div>':''}
     <form id="cf" style="display:flex;flex-direction:column;gap:12px">
-      <div class="grid2"><label class="f">Họ tên *<input id="c_name" required value="${esc(c.name)}"></label><label class="f">Số điện thoại *<input id="c_phone" required inputmode="tel" value="${esc(c.phone)}"></label></div>
-      ${!SERVER||canAllBr()?`<label class="f" style="max-width:320px">Chi nhánh của khách<select id="c_br">${BR().map(b=>`<option value="${b.id}"${(c.branchId||(isNew?custBr():''))===b.id?' selected':''}>${esc(b.name)}</option>`).join('')}${!isNew&&!c.branchId?'<option value="" selected>Chưa gắn chi nhánh</option>':''}</select></label>`:''}
+      <div class="grid2"><label class="f">Họ tên *<input id="c_name" required value="${esc(c.name)}"${ro}></label><label class="f">Số điện thoại *<input id="c_phone" required inputmode="tel" value="${esc(c.phone)}"${ro}></label></div>
+      ${(!SERVER||canAllBr())&&!lock?`<label class="f" style="max-width:320px">Chi nhánh của khách<select id="c_br">${BR().map(b=>`<option value="${b.id}"${(c.branchId||(isNew?custBr():''))===b.id?' selected':''}>${esc(b.name)}</option>`).join('')}${!isNew&&!c.branchId?'<option value="" selected>Chưa gắn chi nhánh</option>':''}</select></label>`:''}
       <div><div class="small" style="font-weight:600;margin-bottom:6px">Đơn kính (để trống nếu chưa đo)</div>
       <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>
         <tr><th>MP (OD)</th>${cell('od','sph')}${cell('od','cyl')}${cell('od','ax')}${cell('od','add')}</tr>
@@ -1966,7 +1973,7 @@ function editCustomer(c,after){
       <label class="f" style="margin-top:8px;max-width:160px">Khoảng cách đồng tử PD (mm)<input id="c_pd" value="${esc(rx.pd)}" inputmode="decimal"></label>
       ${c.rx?'<div class="small muted" style="margin-top:6px">Sửa ở đây là sửa toa gần nhất. Khách đo lại thì dùng nút <b>+ Đơn kính mới</b> để giữ toa cũ trong lịch sử.</div>':''}
       <label class="f" style="margin-top:8px">Ghi chú đơn kính<textarea id="c_rxnote" rows="2" placeholder="VD: kính nhìn xa, đổi màu, người đo...">${esc(rx.note)}</textarea></label></div>
-      <label class="f">Ghi chú khách hàng<input id="c_note" value="${esc(c.note)}" placeholder="VD: dị ứng gọng kim loại"></label>
+      <label class="f">Ghi chú khách hàng<input id="c_note" value="${esc(c.note)}" placeholder="VD: dị ứng gọng kim loại"${ro}></label>
       <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
     </form>`,{wide:true,onMount:(m,close)=>{
       $('#cf',m).onsubmit=async e=>{e.preventDefault();
@@ -2354,7 +2361,7 @@ function editCtv(x,after){
 /* ============ Máy chủ, đăng nhập, phân quyền nhân viên ============ */
 let SERVER=false,ME=null,NOTICE=null,SERVER_NOTE='',seenOrders=null,pollT=null;
 const TKEY='eyemedi_pos_token';
-const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Sửa khách hàng, cộng tác viên',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
+const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng, cộng tác viên (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
 const NV_STATUS={pending:['Chờ duyệt','warn'],active:['Đang hoạt động','good'],locked:['Đã khóa','bad']};
 const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};

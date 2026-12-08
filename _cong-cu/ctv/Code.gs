@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-08a';
+var POS_CODE_VERSION = '2026-12-08b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1407,6 +1407,11 @@ API.posSave = function (r) {
       if (x.id !== o.id && x.phone === o.phone) throw new Error(posCustOk_(nv, x) ? 'Số điện thoại này đã có khách hàng' : 'Số điện thoại này đã là khách của chi nhánh khác');
     });
     if (old && !posCustOk_(nv, old)) throw new Error('Khách hàng này thuộc chi nhánh khác');
+    // Nhân viên (không phải Admin): không sửa tên, SĐT, ghi chú, chi nhánh của khách đã có; vẫn lưu đơn kính, chăm sóc
+    if (old && !posCan_(nv, 'kh_sua')) {
+      ['name', 'phone', 'note'].forEach(function (k) { if (String(o[k] || '') !== String(old[k] || '')) throw new Error('Bạn chưa được cấp quyền sửa thông tin khách hàng'); });
+      o.branchId = old.branchId || '';
+    }
     if (!old) o.createdAt = Date.now(); else o.createdAt = old.createdAt;
     var mine = posMyBranches_(nv), want = String(o.branchId || r.branch || '');
     if (posSeeAllCust_(nv)) o.branchId = want && posBranches_().some(function (b) { return b.id === want; }) ? want : (old && old.branchId) || mine[0] || '';
@@ -1477,7 +1482,8 @@ API.posImportHistory = function (r) {
 };
 
 API.posImportCustomers = function (r) {
-  var nv = posAuth_(r, 'khach_hang');
+  var nv = posAuth_(r, null);
+  if (!posCan_(nv, 'kh_sua')) throw new Error('Bạn chưa được cấp quyền nhập danh sách khách hàng');
   var items = r.items || [];
   if (!items.length || items.length > 1000) throw new Error('Danh sách khách hàng không hợp lệ (tối đa 1000 dòng mỗi lần)');
   var sh = posSheet_('PosData'), head = SHEETS.PosData, n = sh.getLastRow() - 1;
@@ -1553,10 +1559,11 @@ API.posImportProducts = function (r) {
 };
 
 API.posDelete = function (r) {
-  var need = { product: 'san_pham', ctv: 'khach_hang', customer: 'khach_hang', contract: 'quan_tri' }[r.kind];
-  if (!need) throw new Error('Loại dữ liệu không hợp lệ');
+  var need = { product: 'san_pham', ctv: 'khach_hang', customer: null, contract: 'quan_tri' }[r.kind];
+  if (need === undefined) throw new Error('Loại dữ liệu không hợp lệ');
   var nv = posAuth_(r, need);
   if (r.kind === 'customer') {
+    if (!posCan_(nv, 'kh_xoa')) throw new Error('Bạn chưa được cấp quyền xóa khách hàng');
     var c = null; posData_('customer').forEach(function (x) { if (x.id === String(r.id || '')) c = x; });
     if (c && !posCustOk_(nv, c)) throw new Error('Khách hàng này thuộc chi nhánh khác');
   }
@@ -2028,6 +2035,7 @@ API.posStaffResetPw = function (r) {
 SHEETS.PosQuy = ['id', 'code', 'created_at', 'date', 'type', 'fund', 'category', 'amount', 'note', 'ref',
                  'staff_id', 'staff_name', 'status', 'auto', 'branch'];
 POS_PERMS.push('so_quy');
+POS_PERMS.push('kh_sua', 'kh_xoa', 'kh_tai');   // sửa / xóa / tải danh sách khách hàng: Admin cấp riêng cho từng nhân viên
 POS_ROLES.quan_ly.push('so_quy');
 var CASH_DEFAULT_FUNDS = [{ id: 'tien_mat', name: 'Tiền mặt', opening: 0 }, { id: 'ngan_hang', name: 'Ngân hàng', opening: 0 }];
 
