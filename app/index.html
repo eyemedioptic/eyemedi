@@ -293,14 +293,14 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   const a0=dioNum((rx.od||{}).add)??dioNum((rx.os||{}).add);let dcm=40;
   box.hidden=false;t.textContent='Đóng kính đọc sách';t.classList.add('pri');
   box.innerHTML=`<div style="margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px">
-    <div class="grid3" style="gap:8px"><label class="f">PD xa (mm)<input data-n="pd" inputmode="decimal" value="${esc(String(rx.pd||'').replace(/[^\d.,]/g,''))}"></label><label class="f">Tuổi<input data-n="age" inputmode="numeric"></label><label class="f">ADD (để trống: theo tuổi)<input data-n="add" inputmode="decimal" value="${a0!=null?fxD(a0):''}"></label></div>
+    <div class="grid2" style="gap:8px"><label class="f">PD xa (mm)<input data-n="pd" inputmode="decimal" value="${esc(String(rx.pd||'').replace(/[^\d.,]/g,''))}"></label><label class="f">Tuổi<input data-n="age" inputmode="numeric"></label></div>
     <div class="chips" style="margin-top:6px">${DCHIPS.map(([v,l])=>`<button type="button" class="chip${v===40?' on':''}" data-nd="${v}">${l}</button>`).join('')}</div>
     <div class="small muted" data-n="hint" style="margin-top:6px"></div><div data-n="out"></div></div>`;
   const q=n=>$(`[data-n="${n}"]`,box);
   const tb3=x=>`<div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${[['MP (OD)',x.od],['MT (OS)',x.os]].map(([lb,e])=>`<tr><th>${lb}</th><td><b>${esc(e.sph||'')}</b></td><td><b>${esc(e.cyl||'')}</b></td><td><b>${esc(e.ax||'')}</b></td></tr>`).join('')}</tbody></table></div>`;
-  const draw=()=>{const pd=parseFloat(String(q('pd').value).replace(',','.')),age=parseInt(q('age').value,10),sug=addAgeCalc(age,dcm),manual=dioNum(q('add').value);
+  const draw=()=>{const pd=parseFloat(String(q('pd').value).replace(',','.')),age=parseInt(q('age').value,10),sug=addAgeCalc(age,dcm),manual=null;
     $$('[data-nd]',box).forEach(b=>b.classList.toggle('on',+b.dataset.nd===dcm));
-    q('hint').innerHTML=!sug?'Nhập tuổi để gợi ý ADD theo bảng.':sug.none?'Dưới 40 tuổi thường chưa cần ADD.':`Gợi ý theo tuổi: <b>${sug.lo===sug.hi?fxD(sug.lo):fxD(sug.lo)+' đến '+fxD(sug.hi)}</b>. ${sug.note}${manual==null?' Đang dùng mức thấp, gõ ADD để đổi.':''}`;
+    q('hint').innerHTML=!sug?'Nhập tuổi để gợi ý ADD theo bảng.':sug.none?'Dưới 40 tuổi thường chưa cần ADD.':`Gợi ý theo tuổi: <b>${sug.lo===sug.hi?fxD(sug.lo):fxD(sug.lo)+' đến '+fxD(sug.hi)}</b>. ${sug.note}`;
     const add=manual!=null?manual:sug&&!sug.none?sug.lo:null,f=x=>x.toFixed(1).replace('.0','');
     const nr=e=>{e=e||{};if(add==null)return {};const cy=dioNum(e.cyl);return {sph:dioStr((dioNum(e.sph)||0)+add),cyl:cy?dioStr(cy):'',ax:cy?e.ax:''}};
     q('out').innerHTML=(pd>0||add!=null)?`<div class="num" style="margin-top:8px">${pd>0?`PD gần (${dcm} cm): <b>${f(half(pdNearCalc(pd,dcm)))} mm</b>`:''}${pd>0&&add!=null?' · ':''}${add!=null?`ADD: <b>${fxD(add)}</b>`:''}</div>${add!=null?`<div class="small muted" style="margin:6px 0 4px">Toa nhìn gần = SPH + ADD, CYL và trục giữ nguyên</div>${tb3({od:nr(rx.od),os:nr(rx.os)})}`:''}`:''};
@@ -945,7 +945,7 @@ function rxConvertForm(){
     <div class="small" style="font-weight:600;margin:12px 0 4px">Toa sau khi đổi</div><div id="tr_out"></div>
     <div data-capskip style="margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)">
       <div class="small" style="font-weight:600;margin-bottom:6px">Kính đọc sách: PD gần và ADD (không bắt buộc)</div>
-      <div class="grid3" style="gap:8px"><label class="f">PD xa (mm)<input id="tr_pd" inputmode="decimal"></label><label class="f">Tuổi<input id="tr_age" inputmode="numeric"></label><label class="f">ADD (để trống: theo tuổi)<input id="tr_add" inputmode="decimal"></label></div>
+      <div class="grid2" style="gap:8px"><label class="f">PD xa (mm)<input id="tr_pd" inputmode="decimal"></label><label class="f">Tuổi<input id="tr_age" inputmode="numeric"></label></div>
       <div class="chips" style="margin-top:6px">${DCHIPS.map(([v,l])=>`<button type="button" class="chip${v===40?' on':''}" data-trd="${v}">${l}</button>`).join('')}</div>
       <div class="small muted" id="tr_hint" style="margin-top:6px"></div>
     </div>
@@ -958,9 +958,9 @@ function rxConvertForm(){
       $('#tr_out',m).innerHTML=`<div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${row('MP (OD)','od')}${row('MT (OS)','os')}</tbody></table></div><div class="small muted" style="margin-top:4px;visibility:${['od','os'].some(e=>res[e].same&&get(e).sph)?'visible':'hidden'}">Mắt không có độ loạn (CYL trống hoặc 0) thì toa giữ nguyên.</div>`};
     let dcm=40;
     const drawNear=()=>{const pd=parseFloat(String($('#tr_pd',m).value).replace(',','.')),age=parseInt($('#tr_age',m).value,10);
-      const sug=addAgeCalc(age,dcm),manual=dioNum($('#tr_add',m).value);
+      const sug=addAgeCalc(age,dcm),manual=null;
       $$('[data-trd]',m).forEach(b=>b.classList.toggle('on',+b.dataset.trd===dcm));
-      $('#tr_hint',m).innerHTML=!sug?'':sug.none?'Dưới 40 tuổi thường chưa cần ADD.':`Gợi ý theo tuổi: <b>${sug.lo===sug.hi?fxD(sug.lo):fxD(sug.lo)+' đến '+fxD(sug.hi)}</b>. ${sug.note}${manual==null?' Đang dùng mức thấp, gõ ADD để đổi.':''}`;
+      $('#tr_hint',m).innerHTML=!sug?'':sug.none?'Dưới 40 tuổi thường chưa cần ADD.':`Gợi ý theo tuổi: <b>${sug.lo===sug.hi?fxD(sug.lo):fxD(sug.lo)+' đến '+fxD(sug.hi)}</b>. ${sug.note}`;
       const add=manual!=null?manual:sug&&!sug.none?sug.lo:null;const out=$('#tr_near',m);
       if(!(pd>0)&&add==null){out.innerHTML='';return}
       const f=x=>x.toFixed(1).replace('.0','');
@@ -972,7 +972,7 @@ function rxConvertForm(){
         ${nr.od||nr.os?`<div class="small muted" style="margin:6px 0 4px">Toa nhìn gần = SPH toa gốc + ADD, CYL và trục giữ nguyên</div><div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${row('MP (OD)','od')}${row('MT (OS)','os')}</tbody></table></div>`:''}`};
     m.addEventListener('input',drawNear);$$('[data-trd]',m).forEach(b=>b.onclick=()=>{dcm=+b.dataset.trd;drawNear();m.dispatchEvent(new Event('input'))});
     m.addEventListener('input',draw);draw();$$('[data-te]',m).forEach(i=>{if(i.dataset.tk!=='ax')i.addEventListener('blur',()=>{const v=fmtDio(i.value);if(v!==i.value){i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))}})});
-    $('#tr_clear',m).onclick=()=>{$$('[data-te],#tr_pd,#tr_age,#tr_add',m).forEach(i=>i.value='');draw();drawNear();$('[data-te]',m).focus()};
+    $('#tr_clear',m).onclick=()=>{$$('[data-te],#tr_pd,#tr_age',m).forEach(i=>i.value='');draw();drawNear();$('[data-te]',m).focus()};
     let img=null,job=null,tm=0;const cap=$('#tr_cap',m);
     const shot=()=>{img=null;job=nodePng(cap).then(b=>img=b).catch(()=>null);return job};
     m.addEventListener('input',()=>{clearTimeout(tm);img=null;tm=setTimeout(shot,600)});
@@ -1855,7 +1855,7 @@ function printCustomer(c,hi){
     <div id="pr_tools">
       <div id="pr_nrin" hidden class="card" style="margin-top:12px;padding:12px">
         <div class="small" style="font-weight:600;margin-bottom:6px">Kính đọc sách</div>
-        <div class="grid3" style="gap:8px"><label class="f">PD xa (mm)<input id="pr_pd" inputmode="decimal"></label><label class="f">Tuổi<input id="pr_age" inputmode="numeric"></label><label class="f">ADD (để trống: theo tuổi)<input id="pr_add" inputmode="decimal"></label></div>
+        <div class="grid2" style="gap:8px"><label class="f">PD xa (mm)<input id="pr_pd" inputmode="decimal"></label><label class="f">Tuổi<input id="pr_age" inputmode="numeric"></label></div>
         <div class="chips" style="margin-top:6px">${DCHIPS.map(([v,l])=>`<button type="button" class="chip${v===40?' on':''}" data-prd="${v}">${l}</button>`).join('')}</div>
         <div class="small muted" id="pr_hint" style="margin-top:6px"></div>
       </div>
@@ -1869,12 +1869,12 @@ function printCustomer(c,hi){
     swb&&(swb.onclick=()=>{sw=!sw;$('#pr_rxblk',m).innerHTML=rxBlk(cur,sw);btns()});
     nrb&&(nrb.onclick=()=>{nrOn=!nrOn;btns();extra();nrOn&&$('#pr_age',m).focus()});
     const tb3=x=>`<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${[['MP (OD)',x.od],['MT (OS)',x.os]].map(([lb,e])=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax||'')}</td></tr>`}).join('')}</tbody></table>`;
-    const fillFrom=k=>{const r=(H[k]||{}).rx||{};$('#pr_pd',m).value=String(r.pd||'').replace(/[^\d.,]/g,'');const a=dioNum((r.od||{}).add)??dioNum((r.os||{}).add);$('#pr_add',m).value=a!=null?fxD(a):''};
+    const fillFrom=k=>{const r=(H[k]||{}).rx||{};$('#pr_pd',m).value=String(r.pd||'').replace(/[^\d.,]/g,'')};
     const extra=()=>{const r=(H[cur]||{}).rx;const box=$('#pr_extra',m);let out='';
       $('#pr_nrin',m).hidden=!nrOn;
       $$('[data-prd]',m).forEach(b=>b.classList.toggle('on',+b.dataset.prd===dcm));
-      const age=parseInt($('#pr_age',m).value,10),sug=addAgeCalc(age,dcm),manual=dioNum($('#pr_add',m).value),pd=parseFloat(String($('#pr_pd',m).value).replace(',','.'));
-      $('#pr_hint',m).innerHTML=!sug?'':sug.none?'Dưới 40 tuổi thường chưa cần ADD.':`Gợi ý theo tuổi: <b>${sug.lo===sug.hi?fxD(sug.lo):fxD(sug.lo)+' đến '+fxD(sug.hi)}</b>. ${sug.note}${manual==null?' Đang dùng mức thấp, gõ ADD để đổi.':''}`;
+      const age=parseInt($('#pr_age',m).value,10),sug=addAgeCalc(age,dcm),manual=null,pd=parseFloat(String($('#pr_pd',m).value).replace(',','.'));
+      $('#pr_hint',m).innerHTML=!sug?'':sug.none?'Dưới 40 tuổi thường chưa cần ADD.':`Gợi ý theo tuổi: <b>${sug.lo===sug.hi?fxD(sug.lo):fxD(sug.lo)+' đến '+fxD(sug.hi)}</b>. ${sug.note}`;
       if(nrOn){const add=manual!=null?manual:sug&&!sug.none?sug.lo:null;const f=x=>x.toFixed(1).replace('.0','');
         const nr=e=>{e=e||{};if(add==null||![e.sph,e.cyl,e.ax].some(x=>String(x??'').trim()))return {};const cy=dioNum(e.cyl);return {sph:dioStr((dioNum(e.sph)||0)+add),cyl:cy?dioStr(cy):'',ax:cy?e.ax:''}};
         if(pd>0||add!=null)out+=`<div class="small" style="font-weight:600;margin:8px 0 4px">Kính đọc sách · ${dcm} cm</div><div class="small num">${pd>0?`PD gần: <b>${f(half(pdNearCalc(pd,dcm)))} mm</b>`:''}${pd>0&&add!=null?' · ':''}${add!=null?`ADD: <b>${fxD(add)}</b>`:''}</div>${r&&add!=null?`<div class="small" style="margin:4px 0">Toa nhìn gần (SPH + ADD)</div>${tb3({od:nr(r.od),os:nr(r.os)})}`:''}`}
