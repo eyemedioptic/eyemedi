@@ -883,11 +883,14 @@ Tuổi chỉ là điểm bắt đầu. Để chính xác:
 <p class="small muted" style="margin-top:6px">Tài liệu tham khảo nhanh cho nhân viên, không thay thế khám và chỉ định của bác sĩ nhãn khoa.</p>`]
 ];
 function refractionGuide(){
-  modal(`<h2>Kiến thức khúc xạ</h2><input id="kx_q" placeholder="Tìm: loạn, ADD, chiết suất, PD..." style="margin-bottom:8px">
+  modal(`<h2>Kiến thức khúc xạ</h2>
+    <div class="small" style="font-weight:600;margin-bottom:6px">Công cụ tính</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['rt','Kết quả soi bóng đồng tử'],['pd','Tính PD đọc sách'],['ad','ADD theo tuổi']].map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
+    <input id="kx_q" placeholder="Tìm: loạn, ADD, chiết suất, PD..." style="margin-bottom:8px">
     <div id="kx_l">${KX.map(([t,h],k)=>`<details class="kx" data-k="${k}" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px"${k===0?' open':''}><summary style="font-weight:600;cursor:pointer">${t}</summary><div class="small kxb" style="margin-top:8px;line-height:1.6">${h}</div></details>`).join('')}</div>
-    <div class="acts"><button type="button" class="btn" id="kx_rt">Nhập kết quả soi bóng</button><button type="button" class="btn" id="kx_tr">Mở Đổi toa kính</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
+    <div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
     $('#kx_q',m).oninput=e=>{const q=norm(e.target.value.trim());$$('.kx',m).forEach(d=>{const hit=!q||norm(d.textContent).includes(q);d.hidden=!hit;if(q&&hit)d.open=true})};
-    $('#kx_tr',m).onclick=()=>{close();rxConvertForm()};$('#kx_rt',m).onclick=()=>{close();retinoForm()}}});
+    const T={tr:rxConvertForm,rt:retinoForm,pd:pdNearForm,ad:addAgeForm};$$('[data-kxt]',m).forEach(b=>b.onclick=()=>{close();T[b.dataset.kxt]()})}});
 }
 /* Tính PD đọc sách: PD gần = PD xa × d ÷ (d + 27) */
 const DCHIPS=[[33,'Điện thoại 33 cm'],[40,'Sách 40 cm'],[60,'Máy tính 60 cm']];
@@ -3248,10 +3251,6 @@ function viewMore(el){
       ['truck','Đã đẩy vận chuyển',ordGo('pushed'),1,ords().filter(o=>o.status==='pushed').length],
       ['truck','Đơn đang giao',ordGo('shipping'),1,ship],
       ['users','Khách hàng',()=>goTo('khach-hang'),1],
-      ['swap','Đổi toa kính',rxConvertForm,1],
-      ['swap','Kết quả soi bóng đồng tử',retinoForm,1],
-      ['swap','Tính PD đọc sách',pdNearForm,1],
-      ['swap','ADD theo tuổi',addAgeForm,1],
       ['list','Kiến thức khúc xạ',refractionGuide,1]]],
     ['Quản lý sản phẩm',[
       ['glasses','Sản phẩm',()=>goTo('san-pham'),1],
