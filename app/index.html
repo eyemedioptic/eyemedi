@@ -889,7 +889,9 @@ function refractionGuide(){
 
     <div id="kx_l">${KX.map(([t,h],k)=>`<details class="kx" data-k="${k}" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px"${k===0?' open':''}><summary style="font-weight:600;cursor:pointer">${t}</summary><div class="small kxb" style="margin-top:8px;line-height:1.6">${h}</div></details>`).join('')}</div>
     <div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
-    const T={tr:rxConvertForm,rt:retinoForm,pd:pdNearForm,ad:addAgeForm};$$('[data-kxt]',m).forEach(b=>b.onclick=()=>{close();T[b.dataset.kxt]()})}});
+    const T={tr:rxConvertForm,rt:retinoForm,pd:pdNearForm,ad:addAgeForm};$$('[data-kxt]',m).forEach(b=>b.onclick=()=>{close();T[b.dataset.kxt]();
+      /* đóng công cụ (kể cả khi chuyển tiếp sang công cụ khác rồi đóng) thì quay lại Kiến thức khúc xạ */
+      const ob=new MutationObserver(()=>{if(!document.querySelector('.ov')){ob.disconnect();refractionGuide()}});ob.observe(document.body,{childList:true})})}});
 }
 /* Tính PD đọc sách: PD gần = PD xa × d ÷ (d + 27) */
 const DCHIPS=[[33,'Điện thoại 33 cm'],[40,'Sách 40 cm'],[60,'Máy tính 60 cm']];
