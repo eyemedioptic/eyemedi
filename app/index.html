@@ -913,7 +913,7 @@ function rxConvertForm(){
   const cell=(e,k)=>`<td><input data-te="${e}" data-tk="${k}"${k==='ax'?' inputmode="numeric"':''} placeholder="${k==='ax'?'180':'-2.50'}"></td>`;
   modal(`<h2>Đổi toa kính</h2>
     <div class="small muted" style="margin-bottom:8px">Đổi toa trụ dương sang trụ âm và ngược lại. Công thức: <b>SPH mới = SPH + CYL</b>, <b>CYL đổi dấu</b>, <b>trục ± 90</b> (trục trên 90 thì trừ 90, từ 90 trở xuống thì cộng 90). Có thể gõ -250 thay cho -2.50.</div>
-    <div id="tr_cap" style="padding:2px"><div class="tr_hd" hidden style="text-align:center;margin-bottom:8px"><b style="font-size:15px">EYEMEDI</b><div class="small">ĐỔI TOA KÍNH · ${fmtDate(Date.now())}</div></div><div class="small" style="font-weight:600;margin-bottom:4px">Toa gốc</div>
+    <div id="tr_cap" style="padding:2px"><div class="tr_hd" data-caponly hidden style="text-align:center;margin-bottom:8px"><b style="font-size:15px">EYEMEDI</b><div class="small">ĐỔI TOA KÍNH · ${fmtDate(Date.now())}</div></div><div class="small" style="font-weight:600;margin-bottom:4px">Toa gốc</div>
     <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>
       <tr><th>MP (OD)</th>${cell('od','sph')}${cell('od','cyl')}${cell('od','ax')}</tr>
       <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}</tr></tbody></table></div>
@@ -923,11 +923,11 @@ function rxConvertForm(){
     let res={};
     const draw=()=>{res={od:rxTranspose(get('od')),os:rxTranspose(get('os'))};
       const row=(lb,e)=>{const r=res[e];return `<tr><th>${lb}</th><td><b>${esc(r.sph||'')}</b></td><td><b>${esc(r.cyl||'')}</b></td><td><b>${esc(r.ax||'')}</b></td></tr>`};
-      $('#tr_out',m).innerHTML=`<div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${row('MP (OD)','od')}${row('MT (OS)','os')}</tbody></table></div>${['od','os'].some(e=>res[e].same&&get(e).sph)?'<div class="small muted" style="margin-top:4px">Mắt không có độ loạn (CYL trống hoặc 0) thì toa giữ nguyên.</div>':''}`};
+      $('#tr_out',m).innerHTML=`<div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${row('MP (OD)','od')}${row('MT (OS)','os')}</tbody></table></div><div class="small muted" style="margin-top:4px;visibility:${['od','os'].some(e=>res[e].same&&get(e).sph)?'visible':'hidden'}">Mắt không có độ loạn (CYL trống hoặc 0) thì toa giữ nguyên.</div>`};
     m.addEventListener('input',draw);draw();$$('[data-te]',m).forEach(i=>{if(i.dataset.tk!=='ax')i.addEventListener('blur',()=>{const v=fmtDio(i.value);if(v!==i.value){i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))}})});
     $('#tr_clear',m).onclick=()=>{$$('[data-te]',m).forEach(i=>i.value='');draw();$('[data-te]',m).focus()};
     let img=null,job=null,tm=0;const cap=$('#tr_cap',m);
-    const shot=()=>{img=null;$('.tr_hd',cap).hidden=false;job=nodePng(cap).then(b=>img=b).catch(()=>null).finally(()=>{$('.tr_hd',cap).hidden=true});return job};
+    const shot=()=>{img=null;job=nodePng(cap).then(b=>img=b).catch(()=>null);return job};
     m.addEventListener('input',()=>{clearTimeout(tm);img=null;tm=setTimeout(shot,600)});
     $('#tr_copy',m).onclick=async()=>{if(![...$$('[data-te]',m)].some(i=>i.value.trim())){toast('Nhập toa gốc trước');return}const b=$('#tr_copy',m);
       if(!img){b.disabled=true;b.textContent='Đang tạo ảnh…';await (job||shot());if(!img)await shot();b.disabled=false;b.textContent='Gửi hình qua Zalo';if(!img){toast('Không tạo được ảnh, kiểm tra mạng');return}}
@@ -1285,7 +1285,7 @@ function parseFrameText(txt){
 /* Chụp 1 khối trên màn hình thành ảnh PNG (dùng html2canvas, tải khi cần) */
 function loadH2c(){return window.html2canvas?Promise.resolve(window.html2canvas):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';sc.onload=()=>ok(window.html2canvas);sc.onerror=()=>no(new Error('Không tải được công cụ tạo ảnh, kiểm tra mạng'));document.head.appendChild(sc)})}
 async function nodePng(node){const h2c=await loadH2c();const cv=await h2c(node,{scale:Math.max(2,window.devicePixelRatio||1),backgroundColor:'#ffffff',logging:false,
-    onclone:d=>{const n=d.getElementById(node.id);if(n){n.style.background='#fff';n.style.maxHeight='none';n.style.overflow='visible'}}});
+    onclone:d=>{const n=d.getElementById(node.id);if(n){n.style.background='#fff';n.style.maxHeight='none';n.style.overflow='visible';n.querySelectorAll('[data-caponly]').forEach(e=>e.hidden=false)}}});
   return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('Không tạo được ảnh')),'image/png'))}
 /* Gửi ảnh: điện thoại mở bảng chia sẻ (chọn Zalo); máy không hỗ trợ thì tải ảnh về */
 async function shareImage(blob,fname,title){const f=new File([blob],fname,{type:'image/png'});
