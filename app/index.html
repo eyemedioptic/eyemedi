@@ -938,11 +938,11 @@ function rxConvertForm(){
   const cell=(e,k)=>`<td><input data-te="${e}" data-tk="${k}"${k==='ax'?' inputmode="numeric"':''} ></td>`;
   modal(`<h2>Đổi toa kính</h2>
     <div class="small muted" style="margin-bottom:8px">Đổi toa trụ dương sang trụ âm và ngược lại. Công thức: <b>SPH mới = SPH + CYL</b>, <b>CYL đổi dấu</b>, <b>trục ± 90</b> (trục trên 90 thì trừ 90, từ 90 trở xuống thì cộng 90). Có thể gõ -250 thay cho -2.50.</div>
-    <div id="tr_cap" style="padding:2px"><div class="tr_hd" data-caponly hidden style="text-align:center;margin-bottom:8px"><b style="font-size:15px">EYEMEDI</b><div class="small">ĐỔI TOA KÍNH · ${fmtDate(Date.now())}</div></div><div class="small" style="font-weight:600;margin-bottom:4px">Toa gốc</div>
+    <div id="tr_cap" style="padding:2px"><div class="tr_hd" data-caponly hidden style="text-align:center;margin-bottom:8px"><b style="font-size:15px">EYEMEDI</b><div class="small">ĐỔI TOA KÍNH · ${fmtDate(Date.now())}</div></div><div class="small" style="font-weight:600;margin-bottom:4px">Toa kính điều chỉnh (toa gốc)</div>
     <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>
       <tr><th>MP (OD)</th>${cell('od','sph')}${cell('od','cyl')}${cell('od','ax')}</tr>
       <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}</tr></tbody></table></div>
-    <div class="small" style="font-weight:600;margin:12px 0 4px">Toa tương đương sau khi đổi</div><div id="tr_out"></div>
+    <div class="small" style="font-weight:600;margin:12px 0 4px">Toa tương đương sau khi đổi (không bắt buộc)</div><div id="tr_out"></div>
     <div data-capskip style="margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)">
       <div class="small" style="font-weight:600;margin-bottom:6px">Kính đọc sách: PD gần và ADD (không bắt buộc)</div>
       <div class="grid2" style="gap:8px"><label class="f">PD xa (mm)<input id="tr_pd" inputmode="decimal"></label><label class="f">Tuổi<input id="tr_age" inputmode="numeric"></label></div>
@@ -991,7 +991,7 @@ function rxTable(rx,swap){
   if(!rx)return '';
   if(swap){const t=e=>({...(e||{}),...rxTranspose(e||{})});const tr={...rx,od:t(rx.od),os:t(rx.os),note:''};
     const tb=x=>`<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${[['MP (OD)',x.od],['MT (OS)',x.os]].map(([lb,e])=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`}).join('')}</tbody></table>`;
-    return `<div class="rxsw" data-rxj="${esc(JSON.stringify({od:rx.od||{},os:rx.os||{},pd:rx.pd||''}))}"><div data-rxv="0">${tb(rx)}</div><div data-rxv="1" hidden><div class="small" style="font-weight:600;color:var(--accent);margin-bottom:4px">Toa tương đương sau khi đổi (CYL đổi dấu, trục ±90)</div>${tb(tr)}</div>
+    return `<div class="rxsw" data-rxj="${esc(JSON.stringify({od:rx.od||{},os:rx.os||{},pd:rx.pd||''}))}"><div data-rxv="0">${tb(rx)}</div><div data-rxv="1" hidden><div class="small" style="font-weight:600;color:var(--accent);margin-bottom:4px">Toa tương đương sau khi đổi (không bắt buộc)</div>${tb(tr)}</div>
       <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="small" style="flex:1">PD: ${esc(rx.pd||'—')} mm</div><button type="button" class="btn sm" data-rxnr>Kính đọc sách</button><button type="button" class="btn sm" data-rxtog>Đổi toa kính</button></div><div class="rxnr" hidden></div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}</div>`}
   const row=(lb,e)=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`};
   return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">PD: ${esc(rx.pd||'—')} mm</div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}`;
@@ -1837,7 +1837,7 @@ function printCustomer(c,hi){
   const H=rxHist(c);hi=Math.min(Math.max(0,hi|0),Math.max(0,H.length-1));
   const rxBlk=(k,sw)=>{const h=H[k];if(!h)return '<div class="small muted">Chưa có đơn kính.</div>';let rx=h.rx;
     if(sw){const t=e=>{e=e||{};const x=rxTranspose(e);return {...e,sph:x.sph,cyl:x.cyl,ax:x.ax}};rx={...rx,od:t(rx.od),os:t(rx.os)}}
-    return `${sw?'<div class="small" style="font-weight:600;margin-bottom:4px">Toa tương đương sau khi đổi (CYL đổi dấu, trục ±90)</div>':''}${H.length>1?`<div class="small" style="margin-bottom:4px">Ngày đo: ${h.date?fmtDate(h.date):'Không rõ'}</div>`:''}${rxTable(rx)}`};
+    return `${sw?'<div class="small" style="font-weight:600;margin-bottom:4px">Toa tương đương sau khi đổi (không bắt buộc)</div>':''}${H.length>1?`<div class="small" style="margin-bottom:4px">Ngày đo: ${h.date?fmtDate(h.date):'Không rõ'}</div>`:''}${rxTable(rx)}`};
   const os=S.orders.filter(o=>o.customerId===c.id&&o.status!=='cancelled'&&o.status!=='draft').sort((a,b)=>b.date-a.date);
   const last=os[0],br=BR().find(b=>b.id===CUR_BR)||{};
   modal(`<h2>Phiếu thông tin khách hàng</h2>
