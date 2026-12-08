@@ -771,9 +771,9 @@ async function checkout(asDraft){
   if(preSold)setTimeout(()=>toast(`Có ${preSold} mã bán trước khi có hàng, xem ở Kho hàng › Cần nhập bổ sung`),online?2600:300);
 }
 /* Độ kính nhập thiếu dấu chấm: -225 -> -2.25, 100 -> 1.00 */
-function fmtDio(v){v=String(v??'').trim();const m=v.match(/^([+-]?)(\d{3,4})$/);if(!m)return v;return m[1]+(+m[2]/100).toFixed(2)}
+function fmtDio(v){v=String(v??'').trim();const m=v.match(/^([+-]?)(25|50|75|\d{3,4})$/);if(!m)return v;return m[1]+(+m[2]/100).toFixed(2)}
 /* Đổi toa: SPH mới = SPH + CYL, CYL đổi dấu, trục ±90 (giữ trong 1–180). Nhập -250 hiểu là -2.50 */
-const dioNum=v=>{v=String(v??'').trim().replace(',','.');if(!v)return null;if(/^pl(an)?o?$/i.test(v))return 0;const m=v.match(/^([+-]?)(\d{3,4})$/);if(m)return (m[1]==='-'?-1:1)*(+m[2]/100);const n=parseFloat(v);return isNaN(n)?null:n};
+const dioNum=v=>{v=String(v??'').trim().replace(',','.');if(!v)return null;if(/^pl(an)?o?$/i.test(v))return 0;const m=v.match(/^([+-]?)(25|50|75|\d{3,4})$/);if(m)return (m[1]==='-'?-1:1)*(+m[2]/100);const n=parseFloat(v);return isNaN(n)?null:n};
 const dioStr=n=>{if(n==null)return '';n=Math.round(n*100)/100;return n===0?'Plano':(n>0?'+':'')+n.toFixed(2)};
 function rxTranspose(e){const sph=dioNum(e.sph),cyl=dioNum(e.cyl);let ax=parseInt(String(e.ax??'').trim(),10);
   if(cyl==null||cyl===0)return {sph:e.sph,cyl:e.cyl,ax:e.ax,same:true};
@@ -950,7 +950,7 @@ function rxConvertForm(){
       <div class="small muted" id="tr_hint" style="margin-top:6px"></div>
     </div>
     <div id="tr_near"></div></div>
-    <div class="acts"><button type="button" class="btn" id="tr_clear" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="tr_copy">Gửi hình qua Zalo</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
+    <div class="acts"><button type="button" class="btn" id="tr_clear" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="tr_dl">Tải hình</button><button type="button" class="btn" id="tr_copy">Gửi hình qua Zalo</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
     const get=e=>{const o={};$$(`[data-te="${e}"]`,m).forEach(i=>o[i.dataset.tk]=i.value);return o};
     let res={};
     const draw=()=>{res={od:rxTranspose(get('od')),os:rxTranspose(get('os'))};
@@ -976,9 +976,12 @@ function rxConvertForm(){
     let img=null,job=null,tm=0;const cap=$('#tr_cap',m);
     const shot=()=>{img=null;job=nodePng(cap).then(b=>img=b).catch(()=>null);return job};
     m.addEventListener('input',()=>{clearTimeout(tm);img=null;tm=setTimeout(shot,600)});
-    $('#tr_copy',m).onclick=async()=>{if(![...$$('[data-te]',m)].some(i=>i.value.trim())){toast('Nhập toa gốc trước');return}const b=$('#tr_copy',m);
-      if(!img){b.disabled=true;b.textContent='Đang tạo ảnh…';await (job||shot());if(!img)await shot();b.disabled=false;b.textContent='Gửi hình qua Zalo';if(!img){toast('Không tạo được ảnh, kiểm tra mạng');return}}
-      shareImage(img,'doi-toa-kinh.png','Đổi toa kính')};
+    const getImg=async b=>{if(![...$$('[data-te]',m)].some(i=>i.value.trim())){toast('Nhập toa gốc trước');return null}
+      if(!img){const t=b.textContent;b.disabled=true;b.textContent='Đang tạo ảnh…';await (job||shot());if(!img)await shot();b.disabled=false;b.textContent=t;if(!img){toast('Không tạo được ảnh, kiểm tra mạng');return null}}
+      return img};
+    const fname=()=>'doi-toa-kinh-'+dayKey(Date.now())+'.png';
+    $('#tr_copy',m).onclick=async e=>{const b=await getImg(e.currentTarget);b&&shareImage(b,fname(),'Đổi toa kính')};
+    $('#tr_dl',m).onclick=async e=>{const b=await getImg(e.currentTarget);if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Đã tải hình về máy')};
   }});
 }
 /* nút Đổi toa trong form đơn kính: đổi luôn các ô đang nhập */
