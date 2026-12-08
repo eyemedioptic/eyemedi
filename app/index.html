@@ -764,21 +764,25 @@ function rxConvertForm(){
   const cell=(e,k)=>`<td><input data-te="${e}" data-tk="${k}"${k==='ax'?' inputmode="numeric"':''} placeholder="${k==='ax'?'180':'-2.50'}"></td>`;
   modal(`<h2>Đổi toa kính</h2>
     <div class="small muted" style="margin-bottom:8px">Đổi toa trụ dương sang trụ âm và ngược lại. Công thức: <b>SPH mới = SPH + CYL</b>, <b>CYL đổi dấu</b>, <b>trục ± 90</b> (trục trên 90 thì trừ 90, từ 90 trở xuống thì cộng 90). Có thể gõ -250 thay cho -2.50.</div>
-    <div class="small" style="font-weight:600;margin-bottom:4px">Toa gốc</div>
+    <div id="tr_cap" style="padding:2px"><div class="tr_hd" hidden style="text-align:center;margin-bottom:8px"><b style="font-size:15px">EYEMEDI</b><div class="small">ĐỔI TOA KÍNH · ${fmtDate(Date.now())}</div></div><div class="small" style="font-weight:600;margin-bottom:4px">Toa gốc</div>
     <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>
       <tr><th>MP (OD)</th>${cell('od','sph')}${cell('od','cyl')}${cell('od','ax')}</tr>
       <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}</tr></tbody></table></div>
-    <div class="small" style="font-weight:600;margin:12px 0 4px">Toa sau khi đổi</div><div id="tr_out"></div>
-    <div class="acts"><button type="button" class="btn" id="tr_clear" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="tr_copy">Sao chép kết quả</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
+    <div class="small" style="font-weight:600;margin:12px 0 4px">Toa sau khi đổi</div><div id="tr_out"></div></div>
+    <div class="acts"><button type="button" class="btn" id="tr_clear" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="tr_copy">Gửi hình qua Zalo</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
     const get=e=>{const o={};$$(`[data-te="${e}"]`,m).forEach(i=>o[i.dataset.tk]=i.value);return o};
     let res={};
     const draw=()=>{res={od:rxTranspose(get('od')),os:rxTranspose(get('os'))};
       const row=(lb,e)=>{const r=res[e];return `<tr><th>${lb}</th><td><b>${esc(r.sph||'')}</b></td><td><b>${esc(r.cyl||'')}</b></td><td><b>${esc(r.ax||'')}</b></td></tr>`};
       $('#tr_out',m).innerHTML=`<div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${row('MP (OD)','od')}${row('MT (OS)','os')}</tbody></table></div>${['od','os'].some(e=>res[e].same&&get(e).sph)?'<div class="small muted" style="margin-top:4px">Mắt không có độ loạn (CYL trống hoặc 0) thì toa giữ nguyên.</div>':''}`};
-    m.addEventListener('input',draw);draw();
+    m.addEventListener('input',draw);draw();$$('[data-te]',m).forEach(i=>{if(i.dataset.tk!=='ax')i.addEventListener('blur',()=>{const v=fmtDio(i.value);if(v!==i.value){i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))}})});
     $('#tr_clear',m).onclick=()=>{$$('[data-te]',m).forEach(i=>i.value='');draw();$('[data-te]',m).focus()};
-    $('#tr_copy',m).onclick=()=>{const t=e=>`SPH ${res[e].sph||'-'}  CYL ${res[e].cyl||'-'}  AXIS ${res[e].ax||'-'}`;
-      navigator.clipboard.writeText(`MP: ${t('od')}\nMT: ${t('os')}`).then(()=>toast('Đã sao chép toa sau khi đổi')).catch(()=>toast('Không sao chép được'))};
+    let img=null,job=null,tm=0;const cap=$('#tr_cap',m);
+    const shot=()=>{img=null;$('.tr_hd',cap).hidden=false;job=nodePng(cap).then(b=>img=b).catch(()=>null).finally(()=>{$('.tr_hd',cap).hidden=true});return job};
+    m.addEventListener('input',()=>{clearTimeout(tm);img=null;tm=setTimeout(shot,600)});
+    $('#tr_copy',m).onclick=async()=>{if(![...$$('[data-te]',m)].some(i=>i.value.trim())){toast('Nhập toa gốc trước');return}const b=$('#tr_copy',m);
+      if(!img){b.disabled=true;b.textContent='Đang tạo ảnh…';await (job||shot());if(!img)await shot();b.disabled=false;b.textContent='Gửi hình qua Zalo';if(!img){toast('Không tạo được ảnh, kiểm tra mạng');return}}
+      shareImage(img,'doi-toa-kinh.png','Đổi toa kính')};
   }});
 }
 /* nút Đổi toa trong form đơn kính: đổi luôn các ô đang nhập */
