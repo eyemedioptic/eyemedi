@@ -286,6 +286,25 @@ document.addEventListener('change',e=>{const sl=e.target;if(!(sl instanceof HTML
   const ok=()=>{const n=addCat(inp.value);if(!n){inp.focus();return}if(![...sl.options].some(o=>o.value===n)){const o=document.createElement('option');o.textContent=n;sl.insertBefore(o,sl.querySelector('option[value="__new"]'))}sl.value=n;sl.dataset.prev=n;row.remove();sl.dispatchEvent(new Event('change',{bubbles:true}));toast('Đã thêm danh mục '+n)};
   row.querySelectorAll('button')[0].onclick=ok;row.querySelectorAll('button')[1].onclick=()=>row.remove();
   inp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();ok()}}});
+/* Kính đọc sách ngay dưới đơn kính: PD gần, ADD theo tuổi, toa nhìn gần */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rxnr]');if(!t)return;const w=t.closest('.rxsw'),box=$('.rxnr',w);
+  if(!box.hidden){box.hidden=true;box.innerHTML='';t.textContent='Kính đọc sách';t.classList.remove('pri');return}
+  let rx={};try{rx=JSON.parse(w.dataset.rxj||'{}')}catch(_){}
+  const a0=dioNum((rx.od||{}).add)??dioNum((rx.os||{}).add);let dcm=40;
+  box.hidden=false;t.textContent='Đóng kính đọc sách';t.classList.add('pri');
+  box.innerHTML=`<div style="margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px">
+    <div class="grid3" style="gap:8px"><label class="f">PD xa (mm)<input data-n="pd" inputmode="decimal" value="${esc(String(rx.pd||'').replace(/[^\d.,]/g,''))}"></label><label class="f">Tuổi<input data-n="age" inputmode="numeric"></label><label class="f">ADD (để trống: theo tuổi)<input data-n="add" inputmode="decimal" value="${a0!=null?fxD(a0):''}"></label></div>
+    <div class="chips" style="margin-top:6px">${DCHIPS.map(([v,l])=>`<button type="button" class="chip${v===40?' on':''}" data-nd="${v}">${l}</button>`).join('')}</div>
+    <div class="small muted" data-n="hint" style="margin-top:6px"></div><div data-n="out"></div></div>`;
+  const q=n=>$(`[data-n="${n}"]`,box);
+  const tb3=x=>`<div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${[['MP (OD)',x.od],['MT (OS)',x.os]].map(([lb,e])=>`<tr><th>${lb}</th><td><b>${esc(e.sph||'')}</b></td><td><b>${esc(e.cyl||'')}</b></td><td><b>${esc(e.ax||'')}</b></td></tr>`).join('')}</tbody></table></div>`;
+  const draw=()=>{const pd=parseFloat(String(q('pd').value).replace(',','.')),age=parseInt(q('age').value,10),sug=addAgeCalc(age,dcm),manual=dioNum(q('add').value);
+    $$('[data-nd]',box).forEach(b=>b.classList.toggle('on',+b.dataset.nd===dcm));
+    q('hint').innerHTML=!sug?'Nhập tuổi để gợi ý ADD theo bảng.':sug.none?'Dưới 40 tuổi thường chưa cần ADD.':`Gợi ý theo tuổi: <b>${sug.lo===sug.hi?fxD(sug.lo):fxD(sug.lo)+' đến '+fxD(sug.hi)}</b>. ${sug.note}${manual==null?' Đang dùng mức thấp, gõ ADD để đổi.':''}`;
+    const add=manual!=null?manual:sug&&!sug.none?sug.lo:null,f=x=>x.toFixed(1).replace('.0','');
+    const nr=e=>{e=e||{};if(add==null)return {};const cy=dioNum(e.cyl);return {sph:dioStr((dioNum(e.sph)||0)+add),cyl:cy?dioStr(cy):'',ax:cy?e.ax:''}};
+    q('out').innerHTML=(pd>0||add!=null)?`<div class="num" style="margin-top:8px">${pd>0?`PD gần (${dcm} cm): <b>${f(half(pdNearCalc(pd,dcm)))} mm</b>`:''}${pd>0&&add!=null?' · ':''}${add!=null?`ADD: <b>${fxD(add)}</b>`:''}</div>${add!=null?`<div class="small muted" style="margin:6px 0 4px">Toa nhìn gần = SPH + ADD, CYL và trục giữ nguyên</div>${tb3({od:nr(rx.od),os:nr(rx.os)})}`:''}`:''};
+  box.addEventListener('input',draw);$$('[data-nd]',box).forEach(b=>b.onclick=()=>{dcm=+b.dataset.nd;draw()});draw();q('age').focus()});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rxtog]');if(!t)return;const w=t.closest('.rxsw'),on=$('[data-rxv="1"]',w).hidden;$('[data-rxv="1"]',w).hidden=!on;$('[data-rxv="0"]',w).hidden=on;t.textContent=on?'Xem toa gốc':'Đổi toa kính';t.classList.toggle('pri',on)});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rxswap]');if(b)rxSwapInputs(b.closest('.modal'))});
 document.addEventListener('focusin',e=>{const sl=e.target;if(sl instanceof HTMLSelectElement&&sl.value!=='__new')sl.dataset.prev=sl.value});
@@ -969,8 +988,8 @@ function rxTable(rx,swap){
   if(!rx)return '';
   if(swap){const t=e=>({...(e||{}),...rxTranspose(e||{})});const tr={...rx,od:t(rx.od),os:t(rx.os),note:''};
     const tb=x=>`<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${[['MP (OD)',x.od],['MT (OS)',x.os]].map(([lb,e])=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`}).join('')}</tbody></table>`;
-    return `<div class="rxsw"><div data-rxv="0">${tb(rx)}</div><div data-rxv="1" hidden><div class="small" style="font-weight:600;color:var(--accent);margin-bottom:4px">Toa sau khi đổi (CYL đổi dấu, trục ±90)</div>${tb(tr)}</div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="small" style="flex:1">PD: ${esc(rx.pd||'—')} mm</div><button type="button" class="btn sm" data-rxtog>Đổi toa kính</button></div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}</div>`}
+    return `<div class="rxsw" data-rxj="${esc(JSON.stringify({od:rx.od||{},os:rx.os||{},pd:rx.pd||''}))}"><div data-rxv="0">${tb(rx)}</div><div data-rxv="1" hidden><div class="small" style="font-weight:600;color:var(--accent);margin-bottom:4px">Toa sau khi đổi (CYL đổi dấu, trục ±90)</div>${tb(tr)}</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="small" style="flex:1">PD: ${esc(rx.pd||'—')} mm</div><button type="button" class="btn sm" data-rxnr>Kính đọc sách</button><button type="button" class="btn sm" data-rxtog>Đổi toa kính</button></div><div class="rxnr" hidden></div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}</div>`}
   const row=(lb,e)=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`};
   return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">PD: ${esc(rx.pd||'—')} mm</div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}`;
 }
