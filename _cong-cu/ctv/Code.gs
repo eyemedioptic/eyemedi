@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-08b';
+var POS_CODE_VERSION = '2026-12-08c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2098,6 +2098,7 @@ API.posCashAdd = function (r) {
 
 API.posCashVoid = function (r) {
   var nv = posAuth_(r, 'so_quy');
+  if (nv.role !== 'admin') throw new Error('Chỉ Admin được hủy phiếu thu chi');
   var t = posTable_('PosQuy'), row = t.find('id', String(r.id || ''));
   if (!row) throw new Error('Không tìm thấy phiếu');
   if (row.status === 'void') throw new Error('Phiếu đã hủy');
@@ -2105,13 +2106,13 @@ API.posCashVoid = function (r) {
   return posCashOut_(t.find('id', row.id));
 };
 
-// Sửa phiếu thu chi: chỉ Admin
+// Sửa phiếu thu chi: nhân viên có quyền sổ quỹ (hủy phiếu: chỉ Admin)
 API.posCashEdit = function (r) {
   var nv = posAuth_(r, 'so_quy');
-  if (nv.role !== 'admin') throw new Error('Chỉ Admin được sửa phiếu thu chi');
   var t = posTable_('PosQuy'), row = t.find('id', String(r.id || ''));
   if (!row) throw new Error('Không tìm thấy phiếu');
   if (row.status === 'void') throw new Error('Phiếu đã hủy, không sửa được');
+  if (!posCan_(nv, 'moi_chi_nhanh')) posCheckBranch_(nv, row.branch);
   var funds = posFunds_().map(function (f) { return f.id; });
   var amt = Math.round(num_(r.amount));
   if (amt <= 0) throw new Error('Số tiền phải lớn hơn 0');
