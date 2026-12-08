@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-07b';
+var POS_CODE_VERSION = '2026-12-08a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2094,6 +2094,32 @@ API.posCashVoid = function (r) {
   if (!row) throw new Error('Không tìm thấy phiếu');
   if (row.status === 'void') throw new Error('Phiếu đã hủy');
   t.update(row, { status: 'void', note: (row.note ? row.note + ' · ' : '') + 'Hủy bởi ' + nv.full_name + (r.reason ? ': ' + clean_(r.reason, 120) : '') });
+  return posCashOut_(t.find('id', row.id));
+};
+
+// Sửa phiếu thu chi: chỉ Admin
+API.posCashEdit = function (r) {
+  var nv = posAuth_(r, 'so_quy');
+  if (nv.role !== 'admin') throw new Error('Chỉ Admin được sửa phiếu thu chi');
+  var t = posTable_('PosQuy'), row = t.find('id', String(r.id || ''));
+  if (!row) throw new Error('Không tìm thấy phiếu');
+  if (row.status === 'void') throw new Error('Phiếu đã hủy, không sửa được');
+  var funds = posFunds_().map(function (f) { return f.id; });
+  var amt = Math.round(num_(r.amount));
+  if (amt <= 0) throw new Error('Số tiền phải lớn hơn 0');
+  if (funds.indexOf(r.fund) < 0) throw new Error('Chưa chọn quỹ');
+  var cat = clean_(r.category, 60);
+  if (!cat) throw new Error('Chưa chọn khoản mục');
+  var ch = { fund: r.fund, category: cat, amount: amt, note: clean_(r.note, 300), date: String(Number(r.date) || row.date) };
+  var diff = [];
+  if (num_(row.amount) !== amt) diff.push('số tiền ' + num_(row.amount));
+  if (row.fund !== ch.fund) diff.push('quỹ ' + row.fund);
+  if (row.category !== cat) diff.push('khoản mục ' + row.category);
+  if (String(row.date) !== ch.date) diff.push('ngày');
+  if (String(row.note || '') !== ch.note) diff.push('nội dung');
+  if (!diff.length) return posCashOut_(row);
+  Logger.log(nv.full_name + ' sửa phiếu ' + row.code + ' (trước: ' + diff.join(', ') + ')');
+  t.update(row, ch);
   return posCashOut_(t.find('id', row.id));
 };
 

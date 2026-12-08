@@ -2699,7 +2699,7 @@ function drawCash(el){
     <div class="card stat"><div class="lb">Tồn cuối kỳ</div><div class="v num">${money(after)}</div><div class="d muted">${cashFund==='all'?'Tất cả quỹ':esc(fundName(cashFund))}</div></div>
   </div>
   <div class="two">
-    <div class="card"><h2>Sổ thu chi</h2>${list.length?`<div class="tbl-wrap"><table><thead><tr><th>Mã phiếu</th><th>Ngày</th><th>Quỹ</th><th>Khoản mục</th><th>Nội dung</th><th class="r">Số tiền</th><th></th></tr></thead><tbody>${list.map(e=>`<tr${e.status==='void'?' style="opacity:.5"':''}><td><b>${esc(e.code)}</b>${e.auto?'<div class="small muted">Tự động</div>':''}</td><td class="num small">${fmtDT(e.date)}</td><td>${esc(fundName(e.fund))}</td><td>${esc(e.category)}</td><td class="small">${esc(e.note)}${e.staff?`<div class="muted">Lập: ${esc(e.staff)}</div>`:''}</td><td class="r num" style="color:${e.status==='void'?'var(--muted)':e.type==='thu'?'var(--good)':'var(--bad)'};white-space:nowrap">${e.status==='void'?'<s>':''}${e.type==='thu'?'+':'−'}${money(e.amount)}${e.status==='void'?'</s><div class="small">Đã hủy</div>':''}</td><td>${e.status!=='void'?`<button class="btn sm danger" data-void="${e.id}">Hủy</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có phiếu thu chi trong kỳ này. Đơn hoàn thành sẽ tự ghi phiếu thu.</div>'}</div>
+    <div class="card"><h2>Sổ thu chi</h2>${list.length?`<div class="tbl-wrap"><table><thead><tr><th>Mã phiếu</th><th>Ngày</th><th>Quỹ</th><th>Khoản mục</th><th>Nội dung</th><th class="r">Số tiền</th><th></th></tr></thead><tbody>${list.map(e=>`<tr${e.status==='void'?' style="opacity:.5"':''}><td><b>${esc(e.code)}</b>${e.auto?'<div class="small muted">Tự động</div>':''}</td><td class="num small">${fmtDT(e.date)}</td><td>${esc(fundName(e.fund))}</td><td>${esc(e.category)}</td><td class="small">${esc(e.note)}${e.staff?`<div class="muted">Lập: ${esc(e.staff)}</div>`:''}</td><td class="r num" style="color:${e.status==='void'?'var(--muted)':e.type==='thu'?'var(--good)':'var(--bad)'};white-space:nowrap">${e.status==='void'?'<s>':''}${e.type==='thu'?'+':'−'}${money(e.amount)}${e.status==='void'?'</s><div class="small">Đã hủy</div>':''}</td><td style="white-space:nowrap">${e.status!=='void'?`${cashAdm()?`<button class="btn sm" data-cedit="${e.id}">Sửa</button> `:''}<button class="btn sm danger" data-void="${e.id}">Hủy</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có phiếu thu chi trong kỳ này. Đơn hoàn thành sẽ tự ghi phiếu thu.</div>'}</div>
     <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
       <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><h2 style="margin:0">Số dư các quỹ</h2><button class="btn sm" id="addFund">+ Thêm quỹ</button></div>
         <table><tbody>${funds.map(f=>`<tr class="click" data-fund="${f.id}"><td>${esc(f.name)}<div class="small muted">Số dư đầu: ${money(f.opening)}</div></td><td class="r num"><b>${money(bal(f))}</b></td></tr>`).join('')}<tr><td><b>Tổng</b></td><td class="r num"><b>${money(funds.reduce((a,f)=>a+bal(f),0))}</b></td></tr></tbody></table></div>
@@ -2722,6 +2722,7 @@ function drawCash(el){
   $('#cfQ',box).onchange=e=>{cashQ=e.target.value;drawCash(el)};
   $('#addFund',box).onclick=()=>fundForm(null,el);
   $$('[data-fund]',box).forEach(r=>r.onclick=()=>fundForm(funds.find(f=>f.id===r.dataset.fund),el));
+  $$('[data-cedit]',box).forEach(b=>b.onclick=()=>{const e=CASH.entries.find(x=>x.id===b.dataset.cedit);if(e)cashForm(e.type,el,e)});
   $$('[data-void]',box).forEach(b=>b.onclick=()=>{const e=CASH.entries.find(x=>x.id===b.dataset.void);
     confirmBox(`Hủy phiếu ${e.code} (${e.type==='thu'?'thu':'chi'} ${money(e.amount)})? Phiếu vẫn được giữ trong sổ với trạng thái đã hủy.`,'Hủy phiếu',async()=>{
       if(SERVER){try{upsert(CASH.entries,await api('posCashVoid',{id:e.id}))}catch(err){toast(err.message);return}}else{e.status='void';e.note=(e.note?e.note+' · ':'')+'Đã hủy';save()}
@@ -2732,19 +2733,31 @@ function drawCash(el){
     navigator.clipboard.writeText(tsv).then(()=>toast(`Đã sao chép ${list.length} phiếu, dán vào Excel hoặc Google Sheet`)).catch(()=>toast('Trình duyệt không cho sao chép, hãy thử lại'));
   };
 }
-function cashForm(type,el){
+const cashAdm=()=>!SERVER||(ME&&ME.role==='admin');
+function cashForm(type,el,ed){
   const funds=fundsNow();const isMove=type==='chuyen';const cats=type==='thu'?THU_CATS:CHI_CATS;
   const today=dayKey(Date.now());
-  modal(`<h2>${isMove?'Chuyển tiền giữa các quỹ':type==='thu'?'Lập phiếu thu':'Lập phiếu chi'}</h2>
+  modal(`<h2>${ed?`Sửa phiếu ${type==='thu'?'thu':'chi'} ${esc(ed.code)}`:isMove?'Chuyển tiền giữa các quỹ':type==='thu'?'Lập phiếu thu':'Lập phiếu chi'}</h2>
+    ${ed&&ed.auto?'<div class="small" style="color:var(--bad);margin-bottom:6px">Phiếu này do phần mềm tự ghi từ đơn hàng. Sửa ở đây chỉ đổi sổ quỹ, không đổi đơn.</div>':''}
     <form id="cshf" style="display:flex;flex-direction:column;gap:12px">
       <div class="grid2"><label class="f">${isMove?'Từ quỹ':'Quỹ'}<select id="cs_fund">${funds.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
       ${isMove?`<label class="f">Sang quỹ<select id="cs_to">${funds.map((f,i)=>`<option value="${f.id}"${i===1?' selected':''}>${esc(f.name)}</option>`).join('')}</select></label>`:`<label class="f">Khoản mục<input id="cs_cat" list="cs_cats" required placeholder="Chọn hoặc gõ khoản mục"><datalist id="cs_cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>`}</div>
       <div class="grid2"><label class="f">Số tiền (₫) *<input id="cs_amt" required inputmode="numeric" placeholder="0"></label><label class="f">Ngày<input id="cs_date" type="date" value="${today}" max="${today}"></label></div>
       <label class="f">Nội dung<input id="cs_note" placeholder="${type==='chi'?'VD: Trả tiền điện tháng 11 chi nhánh Lạc Long Quân':type==='thu'?'VD: Khách trả nốt tiền kính':'VD: Nộp tiền mặt vào tài khoản'}"></label>
       <div class="small muted" id="cs_words"></div>
-      <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">${isMove?'Chuyển quỹ':'Lưu phiếu'}</button></div>
+      <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">${ed?'Lưu thay đổi':isMove?'Chuyển quỹ':'Lưu phiếu'}</button></div>
     </form>`,{onMount:(m,close)=>{
       const amt=$('#cs_amt',m);amt.oninput=()=>{const v=parseNum(amt.value);amt.value=v?v.toLocaleString('vi-VN'):'';$('#cs_words',m).textContent=v?'Số tiền: '+money(v):''};
+      if(ed){$('#cs_fund',m).value=ed.fund;$('#cs_cat',m).value=ed.category||'';amt.value=ed.amount;amt.oninput();$('#cs_date',m).value=dayKey(ed.date);$('#cs_note',m).value=ed.note||'';
+        $('#cshf',m).onsubmit=async e=>{e.preventDefault();
+          const ds=$('#cs_date',m).value;const date=!ds||ds===dayKey(ed.date)?ed.date:new Date(ds+'T12:00:00').getTime();
+          const req={id:ed.id,fund:$('#cs_fund',m).value,category:$('#cs_cat',m).value.trim(),amount:parseNum(amt.value),note:$('#cs_note',m).value.trim(),date};
+          if(req.amount<=0){toast('Nhập số tiền lớn hơn 0');return}if(!req.category){toast('Chọn khoản mục');return}
+          const b=$('button.pri',m);b.disabled=true;
+          if(SERVER){try{upsert(CASH.entries,await api('posCashEdit',req))}catch(err){toast(err.message);b.disabled=false;return}}
+          else{Object.assign(ed,req);save()}
+          close();drawCash(el);toast('Đã sửa phiếu '+ed.code)};
+        return}
       $('#cshf',m).onsubmit=async e=>{e.preventDefault();
         const ds=$('#cs_date',m).value;const date=!ds||ds===today?Date.now():new Date(ds+'T12:00:00').getTime();
         const req={type,fund:$('#cs_fund',m).value,toFund:isMove?$('#cs_to',m).value:'',category:isMove?'Chuyển quỹ':$('#cs_cat',m).value.trim(),amount:parseNum(amt.value),note:$('#cs_note',m).value.trim(),date,branch:CUR_BR==='all'?'':CUR_BR};
