@@ -54,7 +54,7 @@ nav.side a.on{background:rgba(255,255,255,.12);color:var(--nav-active)}
 nav.side a svg{width:18px;height:18px;flex:none}
 nav.side .spacer{flex:1}
 nav.side .foot{font-size:11px;padding:8px 10px;opacity:.8}
-nav.side a.mobonly{display:none}
+nav.side a.mobonly{display:flex}
 .more-hero{background:var(--accent);color:var(--accent-fg);border-radius:var(--r);padding:16px;margin-bottom:12px}
 .more-hero .acc{display:flex;align-items:center;gap:12px}
 .more-hero .av{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
@@ -259,7 +259,7 @@ a.btn{color:var(--fg)}a.btn.pri{color:var(--accent-fg)}
     <a href="#bao-cao" data-r="bao-cao" data-perm="bao_cao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Báo cáo</a>
     <a href="#nhan-vien" data-r="nhan-vien" data-perm="quan_tri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/><path d="M17 3l2 2 3-3"/></svg>Nhân viên</a>
     <a href="#hop-dong" data-r="hop-dong" data-perm="quan_tri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg>Hợp đồng</a>
-    <a href="#them" data-mob data-r="them" class="mobonly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Thêm</a>
+    <a href="#them" data-mob data-r="them" class="mobonly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Thêm tiện ích</a>
     <div class="spacer"></div>
     <div class="foot" id="navFoot">Dữ liệu lưu trên trình duyệt này</div>
   </nav>
@@ -462,7 +462,7 @@ function route(){
   if(!routeAllowed(key))key=defaultRoute();
   $('#nav').hidden=false;updateNav();
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===key));
-  const mb=$('#nav a[data-r="them"]');mb&&mb.classList.toggle('on',key==='them'||!['tong-quan','ban-hang','don-hang','san-pham'].includes(key));
+  const mb=$('#nav a[data-r="them"]');mb&&mb.classList.toggle('on',key==='them'||(matchMedia('(max-width:820px)').matches&&!['tong-quan','ban-hang','don-hang','san-pham'].includes(key)));
   const main=$('#main');main.innerHTML=(key==='them'?'<div hidden id="noticeBar"></div>':noticeBar())+(S.sample&&!SERVER?sampleBanner():'');
   bindNotice($('#noticeBar'));
   const box=document.createElement('div');main.appendChild(box);
