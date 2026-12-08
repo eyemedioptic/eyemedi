@@ -286,6 +286,7 @@ document.addEventListener('change',e=>{const sl=e.target;if(!(sl instanceof HTML
   const ok=()=>{const n=addCat(inp.value);if(!n){inp.focus();return}if(![...sl.options].some(o=>o.value===n)){const o=document.createElement('option');o.textContent=n;sl.insertBefore(o,sl.querySelector('option[value="__new"]'))}sl.value=n;sl.dataset.prev=n;row.remove();sl.dispatchEvent(new Event('change',{bubbles:true}));toast('Đã thêm danh mục '+n)};
   row.querySelectorAll('button')[0].onclick=ok;row.querySelectorAll('button')[1].onclick=()=>row.remove();
   inp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();ok()}}});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rxtog]');if(!t)return;const w=t.closest('.rxsw'),on=$('[data-rxv="1"]',w).hidden;$('[data-rxv="1"]',w).hidden=!on;$('[data-rxv="0"]',w).hidden=on;t.textContent=on?'Xem toa gốc':'Đổi toa kính';t.classList.toggle('pri',on)});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rxswap]');if(b)rxSwapInputs(b.closest('.modal'))});
 document.addEventListener('focusin',e=>{const sl=e.target;if(sl instanceof HTMLSelectElement&&sl.value!=='__new')sl.dataset.prev=sl.value});
 const METHODS={cash:'Tiền mặt',bank:'Chuyển khoản',card:'Quẹt thẻ',cod:'Thu hộ (COD)'};
@@ -783,8 +784,12 @@ function rxConvertForm(){
 /* nút Đổi toa trong form đơn kính: đổi luôn các ô đang nhập */
 function rxSwapInputs(m){let n=0;['od','os'].forEach(e=>{const g=k=>$(`[data-e="${e}"][data-k="${k}"]`,m);if(!g('sph'))return;const r=rxTranspose({sph:g('sph').value,cyl:g('cyl').value,ax:g('ax').value});if(r.same)return;g('sph').value=r.sph;g('cyl').value=r.cyl;g('ax').value=r.ax;n++});
   toast(n?'Đã đổi toa (CYL đổi dấu, trục ±90)':'Toa chưa có CYL để đổi')}
-function rxTable(rx){
+function rxTable(rx,swap){
   if(!rx)return '';
+  if(swap){const t=e=>({...(e||{}),...rxTranspose(e||{})});const tr={...rx,od:t(rx.od),os:t(rx.os),note:''};
+    const tb=x=>`<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${[['MP (OD)',x.od],['MT (OS)',x.os]].map(([lb,e])=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`}).join('')}</tbody></table>`;
+    return `<div class="rxsw"><div data-rxv="0">${tb(rx)}</div><div data-rxv="1" hidden><div class="small" style="font-weight:600;color:var(--accent);margin-bottom:4px">Toa sau khi đổi (CYL đổi dấu, trục ±90)</div>${tb(tr)}</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="small" style="flex:1">PD: ${esc(rx.pd||'—')} mm</div><button type="button" class="btn sm" data-rxtog>Đổi toa kính</button></div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}</div>`}
   const row=(lb,e)=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`};
   return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">PD: ${esc(rx.pd||'—')} mm</div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}`;
 }
@@ -1695,7 +1700,7 @@ function newRxForm(c,after){
 function customerDetail(c){
   const os=S.orders.filter(o=>o.customerId===c.id).sort((a,b)=>b.date-a.date);
   modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${phoneLinks(c.phone,true)}${c.note?' · '+esc(c.note):''}</div>${careDue(c)?`<div style="margin-top:6px"><span class="pill bad">Cần tái đo kính</span> <span class="small muted">mua gần nhất ${fmtDate(custLast(c.id))}</span> <button class="btn sm" id="careOk">Đã chăm sóc</button></div>`:c.careAt?`<div class="small muted" style="margin-top:4px">Chăm sóc lần cuối: ${fmtDate(c.careAt)}</div>`:''}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="prC">In thông tin & đơn kính</button><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div></div>
-    <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="small" style="font-weight:600;flex:1">Đơn kính gần nhất</div><button class="btn sm pri" id="newRx">+ Đơn kính mới</button></div>${c.rx?rxTable(c.rx):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
+    <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="small" style="font-weight:600;flex:1">Đơn kính gần nhất</div><button class="btn sm pri" id="newRx">+ Đơn kính mới</button></div>${c.rx?rxTable(c.rx,true):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
     ${rxHist(c).length>1?`<div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử đơn kính (${rxHist(c).length} lần đo) · so sánh</div>${rxCompare(rxHist(c))}</div>`:''}
     <div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử mua (${os.length})</div><div class="tbl-wrap">${ordersTable(os)}</div></div>
     <div class="acts"><button class="btn" data-close>Đóng</button></div>`,
