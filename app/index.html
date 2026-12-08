@@ -1812,7 +1812,9 @@ function viewCustomers(el){
 /* Phiếu in thông tin khách hàng kèm đơn kính */
 function printCustomer(c,hi){
   const H=rxHist(c);hi=Math.min(Math.max(0,hi|0),Math.max(0,H.length-1));
-  const rxBlk=k=>{const h=H[k];return h?`${H.length>1?`<div class="small" style="margin-bottom:4px">Ngày đo: ${h.date?fmtDate(h.date):'Không rõ'}</div>`:''}${rxTable(h.rx)}`:'<div class="small muted">Chưa có đơn kính.</div>'};
+  const rxBlk=(k,sw)=>{const h=H[k];if(!h)return '<div class="small muted">Chưa có đơn kính.</div>';let rx=h.rx;
+    if(sw){const t=e=>{e=e||{};const x=rxTranspose(e);return {...e,sph:x.sph,cyl:x.cyl,ax:x.ax}};rx={...rx,od:t(rx.od),os:t(rx.os)}}
+    return `${sw?'<div class="small" style="font-weight:600;margin-bottom:4px">Toa đã đổi (CYL đổi dấu, trục ±90)</div>':''}${H.length>1?`<div class="small" style="margin-bottom:4px">Ngày đo: ${h.date?fmtDate(h.date):'Không rõ'}</div>`:''}${rxTable(rx)}`};
   const os=S.orders.filter(o=>o.customerId===c.id&&o.status!=='cancelled'&&o.status!=='draft').sort((a,b)=>b.date-a.date);
   const last=os[0],br=BR().find(b=>b.id===CUR_BR)||{};
   modal(`<h2>Phiếu thông tin khách hàng</h2>
@@ -1830,37 +1832,37 @@ function printCustomer(c,hi){
       ${last?`<div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px" class="small"><div style="font-weight:600;margin-bottom:4px">Sản phẩm mua gần nhất (${esc(last.code)})</div>${last.items.map(i=>`<div>${esc(i.name)} × ${i.qty}</div>`).join('')}</div>`:''}
       <div class="c small" style="margin-top:10px">Cảm ơn quý khách!</div>
     </div>
-    <div class="card" style="margin-top:12px;padding:12px" id="pr_tools">
-      <div class="small" style="font-weight:600;margin-bottom:6px">Thêm vào phiếu</div>
-      <label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pr_sw" style="width:auto;flex:none;margin:0"> Toa sau khi đổi (CYL đổi dấu, trục ±90)</label>
-      <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="pr_nr" style="width:auto;flex:none;margin:0"> Kính đọc sách: PD gần, ADD, toa nhìn gần</label>
-      <div id="pr_nrin" hidden style="margin-top:8px">
+    <div id="pr_tools">
+      <div id="pr_nrin" hidden class="card" style="margin-top:12px;padding:12px">
+        <div class="small" style="font-weight:600;margin-bottom:6px">Kính đọc sách</div>
         <div class="grid3" style="gap:8px"><label class="f">PD xa (mm)<input id="pr_pd" inputmode="decimal"></label><label class="f">Tuổi<input id="pr_age" inputmode="numeric"></label><label class="f">ADD (để trống: theo tuổi)<input id="pr_add" inputmode="decimal"></label></div>
         <div class="chips" style="margin-top:6px">${DCHIPS.map(([v,l])=>`<button type="button" class="chip${v===40?' on':''}" data-prd="${v}">${l}</button>`).join('')}</div>
         <div class="small muted" id="pr_hint" style="margin-top:6px"></div>
       </div>
     </div>
-    <div class="acts"><button class="btn" id="backC">Quay lại</button><button class="btn pri" id="printC">In phiếu</button></div>`,
+    <div class="acts" style="flex-wrap:wrap"><button class="btn" id="backC" style="margin-right:auto">Quay lại</button>${H.length?'<button class="btn" id="pr_swb">Đổi toa</button><button class="btn" id="pr_nrb">Kính đọc sách</button>':''}<button class="btn pri" id="printC">In phiếu</button></div>`,
   {onMount:(m,close)=>{
     $('#printC',m).onclick=printReceipt;
-    let dcm=40,cur=hi;
+    let dcm=40,cur=hi,sw=false,nrOn=false;
+    const swb=$('#pr_swb',m),nrb=$('#pr_nrb',m);
+    const btns=()=>{if(swb){swb.textContent=sw?'Đóng (về toa gốc)':'Đổi toa';swb.classList.toggle('on',sw);nrb.textContent=nrOn?'Đóng kính đọc sách':'Kính đọc sách'}};
+    swb&&(swb.onclick=()=>{sw=!sw;$('#pr_rxblk',m).innerHTML=rxBlk(cur,sw);btns()});
+    nrb&&(nrb.onclick=()=>{nrOn=!nrOn;btns();extra();nrOn&&$('#pr_age',m).focus()});
     const tb3=x=>`<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${[['MP (OD)',x.od],['MT (OS)',x.os]].map(([lb,e])=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax||'')}</td></tr>`}).join('')}</tbody></table>`;
     const fillFrom=k=>{const r=(H[k]||{}).rx||{};$('#pr_pd',m).value=String(r.pd||'').replace(/[^\d.,]/g,'');const a=dioNum((r.od||{}).add)??dioNum((r.os||{}).add);$('#pr_add',m).value=a!=null?fxD(a):''};
     const extra=()=>{const r=(H[cur]||{}).rx;const box=$('#pr_extra',m);let out='';
-      $('#pr_nrin',m).hidden=!$('#pr_nr',m).checked;
+      $('#pr_nrin',m).hidden=!nrOn;
       $$('[data-prd]',m).forEach(b=>b.classList.toggle('on',+b.dataset.prd===dcm));
-      if(r&&$('#pr_sw',m).checked){const t=e=>{e=e||{};const x=rxTranspose(e);return {sph:x.sph,cyl:x.cyl,ax:x.ax}};
-        out+=`<div class="small" style="font-weight:600;margin:8px 0 4px">Toa sau khi đổi (CYL đổi dấu, trục ±90)</div>${tb3({od:t(r.od),os:t(r.os)})}`}
       const age=parseInt($('#pr_age',m).value,10),sug=addAgeCalc(age,dcm),manual=dioNum($('#pr_add',m).value),pd=parseFloat(String($('#pr_pd',m).value).replace(',','.'));
       $('#pr_hint',m).innerHTML=!sug?'':sug.none?'Dưới 40 tuổi thường chưa cần ADD.':`Gợi ý theo tuổi: <b>${sug.lo===sug.hi?fxD(sug.lo):fxD(sug.lo)+' đến '+fxD(sug.hi)}</b>. ${sug.note}${manual==null?' Đang dùng mức thấp, gõ ADD để đổi.':''}`;
-      if($('#pr_nr',m).checked){const add=manual!=null?manual:sug&&!sug.none?sug.lo:null;const f=x=>x.toFixed(1).replace('.0','');
+      if(nrOn){const add=manual!=null?manual:sug&&!sug.none?sug.lo:null;const f=x=>x.toFixed(1).replace('.0','');
         const nr=e=>{e=e||{};if(add==null||![e.sph,e.cyl,e.ax].some(x=>String(x??'').trim()))return {};const cy=dioNum(e.cyl);return {sph:dioStr((dioNum(e.sph)||0)+add),cyl:cy?dioStr(cy):'',ax:cy?e.ax:''}};
         if(pd>0||add!=null)out+=`<div class="small" style="font-weight:600;margin:8px 0 4px">Kính đọc sách · ${dcm} cm</div><div class="small num">${pd>0?`PD gần: <b>${f(half(pdNearCalc(pd,dcm)))} mm</b>`:''}${pd>0&&add!=null?' · ':''}${add!=null?`ADD: <b>${fxD(add)}</b>`:''}</div>${r&&add!=null?`<div class="small" style="margin:4px 0">Toa nhìn gần (SPH + ADD)</div>${tb3({od:nr(r.od),os:nr(r.os)})}`:''}`}
       box.innerHTML=out};
     fillFrom(cur);extra();
     $('#pr_tools',m).addEventListener('input',extra);$('#pr_tools',m).addEventListener('change',extra);
     $$('[data-prd]',m).forEach(b=>b.onclick=()=>{dcm=+b.dataset.prd;extra()});
-    const sel=$('#pr_rx',m);sel&&(sel.onchange=()=>{cur=+sel.value;$('#pr_rxblk',m).innerHTML=rxBlk(cur);fillFrom(cur);extra()});
+    const sel=$('#pr_rx',m);sel&&(sel.onchange=()=>{cur=+sel.value;$('#pr_rxblk',m).innerHTML=rxBlk(cur,sw);fillFrom(cur);extra()});
     $('#backC',m).onclick=()=>{close();customerDetail(c)};
   }});
 }
