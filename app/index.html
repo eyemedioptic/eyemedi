@@ -286,6 +286,7 @@ document.addEventListener('change',e=>{const sl=e.target;if(!(sl instanceof HTML
   const ok=()=>{const n=addCat(inp.value);if(!n){inp.focus();return}if(![...sl.options].some(o=>o.value===n)){const o=document.createElement('option');o.textContent=n;sl.insertBefore(o,sl.querySelector('option[value="__new"]'))}sl.value=n;sl.dataset.prev=n;row.remove();sl.dispatchEvent(new Event('change',{bubbles:true}));toast('Đã thêm danh mục '+n)};
   row.querySelectorAll('button')[0].onclick=ok;row.querySelectorAll('button')[1].onclick=()=>row.remove();
   inp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();ok()}}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rxswap]');if(b)rxSwapInputs(b.closest('.modal'))});
 document.addEventListener('focusin',e=>{const sl=e.target;if(sl instanceof HTMLSelectElement&&sl.value!=='__new')sl.dataset.prev=sl.value});
 const METHODS={cash:'Tiền mặt',bank:'Chuyển khoản',card:'Quẹt thẻ',cod:'Thu hộ (COD)'};
 const CHANNELS={pos:'Tại quầy',facebook:'Facebook',zalo:'Zalo',chatbot:'Chatbot',ctv:'Cộng tác viên',web:'Website',shopee:'Shopee'};
@@ -751,6 +752,37 @@ async function checkout(asDraft){
 }
 /* Độ kính nhập thiếu dấu chấm: -225 -> -2.25, 100 -> 1.00 */
 function fmtDio(v){v=String(v??'').trim();const m=v.match(/^([+-]?)(\d{3,4})$/);if(!m)return v;return m[1]+(+m[2]/100).toFixed(2)}
+/* Đổi toa: SPH mới = SPH + CYL, CYL đổi dấu, trục ±90 (giữ trong 1–180). Nhập -250 hiểu là -2.50 */
+const dioNum=v=>{v=String(v??'').trim().replace(',','.');if(!v)return null;if(/^pl(an)?o?$/i.test(v))return 0;const m=v.match(/^([+-]?)(\d{3,4})$/);if(m)return (m[1]==='-'?-1:1)*(+m[2]/100);const n=parseFloat(v);return isNaN(n)?null:n};
+const dioStr=n=>{if(n==null)return '';n=Math.round(n*100)/100;return n===0?'Plano':(n>0?'+':'')+n.toFixed(2)};
+function rxTranspose(e){const sph=dioNum(e.sph),cyl=dioNum(e.cyl);let ax=parseInt(String(e.ax??'').trim(),10);
+  if(cyl==null||cyl===0)return {sph:e.sph,cyl:e.cyl,ax:e.ax,same:true};
+  const out={sph:dioStr((sph||0)+cyl),cyl:dioStr(-cyl),ax:''};
+  if(!isNaN(ax)){ax=ax%180||180;out.ax=String(ax>90?ax-90:ax+90)}return out}
+function rxConvertForm(){
+  const cell=(e,k)=>`<td><input data-te="${e}" data-tk="${k}"${k==='ax'?' inputmode="numeric"':''} placeholder="${k==='ax'?'180':'-2.50'}"></td>`;
+  modal(`<h2>Đổi toa kính</h2>
+    <div class="small muted" style="margin-bottom:8px">Đổi toa trụ dương sang trụ âm và ngược lại. Công thức: <b>SPH mới = SPH + CYL</b>, <b>CYL đổi dấu</b>, <b>trục ± 90</b> (trục trên 90 thì trừ 90, từ 90 trở xuống thì cộng 90). Có thể gõ -250 thay cho -2.50.</div>
+    <div class="small" style="font-weight:600;margin-bottom:4px">Toa gốc</div>
+    <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>
+      <tr><th>MP (OD)</th>${cell('od','sph')}${cell('od','cyl')}${cell('od','ax')}</tr>
+      <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}</tr></tbody></table></div>
+    <div class="small" style="font-weight:600;margin:12px 0 4px">Toa sau khi đổi</div><div id="tr_out"></div>
+    <div class="acts"><button type="button" class="btn" id="tr_clear" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="tr_copy">Sao chép kết quả</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
+    const get=e=>{const o={};$$(`[data-te="${e}"]`,m).forEach(i=>o[i.dataset.tk]=i.value);return o};
+    let res={};
+    const draw=()=>{res={od:rxTranspose(get('od')),os:rxTranspose(get('os'))};
+      const row=(lb,e)=>{const r=res[e];return `<tr><th>${lb}</th><td><b>${esc(r.sph||'')}</b></td><td><b>${esc(r.cyl||'')}</b></td><td><b>${esc(r.ax||'')}</b></td></tr>`};
+      $('#tr_out',m).innerHTML=`<div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${row('MP (OD)','od')}${row('MT (OS)','os')}</tbody></table></div>${['od','os'].some(e=>res[e].same&&get(e).sph)?'<div class="small muted" style="margin-top:4px">Mắt không có độ loạn (CYL trống hoặc 0) thì toa giữ nguyên.</div>':''}`};
+    m.addEventListener('input',draw);draw();
+    $('#tr_clear',m).onclick=()=>{$$('[data-te]',m).forEach(i=>i.value='');draw();$('[data-te]',m).focus()};
+    $('#tr_copy',m).onclick=()=>{const t=e=>`SPH ${res[e].sph||'-'}  CYL ${res[e].cyl||'-'}  AXIS ${res[e].ax||'-'}`;
+      navigator.clipboard.writeText(`MP: ${t('od')}\nMT: ${t('os')}`).then(()=>toast('Đã sao chép toa sau khi đổi')).catch(()=>toast('Không sao chép được'))};
+  }});
+}
+/* nút Đổi toa trong form đơn kính: đổi luôn các ô đang nhập */
+function rxSwapInputs(m){let n=0;['od','os'].forEach(e=>{const g=k=>$(`[data-e="${e}"][data-k="${k}"]`,m);if(!g('sph'))return;const r=rxTranspose({sph:g('sph').value,cyl:g('cyl').value,ax:g('ax').value});if(r.same)return;g('sph').value=r.sph;g('cyl').value=r.cyl;g('ax').value=r.ax;n++});
+  toast(n?'Đã đổi toa (CYL đổi dấu, trục ±90)':'Toa chưa có CYL để đổi')}
 function rxTable(rx){
   if(!rx)return '';
   const row=(lb,e)=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`};
@@ -1639,6 +1671,7 @@ function newRxForm(c,after){
         <tr><th>MP (OD)</th>${cell('od','sph')}${cell('od','cyl')}${cell('od','ax')}${cell('od','add')}</tr>
         <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}${cell('os','add')}</tr>
       </tbody></table></div>
+      <button type="button" class="btn sm" data-rxswap style="align-self:flex-start">Đổi toa (CYL ±)</button>
       <label class="f" style="max-width:200px">Khoảng cách đồng tử PD (mm)<input id="rx_pd" inputmode="decimal"></label>
       <label class="f">Ghi chú<textarea id="rx_note" rows="3" placeholder="VD: kính nhìn xa, đổi màu, người đo, bệnh viện..."></textarea></label>
       ${c.rx?'<button type="button" class="btn sm" id="rx_copy" style="align-self:flex-start">Chép từ đơn kính gần nhất để sửa</button>':''}
@@ -1686,6 +1719,7 @@ function editCustomer(c,after){
         <tr><th>MP (OD)</th>${cell('od','sph')}${cell('od','cyl')}${cell('od','ax')}${cell('od','add')}</tr>
         <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}${cell('os','add')}</tr>
       </tbody></table></div>
+      <button type="button" class="btn sm" data-rxswap style="margin-top:6px">Đổi toa (CYL ±)</button>
       <label class="f" style="margin-top:8px;max-width:160px">Khoảng cách đồng tử PD (mm)<input id="c_pd" value="${esc(rx.pd)}" inputmode="decimal"></label>
       ${c.rx?'<div class="small muted" style="margin-top:6px">Sửa ở đây là sửa toa gần nhất. Khách đo lại thì dùng nút <b>+ Đơn kính mới</b> để giữ toa cũ trong lịch sử.</div>':''}
       <label class="f" style="margin-top:8px">Ghi chú đơn kính<textarea id="c_rxnote" rows="2" placeholder="VD: kính nhìn xa, đổi màu, người đo...">${esc(rx.note)}</textarea></label></div>
@@ -2893,6 +2927,7 @@ function viewMore(el){
       ['truck','Đã đẩy vận chuyển',ordGo('pushed'),1,ords().filter(o=>o.status==='pushed').length],
       ['truck','Đơn đang giao',ordGo('shipping'),1,ship],
       ['users','Khách hàng',()=>goTo('khach-hang'),1],
+      ['swap','Đổi toa kính',rxConvertForm,1],
       ['ctv','Đơn cộng tác viên',ctvLink,SERVER&&can('don_tat_ca'),(NOTICE||{}).ctvNew]]],
     ['Quản lý sản phẩm',[
       ['glasses','Sản phẩm',()=>goTo('san-pham'),1],
