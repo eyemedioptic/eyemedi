@@ -885,9 +885,9 @@ Tuổi chỉ là điểm bắt đầu. Để chính xác:
 function refractionGuide(){
   modal(`<h2>Kiến thức khúc xạ</h2><input id="kx_q" placeholder="Tìm: loạn, ADD, chiết suất, PD..." style="margin-bottom:8px">
     <div id="kx_l">${KX.map(([t,h],k)=>`<details class="kx" data-k="${k}" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px"${k===0?' open':''}><summary style="font-weight:600;cursor:pointer">${t}</summary><div class="small kxb" style="margin-top:8px;line-height:1.6">${h}</div></details>`).join('')}</div>
-    <div class="acts"><button type="button" class="btn" id="kx_tr">Mở Đổi toa kính</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
+    <div class="acts"><button type="button" class="btn" id="kx_rt">Nhập kết quả soi bóng</button><button type="button" class="btn" id="kx_tr">Mở Đổi toa kính</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
     $('#kx_q',m).oninput=e=>{const q=norm(e.target.value.trim());$$('.kx',m).forEach(d=>{const hit=!q||norm(d.textContent).includes(q);d.hidden=!hit;if(q&&hit)d.open=true})};
-    $('#kx_tr',m).onclick=()=>{close();rxConvertForm()}}});
+    $('#kx_tr',m).onclick=()=>{close();rxConvertForm()};$('#kx_rt',m).onclick=()=>{close();retinoForm()}}});
 }
 /* Tính PD đọc sách: PD gần = PD xa × d ÷ (d + 27) */
 const DCHIPS=[[33,'Điện thoại 33 cm'],[40,'Sách 40 cm'],[60,'Máy tính 60 cm']];
@@ -941,6 +941,46 @@ function addAgeForm(){
         ${sph!=null?`<div class="num" style="margin-top:6px">Độ nhìn gần = SPH + ADD = <b>${dioStr(sph+lo)}</b>${hi!==lo?` đến <b>${dioStr(sph+hi)}</b>`:''} (CYL, trục giữ nguyên)</div>`:''}
         <div class="small muted" style="margin-top:6px">Người viễn thường cần ADD cao hơn một chút, người cận nhẹ thì thấp hơn.</div></div>`};
     m.addEventListener('input',draw);$$('[data-d]',m).forEach(b=>b.onclick=()=>{$('#aa_d',m).value=b.dataset.d;draw()});draw();
+  }});
+}
+/* Soi bóng đồng tử: độ trung hòa 2 kinh tuyến chính − 1/d (m) → toa trụ âm */
+function retinoCalc(n1,a1,n2,wd){const q=x=>Math.round(x*4)/4,w=100/wd;
+  if(n1==null&&n2==null)return null;
+  const p1=n1==null?null:q(n1-w),p2=n2==null?null:q(n2-w);
+  if(p2==null||p1===p2||isNaN(a1))return {sph:dioStr(p1!=null?p1:p2),cyl:'',ax:'',p1,p2};
+  const b=((a1%180)+180)%180||180,b2=b>90?b-90:b+90;
+  const hi=Math.max(p1,p2),lo=Math.min(p1,p2),axHi=p1>=p2?b:b2;
+  return {sph:dioStr(hi),cyl:dioStr(lo-hi),ax:String(axHi),p1,p2,b,b2}}
+function retinoForm(){
+  const row=e=>`<tr><th>${e==='od'?'MP (OD)':'MT (OS)'}</th><td><input data-re="${e}" data-rk="a1" inputmode="numeric"></td><td><input data-re="${e}" data-rk="n1" inputmode="decimal"></td><td class="small muted" data-re2="${e}">—</td><td><input data-re="${e}" data-rk="n2" inputmode="decimal"></td></tr>`;
+  modal(`<h2>Kết quả soi bóng đồng tử</h2>
+    <div class="small muted" style="margin-bottom:8px">Nhập độ kính <b>trung hòa</b> ở 2 kinh tuyến chính của từng mắt. Công thức: <b>độ thật = độ trung hòa − 1 ÷ khoảng cách làm việc (m)</b> (67 cm bù -1.50, 50 cm bù -2.00). Kinh tuyến dương hơn là SPH, CYL = hiệu 2 kinh tuyến (trụ âm), trục = kinh tuyến dương hơn. Không loạn thị thì chỉ cần nhập kinh tuyến 1. Có thể gõ +200 thay cho +2.00.</div>
+    <label class="f" style="max-width:220px">Khoảng cách làm việc (cm)<input id="rt_wd" inputmode="decimal" value="67"></label>
+    <div class="chips" style="margin:6px 0 10px">${[[50,'50 cm (-2.00)'],[67,'67 cm (-1.50)'],[100,'100 cm (-1.00)']].map(([v,l])=>`<button type="button" class="chip${v===67?' on':''}" data-wd="${v}">${l}</button>`).join('')}</div>
+    <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>Kinh tuyến 1 (độ)</th><th>Trung hòa KT1</th><th>Kinh tuyến 2</th><th>Trung hòa KT2</th></tr></thead><tbody>${row('od')}${row('os')}</tbody></table></div>
+    <div id="rt_out" style="margin-top:12px"></div>
+    <div class="acts"><button type="button" class="btn" id="rt_clear" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="rt_tr">Mở Đổi toa kính</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
+    let res={};
+    const v=(e,k)=>$(`[data-re="${e}"][data-rk="${k}"]`,m).value;
+    const draw=()=>{const wd=parseFloat(String($('#rt_wd',m).value).replace(',','.'));
+      $$('[data-wd]',m).forEach(b=>b.classList.toggle('on',+b.dataset.wd===wd));
+      if(!(wd>0)){$('#rt_out',m).innerHTML='<div class="small muted">Nhập khoảng cách làm việc.</div>';return}
+      ['od','os'].forEach(e=>{const a=parseInt(v(e,'a1'),10);$(`[data-re2="${e}"]`,m).textContent=isNaN(a)?'—':String((a%180||180)>90?(a%180||180)-90:(a%180||180)+90);
+        res[e]=retinoCalc(dioNum(v(e,'n1')),a,dioNum(v(e,'n2')),wd)});
+      const f=x=>x==null?'':dioStr(x);
+      const line=(lb,e)=>{const r=res[e];if(!r)return `<tr><th>${lb}</th><td></td><td></td><td></td><td class="small muted"></td></tr>`;
+        return `<tr><th>${lb}</th><td><b>${esc(r.sph)}</b></td><td><b>${esc(r.cyl)}</b></td><td><b>${esc(r.ax)}</b></td><td class="small muted">${r.b!=null?`KT ${r.b}: ${f(r.p1)} · KT ${r.b2}: ${f(r.p2)}`:`${f(r.p1!=null?r.p1:r.p2)}`}</td></tr>`};
+      const tr=e=>{const r=res[e];if(!r||!r.cyl)return r?{sph:r.sph,cyl:'',ax:''}:{};const x=rxTranspose(r);return {sph:x.sph,cyl:x.cyl,ax:x.ax}};
+      const any=res.od||res.os;
+      $('#rt_out',m).innerHTML=any?`<div class="small" style="font-weight:600;margin-bottom:4px">Toa kính (trụ âm) · đã bù ${dioStr(-Math.round(100/wd*4)/4)}</div>
+        <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>Sau khi bù</th></tr></thead><tbody>${line('MP (OD)','od')}${line('MT (OS)','os')}</tbody></table></div>
+        <div class="small" style="font-weight:600;margin:10px 0 4px">Toa tương đương (trụ dương)</div>
+        <div class="tbl-wrap"><table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th></tr></thead><tbody>${[['MP (OD)','od'],['MT (OS)','os']].map(([lb,e])=>{const x=tr(e);return `<tr><th>${lb}</th><td>${esc(x.sph||'')}</td><td>${esc(x.cyl||'')}</td><td>${esc(x.ax||'')}</td></tr>`}).join('')}</tbody></table></div>
+        <div class="small muted" style="margin-top:6px">Kết quả soi bóng là điểm xuất phát, cần thử kính chủ quan trước khi cho toa.</div>`:'<div class="small muted">Nhập độ trung hòa để xem toa.</div>'};
+    m.addEventListener('input',draw);$$('[data-wd]',m).forEach(b=>b.onclick=()=>{$('#rt_wd',m).value=b.dataset.wd;draw()});draw();
+    $$('[data-rk="n1"],[data-rk="n2"]',m).forEach(i=>i.addEventListener('blur',()=>{const x=fmtDio(i.value);if(x!==i.value){i.value=x;draw()}}));
+    $('#rt_clear',m).onclick=()=>{$$('[data-re]',m).forEach(i=>i.value='');draw()};
+    $('#rt_tr',m).onclick=()=>{const r=res;close();rxConvertForm();setTimeout(()=>{['od','os'].forEach(e=>{const x=r[e];if(!x)return;[['sph',x.sph],['cyl',x.cyl],['ax',x.ax]].forEach(([k,val])=>{const i=document.querySelector(`[data-te="${e}"][data-tk="${k}"]`);if(i)i.value=val||''})});const i=document.querySelector('[data-te]');i&&i.dispatchEvent(new Event('input',{bubbles:true}))},50)};
   }});
 }
 function rxConvertForm(){
@@ -3206,6 +3246,7 @@ function viewMore(el){
       ['truck','Đơn đang giao',ordGo('shipping'),1,ship],
       ['users','Khách hàng',()=>goTo('khach-hang'),1],
       ['swap','Đổi toa kính',rxConvertForm,1],
+      ['swap','Kết quả soi bóng đồng tử',retinoForm,1],
       ['swap','Tính PD đọc sách',pdNearForm,1],
       ['swap','ADD theo tuổi',addAgeForm,1],
       ['list','Kiến thức khúc xạ',refractionGuide,1]]],
