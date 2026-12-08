@@ -1,0 +1,88 @@
+/* Bộ đếm lượt truy cập & thời gian xem – EYEMEDI. Gửi về Google Sheet qua Apps Script. */
+(function () {
+  var URL = window.EM_TK_URL || 'https://script.google.com/macros/s/AKfycbzTE8l007v5XfusO_8hSE1r1J83AA2-mK9CbuE9xdfChZkwBGRMEqYTlKuPgPThX6NtBw/exec';
+  /* Footer: "Đang truy cập" = số khách thật 5 phút gần nhất (tối thiểu 1 = chính người đang xem).
+     "Lượt truy cập" = tổng thật + 3 số cuối ngẫu nhiên 111–999, tự đổi mỗi 3 giây. */
+  (function () {
+    var el = document.getElementById('tongTruyCap'), on = document.getElementById('online');
+    if (!URL || (!el && !on)) return;
+    var tong = 0;
+    try { tong = Number(localStorage.getItem('em-tong')) || 0; } catch (e) {}
+    function show() {
+      if (!el) return;
+      var r = 111 + Math.floor(Math.random() * 889);
+      el.textContent = (tong * 1000 + r).toLocaleString('vi-VN');
+    }
+    show(); if (el) setInterval(show, 3000);
+    fetch(URL).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d) return;
+      if (d.tong >= 0) { tong = Number(d.tong) || 0; show(); try { localStorage.setItem('em-tong', tong); } catch (e) {} }
+      if (on && d.dangXem >= 0) on.textContent = Math.max(1, Number(d.dangXem) || 0);
+    }).catch(function () {});
+  })();
+  if (!URL || navigator.webdriver || /bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return;
+  function id() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
+  function set(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
+  var moi = 0, vid = get(localStorage, 'em-vid');
+  if (!vid) { vid = 'KH-' + id(); set(localStorage, 'em-vid', vid); moi = 1; }
+  var sid = get(sessionStorage, 'em-sid');
+  if (!sid) { sid = id(); set(sessionStorage, 'em-sid', sid); }
+  var pv = id(), seen = 0, last = Date.now(), vis = !document.hidden, maxScroll = 0, sentEnd = 0;
+  var dev = /iPad|Tablet/i.test(navigator.userAgent) ? 'Máy tính bảng' : (/Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Điện thoại' : 'Máy tính');
+  function send(o) {
+    var b = new URLSearchParams(o);
+    if (navigator.sendBeacon && navigator.sendBeacon(URL, b)) return;
+    try { fetch(URL, { method: 'POST', body: b, mode: 'no-cors', keepalive: true }); } catch (e) {}
+  }
+  function tick() { if (vis) seen += Date.now() - last; last = Date.now(); }
+  function scrollPct() {
+    var h = document.documentElement, t = (h.scrollHeight - h.clientHeight) || 1;
+    maxScroll = Math.max(maxScroll, Math.round((h.scrollTop || document.body.scrollTop) / t * 100));
+  }
+  function end() {
+    tick(); if (seen < 1000) return;
+    send({ t: 'end', pv: pv, dur: Math.round(seen / 1000), scroll: Math.min(100, maxScroll) });
+    sentEnd = 1;
+  }
+  send({ t: 'pv', pv: pv, vid: vid, sid: sid, moi: moi, page: location.pathname + location.search, title: document.title, ref: document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : '', dev: dev });
+  window.addEventListener('scroll', scrollPct, { passive: true }); scrollPct();
+  document.addEventListener('visibilitychange', function () {
+    tick(); vis = !document.hidden;
+    if (document.hidden) end();
+  });
+  window.addEventListener('pagehide', end);
+
+  /* Lượt bấm mua: bọc addToCart (Thêm vào giỏ / Mua) và submitOrder (Gửi đơn hàng) */
+  var src = get(sessionStorage, 'em-ref');
+  if (src === null) { src = document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : ''; set(sessionStorage, 'em-ref', src); }
+  function base(t) { return { t: t, vid: vid, sid: sid, page: location.pathname, ref: src, dev: dev }; }
+  function sp(id) { try { return (typeof PRODUCTS !== 'undefined' && PRODUCTS.find(function (x) { return x.id === id; })) || {}; } catch (e) { return {}; } }
+  function cartQty() { try { var n = 0; for (var k in cart) n += Number(cart[k]) || 0; return n; } catch (e) { return 0; } }
+  function hook() {
+    if (typeof window.addToCart === 'function' && !window.addToCart._em) {
+      var a = window.addToCart;
+      window.addToCart = function (id) {
+        var r = a.apply(this, arguments);
+        try { var p = sp(id), o = base('buy'); o.act = 'Thêm vào giỏ'; o.sp = p.code || id; o.ten = p.name || id; o.gia = p.price || 0; o.sl = 1; send(o); } catch (e) {}
+        return r;
+      };
+      window.addToCart._em = 1;
+    }
+    if (typeof window.submitOrder === 'function' && !window.submitOrder._em) {
+      var s = window.submitOrder;
+      window.submitOrder = function () {
+        var sl = cartQty(), had = document.querySelectorAll('.order-success').length;
+        var r = s.apply(this, arguments);
+        Promise.resolve(r).then(function () {
+          if (document.querySelectorAll('.order-success').length <= had) return;
+          var o = base('order'); o.sl = sl; o.tong = (document.getElementById('orderTotal') || {}).value || ''; send(o);
+        }).catch(function () {});
+        return r;
+      };
+      window.submitOrder._em = 1;
+    }
+  }
+  hook();
+  if (document.readyState !== 'complete') window.addEventListener('load', hook);
+})();
