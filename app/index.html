@@ -2706,7 +2706,7 @@ function shiftView(sid,month){
     return `<button type="button" class="shd${x?' on':''}${ds===today?' td':''}" data-d="${ds}"${past?' disabled':''}><b>${d}</b>${x?`<span>${esc(x.in)}<br>${esc(x.out)}</span><i>${fH(shHours(x)).replace(' giờ','h')}</i>`:'<span class="muted">Off</span>'}</button>`};
   const prev=new Date(Y,M-2,1),next=new Date(Y,M,1);
   modal(`<style>.shg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.shg .h{font-size:11px;text-align:center;color:var(--muted)}.shd{min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);padding:4px 2px;font-size:11px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:inherit}.shd b{font-size:13px}.shd i{font-style:normal;font-weight:600;color:var(--accent)}.shd.on{background:var(--accent-soft);border-color:var(--accent)}.shd.td{outline:2px solid var(--accent)}.shd.sel{background:#fde68a;border-color:#d97706}.shd:disabled{opacity:.45;cursor:default}</style>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Lịch làm việc</h2>${admin&&staff.length?`<select id="sh_st" style="width:auto">${staff.map(x=>`<option value="${esc(x.id)}"${x.id===sid?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Lịch làm việc</h2>${admin?'<button class="btn sm" id="sh_rep">Tổng hợp giờ làm</button>':''}${admin&&staff.length?`<select id="sh_st" style="width:auto">${staff.map(x=>`<option value="${esc(x.id)}"${x.id===sid?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}</div>
     <div style="display:flex;align-items:center;gap:8px;margin:10px 0"><button class="btn sm" id="sh_prev">‹</button><b style="flex:1;text-align:center">Tháng ${M}/${Y}</b><button class="btn sm" id="sh_next">›</button></div>
     <div class="small" style="margin-bottom:8px">${esc(who)}: <b>${mine.length}</b> ngày làm · tổng <b>${fH(tot)}</b> trong tháng</div>
     <div class="shg">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<div class="h">${x}</div>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:days},(_,i)=>cell(i+1)).join('')}</div>
@@ -2718,6 +2718,7 @@ function shiftView(sid,month){
     const re=(s2,mo)=>{close();shiftView(s2,mo)};
     $('#sh_prev',m).onclick=()=>re(sid,ymd(prev).slice(0,7));$('#sh_next',m).onclick=()=>re(sid,ymd(next).slice(0,7));
     const st=$('#sh_st',m);st&&(st.onchange=()=>re(st.value,month));
+    const rp=$('#sh_rep',m);rp&&(rp.onclick=()=>{close();shiftReport()});
     const go=async(off)=>{const a=$('#sh_in',m).value,b=$('#sh_out',m).value;
       if(!off&&!(hm(a)!=null&&hm(b)!=null&&hm(b)>hm(a))){toast('Giờ ra ca phải sau giờ vào ca');return}
       const btn=$(off?'#sh_off':'#sh_ok',m);btn.disabled=true;
@@ -2725,6 +2726,29 @@ function shiftView(sid,month){
         S.shifts=(S.shifts||[]).filter(x=>!(x.staffId===sid&&sel.has(x.date))).concat(d.shifts||[])}catch(e){oldServerToast(e);btn.disabled=false;return}
       toast(off?'Đã đặt Off':'Đã đăng ký giờ làm');renderNotice();re(sid,month)};
     $('#sh_ok',m).onclick=()=>go(false);$('#sh_off',m).onclick=()=>go(true);
+  }})}
+/* Tổng hợp giờ làm từng nhân sự (Admin): theo ngày, tháng hoặc khoảng tự chọn */
+function shiftReport(st){
+  const t=vnToday(),mo=t.slice(0,7),[Y,M]=mo.split('-').map(Number),pm=ymd(new Date(Y,M-2,1)).slice(0,7),last=(y,m)=>ymd(new Date(y,m,0));
+  st=st||{mode:'month',from:mo+'-01',to:last(Y,M),open:''};
+  const R={day:[t,t],month:[mo+'-01',last(Y,M)],prev:[pm+'-01',last(Y,M-1)]};
+  if(R[st.mode]){st.from=R[st.mode][0];st.to=R[st.mode][1]}
+  modal(`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Tổng hợp giờ làm</h2><button class="btn sm" id="sr_back">‹ Lịch làm việc</button></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${[['day','Hôm nay'],['month','Tháng này'],['prev','Tháng trước'],['custom','Tùy chọn']].map(([k,l])=>`<button class="btn sm${st.mode===k?' pri':''}" data-sm="${k}">${l}</button>`).join('')}</div>
+    <div class="grid2" style="gap:8px"><label class="f" style="margin:0">Từ ngày<input type="date" id="sr_from" value="${st.from}"></label><label class="f" style="margin:0">Đến ngày<input type="date" id="sr_to" value="${st.to}"></label></div>
+    <div id="sr_out" style="margin-top:12px"><div class="empty">Đang tải…</div></div>
+    <div class="acts"><button class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:async(m,close)=>{
+    const re=x=>{close();shiftReport({...st,...x})};
+    $$('[data-sm]',m).forEach(b=>b.onclick=()=>re({mode:b.dataset.sm}));
+    $('#sr_from',m).onchange=e=>re({mode:'custom',from:e.target.value});$('#sr_to',m).onchange=e=>re({mode:'custom',to:e.target.value});
+    $('#sr_back',m).onclick=()=>{close();shiftView()};
+    let L;try{L=(await api('posShiftList',{from:st.from,to:st.to})).shifts}catch(e){$('#sr_out',m).innerHTML=`<div class="empty">${esc(e.message)}</div>`;return}
+    const by={};L.forEach(x=>{const k=x.staffId,o=by[k]=by[k]||{name:x.staffName,days:[],h:0};o.days.push(x);o.h+=shHours(x)});
+    (S.staffNames||[]).forEach(x=>{by[x.id]=by[x.id]||{name:x.name,days:[],h:0};by[x.id].name=x.name});
+    const rows=Object.entries(by).sort((a,b)=>b[1].h-a[1].h||a[1].name.localeCompare(b[1].name));
+    const tot=rows.reduce((a,[,o])=>a+o.h,0);
+    $('#sr_out',m).innerHTML=`<div class="small" style="margin-bottom:6px">Từ ${dmy(st.from)} đến ${dmy(st.to)} · tổng <b>${fH(tot)}</b></div><div class="tbl-wrap"><table><thead><tr><th>Nhân sự</th><th class="r">Số ngày trực</th><th class="r">Tổng giờ</th></tr></thead><tbody>${rows.map(([k,o])=>`<tr class="click" data-sr="${esc(k)}"><td><b>${esc(o.name)}</b></td><td class="r num">${o.days.length}</td><td class="r num"><b>${fH(o.h)}</b></td></tr>${st.open===k?`<tr><td colspan="3" style="background:var(--accent-soft)">${o.days.length?o.days.sort((a,b)=>a.date<b.date?-1:1).map(x=>`<div class="small num" style="display:flex;gap:10px"><span style="width:90px">${dmy(x.date)}</span><span style="flex:1">${esc(x.in)} – ${esc(x.out)}</span><b>${fH(shHours(x))}</b></div>`).join(''):'<div class="small muted">Không có ngày trực</div>'}</td></tr>`:''}`).join('')}</tbody></table></div><div class="small muted" style="margin-top:6px">Bấm vào tên để xem chi tiết từng ngày.</div>`;
+    $$('[data-sr]',m).forEach(r=>r.onclick=()=>re({open:st.open===r.dataset.sr?'':r.dataset.sr}));
   }})}
 function renderNotice(){const el=$('#noticeBar');if(el){el.innerHTML=noticeInner();bindNotice(el)}}
 

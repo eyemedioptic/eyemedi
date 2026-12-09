@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-10a';
+var POS_CODE_VERSION = '2026-12-10b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2224,6 +2224,12 @@ API.posShiftSave = function (r) {
     posPut_('shift', o, nv); return o;
   });
   return { shifts: out };
+};
+API.posShiftList = function (r) {
+  posAuth_(r, 'quan_tri');
+  var re = /^\d{4}-\d{2}-\d{2}$/, from = String(r.from || ''), to = String(r.to || '');
+  if (!re.test(from) || !re.test(to)) throw new Error('Chọn khoảng ngày');
+  return { shifts: posData_('shift').filter(function (x) { return x.date >= from && x.date <= to; }) };
 };
 API.posShiftDelete = function (r) {
   var nv = posAuth_(r, null), t = posShiftTarget_(nv, r);
