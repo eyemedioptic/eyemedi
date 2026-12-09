@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-10c';
+var POS_CODE_VERSION = '2026-12-10d';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2231,7 +2231,7 @@ function posShiftTarget_(nv, r) {
 }
 API.posShiftSave = function (r) {
   var nv = posAuth_(r, null), t = posShiftTarget_(nv, r);
-  var ok = function (x) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(x); }, a = String(r['in'] || ''), b = String(r.out || '');
+  var ok = function (x) { return /^([01]\d|2[0-3]):(00|30)$/.test(x); }, a = String(r['in'] || ''), b = String(r.out || '');
   if (!ok(a) || !ok(b) || b <= a) throw new Error('Giờ ra ca phải sau giờ vào ca');
   var out = t.dates.map(function (d) {
     var o = { id: t.st.id + '_' + d, staffId: t.st.id, staffName: t.st.full_name, date: d, 'in': a, out: b, by: nv.full_name, at: Date.now(),
