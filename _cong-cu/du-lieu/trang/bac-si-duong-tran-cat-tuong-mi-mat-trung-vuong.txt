@@ -1,0 +1,38 @@
+TIEU_DE: BS.CKII Dương Trân Cát Tường – Tạo hình mí mắt tại Khoa Mắt Bệnh viện Trưng Vương
+TITLE: Bác sĩ Dương Trân Cát Tường – mí mắt Trưng Vương | EYEMEDI
+SLUG: bac-si-duong-tran-cat-tuong-mi-mat-trung-vuong
+TU_KHOA_CHINH: bác sĩ Dương Trân Cát Tường
+TU_KHOA_PHU: cắt mí Trưng Vương, điều trị sụp mí, tạo nếp mí, khoa Mắt Trưng Vương, Lý Thường Kiệt
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS.CKII Dương Trân Cát Tường, Khoa Mắt BV Trưng Vương: tạo hình thẩm mỹ mí mắt, cắt mí, điều trị sụp mí, địa chỉ 266 Lý Thường Kiệt và số điện thoại.
+NGAY_DANG: 2026-12-10
+DOAN_MO_DAU: Mí mắt vừa liên quan thẩm mỹ vừa ảnh hưởng thị lực: mí sụp nhiều có thể che bớt tầm nhìn. Vì vậy, ngoài thẩm mỹ viện, nhiều người tìm đến bác sĩ nhãn khoa để khám mí. BS.CKII Dương Trân Cát Tường thuộc Khoa Mắt Bệnh viện Trưng Vương, được giới thiệu chuyên về tạo hình thẩm mỹ vùng mắt.
+ANH_RIENG:
+anh-rieng/bac-si-duong-tran-cat-tuong-mi-mat-trung-vuong-1.jpg | Thông tin BS.CKII Dương Trân Cát Tường – Khoa Mắt BV Trưng Vương
+anh-rieng/bac-si-duong-tran-cat-tuong-mi-mat-trung-vuong-2.jpg | Kỹ thuật viên EYEMEDI chỉnh gọng thử khi đo mắt
+anh-rieng/bac-si-duong-tran-cat-tuong-mi-mat-trung-vuong-3.jpg | Đo khúc xạ tự động tại EYEMEDI
+H2_1: Bác sĩ nhãn khoa chuyên vùng mí
+NOI_DUNG_1: <p>Theo bài tổng hợp của Medpro, <b>BS.CKII Dương Trân Cát Tường</b> công tác tại Khoa Mắt Bệnh viện Trưng Vương và có nhiều năm kinh nghiệm phẫu thuật tạo hình thẩm mỹ vùng mắt. Khoa Mắt của bệnh viện được giới thiệu có thực hiện phẫu thuật chỉnh hình mắt như lé, sụp mí, lật mí và tạo hình thẩm mỹ mắt, bên cạnh mổ đục thủy tinh thể và điều trị bệnh võng mạc.</p>
+<p>Xem thông tin bác sĩ trên <a href="https://medpro.vn/tin-tuc/bac-si-tham-my-tphcm" target="_blank" rel="noopener">bài giới thiệu của Medpro</a>.</p>
+H2_2: Dịch vụ thực hiện và địa chỉ khám
+NOI_DUNG_2: <ul><li>Cắt mí, tạo nếp mí.</li><li>Điều chỉnh, điều trị sụp mí.</li><li>Xử lý da mí chùng nhão.</li><li>Phẫu thuật chỉnh hình mắt khác của Khoa Mắt (lé, lật mí).</li></ul>
+<p><b>Địa chỉ:</b> Khoa Mắt, Bệnh viện Trưng Vương, 266 Lý Thường Kiệt, Phường Diên Hồng (Quận 10 cũ), TP.HCM. <b>Điện thoại bệnh viện:</b> 028 3865 6744. Có thể đặt lịch qua tổng đài Medpro 1900 2115.</p>
+H2_3: Sụp mí có ảnh hưởng đến đo kính?
+NOI_DUNG_3: <p>Mí sụp che đồng tử có thể làm hẹp thị trường; người bệnh hay nhướn mày hoặc ngửa đầu để nhìn, dễ mỏi trán. Sau phẫu thuật mí, độ mở mắt thay đổi nên nhiều người cần <a href="/dat-lich-do-mat.html">đo lại mắt</a> và chỉnh chiều cao tròng. Ở trẻ em, sụp mí cần khám sớm để tránh nhược thị; xem thêm bài về <a href="/bac-si-tran-dinh-kha-benh-vien-gia-dinh.html">phẫu thuật sụp mí tại BV Nhân dân Gia Định</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật mí, nên đo lại thị lực và chỉnh tâm kính cho đúng. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM đo mắt miễn phí và có kính râm che chắn khi ra nắng.
+HOI_1: BS.CKII Dương Trân Cát Tường làm việc ở đâu?
+DAP_1: Theo Medpro, bác sĩ công tác tại Khoa Mắt Bệnh viện Trưng Vương, 266 Lý Thường Kiệt, TP.HCM.
+HOI_2: Khoa Mắt Trưng Vương có điều trị sụp mí không?
+DAP_2: Có, khoa được giới thiệu thực hiện phẫu thuật chỉnh hình mắt, gồm sụp mí, lật mí và tạo hình thẩm mỹ mắt.
+HOI_3: Sụp mí ở người lớn có tự hết không?
+DAP_3: Sụp mí do tuổi tác thường không tự hết; cần khám để tìm nguyên nhân và quyết định có phẫu thuật hay không.
+SAN_PHAM: kinh-mat-nu-kmtt, vidic-night-view-p8602, baby-2212, vidic-p9602, trong-167-blue-protect, da-trong-158-kts-can, eye-coffret-natural-make, pk-dem-mui-silicon
+LIEN_QUAN: bac-si-tran-dinh-kha-benh-vien-gia-dinh | BS Trần Đình Khả – phẫu thuật mí mắt; bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong | PGS.TS.BS Phạm Trịnh Quốc Khanh – BV Trưng Vương; top-11-bac-si-kham-mat-gioi-quan-tphcm | Bác sĩ khám mắt TP.HCM
+LINK_TRONG_BAI: đo lại mắt → dat-lich-do-mat; phẫu thuật sụp mí tại BV Nhân dân Gia Định → bac-si-tran-dinh-kha-benh-vien-gia-dinh
+LINK_VAO_TU: bac-si-pham-trinh-quoc-khanh-benh-vien-trung-vuong, top-11-bac-si-kham-mat-gioi-quan-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9102, IMG_6015)
+NGUON_THAM_KHAO: Medpro – Top bác sĩ thẩm mỹ TP.HCM (https://medpro.vn/tin-tuc/bac-si-tham-my-tphcm); Medpro – Khoa Mắt Bệnh viện Trưng Vương (https://medpro.vn/tin-tuc/khoa-mat-benh-vien-trung-vuong); Bệnh viện Trưng Vương – Khoa Bỏng – Tạo hình thẩm mỹ (https://bvtrungvuong.vn/gioi-thieu/khoi-lam-sang/khoa-bong-tao-hinh-tham-my)

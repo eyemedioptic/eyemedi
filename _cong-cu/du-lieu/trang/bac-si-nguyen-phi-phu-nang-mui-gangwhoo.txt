@@ -1,0 +1,38 @@
+TIEU_DE: BS.CKI Nguyễn Phi Phú – Tạo hình thẩm mỹ mũi tại Bệnh viện Thẩm mỹ Gangwhoo
+TITLE: Bác sĩ Nguyễn Phi Phú – tạo hình mũi BV Gangwhoo | EYEMEDI
+SLUG: bac-si-nguyen-phi-phu-nang-mui-gangwhoo
+TU_KHOA_CHINH: bác sĩ Nguyễn Phi Phú nâng mũi
+TU_KHOA_PHU: tạo hình thẩm mỹ mũi, nâng mũi Gangwhoo, bác sĩ ngoại khoa, Cộng Hòa Tân Bình
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS.CKI Nguyễn Phi Phú, BV Thẩm mỹ Gangwhoo: quá trình đào tạo, kinh nghiệm ngoại khoa, dịch vụ tạo hình mũi và địa chỉ 576-578 Cộng Hòa, Tân Bình, TP.HCM.
+NGAY_DANG: 2026-12-10
+DOAN_MO_DAU: Mũi nằm giữa gương mặt nên chỉ một thay đổi nhỏ cũng ảnh hưởng đến tổng thể. Vì vậy, người tìm hiểu nâng mũi thường quan tâm bác sĩ được đào tạo ở đâu và làm việc tại cơ sở nào. BS.CKI Nguyễn Phi Phú là bác sĩ tại Bệnh viện Thẩm mỹ Gangwhoo, được giới thiệu chuyên sâu về tạo hình thẩm mỹ mũi.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-phi-phu-nang-mui-gangwhoo-1.jpg | Thông tin BS.CKI Nguyễn Phi Phú – Bệnh viện Thẩm mỹ Gangwhoo
+anh-rieng/bac-si-nguyen-phi-phu-nang-mui-gangwhoo-2.jpg | Khách hàng xem hộp kính áp tròng tại EYEMEDI
+anh-rieng/bac-si-nguyen-phi-phu-nang-mui-gangwhoo-3.jpg | Khu đo khúc xạ tại cửa hàng EYEMEDI
+H2_1: Đào tạo và kinh nghiệm theo hồ sơ công bố
+NOI_DUNG_1: <p>Hồ sơ trên Hello Bacsi cho biết <b>BS.CKI Nguyễn Phi Phú</b> học Y khoa tại Đại học Quốc gia TP.HCM giai đoạn 2014–2020. Sau khi tốt nghiệp, bác sĩ làm bác sĩ ngoại khoa tại Bệnh viện Đại học Y Dược TP.HCM (2021–2022), rồi chuyển sang làm bác sĩ thẩm mỹ tại Gangwhoo từ năm 2022 đến nay. Hồ sơ ghi bác sĩ là thành viên hội thẩm mỹ KCCS (Hàn Quốc).</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://hellobacsi.com/care/bac-si/nguyen-phi-phu-14037/" target="_blank" rel="noopener">trang hồ sơ Hello Bacsi</a>.</p>
+H2_2: Dịch vụ tại Gangwhoo
+NOI_DUNG_2: <ul><li>Phẫu thuật thẩm mỹ, chuyên về mũi.</li><li>Nâng mũi, tạo hình thẩm mỹ mũi.</li><li>Nâng mũi cấu trúc (dịch vụ bệnh viện công bố).</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Thẩm mỹ Gangwhoo, 576-578 Cộng Hòa, Phường Tân Bình (Quận Tân Bình cũ), TP.HCM. <b>Hotline bệnh viện:</b> 0901 666 879 (theo VietNamNet). Bệnh viện làm việc 8h00–18h00 hằng ngày, kể cả ngày lễ.</p>
+H2_3: Ba câu hỏi nên đặt khi tư vấn nâng mũi
+NOI_DUNG_3: <p>Thứ nhất, vật liệu dự kiến là sụn nhân tạo hay sụn tự thân, và vì sao phù hợp với nền mũi của bạn. Thứ hai, ai trực tiếp mổ và gây mê. Thứ ba, lịch tái khám và cách xử lý nếu có sưng, lệch hoặc nhiễm trùng. Tham khảo thêm bài <a href="/bac-si-le-hoang-vinh-tao-hinh-mui-cho-ray.html">tạo hình mũi sụn sườn</a> để hiểu các lựa chọn.</p>
+<p>Bạn cũng có thể đọc <a href="/bac-si-phau-thuat-tham-my-gioi-tai-tphcm.html">bác sĩ phẫu thuật thẩm mỹ TP.HCM</a>. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Trong vài tuần sau nâng mũi, nên hạn chế đeo kính gọng nặng. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có kính áp tròng, gọng nhẹ và đo mắt miễn phí.
+HOI_1: BS.CKI Nguyễn Phi Phú làm việc tại Gangwhoo từ khi nào?
+DAP_1: Theo hồ sơ công bố, bác sĩ làm việc tại Bệnh viện Thẩm mỹ Gangwhoo từ năm 2022.
+HOI_2: Trước khi làm thẩm mỹ, bác sĩ từng làm gì?
+DAP_2: Hồ sơ ghi bác sĩ làm bác sĩ ngoại khoa tại Bệnh viện Đại học Y Dược TP.HCM giai đoạn 2021–2022.
+HOI_3: Sau nâng mũi có đeo kính gọng được ngay không?
+DAP_3: Nên hỏi bác sĩ mổ; nhiều trường hợp được khuyên tạm dùng kính áp tròng hoặc gọng rất nhẹ trong thời gian đầu.
+SAN_PHAM: eye-coffret-first-make, lens-can-loan, vidic-8840, kinh-mat-nu-350, trong-perfect-uv-u6, pk-nuoc-xit-ao, ventor-g, p-sufiar-2804
+LIEN_QUAN: bac-si-nguyen-minh-hien-tham-my-ham-mat-gangwhoo | BS.CKII Nguyễn Minh Hiển – BV Gangwhoo; bac-si-le-hoang-vinh-tao-hinh-mui-cho-ray | Tạo hình mũi sụn sườn – BV Chợ Rẫy; bac-si-phau-thuat-tham-my-gioi-tai-tphcm | Bác sĩ phẫu thuật thẩm mỹ TP.HCM
+LINK_TRONG_BAI: tạo hình mũi sụn sườn → bac-si-le-hoang-vinh-tao-hinh-mui-cho-ray; bác sĩ phẫu thuật thẩm mỹ TP.HCM → bac-si-phau-thuat-tham-my-gioi-tai-tphcm
+LINK_VAO_TU: bac-si-nguyen-minh-hien-tham-my-ham-mat-gangwhoo, bac-si-le-hoang-vinh-tao-hinh-mui-cho-ray
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9083, IMG_9099)
+NGUON_THAM_KHAO: Hello Bacsi – Nguyễn Phi Phú (https://hellobacsi.com/care/bac-si/nguyen-phi-phu-14037/); Medpro – Bệnh viện Thẩm mỹ Gangwhoo (https://medpro.vn/benh-vien-tham-my-gangwhoo); Hello Bacsi – Bệnh viện thẩm mỹ Gangwhoo (https://hellobacsi.com/care/benh-vien/benh-vien-tham-my-gangwhoo-19366/); VietNamNet – Bệnh viện Thẩm mỹ Gangwhoo, 18/01/2022 (https://vietnamnet.vn/nhung-dich-vu-lam-dep-hot-o-benh-vien-tham-my-gangwhoo-809768.html)

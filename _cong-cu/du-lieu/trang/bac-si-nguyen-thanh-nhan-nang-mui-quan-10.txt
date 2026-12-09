@@ -1,0 +1,38 @@
+TIEU_DE: TS.BS Nguyễn Thành Nhân – Phòng khám thẩm mỹ 4 Hưng Long, Quận 10 cũ
+TITLE: Bác sĩ Nguyễn Thành Nhân – PK thẩm mỹ Quận 10 | EYEMEDI
+SLUG: bac-si-nguyen-thanh-nhan-nang-mui-quan-10
+TU_KHOA_CHINH: bác sĩ Nguyễn Thành Nhân thẩm mỹ
+TU_KHOA_PHU: nâng mũi sụn sườn, mũi cấu trúc, treo cung mày, căng da mặt cổ, Hưng Long Quận 10
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: TS.BS Nguyễn Thành Nhân và phòng khám thẩm mỹ 4 Hưng Long, Quận 10 cũ: quá trình đào tạo, dịch vụ mũi cấu trúc, cắt mắt, căng da, giờ làm việc và số điện thoại.
+NGAY_DANG: 2026-12-10
+DOAN_MO_DAU: Khác với bệnh viện nhiều chuyên khoa, phòng khám chuyên khoa thẩm mỹ thường gắn với một bác sĩ chịu trách nhiệm chuyên môn. Phòng khám mang tên TS.BS Nguyễn Thành Nhân tại đường Hưng Long là một ví dụ. Dưới đây là thông tin công khai về bác sĩ, dịch vụ và cách liên hệ.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-thanh-nhan-nang-mui-quan-10-1.jpg | Thông tin TS.BS Nguyễn Thành Nhân – phòng khám thẩm mỹ Quận 10 cũ
+anh-rieng/bac-si-nguyen-thanh-nhan-nang-mui-quan-10-2.jpg | Mặt tiền cửa hàng EYEMEDI trong hẻm Lạc Long Quân
+anh-rieng/bac-si-nguyen-thanh-nhan-nang-mui-quan-10-3.jpg | Nhân viên EYEMEDI tư vấn cho khách tại bàn
+H2_1: Học vị và quá trình công tác
+NOI_DUNG_1: <p>Theo bài giới thiệu đăng trên Toplist, <b>TS.BS Nguyễn Thành Nhân</b> sang Nga học tập từ năm 1983, học tại Sankt-Peterburg và bảo vệ luận án tiến sĩ về tạo hình mũi, kết hợp mô tự thân với vật liệu nhân tạo. Bài viết cũng nêu bác sĩ từng gắn bó với đơn vị tạo hình thẩm mỹ của Bệnh viện Chợ Rẫy, hiện chịu trách nhiệm chuyên môn tại phòng khám mang tên mình.</p>
+<p>Các thông tin trên là thông tin tự giới thiệu; xem hồ sơ phòng khám trên <a href="https://hellobacsi.com/care/benh-vien/phong-kham-chuyen-khoa-tham-my-tien-si-bac-si-nguyen-thanh-nhan-3481/" target="_blank" rel="noopener">trang Hello Bacsi</a>.</p>
+H2_2: Dịch vụ thực hiện tại phòng khám
+NOI_DUNG_2: <ul><li>Nâng mũi cấu trúc, nâng mũi sụn sườn.</li><li>Độn cằm.</li><li>Treo cung mày, cắt mắt.</li><li>Căng da mặt và cổ.</li></ul>
+<p><b>Địa chỉ:</b> Phòng khám chuyên khoa Thẩm mỹ TS.BS Nguyễn Thành Nhân, 4 Hưng Long, Phường 6, Quận 10 cũ, TP.HCM. <b>Điện thoại phòng khám:</b> (028) 2244 7788. Giờ làm việc công bố: thứ Hai – thứ Bảy 8h00–12h00 và 13h30–19h00, Chủ nhật 8h00–12h00. Phòng khám không nhận đặt hẹn trực tuyến qua Hello Bacsi.</p>
+H2_3: Phòng khám hay bệnh viện thẩm mỹ?
+NOI_DUNG_3: <p>Phòng khám chuyên khoa phù hợp với nhiều thủ thuật vùng mặt, còn ca mổ lớn hoặc cần gây mê sâu thường được cân nhắc thực hiện tại bệnh viện. Hãy hỏi rõ nơi mổ, phương án gây mê và theo dõi sau mổ. Bài <a href="/bac-si-phau-thuat-tham-my-quan-10-tphcm.html">bác sĩ phẫu thuật thẩm mỹ Quận 10</a> có thêm các địa chỉ tham khảo trong khu vực.</p>
+<p>Đọc thêm <a href="/cach-chon-tham-my-vien-uy-tin-tai-tphcm.html">tiêu chí chọn cơ sở thẩm mỹ</a>. Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau treo cung mày hay cắt mắt, nên tạm dùng kính chống nắng để che chắn vùng mắt. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn kính râm chống UV và đo mắt miễn phí.
+HOI_1: Phòng khám của TS.BS Nguyễn Thành Nhân ở đâu?
+DAP_1: Phòng khám ở số 4 Hưng Long, Phường 6, Quận 10 cũ, TP.HCM; điện thoại (028) 2244 7788.
+HOI_2: Phòng khám có làm việc Chủ nhật không?
+DAP_2: Theo thông tin công bố, Chủ nhật phòng khám làm việc buổi sáng từ 8h00 đến 12h00.
+HOI_3: Treo cung mày khác cắt mí thế nào?
+DAP_3: Treo cung mày nâng vị trí cung mày, còn cắt mí xử lý da và mỡ mí; bác sĩ sẽ đánh giá nên làm một hay kết hợp.
+SAN_PHAM: vidic-luxury-sun-p28220, kinh-mat-nam-oxfrd, kinh-mat-nu-oval, gala-21061, mayblass-24030, trong-phu-vang-156, eye-coffret-rich-make, pk-boc-cang-silicon
+LIEN_QUAN: bac-si-phau-thuat-tham-my-quan-10-tphcm | Bác sĩ phẫu thuật thẩm mỹ Quận 10; bac-si-vuong-khanh-long-tham-my-asia-saigon | BS Vương Khánh Long – Quận 10; cach-chon-tham-my-vien-uy-tin-tai-tphcm | Cách chọn thẩm mỹ viện an toàn
+LINK_TRONG_BAI: bác sĩ phẫu thuật thẩm mỹ Quận 10 → bac-si-phau-thuat-tham-my-quan-10-tphcm; tiêu chí chọn cơ sở thẩm mỹ → cach-chon-tham-my-vien-uy-tin-tai-tphcm
+LINK_VAO_TU: bac-si-phau-thuat-tham-my-quan-10-tphcm, bac-si-vuong-khanh-long-tham-my-asia-saigon
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_5857, IMG_9076)
+NGUON_THAM_KHAO: Hello Bacsi – Phòng khám chuyên khoa Thẩm mỹ TS-BS Nguyễn Thành Nhân (https://hellobacsi.com/care/benh-vien/phong-kham-chuyen-khoa-tham-my-tien-si-bac-si-nguyen-thanh-nhan-3481/); Toplist – Giới thiệu về TS.BS Nguyễn Thành Nhân (https://toplist.vn/top-list/gioi-thieu-ve-tien-si-bac-si-nguyen-thanh-nhan-chuyen-gia-tham-my-hang-dau-viet-nam-63860.htm)

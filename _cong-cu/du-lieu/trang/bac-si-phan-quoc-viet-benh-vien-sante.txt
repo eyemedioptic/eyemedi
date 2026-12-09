@@ -1,0 +1,38 @@
+TIEU_DE: BS.CKII Phan Quốc Việt – Ngoại khoa và phẫu thuật thẩm mỹ tại Bệnh viện Sante
+TITLE: Bác sĩ Phan Quốc Việt – Bệnh viện Sante Bình Thạnh | EYEMEDI
+SLUG: bac-si-phan-quoc-viet-benh-vien-sante
+TU_KHOA_CHINH: bác sĩ Phan Quốc Việt Sante
+TU_KHOA_PHU: phẫu thuật thẩm mỹ Bình Thạnh, ngoại tổng quát, bệnh viện Sante, Đinh Bộ Lĩnh
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS.CKII Phan Quốc Việt, Phó Giám đốc chuyên môn Bệnh viện Sante: đào tạo ngoại khoa, tạo hình thẩm mỹ, dịch vụ và địa chỉ 11A Đinh Bộ Lĩnh, Bình Thạnh.
+NGAY_DANG: 2026-12-10
+DOAN_MO_DAU: Một số người chọn phẫu thuật thẩm mỹ tại bệnh viện đa khoa ngoại vì có sẵn hồi sức và cấp cứu. Bệnh viện Sante ở Bình Thạnh là cơ sở như vậy, nơi BS.CKII Phan Quốc Việt được giới thiệu là Phó Giám đốc chuyên môn kiêm Trưởng khoa Phẫu thuật thẩm mỹ. Bài viết tổng hợp thông tin công khai về bác sĩ.
+ANH_RIENG:
+anh-rieng/bac-si-phan-quoc-viet-benh-vien-sante-1.jpg | Thông tin BS.CKII Phan Quốc Việt – Bệnh viện Sante
+anh-rieng/bac-si-phan-quoc-viet-benh-vien-sante-2.jpg | Quầy tư vấn tại cửa hàng EYEMEDI
+anh-rieng/bac-si-phan-quoc-viet-benh-vien-sante-3.jpg | Khách hàng nhận túi quà tại EYEMEDI
+H2_1: Hơn hai thập kỷ làm ngoại khoa
+NOI_DUNG_1: <p>Theo hồ sơ trên Hello Bacsi, <b>BS.CKII Phan Quốc Việt</b> tốt nghiệp bác sĩ đa khoa tại Đại học Y Dược TP.HCM năm 1995, sau đó học chuyên khoa I Ngoại tổng quát (2003–2005) và chuyên khoa II Ngoại khoa (2009–2011). Bác sĩ học thêm định hướng chuyên khoa Phẫu thuật tạo hình – Thẩm mỹ tại Đại học Y khoa Phạm Ngọc Thạch (2010–2011).</p>
+<p>Từ 2002 đến 2021, bác sĩ công tác tại Bệnh viện Bình Dân, trong đó có thời gian làm Trưởng khoa Hồi sức cấp cứu. Từ năm 2021, bác sĩ làm Phó Giám đốc Bệnh viện Sante. Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://hellobacsi.com/care/bac-si/bsckii-phan-quoc-viet-7668/" target="_blank" rel="noopener">trang hồ sơ Hello Bacsi</a>.</p>
+H2_2: Dịch vụ thực hiện và địa chỉ
+NOI_DUNG_2: <ul><li>Khám và điều trị bệnh lý ngoại tổng quát.</li><li>Phẫu thuật tạo hình – thẩm mỹ.</li><li>Khám tạo hình thẩm mỹ theo lịch của bệnh viện.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Sante, 11A Đinh Bộ Lĩnh, Phường Bình Thạnh (Phường 24, Quận Bình Thạnh cũ), TP.HCM. Giờ khám công bố: thứ Hai – thứ Bảy 7h30–12h00 và 13h30–17h00; bệnh viện có cấp cứu. Các trang đặt khám không ghi hotline riêng của bệnh viện; người bệnh có thể đặt lịch qua tổng đài Medpro 1900 2115.</p>
+H2_3: Vì sao hồi sức lại quan trọng trong phẫu thuật thẩm mỹ?
+NOI_DUNG_3: <p>Ca mổ có gây mê luôn có rủi ro, dù nhỏ. Khi tư vấn, nên hỏi ai gây mê, cơ sở có phòng hồi sức và phương án chuyển viện khi cần hay không. Tham khảo thêm <a href="/bac-si-phau-thuat-tham-my-gioi-tai-tphcm.html">danh sách bác sĩ phẫu thuật thẩm mỹ TP.HCM</a> và bài <a href="/tiem-filler-co-an-toan-khong.html">tiêm filler có an toàn không</a> nếu bạn đang cân nhắc phương pháp không mổ.</p>
+<p>Thông tin chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Người làm việc nhiều với máy tính sau phẫu thuật nên dùng tròng lọc ánh sáng xanh để giảm mỏi mắt. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM đo thị lực và tư vấn tròng miễn phí.
+HOI_1: BS.CKII Phan Quốc Việt giữ vị trí gì tại Bệnh viện Sante?
+DAP_1: Theo Medpro, bác sĩ là Phó Giám đốc chuyên môn kiêm Trưởng khoa Phẫu thuật thẩm mỹ của Bệnh viện Sante.
+HOI_2: Bệnh viện Sante nằm ở đâu?
+DAP_2: Bệnh viện ở 11A Đinh Bộ Lĩnh, Phường Bình Thạnh (Phường 24, Quận Bình Thạnh cũ), TP.HCM.
+HOI_3: Bệnh viện Sante có khám Chủ nhật không?
+DAP_3: Lịch khám công bố từ thứ Hai đến thứ Bảy; Chủ nhật chỉ tiếp nhận cấp cứu.
+SAN_PHAM: trong-156-uv420-blue-cut, trong-160-x-drive, p-sufiar-fc7721, kingbraver-6413, kinh-mat-nam-g-style, eye-coffret-base-make, pk-combo-ve-sinh, merriandy-29392
+LIEN_QUAN: bac-si-phau-thuat-tham-my-gioi-tai-tphcm | Bác sĩ phẫu thuật thẩm mỹ TP.HCM; tiem-filler-co-an-toan-khong | Tiêm filler có an toàn không; bac-si-tran-dinh-kha-benh-vien-gia-dinh | BS Trần Đình Khả – BV Nhân dân Gia Định
+LINK_TRONG_BAI: danh sách bác sĩ phẫu thuật thẩm mỹ TP.HCM → bac-si-phau-thuat-tham-my-gioi-tai-tphcm; tiêm filler có an toàn không → tiem-filler-co-an-toan-khong
+LINK_VAO_TU: bac-si-tran-dinh-kha-benh-vien-gia-dinh, bac-si-phau-thuat-tham-my-gioi-tai-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9080, IMG_9092)
+NGUON_THAM_KHAO: Hello Bacsi – BS.CKII Phan Quốc Việt (https://hellobacsi.com/care/bac-si/bsckii-phan-quoc-viet-7668/); Hello Bacsi – Bệnh viện Sante (https://hellobacsi.com/care/benh-vien/benh-vien-sante-4813/); Medpro – Bệnh viện Sante (https://medpro.vn/benh-vien-sante); Medpro – Bệnh viện Sante có tốt không (https://medpro.vn/tin-tuc/benh-vien-sante-co-tot-khong)

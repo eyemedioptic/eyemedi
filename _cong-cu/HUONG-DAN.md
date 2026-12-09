@@ -12,7 +12,7 @@ Thư mục `_cong-cu/` không được xuất ra web (GitHub Pages bỏ qua thư
 
 ## Quy tắc
 - Xưng hô: "Thưa sếp Trọng", tự xưng "Em Eyemedi". Trả lời ngắn gọn.
-- KHÔNG đẩy lên web khi chưa được sếp trả lời "Duyệt". Luôn gửi bản xem trước HTML.
+- ĐĂNG LUÔN sau khi viết xong và kiểm tra đạt, KHÔNG cần chờ sếp duyệt (sếp yêu cầu 10/12/2026). Sau khi đăng, gửi sếp báo cáo ngắn kèm link bài.
 - Kiểm tra trùng với danh-sach-trang.csv (Jaccard tiêu đề ≥ 0,6 = trùng; 0,4–0,6 hỏi sếp; không trùng từ khóa chính).
 - Bài 300–450 chữ, 3 phần H2, 3 FAQ, title 50–60 ký tự, mô tả 140–160 ký tự, 8 sản phẩm (trùng ≤4/8 với trang khác), 3 bài liên quan, 2–4 link trong bài, 2–3 trang cũ trỏ link vào.
 - Không ghi năm (2026) vào tiêu đề. Bài y khoa: không hứa chữa khỏi, có câu "không thay thế chẩn đoán của bác sĩ chuyên khoa".
@@ -22,7 +22,7 @@ Thư mục `_cong-cu/` không được xuất ra web (GitHub Pages bỏ qua thư
 - ẢNH ĐẠI DIỆN (ảnh slide 1 → images/<slug>.webp) KHÔNG ĐƯỢC TRÙNG với bất kỳ bài nào trên chuyen-muc.html. Kiểm tra bằng average-hash 16x16 (sai khác < 20 bit = trùng) trước khi gửi duyệt.
 - Tham khảo nguồn uy tín, viết lại hoàn toàn, ghi NGUON_THAM_KHAO.
 
-## Sau khi sếp duyệt
+## Đăng bài (làm ngay sau khi kiểm tra đạt)
 Có sẵn script: viết file cấu hình JSON (xem đầu `_cong-cu/dang_bai.py`) rồi chạy `python3 _cong-cu/dang_bai.py <YYYY-MM-DD> cau-hinh.json` từ gốc repo – script làm bước 1–5 bên dưới. Nên chạy thử trên bản sao repo để làm ảnh chụp xem trước trang Chuyên mục.
 1. Copy `xuat/<slug>.html` → gốc repo, `xuat/images/*` → `images/`.
 2. `chuyen-muc.html`: "Bài viết nổi bật" giữ bài chính "Tiệm kính mắt gần đây" + 2 bài MỚI NHẤT bên cạnh; bài cũ bị đẩy ra chuyển lên đầu `#moi-nhat` ("Bài viết tiếp theo"); thêm thẻ bài vào nhóm đúng (`#bac-si`, `#kien-thuc`, `#kinh-mat`, `#lens`).
