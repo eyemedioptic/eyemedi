@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-09b';
+var POS_CODE_VERSION = '2026-12-09c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1189,9 +1189,25 @@ function posCustOk_(nv, c) {
 function posOrderBrCheck_(nv, row) {
   if (!posCan_(nv, 'moi_chi_nhanh') && posMyBranches_(nv).indexOf(row.branch) < 0) throw new Error('Đơn này thuộc chi nhánh khác');
 }
+// Đơn "của tôi": tôi là nhân viên tạo đơn, nhân viên chăm sóc hoặc người nhập đơn
+function posOrderMine_(nv, row) {
+  if (row.staff_id === nv.id) return true;
+  if (String(row.json || '').indexOf(nv.id) < 0) return false;
+  try { var j = JSON.parse(row.json); return j.careId === nv.id || j.createdById === nv.id; } catch (e) { return false; }
+}
+// Gán nhân viên tạo đơn (nhận hoa hồng) và nhân viên chăm sóc theo lựa chọn khi lên/sửa đơn
+function posOrderStaff_(o, n) {
+  var list = null;
+  function get(id) { list = list || posTable_('NhanVien').all(); for (var i = 0; i < list.length; i++) if (list[i].id === id && list[i].status === 'active') return list[i]; throw new Error('Nhân viên đã chọn không còn hoạt động'); }
+  if (n.sellerId && n.sellerId !== o.staffId) { var s = get(String(n.sellerId)); o.staffId = s.id; o.staffName = s.full_name; }
+  if (n.careId !== undefined && n.careId !== null) {
+    if (!n.careId) { o.careId = ''; o.careName = ''; }
+    else if (n.careId !== o.careId) { var c = get(String(n.careId)); o.careId = c.id; o.careName = c.full_name; }
+  }
+}
 function posOrders_(nv) {
   var all = posTable_('PosDon').all();
-  if (!posCan_(nv, 'don_tat_ca')) all = all.filter(function (o) { return o.staff_id === nv.id; });
+  if (!posCan_(nv, 'don_tat_ca')) all = all.filter(function (o) { return posOrderMine_(nv, o); });
   if (!posCan_(nv, 'moi_chi_nhanh')) { var mine = posMyBranches_(nv); all = all.filter(function (o) { return mine.indexOf(o.branch) >= 0; }); }
   if (all.length > 3000) all = all.slice(all.length - 3000);
   return all.map(function (o) { try { return JSON.parse(o.json); } catch (e) { return null; } }).filter(Boolean);
@@ -1363,7 +1379,7 @@ API.posLoad = function (r) {
   var nv = posAuth_(r);
   var out = { me: posPublic_(nv), products: posData_('product'), customers: posCustomersFor_(nv),
               ctvs: posData_('ctv'), orders: posOrders_(nv), contracts: posCan_(nv, 'quan_tri') ? posData_('contract') : [],
-              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
+              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String) }; }), stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
     var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
     if (kn > 0) { var kst = Math.max(2, ksh.getLastRow() - 499); k = ksh.getRange(kst, 1, ksh.getLastRow() - kst + 1, kh.length).getValues().map(function (v) { var o = {}; kh.forEach(function (h, j) { o[h] = v[j] === null ? '' : String(v[j]); }); return o; }); }
@@ -1584,7 +1600,7 @@ API.posCreateOrder = function (r) {
   if (o.draftId) {
     draftRow = dt.find('id', String(o.draftId));
     if (!draftRow || draftRow.status !== 'draft') throw new Error('Đơn nháp không còn, có thể đã được chốt hoặc xóa');
-    if (!posCan_(nv, 'don_tat_ca') && draftRow.staff_id !== nv.id) throw new Error('Đơn nháp này do nhân viên khác tạo');
+    if (!posCan_(nv, 'don_tat_ca') && !posOrderMine_(nv, draftRow)) throw new Error('Đơn nháp này do nhân viên khác tạo');
   }
   var prods = {}; posData_('product').forEach(function (p) { prods[p.id] = p; });
   o.items = o.items.map(function (i) {
@@ -1605,7 +1621,9 @@ API.posCreateOrder = function (r) {
   var paidNow = o.status === 'done' || o.paidNow === true; delete o.paidNow; delete o.draftId;
   if (draftRow) { o.id = draftRow.id; o.code = draftRow.code; } else { o.id = Utilities.getUuid().slice(0, 12); o.code = posNextCode_(); }
   o.date = Date.now();
-  o.staffId = nv.id; o.staffName = nv.full_name; o.branchId = br; o.branchName = posBranchName_(br);
+  var pick = { sellerId: o.sellerId, careId: o.careId }; delete o.sellerId; delete o.careId;
+  o.staffId = nv.id; o.staffName = nv.full_name; o.createdById = nv.id; o.createdByName = nv.full_name; o.branchId = br; o.branchName = posBranchName_(br);
+  o.careId = ''; o.careName = ''; posOrderStaff_(o, pick);
   // Hoa hồng nhân viên bán hàng theo % của chi nhánh (tính trên tiền hàng sau giảm giá, không gồm phí giao)
   // % theo danh mục sản phẩm nếu chi nhánh có đặt riêng, không thì dùng % mặc định; giảm giá chia đều theo tỉ lệ tiền hàng
   var bObj = {}; posBranches_().forEach(function (x) { if (x.id === br) bObj = x; });
@@ -1622,7 +1640,7 @@ API.posCreateOrder = function (r) {
   else if (paidNow) { o.paid = Math.max(o.total, Math.round(num_(o.paid))); o.paidAt = o.date; o.cashed = true; if (o.status === 'done') o.doneAt = o.date; }
   else { o.paid = 0; o.cashed = false; }
   var updated = o.status === 'draft' ? [] : posStock_(nv, o.items.map(function (i) { return { pid: i.pid, qty: i.qty }; }), -1, 'ban', o.code, br);
-  var rec = { code: o.code, id: o.id, staff_id: nv.id, staff_name: nv.full_name, channel: o.channel,
+  var rec = { code: o.code, id: o.id, staff_id: o.staffId, staff_name: o.staffName, channel: o.channel,
               status: o.status, customer_id: o.customerId || '', total: o.total, updated_at: now_(), json: JSON.stringify(o), branch: br };
   if (draftRow) dt.update(draftRow, rec); else { rec.created_at = now_(); dt.insert(rec); }
   if (o.cashed) posCashForOrder_(nv, o, 'done');
@@ -1636,7 +1654,7 @@ API.posOrderPay = function (r) {
   var t = posTable_('PosDon'), row = t.find('id', String(r.id || ''));
   if (!row) throw new Error('Không tìm thấy đơn');
   posOrderBrCheck_(nv, row);
-  if (!posCan_(nv, 'don_tat_ca') && row.staff_id !== nv.id) throw new Error('Đơn này do nhân viên khác phụ trách');
+  if (!posCan_(nv, 'don_tat_ca') && !posOrderMine_(nv, row)) throw new Error('Đơn này do nhân viên khác phụ trách');
   var o = JSON.parse(row.json);
   if (o.status === 'cancelled' || o.status === 'draft') throw new Error('Đơn chưa chốt hoặc đã hủy');
   if (posCashed_(o)) throw new Error('Đơn đã ghi nhận thanh toán');
@@ -1675,11 +1693,12 @@ API.posOrderUpdate = function (r) {
   var t = posTable_('PosDon'), row = t.find('id', String(r.id || ''));
   if (!row) throw new Error('Không tìm thấy đơn');
   posOrderBrCheck_(nv, row);
-  if (!posCan_(nv, 'don_tat_ca') && row.staff_id !== nv.id) throw new Error('Đơn này do nhân viên khác phụ trách');
+  if (!posCan_(nv, 'don_tat_ca') && !posOrderMine_(nv, row)) throw new Error('Đơn này do nhân viên khác phụ trách');
   var o = JSON.parse(row.json), n = r.order || {}, updated = [];
   if (o.status === 'cancelled' || o.status === 'draft') throw new Error('Đơn đã hủy hoặc là đơn nháp');
   ['note', 'address'].forEach(function (k) { if (n[k] !== undefined) o[k] = clean_(n[k], 500); });
   if (n.customerId !== undefined) o.customerId = n.customerId || null;
+  posOrderStaff_(o, { sellerId: n.sellerId, careId: n.careId });
   posShipInfo_(o, { carrier: n.carrier !== undefined ? n.carrier : o.carrier, trackingCode: n.trackingCode !== undefined ? n.trackingCode : o.trackingCode });
   if (!r.infoOnly) {
     if (posCashed_(o) || o.status === 'done') throw new Error('Đơn đã thanh toán, chỉ sửa được thông tin giao hàng');
@@ -1705,7 +1724,7 @@ API.posOrderUpdate = function (r) {
     if (o.ctvId && o.commission) { var c = posData_('ctv').filter(function (x) { return x.id === o.ctvId; })[0]; if (c) o.commission = Math.round((o.subtotal - o.discount) * num_(c.rate) / 100); }
   }
   o.history = (o.history || []).concat([{ t: Date.now(), by: nv.full_name, status: o.status, edited: true }]);
-  t.update(row, { total: o.total, channel: o.channel, customer_id: o.customerId || '', updated_at: now_(), json: JSON.stringify(o) });
+  t.update(row, { total: o.total, channel: o.channel, customer_id: o.customerId || '', staff_id: o.staffId || row.staff_id, staff_name: o.staffName || row.staff_name, updated_at: now_(), json: JSON.stringify(o) });
   return { order: o, products: updated };
 };
 
@@ -1729,7 +1748,7 @@ API.posOrderDelete = function (r) {
   if (!row) throw new Error('Không tìm thấy đơn');
   posOrderBrCheck_(nv, row);
   var o = JSON.parse(row.json), updated = [];
-  if (o.status === 'draft') { if (!posCan_(nv, 'don_tat_ca') && row.staff_id !== nv.id) throw new Error('Đơn nháp này do nhân viên khác tạo'); }
+  if (o.status === 'draft') { if (!posCan_(nv, 'don_tat_ca') && !posOrderMine_(nv, row)) throw new Error('Đơn nháp này do nhân viên khác tạo'); }
   else if (!posCan_(nv, 'quan_tri')) throw new Error('Chỉ Admin được xóa đơn đã chốt. Nhân viên dùng Hủy đơn.');
   if (o.status !== 'draft' && o.status !== 'cancelled')
     updated = posStock_(nv, o.items.map(function (i) { return { pid: i.pid, qty: i.qty }; }), 1, 'huy', 'Xóa đơn ' + o.code, o.branchId);
@@ -1816,7 +1835,7 @@ API.posOrderStatus = function (r) {
   var t = posTable_('PosDon'), row = t.find('id', String(r.id || ''));
   if (!row) throw new Error('Không tìm thấy đơn');
   posOrderBrCheck_(nv, row);
-  if (!posCan_(nv, 'don_tat_ca') && row.staff_id !== nv.id) throw new Error('Đơn này do nhân viên khác phụ trách');
+  if (!posCan_(nv, 'don_tat_ca') && !posOrderMine_(nv, row)) throw new Error('Đơn này do nhân viên khác phụ trách');
   var o = JSON.parse(row.json), updated = [], prev = o.status;
   if (o.status === 'cancelled') throw new Error('Đơn đã hủy');
   if (o.status === r.status) throw new Error('Đơn đã ở trạng thái này');
@@ -1863,7 +1882,7 @@ API.posStock = function (r) {
 API.posNotices = function (r) {
   var nv = posAuth_(r), all = posCan_(nv, 'don_tat_ca');
   var mineB = posMyBranches_(nv), allB = posCan_(nv, 'moi_chi_nhanh');
-  var rows = posTable_('PosDon').all().filter(function (o) { return (all || o.staff_id === nv.id) && (allB || mineB.indexOf(o.branch) >= 0) && (!r.branch || o.branch === r.branch); });
+  var rows = posTable_('PosDon').all().filter(function (o) { return (all || posOrderMine_(nv, o)) && (allB || mineB.indexOf(o.branch) >= 0) && (!r.branch || o.branch === r.branch); });
   var out = { pending: 0, shipping: 0, today: 0, todayRevenue: 0, latest: [], ctvNew: 0, ctvConfirmed: 0, staffPending: 0, me: posPublic_(nv) };
   var today = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   rows.forEach(function (o) {

@@ -523,7 +523,7 @@ function viewDashboard(el){
 
 /* ============ Bán hàng (POS) ============ */
 const NO_CUST='Khách hàng không cung cấp thông tin';
-const EMPTY_CART=()=>({items:[],customerId:null,discount:0,discType:'vnd',method:'cash',given:'',note:'',rx:null,channel:'pos',address:'',shipFee:0,ctvId:'',status:'',paidNow:false,draftId:'',draftCode:'',carrier:'',editId:'',editCode:''});
+const EMPTY_CART=()=>({items:[],customerId:null,discount:0,discType:'vnd',method:'cash',given:'',note:'',rx:null,channel:'pos',address:'',shipFee:0,ctvId:'',sellerId:'',careId:null,status:'',paidNow:false,draftId:'',draftCode:'',carrier:'',editId:'',editCode:''});
 let cart=EMPTY_CART();
 let posCat='Tất cả',posQ='';
 function cartTotals(){
@@ -634,6 +634,7 @@ function renderCart(){
     <div class="grid2" style="gap:10px"><label class="f">Kênh bán<select id="chan">${Object.entries(CHANNELS).map(([k,v])=>`<option value="${k}"${k===cart.channel?' selected':''}>${v}</option>`).join('')}</select></label>
       <label class="f" style="margin:0${cart.editId?';display:none':''}">Trạng thái đơn<select id="ostat">${Object.entries(NEW_STATUS).map(([k,v])=>`<option value="${k}"${k===curStat()?' selected':''}>${v}</option>`).join('')}</select></label></div>
       ${shipNeeded()?`<label class="f" style="margin:0">Đơn vị vận chuyển<select id="carrier"><option value="">— Chọn đơn vị vận chuyển —</option>${Object.entries(CARRIERS).map(([k,v])=>`<option value="${k}"${k===cart.carrier?' selected':''}>${v}</option>`).join('')}</select></label>`:''}
+    ${SERVER&&STN().length?`<div class="grid2" style="gap:10px"><label class="f" style="margin:0">Nhân viên tạo đơn<select id="sellerSel">${staffOpts(cartSeller(),CUR_BR)}</select></label><label class="f" style="margin:0">Nhân viên chăm sóc<select id="careSel"><option value="">— Không chọn —</option>${staffOpts(cartCare(),CUR_BR)}</select></label></div>`:''}
     ${cart.channel==='ctv'?`<label class="f">Cộng tác viên<select id="ctvSel"><option value="">— Chọn cộng tác viên —</option>${S.ctvs.map(x=>`<option value="${x.id}"${x.id===cart.ctvId?' selected':''}>${esc(x.name)} · hoa hồng ${x.rate}%</option>`).join('')}</select></label>${S.ctvs.length?'':'<div class="small muted">Chưa có cộng tác viên. Thêm ở mục Khách hàng, thẻ Cộng tác viên.</div>'}`:''}
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Khách hàng</h2>${cu?'<button class="btn sm" id="rmCust">Bỏ chọn</button>':''}</div>
@@ -676,6 +677,7 @@ function renderCart(){
   $$('#methods button',c).forEach(b=>b.onclick=()=>{cart.method=b.dataset.k;renderCart()});
   $('#chan',c).onchange=e=>{cart.channel=e.target.value;cart.status='';if(!PAY_METHODS[cart.method])cart.method='cash';renderCart()};
   const cs=$('#ctvSel',c);cs&&(cs.onchange=e=>cart.ctvId=e.target.value);
+  const sl=$('#sellerSel',c);sl&&(sl.onchange=e=>cart.sellerId=e.target.value);const cr=$('#careSel',c);cr&&(cr.onchange=e=>cart.careId=e.target.value);
   const sf=$('#shipFee',c);sf&&(sf.onchange=()=>{cart.shipFee=parseNum(sf.value);renderCart()});
   const ad=$('#addr',c);ad&&(ad.oninput=e=>cart.address=e.target.value);
   const g=$('#given',c);g&&(g.onchange=()=>{cart.given=g.value?String(parseNum(g.value)):'';renderCart()});
@@ -699,12 +701,18 @@ function renderCart(){
   }}
 }
 function resetCart(){cart=EMPTY_CART()}
+const STN=()=>(S.staffNames||[]);
+function staffOpts(cur,br){const l=STN().filter(x=>x.id===cur||!br||br==='all'||!(x.branches||[]).length||(x.branches||[]).includes(br));
+  if(cur&&!l.some(x=>x.id===cur))l.unshift({id:cur,name:cur===(ME&&ME.id)?ME.full_name:'(nhân viên khác)'});
+  return l.map(x=>`<option value="${esc(x.id)}"${x.id===cur?' selected':''}>${esc(x.name)}</option>`).join('')}
+function cartSeller(){return cart.sellerId||(ME&&ME.id)||''}
+function cartCare(){return cart.careId===null?((ME&&ME.id)||''):cart.careId}
 function shipNeeded(){return cart.editId?cart.channel!=='pos'||!!cart.carrier||!!cart.address:(curStat()!=='done'||cart.method==='cod')}
 function curStat(){return NEW_STATUS[cart.status]?cart.status:(cart.channel==='pos'?'done':'pending')}
 function loadDraft(o){
   resetCart();
   Object.assign(cart,{items:o.items.map(i=>({...i})),customerId:o.customerId||null,discount:o.discount||0,discType:'vnd',method:PAY_METHODS[o.method]?o.method:'cash',note:o.note||'',channel:o.channel||'pos',address:o.address||'',shipFee:o.shipFee||0,ctvId:o.ctvId||'',carrier:o.carrier||'',draftId:o.id,draftCode:o.code});
-  goTo('ban-hang');toast('Đã mở đơn nháp '+o.code);
+  cart.sellerId=o.staffId||'';cart.careId=o.careId===undefined?null:o.careId;goTo('ban-hang');toast('Đã mở đơn nháp '+o.code);
 }
 const canEditItems=o=>['pending','pushed','shipping'].includes(o.status)&&!isPaid(o);
 function editOrder(o){
@@ -712,7 +720,7 @@ function editOrder(o){
   resetCart();
   Object.assign(cart,{items:o.items.map(i=>({...i})),customerId:o.customerId||null,discount:o.discount||0,discType:'vnd',method:PAY_METHODS[o.method]?o.method:'cash',note:o.note||'',channel:o.channel||'pos',address:o.address||'',shipFee:o.shipFee||0,ctvId:o.ctvId||'',carrier:o.carrier||'',status:o.status,editId:o.id,editCode:o.code});
   if(o.branchId&&o.branchId!==CUR_BR&&BR().some(b=>b.id===o.branchId))setBranch(o.branchId);
-  goTo('ban-hang');toast('Đang sửa đơn '+o.code);
+  cart.sellerId=o.staffId||'';cart.careId=o.careId===undefined?'':o.careId;goTo('ban-hang');toast('Đang sửa đơn '+o.code);
 }
 async function saveEdit(){
   const o=S.orders.find(x=>x.id===cart.editId);if(!o){toast('Không tìm thấy đơn');resetCart();renderCart();return}
@@ -720,6 +728,7 @@ async function saveEdit(){
   const t=cartTotals();
   if(cart.channel!=='pos'&&!cart.customerId){toast('Đơn online cần chọn khách hàng');return}
   const n={items:cart.items.map(i=>({...i})),discount:t.disc,shipFee:t.ship,method:cart.method,channel:cart.channel,customerId:cart.customerId,address:cart.address,note:cart.note,carrier:cart.carrier};
+  if(SERVER&&STN().length){n.sellerId=cartSeller();n.careId=cartCare()}
   if(SERVER){const b=$('#checkout');b&&(b.disabled=true,b.textContent='Đang lưu…');
     try{const d=await api('posOrderUpdate',{id:o.id,order:n});upsert(S.orders,d.order);mergeProducts(d.products)}catch(e){oldServerToast(e);renderCart();return}}
   else{
@@ -756,6 +765,7 @@ async function checkout(asDraft){
   if(!asDraft&&['pushed','shipping'].includes(st)&&!cart.address.trim()){toast('Nhập địa chỉ giao hàng');return}
   const cu=cust(cart.customerId);const ctv=S.ctvs.find(x=>x.id===cart.ctvId);
   const o={id:uid(),branchId:CUR_BR,branchName:brName(CUR_BR),code:cart.draftCode||'DH'+(++S.seq),date:Date.now(),customerId:cart.customerId,items:cart.items.map(i=>({...i})),subtotal:t.sub,discount:t.disc,shipFee:t.ship,total:t.total,method:cart.method,paid:paidNow?(cart.method==='cash'&&cart.given?Math.max(t.total,parseNum(cart.given)):t.total):0,status:st,paidNow,cashed:paidNow,draftId:cart.draftId||undefined,carrier:cart.carrier||'',channel:cart.channel,address:online||shipNeeded()?cart.address:'',note:cart.note,rx:cu&&cu.rx?JSON.parse(JSON.stringify(cu.rx)):null};
+  if(SERVER&&STN().length){o.sellerId=cartSeller();o.careId=cartCare()}
   if(ctv&&cart.channel==='ctv'){o.ctvId=ctv.id;o.commission=Math.round((t.sub-t.disc)*ctv.rate/100)}
   let fin=o;
   if(SERVER){
@@ -1080,7 +1090,7 @@ function showReceipt(o,justPaid){
       ${bankQrBlock(o)}
       <div class="c small" style="margin-top:10px">Cảm ơn quý khách!</div>
     </div>
-    ${o.status!=='draft'&&o.status!=='cancelled'?`<div class="small" style="margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--accent-soft)">Hoa hồng nhân viên${o.staffName?' ('+esc(o.staffName)+')':''}: <b class="num">${money(orderCom(o))}</b>${o.status!=='done'?' <span class="muted">· tính khi đơn hoàn thành</span>':''}</div>`:''}
+    ${o.status!=='draft'&&o.status!=='cancelled'?`<div class="small" style="margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--accent-soft)">Hoa hồng nhân viên${o.staffName?' ('+esc(o.staffName)+')':''}: <b class="num">${money(orderCom(o))}</b>${o.status!=='done'?' <span class="muted">· tính khi đơn hoàn thành</span>':''}${SERVER?`<div style="margin-top:4px">Nhân viên tạo đơn: <b>${esc(o.staffName||'')}</b> · Nhân viên chăm sóc: <b>${esc(o.careName||'—')}</b></div>`:''}</div>`:''}
     <div class="acts" style="flex-wrap:wrap">${o.status==='draft'?`${can('ban_hang')?'<button class="btn danger" id="delO" style="margin-right:auto">Xóa nháp</button><button class="btn pri" id="openDraft">Tiếp tục đơn nháp</button>':''}`
       :`${(!SERVER||can('quan_tri'))&&!justPaid?'<button class="btn danger" id="delO">Xóa đơn</button>':''}${can('xu_ly_don')&&!justPaid&&o.status!=='cancelled'?'<button class="btn danger" id="cancelO" style="margin-right:auto">Hủy đơn, trả hàng về kho</button>':'<span style="margin-right:auto"></span>'}${can('xu_ly_don')&&!['done','cancelled'].includes(o.status)&&!isPaid(o)?'<button class="btn" id="payO">Đã thanh toán</button>':''}${can('xu_ly_don')&&o.status==='pending'?'<button class="btn" data-ns="shipping">Đang giao hàng</button><button class="btn pri" data-ns="pushed">Đẩy vận chuyển</button>':''}${can('xu_ly_don')&&o.status==='pushed'?'<button class="btn pri" data-ns="shipping">Đang giao hàng</button>':''}${can('xu_ly_don')&&o.status==='shipping'?`<button class="btn pri" data-ns="done">${isPaid(o)?'Đã giao xong':'Đã giao, đã thu tiền'}</button>`:''}`}${o.status!=='draft'&&o.status!=='cancelled'&&!justPaid&&(can('xu_ly_don')||o.staffId===(ME&&ME.id)||!SERVER)?'<button class="btn" id="editO">Sửa đơn</button>':''}<button class="btn" id="copyR">Sao chép</button><button class="btn" id="lensR">Phiếu đặt tròng</button><button class="btn" id="printR">In hóa đơn</button><button class="btn pri" data-close>${justPaid?'Đơn mới':'Đóng'}</button></div>`,
   {onMount:(m,close)=>{
@@ -1134,7 +1144,7 @@ function lensOrder(o,back){
 let ordFilter={q:'',range:'7',status:'all',ch:'all'};
 function ordersTable(list){
   if(!list.length)return '<div class="empty">Chưa có đơn hàng.</div>';
-  return `<table><thead><tr><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th>${CUR_BR==='all'?'<th>Chi nhánh</th>':''}<th>Kênh</th>${SERVER?'<th>Nhân viên</th>':''}<th class="r">Tổng tiền</th><th class="r">Hoa hồng</th><th>Trạng thái</th></tr></thead><tbody>${list.map(o=>{const c=cust(o.customerId);return `<tr class="click" data-oid="${o.id}"><td><b>${esc(o.code)}</b></td><td class="num">${fmtDT(o.date)}</td><td>${c?esc(c.name):o.customerName?esc(o.customerName):'<span class="muted">'+NO_CUST+'</span>'}</td>${CUR_BR==='all'?`<td class="small">${esc(brName(o.branchId||firstBr()))}</td>`:''}<td>${CHANNELS[o.channel||'pos']}</td>${SERVER?`<td>${esc(o.staffName||'')}</td>`:''}<td class="r num"><b>${money(o.total)}</b></td><td class="r num small">${o.status==='cancelled'||o.status==='draft'?'—':`<span${o.status==='done'?'':' class="muted"'}>${money(orderCom(o))}</span>`}</td><td>${statusPill(o.status)}</td></tr>`}).join('')}</tbody></table>`;
+  return `<table><thead><tr><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th>${CUR_BR==='all'?'<th>Chi nhánh</th>':''}<th>Kênh</th>${SERVER?'<th>Nhân viên</th>':''}<th class="r">Tổng tiền</th><th class="r">Hoa hồng</th><th>Trạng thái</th></tr></thead><tbody>${list.map(o=>{const c=cust(o.customerId);return `<tr class="click" data-oid="${o.id}"><td><b>${esc(o.code)}</b></td><td class="num">${fmtDT(o.date)}</td><td>${c?esc(c.name):o.customerName?esc(o.customerName):'<span class="muted">'+NO_CUST+'</span>'}</td>${CUR_BR==='all'?`<td class="small">${esc(brName(o.branchId||firstBr()))}</td>`:''}<td>${CHANNELS[o.channel||'pos']}</td>${SERVER?`<td>${esc(o.staffName||'')}${o.careName&&o.careName!==o.staffName?`<div class="small muted">CS: ${esc(o.careName)}</div>`:''}</td>`:''}<td class="r num"><b>${money(o.total)}</b></td><td class="r num small">${o.status==='cancelled'||o.status==='draft'?'—':`<span${o.status==='done'?'':' class="muted"'}>${money(orderCom(o))}</span>`}</td><td>${statusPill(o.status)}</td></tr>`}).join('')}</tbody></table>`;
 }
 function bindOrderRows(el){$$('[data-oid]',el).forEach(r=>r.onclick=()=>showReceipt(S.orders.find(o=>o.id===r.dataset.oid)))}
 function viewOrders(el){
@@ -2543,7 +2553,7 @@ function afterStock(d,type,note){
 }
 async function refreshData(){
   const d=await api('posLoad');ME=d.me;
-  S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],wkc:d.wkc||[],wkcfg:d.wkcfg||{},orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
+  S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],wkc:d.wkc||[],staffNames:d.staffNames||[],wkcfg:d.wkcfg||{},orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
   S.orders.forEach(o=>{if(o.staffName==='Admin EYEMEDI')o.staffName='EYEMEDI'});
   if(ME&&ME.role==='admin'&&ME.full_name==='Admin EYEMEDI'){ME.full_name='EYEMEDI';api('posStaffSet',{id:ME.id,full_name:'EYEMEDI'}).catch(()=>{})}
   seenOrders=new Set(S.orders.map(o=>o.id));
