@@ -2705,13 +2705,15 @@ const myShift=(sid,date)=>(S.shifts||[]).find(x=>x.staffId===sid&&x.date===date)
 /* Giờ làm việc cửa hàng 08:30–21:30, bước 30 phút */
 const SH_TIMES=Array.from({length:27},(_,i)=>{const t=510+i*30;return String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60?'30':'00')});
 const shMgr=()=>!!ME&&can('lich_lam')&&(can('quan_tri')||ME.role==='quan_ly');
-const shStaff=()=>{const l=(S.staffNames||[]).filter(x=>x.lich!==false||x.id===(ME&&ME.id));if(can('quan_tri'))return l;const mb=(ME&&ME.branches)||[];return l.filter(x=>x.id===ME.id||(x.branches||[]).some(b=>mb.includes(b)))};
+const isAdm=()=>!!ME&&ME.role==='admin';
+const shStaff=()=>{const l=(S.staffNames||[]).filter(x=>x.lich!==false||(x.id===(ME&&ME.id)&&!isAdm()));if(can('quan_tri'))return l;const mb=(ME&&ME.branches)||[];return l.filter(x=>x.id===ME.id||(x.branches||[]).some(b=>mb.includes(b)))};
 const shPend=()=>shMgr()?(S.shifts||[]).filter(x=>x.status==='pending'&&(can('quan_tri')||x.staffId!==ME.id)&&x.date>=vnToday()):[];
-function shiftChip(){if(!SERVER||!ME||!can('lich_lam'))return '';const x=myShift(ME.id,vnToday()),np=shPend().length;
+function shiftChip(){if(!SERVER||!ME||!can('lich_lam'))return '';const x=isAdm()?null:myShift(ME.id,vnToday()),np=shPend().length;
   const pc=np?`<a class="nchip warn" href="#" id="shiftPend">Lịch chờ duyệt <b class="num">${np}</b></a>`:'';
+  if(isAdm())return pc;
   return x?`<a class="nchip ok" href="#" id="shiftChip" title="Lịch làm việc hôm nay">Hôm nay: Trực <b class="num">${esc(x.in)}–${esc(x.out)}</b>${x.status==='pending'?' <span class="small">(chờ duyệt)</span>':''}</a>${pc}`:`<a class="nchip bad" href="#" id="shiftChip" title="Hôm nay bạn chưa đăng ký giờ làm">Hôm nay: <b>Off</b></a>${pc}`}
 function shiftView(sid,month){
-  const admin=can('quan_tri'),mgr=shMgr();sid=sid||ME.id;const now=new Date();month=month||vnToday().slice(0,7);
+  const admin=can('quan_tri'),mgr=shMgr();sid=sid||(isAdm()?((shStaff()[0]||{}).id||ME.id):ME.id);const now=new Date();month=month||vnToday().slice(0,7);
   const [Y,M]=month.split('-').map(Number);const first=new Date(Y,M-1,1),days=new Date(Y,M,0).getDate(),today=vnToday();
   const staff=shStaff();const np=shPend().length;const who=sid===ME.id?ME.full_name:((staff.find(x=>x.id===sid)||{}).name||'');
   const mine=(S.shifts||[]).filter(x=>x.staffId===sid&&x.date.slice(0,7)===month);const tot=mine.reduce((a,x)=>a+shHours(x),0);
@@ -2750,7 +2752,7 @@ function shiftView(sid,month){
 const SH_COL=['#0f766e','#2563eb','#9333ea','#c2410c','#be123c','#4d7c0f','#0369a1','#a16207','#7c3aed','#0e7490'];
 function shiftTeam(view,date){view=view||'week';date=date||vnToday();
   const staff=shStaff(),ids=new Set(staff.map(x=>x.id)),col={};staff.forEach((x,i)=>col[x.id]=SH_COL[i%SH_COL.length]);
-  const L=(S.shifts||[]).filter(x=>ids.has(x.staffId)||x.staffId===ME.id);const on=d=>L.filter(x=>x.date===d).sort((a,b)=>a.in<b.in?-1:1);
+  const L=(S.shifts||[]).filter(x=>ids.has(x.staffId)||(x.staffId===ME.id&&!isAdm()));const on=d=>L.filter(x=>x.date===d).sort((a,b)=>a.in<b.in?-1:1);
   const D=s2=>{const [y,m,d]=s2.split('-').map(Number);return new Date(y,m-1,d)},add=(s2,n)=>{const d=D(s2);d.setDate(d.getDate()+n);return ymd(d)};
   const today=vnToday(),dw=['CN','T2','T3','T4','T5','T6','T7'];
   const nm=x=>String(x.staffName||'').trim().split(/\s+/).slice(-2).join(' ');
@@ -2772,7 +2774,7 @@ function shiftTeam(view,date){view=view||'week';date=date||vnToday();
     .stg.p{border:1px dashed var(--c);border-left:3px dashed var(--c);opacity:.8}.stb.p{border:1px dashed var(--c);border-left:4px dashed var(--c);opacity:.85}.stw .stg{white-space:normal}.stw .stg span{display:block}
     .std{position:relative;margin:10px 0 6px 44px}.std .hr{position:absolute;left:-44px;right:0;border-bottom:1px solid var(--line);height:0}.std .hr span{position:absolute;top:-7px;left:0;background:var(--card,#fff);padding-right:4px;font-size:11px;color:var(--muted)}.std .hr.hh{border-bottom-style:dashed}.std .lane{position:absolute;inset:0}
     .stb{position:absolute;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card,#fff));border-radius:6px;padding:3px 6px;font-size:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}.stb span{font-size:11px;opacity:.85}</style>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1 0 100%">Lịch làm việc cả nhóm</h2>${shPend().length?`<button class="btn sm" id="st_pd" style="border-color:#d97706;color:#b45309">Chờ duyệt (${shPend().length})</button>`:''}<button class="btn sm" id="st_me">Đăng ký / sửa lịch</button><button class="btn sm" id="st_rep">Tổng hợp giờ làm</button></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1 0 100%">Lịch làm việc cả nhóm</h2>${shPend().length?`<button class="btn sm" id="st_pd" style="border-color:#d97706;color:#b45309">Chờ duyệt (${shPend().length})</button>`:''}<button class="btn sm" id="st_me">${isAdm()?'Sửa lịch nhân sự':'Đăng ký / sửa lịch'}</button><button class="btn sm" id="st_rep">Tổng hợp giờ làm</button></div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0">${[['month','Tháng'],['week','Tuần'],['day','Ngày']].map(([k,l])=>`<button class="btn sm${view===k?' pri':''}" data-sv="${k}">${l}</button>`).join('')}<span style="flex:1"></span><span style="display:inline-flex;gap:6px;align-items:center;white-space:nowrap"><button class="btn sm" id="st_prev">‹</button><b style="min-width:120px;text-align:center">${title}</b><button class="btn sm" id="st_next">›</button><button class="btn sm" id="st_today">Hôm nay</button></span></div>
     ${body}
     <div class="small muted" style="margin-top:8px">Khung nét đứt là lịch chờ duyệt. Bấm vào tên để sửa hoặc duyệt lịch của nhân sự đó${view==='day'?'':', bấm vào ngày để xem theo giờ'}.</div>
@@ -2782,7 +2784,7 @@ function shiftTeam(view,date){view=view||'week';date=date||vnToday();
     $('#st_prev',m).onclick=()=>re(view,step(-1));$('#st_next',m).onclick=()=>re(view,step(1));$('#st_today',m).onclick=()=>re(view,today);
     $$('[data-day]',m).forEach(c=>c.onclick=()=>re('day',c.dataset.day));
     $$('[data-ss]',m).forEach(t=>t.onclick=e=>{e.stopPropagation();const [sid,d]=t.dataset.ss.split('|');close();shiftView(sid,d.slice(0,7))});
-    $('#st_me',m).onclick=()=>{close();shiftView(ME.id,date.slice(0,7))};$('#st_rep',m).onclick=()=>{close();shiftReport()};
+    $('#st_me',m).onclick=()=>{close();shiftView(isAdm()?null:ME.id,date.slice(0,7))};$('#st_rep',m).onclick=()=>{close();shiftReport()};
     const pd=$('#st_pd',m);pd&&(pd.onclick=()=>{close();shiftPending()});
   }})}
 async function shiftApprove(ids){if(!ids.length)return false;
@@ -2814,7 +2816,7 @@ function shiftReport(st){
     const sf=$('#sr_from',m),stt=$('#sr_to',m);sf&&(sf.onchange=e=>re({mode:'custom',from:e.target.value}));stt&&(stt.onchange=e=>re({mode:'custom',to:e.target.value}));
     $('#sr_back',m).onclick=()=>{close();shiftTeam()};
     let L;try{L=(await api('posShiftList',{from:st.from,to:st.to})).shifts}catch(e){$('#sr_out',m).innerHTML=`<div class="empty">${esc(e.message)}</div>`;return}
-    const by={};L.forEach(x=>{const k=x.staffId,o=by[k]=by[k]||{name:x.staffName,days:[],h:0,p:0};o.days.push(x);if(x.status==='pending')o.p+=shHours(x);else o.h+=shHours(x)});
+    const okId=new Set(shStaff().filter(x=>x.lich!==false).map(x=>x.id));const by={};L.filter(x=>okId.has(x.staffId)).forEach(x=>{const k=x.staffId,o=by[k]=by[k]||{name:x.staffName,days:[],h:0,p:0};o.days.push(x);if(x.status==='pending')o.p+=shHours(x);else o.h+=shHours(x)});
     shStaff().filter(x=>x.lich!==false).forEach(x=>{by[x.id]=by[x.id]||{name:x.name,days:[],h:0,p:0};by[x.id].name=x.name});
     const rows=Object.entries(by).sort((a,b)=>b[1].h-a[1].h||a[1].name.localeCompare(b[1].name));
     const tot=rows.reduce((a,[,o])=>a+o.h,0);
@@ -2832,7 +2834,7 @@ function deleteOrder(o){
       S.cash=(S.cash||[]).filter(e=>!(e.ref===o.code&&e.auto));save()}
     S.orders=S.orders.filter(x=>x.id!==o.id);seenOrders&&seenOrders.delete(o.id);route();renderNotice();toast('Đã xóa đơn '+o.code)});
 }
-const NEED_SERVER='2026-12-10j';let SRV_VER=null;
+const NEED_SERVER='2026-12-10k';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}

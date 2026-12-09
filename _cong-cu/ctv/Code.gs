@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-10j';
+var POS_CODE_VERSION = '2026-12-10k';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2228,6 +2228,7 @@ function posShiftTarget_(nv, r) {
   var sid = String(r.staffId || nv.id);
   var st = sid === nv.id ? nv : posTable_('NhanVien').find('id', sid);
   if (!st) throw new Error('Không tìm thấy nhân viên');
+  if (st.role === 'admin') throw new Error('Tài khoản Admin chỉ duyệt và sửa lịch, không đăng ký lịch trực');
   var adm = posShiftMgr_(nv, st);
   if (sid !== nv.id && !adm) throw new Error('Chỉ quản lý chi nhánh hoặc Admin sửa lịch của nhân sự khác');
   if (sid === nv.id && !posCan_(nv, 'quan_tri')) adm = false;
