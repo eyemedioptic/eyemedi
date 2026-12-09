@@ -2691,6 +2691,7 @@ function bindNotice(el){
 /* ---- Lịch làm việc: nhân viên tự đăng ký giờ vào ca / ra ca theo ngày ---- */
 const ymd=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const vnToday=()=>{try{return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'})}catch(_){return ymd(Date.now())}};
+const vnNowHM=()=>{try{return new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hour12:false})}catch(_){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}};
 const hm=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})$/);return m?(+m[1])*60+(+m[2]):null};
 const shHours=x=>{const a=hm(x.in),b=hm(x.out);return a!=null&&b!=null&&b>a?(b-a)/60:0};
 const fH=h=>(Math.round(h*100)/100).toLocaleString('vi-VN')+' giờ';
@@ -2731,6 +2732,7 @@ function shiftView(sid,month){
     apb&&(apb.onclick=async()=>{apb.disabled=true;if(await shiftApprove(pendSel().map(x=>x.id)))re(sid,month);else apb.disabled=false});
     const go=async(off)=>{const a=$('#sh_in',m).value,b=$('#sh_out',m).value;
       if(!off&&!(hm(a)!=null&&hm(b)!=null&&hm(b)>hm(a))){toast('Giờ ra ca phải sau giờ vào ca');return}
+      if(!off&&!admin&&sid===ME.id&&sel.has(today)&&hm(a)<hm(vnNowHM())){toast('Hôm nay đã qua '+a+', chọn giờ vào ca từ '+vnNowHM()+' trở đi');return}
       const btn=$(off?'#sh_off':'#sh_ok',m);btn.disabled=true;
       try{const d=await api(off?'posShiftDelete':'posShiftSave',{staffId:sid,dates:[...sel],in:a,out:b});
         S.shifts=(S.shifts||[]).filter(x=>!(x.staffId===sid&&sel.has(x.date))).concat(d.shifts||[])}catch(e){oldServerToast(e);btn.disabled=false;return}
