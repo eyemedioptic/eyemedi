@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-10g';
+var POS_CODE_VERSION = '2026-12-10h';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1919,6 +1919,11 @@ API.posNotices = function (r) {
     } catch (e) {}
   }
   if (posCan_(nv, 'quan_tri')) out.staffPending = posTable_('NhanVien').all().filter(function (x) { return x.status === 'pending'; }).length;
+  // Lịch làm việc nhân sự vừa đăng ký, chờ quản lý chi nhánh / Admin duyệt
+  if (posCan_(nv, 'quan_tri') || nv.role === 'quan_ly') {
+    var td = posToday_();
+    out.shiftPend = posShiftScope_(nv, posData_('shift').filter(function (x) { return x.status === 'pending' && x.date >= td && x.staffId !== nv.id; }));
+  }
   return out;
 };
 

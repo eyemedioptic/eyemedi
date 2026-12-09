@@ -2643,12 +2643,18 @@ function changePw(){
 /* ---- Khung thông báo đơn hàng ---- */
 function startPolling(){stopPolling();pollNotices();pollT=setInterval(pollNotices,45000)}
 function stopPolling(){if(pollT)clearInterval(pollT);pollT=null}
+let SHIFT_SEEN=false;
 async function pollNotices(){
   if(!SERVER||!ME)return;
   try{
     const n=await api('posNotices',{branch:CUR_BR==='all'?'':CUR_BR});NOTICE=n;
     const permsChanged=n.me&&(n.me.role!==ME.role||n.me.perms.join()!==ME.perms.join());
     const fresh=(n.latest||[]).filter(o=>seenOrders&&!seenOrders.has(o.id));
+    if(n.shiftPend){const ids=new Set(n.shiftPend.map(x=>x.id));const neu=n.shiftPend.filter(x=>{const o=(S.shifts||[]).find(y=>y.id===x.id);return !o||o.status!=='pending'||o.in!==x.in||o.out!==x.out});
+      S.shifts=(S.shifts||[]).filter(x=>!ids.has(x.id)).concat(n.shiftPend);
+      if(neu.length&&SHIFT_SEEN){const who=[...new Set(neu.map(x=>x.staffName))];toast(`${who.join(', ')} vừa đăng ký lịch làm việc (${neu.length} ngày), chờ duyệt`);
+        try{if('Notification' in window&&Notification.permission==='granted')new Notification('Lịch làm việc chờ duyệt',{body:`${who.join(', ')} vừa đăng ký ${neu.length} ngày`,icon:'/app/icon-192.png'})}catch(_){}}
+      SHIFT_SEEN=true}
     if((fresh.length||permsChanged)&&!$('.ov')){
       await refreshData();
       const onPos=(location.hash||'#ban-hang')==='#ban-hang';
