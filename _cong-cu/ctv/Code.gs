@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-10k';
+var POS_CODE_VERSION = '2026-12-10l';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1379,7 +1379,7 @@ API.posLoad = function (r) {
   var nv = posAuth_(r);
   var out = { me: posPublic_(nv), products: posData_('product'), customers: posCustomersFor_(nv),
               ctvs: posData_('ctv'), orders: posOrders_(nv), contracts: posCan_(nv, 'quan_tri') ? posData_('contract') : [],
-              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, shifts: posShifts_(nv), staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String), lich: x.role !== 'admin' && posPerms_(x).indexOf('lich_lam') >= 0 }; }), stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
+              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, shifts: posShifts_(nv), staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String), lich: x.role !== 'admin' && posPerms_(x).indexOf('lich_lam') >= 0 }; }), stockLog: [], branches: posBranches_(), oldBranches: posBranchesAll_().filter(function (b) { return b.deleted; }).map(function (b) { return { id: b.id, name: b.name }; }), myBranches: posMyBranches_(nv), bank: posBank_() };
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
     var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
     if (kn > 0) { var kst = Math.max(2, ksh.getLastRow() - 499); k = ksh.getRange(kst, 1, ksh.getLastRow() - kst + 1, kh.length).getValues().map(function (v) { var o = {}; kh.forEach(function (h, j) { o[h] = v[j] === null ? '' : String(v[j]); }); return o; }); }
@@ -2307,12 +2307,16 @@ var DEFAULT_BRANCHES = [
 var _posBr = null;
 function posBranches_() {
   if (_posBr) return _posBr;
-  var b = posData0_('branch');
-  _posBr = b.length ? b : JSON.parse(JSON.stringify(DEFAULT_BRANCHES));
+  _posBr = posBranchesAll_().filter(function (x) { return !x.deleted; });
   return _posBr;
 }
+// gồm cả chi nhánh đã xóa (để đơn, phiếu cũ vẫn hiện đúng tên)
+function posBranchesAll_() {
+  var b = posData0_('branch');
+  return b.length ? b : JSON.parse(JSON.stringify(DEFAULT_BRANCHES));
+}
 function posFirstBranch_() { return posBranches_()[0].id; }
-function posBranchName_(id) { var b = posBranches_().filter(function (x) { return x.id === id; })[0]; return b ? b.name : (id || 'chưa rõ'); }
+function posBranchName_(id) { var b = posBranchesAll_().filter(function (x) { return x.id === id; })[0]; return b ? b.name : (id || 'chưa rõ'); }
 function posMyBranches_(nv) {
   var all = posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return b.id; });
   if (posCan_(nv, 'moi_chi_nhanh')) return all;
@@ -2350,4 +2354,36 @@ API.posBranchSave = function (r) {
   posPut_('branch', item, nv);
   _posBr = null;
   return posBranches_();
+};
+// Admin xóa chi nhánh: chỉ khi hết tồn kho và không còn đơn đang xử lý. Đơn, sổ quỹ, lịch cũ giữ nguyên (vẫn hiện tên chi nhánh).
+API.posBranchDelete = function (r) {
+  var nv = posAuth_(r, 'quan_tri');
+  if (nv.role !== 'admin') throw new Error('Chỉ Admin được xóa chi nhánh');
+  var id = String(r.id || ''), list = posBranches_(), b = list.filter(function (x) { return x.id === id; })[0];
+  if (!b) throw new Error('Không tìm thấy chi nhánh');
+  if (id === posFirstBranch_()) throw new Error('Không xóa được kho chính ' + b.name);
+  if (!list.some(function (x) { return x.id !== id && x.active !== false; })) throw new Error('Cần giữ ít nhất 1 chi nhánh đang hoạt động');
+  var prods = posData_('product'), left = prods.filter(function (p) { return !p.service && num_((p.stocks || {})[id]) > 0; });
+  if (left.length) throw new Error('Chi nhánh ' + b.name + ' còn tồn kho ' + left.length + ' mã sản phẩm. Hãy chuyển kho hoặc bỏ mã khỏi kho trước khi xóa.');
+  var open = posTable_('PosDon').all().filter(function (o) { return o.branch === id && ['pending', 'pushed', 'shipping'].indexOf(o.status) >= 0; });
+  if (open.length) throw new Error('Chi nhánh ' + b.name + ' còn ' + open.length + ' đơn đang xử lý (chờ xác nhận/đang giao). Hãy hoàn thành hoặc hủy trước khi xóa.');
+  // bỏ mã (tồn 0 hoặc âm) khỏi kho này
+  var changed = [], logs = [];
+  prods.forEach(function (p) {
+    if (p.service || !p.stocks || !(id in p.stocks)) return;
+    var q = Math.round(num_(p.stocks[id])); if (q) logs.push({ pid: p.id, qty: -q, type: 'kiem', note: 'Xóa chi nhánh ' + b.name, br: id });
+    delete p.stocks[id]; posNormStock_(p); changed.push(p);
+  });
+  posPutMany_(changed, nv); posLogMany_(nv, logs);
+  // bỏ chi nhánh khỏi phân công nhân viên
+  var t = posTable_('NhanVien'), nvs = 0;
+  t.all().forEach(function (x) {
+    var arr = String(x.branches || '').split(',').filter(String);
+    if (arr.indexOf(id) >= 0) { t.update(x, { branches: arr.filter(function (y) { return y !== id; }).join(',') }); nvs++; }
+  });
+  if (!posData0_('branch').length) list.forEach(function (x) { if (x.id !== id) posPut_('branch', x, nv); });
+  b.deleted = true; b.active = false; b.deletedAt = now_(); b.deletedBy = nv.full_name;
+  posPut_('branch', b, nv);
+  _posBr = null;
+  return { branches: posBranches_(), staff: nvs, products: changed.length };
 };
