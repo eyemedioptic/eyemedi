@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-10b';
+var POS_CODE_VERSION = '2026-12-10c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2200,36 +2200,62 @@ API.posWkSign = function (r) {
 };
 // Lịch làm việc: mỗi ngày của mỗi nhân viên là một bản ghi kind 'shift' (id = staffId_yyyy-MM-dd)
 function posToday_() { return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'); }
+// Quản lý chi nhánh (vai trò quan_ly) duyệt/sửa lịch nhân sự cùng chi nhánh; Admin duyệt/sửa tất cả
+function posShiftMgr_(nv, st) {
+  if (posCan_(nv, 'quan_tri')) return true;
+  if (nv.role !== 'quan_ly' || !st || st.id === nv.id) return false;
+  var a = posMyBranches_(nv);
+  return String(st.branches || '').split(',').some(function (b) { return b && a.indexOf(b) >= 0; });
+}
+function posShiftScope_(nv, list) {
+  if (posCan_(nv, 'quan_tri')) return list;
+  var staff = {}; if (nv.role === 'quan_ly') posTable_('NhanVien').all().forEach(function (x) { staff[x.id] = x; });
+  return list.filter(function (x) { return x.staffId === nv.id || posShiftMgr_(nv, staff[x.staffId]); });
+}
 function posShifts_(nv) {
-  var from = Utilities.formatDate(new Date(Date.now() - 100 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), adm = posCan_(nv, 'quan_tri');
-  return posData_('shift').filter(function (x) { return x.date >= from && (adm || x.staffId === nv.id); });
+  var from = Utilities.formatDate(new Date(Date.now() - 100 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  return posShiftScope_(nv, posData_('shift').filter(function (x) { return x.date >= from; }));
 }
 function posShiftTarget_(nv, r) {
-  var sid = String(r.staffId || nv.id), adm = posCan_(nv, 'quan_tri');
-  if (sid !== nv.id && !adm) throw new Error('Chỉ Admin đăng ký giờ làm cho nhân viên khác');
+  var sid = String(r.staffId || nv.id);
   var st = sid === nv.id ? nv : posTable_('NhanVien').find('id', sid);
   if (!st) throw new Error('Không tìm thấy nhân viên');
+  var adm = posShiftMgr_(nv, st);
+  if (sid !== nv.id && !adm) throw new Error('Chỉ quản lý chi nhánh hoặc Admin sửa lịch của nhân sự khác');
+  if (sid === nv.id && !posCan_(nv, 'quan_tri')) adm = false;
   var today = posToday_(), dates = (r.dates || []).map(String).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); });
   if (!dates.length) throw new Error('Chưa chọn ngày');
   if (dates.length > 62) throw new Error('Chọn tối đa 62 ngày một lần');
   if (!adm && dates.some(function (d) { return d < today; })) throw new Error('Không sửa được ngày đã qua');
-  return { st: st, dates: dates };
+  return { st: st, dates: dates, mgr: adm };
 }
 API.posShiftSave = function (r) {
   var nv = posAuth_(r, null), t = posShiftTarget_(nv, r);
   var ok = function (x) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(x); }, a = String(r['in'] || ''), b = String(r.out || '');
   if (!ok(a) || !ok(b) || b <= a) throw new Error('Giờ ra ca phải sau giờ vào ca');
   var out = t.dates.map(function (d) {
-    var o = { id: t.st.id + '_' + d, staffId: t.st.id, staffName: t.st.full_name, date: d, 'in': a, out: b, by: nv.full_name, at: Date.now() };
+    var o = { id: t.st.id + '_' + d, staffId: t.st.id, staffName: t.st.full_name, date: d, 'in': a, out: b, by: nv.full_name, at: Date.now(),
+              status: t.mgr ? 'ok' : 'pending', approvedBy: t.mgr ? nv.full_name : '' };
     posPut_('shift', o, nv); return o;
   });
   return { shifts: out };
 };
+API.posShiftApprove = function (r) {
+  var nv = posAuth_(r, null), ids = (r.ids || []).map(String), all = posData_('shift'), staff = {}, out = [];
+  posTable_('NhanVien').all().forEach(function (x) { staff[x.id] = x; });
+  ids.forEach(function (id) {
+    var o = all.filter(function (x) { return x.id === id; })[0]; if (!o) return;
+    if (!posShiftMgr_(nv, staff[o.staffId])) throw new Error('Bạn không có quyền duyệt lịch của ' + o.staffName);
+    o.status = 'ok'; o.approvedBy = nv.full_name; o.approvedAt = Date.now(); posPut_('shift', o, nv); out.push(o);
+  });
+  return { shifts: out };
+};
 API.posShiftList = function (r) {
-  posAuth_(r, 'quan_tri');
+  var nv = posAuth_(r, null);
+  if (!posCan_(nv, 'quan_tri') && nv.role !== 'quan_ly') throw new Error('Chỉ quản lý chi nhánh hoặc Admin xem tổng hợp');
   var re = /^\d{4}-\d{2}-\d{2}$/, from = String(r.from || ''), to = String(r.to || '');
   if (!re.test(from) || !re.test(to)) throw new Error('Chọn khoảng ngày');
-  return { shifts: posData_('shift').filter(function (x) { return x.date >= from && x.date <= to; }) };
+  return { shifts: posShiftScope_(nv, posData_('shift').filter(function (x) { return x.date >= from && x.date <= to; })) };
 };
 API.posShiftDelete = function (r) {
   var nv = posAuth_(r, null), t = posShiftTarget_(nv, r);
