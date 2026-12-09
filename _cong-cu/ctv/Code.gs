@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-10e';
+var POS_CODE_VERSION = '2026-12-10f';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2233,6 +2233,7 @@ API.posShiftSave = function (r) {
   var nv = posAuth_(r, null), t = posShiftTarget_(nv, r);
   var ok = function (x) { return /^([01]\d|2[0-3]):(00|30)$/.test(x); }, a = String(r['in'] || ''), b = String(r.out || '');
   if (!ok(a) || !ok(b) || b <= a) throw new Error('Giờ ra ca phải sau giờ vào ca');
+  if (a < '08:30' || b > '21:30') throw new Error('Giờ làm việc của cửa hàng từ 08:30 đến 21:30');
   // Nhân sự tự đăng ký: không đăng ký giờ đã qua trong ngày hôm nay
   if (t.st.id === nv.id && !posCan_(nv, 'quan_tri') && t.dates.indexOf(posToday_()) >= 0) {
     var nowHM = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'HH:mm');

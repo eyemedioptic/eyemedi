@@ -2696,7 +2696,8 @@ const hm=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})$/);return m?(+m[1])
 const shHours=x=>{const a=hm(x.in),b=hm(x.out);return a!=null&&b!=null&&b>a?(b-a)/60:0};
 const fH=h=>(Math.round(h*100)/100).toLocaleString('vi-VN')+' giờ';
 const myShift=(sid,date)=>(S.shifts||[]).find(x=>x.staffId===sid&&x.date===date);
-const SH_TIMES=Array.from({length:48},(_,i)=>String(Math.floor(i/2)).padStart(2,'0')+(i%2?':30':':00'));
+/* Giờ làm việc cửa hàng 08:30–21:30, bước 30 phút */
+const SH_TIMES=Array.from({length:27},(_,i)=>{const t=510+i*30;return String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60?'30':'00')});
 const shMgr=()=>!!ME&&(can('quan_tri')||ME.role==='quan_ly');
 const shStaff=()=>{const l=S.staffNames||[];if(can('quan_tri'))return l;const mb=(ME&&ME.branches)||[];return l.filter(x=>x.id===ME.id||(x.branches||[]).some(b=>mb.includes(b)))};
 const shPend=()=>shMgr()?(S.shifts||[]).filter(x=>x.status==='pending'&&(can('quan_tri')||x.staffId!==ME.id)&&x.date>=vnToday()):[];
@@ -2718,7 +2719,7 @@ function shiftView(sid,month){
     <div class="small" style="margin-bottom:8px">${esc(who)}: <b>${mine.length}</b> ngày làm · tổng <b>${fH(tot)}</b> trong tháng${mine.some(x=>x.status==='pending')?` · <span style="color:#b45309">${mine.filter(x=>x.status==='pending').length} ngày chờ duyệt</span>`:''}</div>
     <div class="shg">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<div class="h">${x}</div>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:days},(_,i)=>cell(i+1)).join('')}</div>
     <div class="small muted" style="margin:10px 0 6px">Bấm chọn một hoặc nhiều ngày, nhập giờ vào ca, giờ ra ca rồi bấm Đăng ký. Ngày không đăng ký là Off.${mgr?' Lịch bạn đăng ký hoặc sửa cho nhân sự khác được duyệt luôn.':' Lịch đăng ký xong chờ quản lý chi nhánh hoặc Admin duyệt.'}</div>
-    <div class="grid2" style="gap:8px"><label class="f" style="margin:0">Giờ vào ca<select id="sh_in">${SH_TIMES.map(x=>`<option${x==='08:00'?' selected':''}>${x}</option>`).join('')}</select></label><label class="f" style="margin:0">Giờ ra ca<select id="sh_out">${SH_TIMES.map(x=>`<option${x==='17:00'?' selected':''}>${x}</option>`).join('')}</select></label></div>
+    <div class="grid2" style="gap:8px"><label class="f" style="margin:0">Giờ vào ca<select id="sh_in">${SH_TIMES.map(x=>`<option${x==='08:30'?' selected':''}>${x}</option>`).join('')}</select></label><label class="f" style="margin:0">Giờ ra ca<select id="sh_out">${SH_TIMES.map(x=>`<option${x==='17:30'?' selected':''}>${x}</option>`).join('')}</select></label></div>
     <div class="acts"><button class="btn" data-close style="margin-right:auto">Đóng</button><button class="btn danger" id="sh_off" disabled>Đặt Off</button>${mgr&&(sid!==ME.id||admin)?'<button class="btn" id="sh_ap" disabled>Duyệt</button>':''}<button class="btn pri" id="sh_ok" disabled>Đăng ký</button></div>`,{wide:true,onMount:(m,close)=>{
     const apb=$('#sh_ap',m);const pendSel=()=>mine.filter(x=>sel.has(x.date)&&x.status==='pending');
     const upd=()=>{if(apb){const n=pendSel().length;apb.disabled=!n;apb.textContent=n?`Duyệt ${n} ngày`:'Duyệt'};$('#sh_ok',m).disabled=$('#sh_off',m).disabled=!sel.size;$('#sh_ok',m).textContent=sel.size?`Đăng ký ${sel.size} ngày`:'Đăng ký'};
@@ -2754,7 +2755,7 @@ function shiftTeam(view,date){view=view||'week';date=date||vnToday();
   else if(view==='week'){const d=D(date),mon=add(date,-((d.getDay()+6)%7));const ws=Array.from({length:7},(_,i)=>add(mon,i));title=`Tuần ${dmy(ws[0]).slice(0,5)} – ${dmy(ws[6])}`;step=n=>add(date,7*n);
     body=`<div class="stw">${ws.map(ds=>{const l=on(ds);return `<div class="stc${ds===today?' td':''}" data-day="${ds}"><div class="h">${dw[D(ds).getDay()]} ${dmy(ds).slice(0,5)}</div>${l.length?l.map(tag).join(''):'<div class="small muted">Chưa ai trực</div>'}<div class="small muted" style="margin-top:auto">${l.length} người · ${fH(l.reduce((a,x)=>a+shHours(x),0))}</div></div>`}).join('')}</div>`}
   else{const l=on(date);title=`${dw[D(date).getDay()]}, ${dmy(date)}`;step=n=>add(date,n);
-    const mins=l.flatMap(x=>[hm(x.in),hm(x.out)]).filter(v=>v!=null),h0=Math.min(7,...mins.map(v=>Math.floor(v/60))),h1=Math.max(22,...mins.map(v=>Math.ceil(v/60))),PH=44;
+    const mins=l.flatMap(x=>[hm(x.in),hm(x.out)]).filter(v=>v!=null),h0=Math.min(8,...mins.map(v=>Math.floor(v/60))),h1=Math.max(22,...mins.map(v=>Math.ceil(v/60))),PH=44;
     const lanes=[];l.forEach(x=>{const a=hm(x.in);let k=lanes.findIndex(e=>e<=a);if(k<0){k=lanes.length;lanes.push(0)}lanes[k]=hm(x.out);x._lane=k});const W=100/Math.max(1,lanes.length);
     body=`<div class="std" style="height:${(h1-h0)*PH}px">${Array.from({length:(h1-h0)*2},(_,i)=>`<div class="hr${i%2?' hh':''}" style="top:${i*PH/2}px"><span>${String(h0+(i>>1)).padStart(2,'0')}:${i%2?'30':'00'}</span></div>`).join('')}<div class="lane">${l.map(x=>{const a=hm(x.in),b=hm(x.out);return `<div class="stb${x.status==='pending'?' p':''}" data-ss="${esc(x.staffId)}|${x.date}" style="--c:${col[x.staffId]||'#555'};top:${(a/60-h0)*PH}px;height:${Math.max(22,(b-a)/60*PH-2)}px;left:${x._lane*W}%;width:calc(${W}% - 4px)"><b>${esc(x.staffName)}</b><span>${esc(x.in)}–${esc(x.out)} · ${fH(shHours(x))}${x.status==='pending'?' · chờ duyệt':''}</span></div>`}).join('')}</div></div>${l.length?'':'<div class="empty">Chưa ai đăng ký trực ngày này.</div>'}`}
   modal(`<style>.stm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.stm .h{font-size:11px;text-align:center;color:var(--muted)}.stm .stc{min-height:78px}
