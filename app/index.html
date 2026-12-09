@@ -160,7 +160,7 @@ main a:not(.btn){color:var(--accent)}
 @media print{body.printing>*:not(#prOut){display:none!important}body.printing{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important}
   body.printing #prOut{display:block!important}body.printing #prOut,body.printing #prOut *{color:#000!important}
   body.printing #prOut .receipt{position:static;width:100%;max-width:80mm;border:0!important;background:#fff!important;padding:0;font-size:12px;margin:0}
-  body.printing #prOut table{break-inside:auto}body.printing #prOut tr{break-inside:avoid}@page{margin:4mm}}
+  body.printing #prOut .wkdoc{max-width:none;font-size:12.5px;line-height:1.5;padding:6mm 10mm}body.printing #prOut table{break-inside:auto}body.printing #prOut tr{break-inside:avoid}@page{margin:4mm}}
 .empty{padding:28px 10px;text-align:center;color:var(--muted)}
 .sugg{border:1px solid var(--line);border-radius:6px;margin-top:4px;max-height:180px;overflow:auto;background:var(--surface)}
 .sugg div{padding:8px 10px;cursor:pointer}
@@ -1843,6 +1843,87 @@ function contractForm(c,after){
     };
   }});
 }
+/* ============ Hợp đồng khoán việc với nhân sự: nhân sự tự điền, ký trên app; Admin điền thông tin Bên A ============ */
+const WK_B=[['ten','Họ và tên',1],['ngaysinh','Ngày tháng năm sinh',1,'date'],['dt','Số điện thoại',1,'tel'],['diachi','Địa chỉ',1],['cccd','Số CMND/CCCD',1,'numeric'],['noicap','Nơi cấp',1],['ngaycap','Ngày cấp',1,'date'],['stk','Số tài khoản nhận lương',0],['nganhang','Tại ngân hàng',0]];
+const WK_A=[['hkd','Tên hộ kinh doanh'],['daidien','Người đại diện (chủ hộ)'],['diachi','Địa chỉ'],['dt','Điện thoại'],['mst','Mã số thuế'],['stk','Số tài khoản'],['nganhang','Tại ngân hàng'],['luong','Lương khoán (VNĐ/giờ)','22.000'],['luongchu','Bằng chữ','Hai Mươi hai ngàn đồng'],['songay','Thời hạn (số ngày, để trống nếu không xác định)']];
+const dots=(v,n)=>v?`<b>${esc(v)}</b>`:'…'.repeat(n||12);
+const dmy=v=>{v=String(v||'');const m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}/${m[2]}/${m[1]}`:v};
+const sigSvg=d=>d?`<svg viewBox="0 0 400 160" style="width:180px;height:72px;display:block;margin:6px auto"><path d="${esc(d)}" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'<div style="height:72px"></div>';
+function wkDoc(c){const a=c.a||{},f=c.f||{},d=new Date(c.date||Date.now()),P=t=>`<p style="margin:4px 0">${t}</p>`,H=t=>`<p style="margin:10px 0 4px"><b>${t}</b></p>`;
+  return `<div style="text-align:center"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br><b>Độc lập – Tự do – Hạnh phúc</b><br>----***-----</div>
+  <div style="text-align:center;margin:14px 0 2px;font-size:1.25em"><b>HỢP ĐỒNG KHOÁN VIỆC</b></div><div style="text-align:center">(Số: ${dots(c.so,8)})</div>
+  ${P(`Hôm nay, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}, tại ${dots(f.noilam||a.diachi,20)}`)}
+  ${P('Chúng tôi gồm:')}
+  ${P(`<b>BÊN A (Bên giao việc): HỘ KINH DOANH ${esc(a.hkd||'')}</b>`)}${P(`Đại diện: ${dots(a.daidien)} Chức vụ: chủ hộ kinh doanh`)}${P(`Địa chỉ: ${dots(a.diachi,20)}`)}${P(`Điện thoại: ${dots(a.dt)}`)}${P(`Mã số thuế: ${dots(a.mst)}`)}${P(`Số tài khoản: ${dots(a.stk)} Tại Ngân hàng: ${dots(a.nganhang)}`)}
+  ${P(`<b>BÊN B (Bên nhận việc): ${esc(f.ten||'')}</b>`)}${P(`Ngày tháng năm sinh: ${dots(dmy(f.ngaysinh))}`)}${P(`Địa chỉ: ${dots(f.diachi,20)}`)}${f.dt?P(`Điện thoại: ${dots(f.dt)}`):''}${P(`Số CMND/CCCD: ${dots(f.cccd)} Nơi cấp: ${dots(f.noicap)} Ngày cấp: ${dots(dmy(f.ngaycap))}`)}${f.stk?P(`Số tài khoản: ${dots(f.stk)}${f.nganhang?` Tại Ngân hàng: ${dots(f.nganhang)}`:''}`):''}
+  ${P('Sau khi thỏa thuận, hai bên đồng ý ký kết và thực hiện Hợp đồng khoán việc với các điều khoản sau đây:')}
+  ${H('Điều 1. Nội dung công việc')}${P('Thực hiện các công việc được giao theo đúng thoả thuận. Chịu sự phân công của trưởng nhóm, trưởng bộ phận khi có công việc. Thực hiện triệt để các công việc được giao và báo cáo trực tiếp lên bộ phận quản lý trực tiếp')}
+  ${H('Điều 2. Nơi làm việc')}${P(dots(f.noilam,20))}
+  ${H('Điều 3. Tiến độ thực hiện công việc')}${P(`Bên B phải thực hiện công việc đã ghi tại Điều 1 trong vòng ${a.songay?`<b>${esc(a.songay)}</b>`:'…..'} ngày, tính từ ngày <b>${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}</b> đến khi kết thúc công việc hoặc có văn bản kết thúc sử dụng dịch vụ.`)}
+  ${H('Điều 4. Lương khoán')}${P(`- Số tiền: <b>${esc(a.luong||'22.000')}</b> VNĐ/ giờ`)}${P(`Bằng chữ: ${esc(a.luongchu||'Hai Mươi hai ngàn đồng')} / 1 giờ`)}
+  ${P('- Nghĩa vụ thuế thu nhập cá nhân: Tiền lương khoán nêu trên chưa bao gồm tiền thuế thu nhập cá nhân. Bên A có trách nhiệm nộp tiền thuế thu nhập cá nhân thay cho bên B.')}${P('- Thời hạn thanh toán: Sau khi bên B đã hoàn thành công việc ghi tại Điều 1.')}${P('- Hình thức thanh toán: Chuyển khoản/tiền mặt.')}
+  ${H('Điều 5. Quyền và nghĩa vụ của Bên A')}${P('- Yêu cầu bên B thực hiện đúng phần công việc đã ghi tại Điều 1, trong thời gian tại Điều 3.')}${P('- Thanh toán đầy đủ số tiền lương khoán cho bên B theo Điều 4 khi bên B đã hoàn thành công việc ghi tại Điều 1.')}${P('- Các quyền và nghĩa vụ khác theo quy định của Hợp đồng này và quy định của pháp luật hiện hành.')}
+  ${H('Điều 6. Quyền và nghĩa vụ của Bên B')}${P('- Được cấp phát vật tư, công cụ, dụng cụ để thực hiện công việc (nếu có).')}${P('- Được trả lương theo Điều 4 sau khi hoàn thành công việc theo Điều 1 với thời hạn tại Điều 3.')}${P('- Thực hiện đúng công việc đã ghi tại Điều 1.')}${P('- Hoàn thành công việc đúng thời hạn đã ghi tại Điều 3.')}${P('- Các quyền và nghĩa vụ khác theo quy định của Hợp đồng này và quy định của pháp luật hiện hành.')}
+  ${H('Điều 7. Điều khoản chung')}${P('- Hai bên cam kết thi hành nghiêm chỉnh các điều khoản của hợp đồng này.')}${P('- Mọi tranh chấp phát sinh trong quá trình thực hiện hợp đồng sẽ được giải quyết trước tiên thông qua thương lượng. Trường hợp không thương lượng được thì tranh chấp sẽ do Tòa án có thẩm quyền giải quyết.')}${P('- Hợp đồng này có hiệu lực kể từ ngày ký và tự động thanh lý khi hai bên đã hoàn thành trách nhiệm với nhau.')}${P('- Hợp đồng này được lập thành 02 bản có giá trị pháp lý như nhau, mỗi bên giữ 01 bản./.')}
+  <table style="width:100%;margin-top:14px;text-align:center;border:0"><tr><td style="width:50%;vertical-align:top;border:0"><b>BÊN A</b><br><i>(ký, ghi rõ họ tên, đóng dấu)</i>${sigSvg(a.sigA)}<b>${esc(a.daidien||'')}</b></td><td style="vertical-align:top;border:0"><b>BÊN B</b><br><i>(ký, ghi rõ họ tên)</i>${sigSvg(c.sig)}<b>${esc(f.ten||'')}</b></td></tr></table>`}
+/* Ô ký tay: lưu nét ký thành đường SVG nhỏ gọn */
+function sigPad(box){box.innerHTML=`<canvas width="800" height="320" style="width:100%;max-width:400px;aspect-ratio:5/2;border:1px dashed var(--line);border-radius:8px;background:#fff;touch-action:none;display:block"></canvas><button type="button" class="btn sm" style="margin-top:6px">Ký lại</button>`;
+  const cv=$('canvas',box),x=cv.getContext('2d');let strokes=[],cur=null;x.lineWidth=5;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#111';
+  const pt=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*400),Math.round((e.clientY-r.top)/r.height*160)]};
+  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(cur)};
+  cv.onpointermove=e=>{if(!cur)return;const q=pt(e),l=cur[cur.length-1];if(Math.abs(q[0]-l[0])+Math.abs(q[1]-l[1])<2)return;cur.push(q);x.beginPath();x.moveTo(l[0]*2,l[1]*2);x.lineTo(q[0]*2,q[1]*2);x.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{if(cur&&cur.length===1){const q=cur[0];x.beginPath();x.arc(q[0]*2,q[1]*2,2.5,0,7);x.fill();cur.push([q[0]+1,q[1]])}cur=null};
+  $('button',box).onclick=()=>{strokes=[];x.clearRect(0,0,800,320)};
+  return {path:()=>strokes.filter(s=>s.length).map(s=>'M'+s.map(p=>p.join(' ')).join('L')).join(''),empty:()=>!strokes.length}}
+function wkView(c,back){modal(`<div class="wkdoc" id="rcpt" style="background:#fff;color:#111;padding:16px;border-radius:8px;font-size:13px;line-height:1.5">${wkDoc(c)}</div>
+  <div class="acts">${back?'<button class="btn" id="wk_back" style="margin-right:auto">Quay lại</button>':''}<button class="btn" data-close>Đóng</button><button class="btn pri" id="wk_pr">In hợp đồng</button></div>`,{wide:true,onMount:(m,close)=>{$('#wk_pr',m).onclick=printReceipt;const bk=$('#wk_back',m);bk&&(bk.onclick=()=>{close();back()})}})}
+function workContract(){S.wkc=S.wkc||[];S.wkcfg=S.wkcfg||{};
+  if(can('quan_tri'))return wkAdmin();
+  const mine=S.wkc.filter(c=>!ME||c.staffId===ME.id).sort((a,b)=>b.date-a.date)[0];
+  if(mine)return wkView(mine);
+  wkSignForm()}
+function wkSignForm(){const br=BR().find(b=>ME&&(ME.branches||[]).includes(b.id))||BR().find(b=>b.id===CUR_BR)||{};
+  const draft={so:'',date:Date.now(),a:S.wkcfg,f:{ten:(ME&&ME.full_name)||'',dt:(ME&&ME.phone)||'',noilam:br.address||br.name||''}};
+  modal(`<h2>Ký hợp đồng khoán việc</h2>
+    <div class="small muted" style="margin-bottom:8px">Điền thông tin của bạn, đọc kỹ hợp đồng bên dưới, ký vào ô ký tên rồi bấm <b>Lưu hợp đồng</b>. Sau khi lưu, bạn xem lại và in được hợp đồng ở mục này.</div>
+    <div class="grid2" style="gap:8px">${WK_B.map(([k,l,req,t])=>`<label class="f">${l}${req?' *':''}<input data-wb="${k}"${t==='date'?' type="date"':t?` inputmode="${t}"`:''} value="${esc(draft.f[k]||'')}"></label>`).join('')}</div>
+    <div class="wkdoc" id="wk_prev" style="background:#fff;color:#111;padding:14px;border:1px solid var(--line);border-radius:8px;margin-top:12px;max-height:46vh;overflow:auto;font-size:12.5px;line-height:1.5"></div>
+    <div class="small" style="font-weight:600;margin:12px 0 4px">Chữ ký Bên B *</div><div id="wk_sig"></div>
+    <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="wk_ok" style="width:auto;flex:none;margin:0"> Tôi đã đọc và đồng ý các điều khoản của hợp đồng</label>
+    <div class="acts"><button class="btn" data-close>Để sau</button><button class="btn pri" id="wk_save">Lưu hợp đồng</button></div>`,{wide:true,onMount:(m,close)=>{
+    const pad=sigPad($('#wk_sig',m));
+    const get=()=>{const f={...draft.f};$$('[data-wb]',m).forEach(i=>f[i.dataset.wb]=i.value.trim());return f};
+    const draw=()=>{$('#wk_prev',m).innerHTML=wkDoc({...draft,f:get()})};m.addEventListener('input',draw);draw();
+    $('#wk_save',m).onclick=async()=>{const f=get();const miss=WK_B.filter(x=>x[2]&&!f[x[0]]);
+      if(miss.length){toast('Điền '+miss.map(x=>x[1]).join(', '));return}
+      if(pad.empty()){toast('Ký tên vào ô chữ ký');return}
+      if(!$('#wk_ok',m).checked){toast('Tích ô đồng ý điều khoản');return}
+      const b=$('#wk_save',m);b.disabled=true;let c;
+      if(SERVER){try{c=await api('posWkSign',{f,sig:pad.path()})}catch(err){oldServerToast(err);b.disabled=false;return}}
+      else{c={id:uid(),so:String(S.wkc.length+1).padStart(3,'0')+'/HĐKV',date:Date.now(),staffId:'',staffName:f.ten,f,sig:pad.path(),a:{...S.wkcfg}};save()}
+      upsert(S.wkc,c);if(!SERVER)save();close();toast('Đã lưu hợp đồng');wkView(c)};
+  }})}
+function wkAdmin(){const l=S.wkc.slice().sort((a,b)=>b.date-a.date);
+  modal(`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Hợp đồng khoán việc</h2><button class="btn" id="wk_cfg">Thông tin Bên A</button></div>
+    <div class="small muted" style="margin:6px 0 10px">Nhân sự mở Thêm tiện ích › Hợp đồng khoán việc để tự điền thông tin và ký. Hợp đồng đã ký hiện ở đây.${S.wkcfg.daidien?'':' <b>Chưa có thông tin Bên A</b>, bấm "Thông tin Bên A" để điền trước khi nhân sự ký.'}</div>
+    ${l.length?`<div class="tbl-wrap"><table><thead><tr><th>Số</th><th>Nhân sự</th><th>CCCD</th><th>Ngày ký</th><th></th></tr></thead><tbody>${l.map(c=>`<tr><td><b>${esc(c.so||'')}</b></td><td>${esc((c.f||{}).ten||c.staffName||'')}<div class="small muted">${esc((c.f||{}).dt||'')}</div></td><td class="num">${esc((c.f||{}).cccd||'')}</td><td class="num">${fmtDate(c.date)}</td><td style="white-space:nowrap"><button class="btn sm" data-wkv="${c.id}">Xem</button> <button class="btn sm danger" data-wkd="${c.id}">Xóa</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có nhân sự nào ký hợp đồng.</div>'}
+    <div class="acts"><button class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
+    $('#wk_cfg',m).onclick=()=>{close();wkCfgForm()};
+    $$('[data-wkv]',m).forEach(b=>b.onclick=()=>{close();wkView(S.wkc.find(c=>c.id===b.dataset.wkv),wkAdmin)});
+    $$('[data-wkd]',m).forEach(b=>b.onclick=()=>{const c=S.wkc.find(x=>x.id===b.dataset.wkd);close();
+      confirmBox(`Xóa hợp đồng ${c.so} của ${(c.f||{}).ten||''}? Nhân sự sẽ phải ký lại.`,'Xóa',async()=>{
+        if(SERVER){try{await api('posWkDelete',{id:c.id})}catch(err){toast(err.message);return}}
+        S.wkc=S.wkc.filter(x=>x.id!==c.id);if(!SERVER)save();toast('Đã xóa hợp đồng');wkAdmin()})})}})}
+function wkCfgForm(){const a=S.wkcfg||{};
+  modal(`<h2>Thông tin Bên A (hộ kinh doanh)</h2>
+    <div class="small muted" style="margin-bottom:8px">Dùng cho mọi hợp đồng khoán việc ký từ nay. Hợp đồng đã ký giữ nguyên thông tin lúc ký.</div>
+    <div class="grid2" style="gap:8px">${WK_A.map(([k,l,d])=>`<label class="f">${l}<input data-wa="${k}" value="${esc(a[k]!=null&&a[k]!==''?a[k]:d||'')}"></label>`).join('')}</div>
+    <div class="small" style="font-weight:600;margin:12px 0 4px">Chữ ký Bên A (không bắt buộc, có thể ký tay trên bản in)</div>${a.sigA?`<div class="small muted">Đang có chữ ký. Ký mới vào ô dưới để thay.</div>${sigSvg(a.sigA)}`:''}<div id="wa_sig"></div>
+    <div class="acts"><button class="btn" id="wa_back" style="margin-right:auto">Quay lại</button><button class="btn pri" id="wa_save">Lưu</button></div>`,{wide:true,onMount:(m,close)=>{
+    const pad=sigPad($('#wa_sig',m));$('#wa_back',m).onclick=()=>{close();wkAdmin()};
+    $('#wa_save',m).onclick=async()=>{const o={};$$('[data-wa]',m).forEach(i=>o[i.dataset.wa]=i.value.trim());o.sigA=pad.empty()?(a.sigA||''):pad.path();
+      if(SERVER){try{S.wkcfg=await api('posWkCfgSave',{cfg:o})}catch(err){oldServerToast(err);return}}else{S.wkcfg=o;save()}
+      close();toast('Đã lưu thông tin Bên A');wkAdmin()}}})}
 let custBrF=null,custCare=false;
 /* Tái đo kính: đơn gần nhất đã quá 6 tháng. Bấm "Đã chăm sóc" thì ẩn khỏi danh sách 6 tháng tiếp theo (c.careAt). */
 const CARE_MS=182*864e5;
@@ -2456,7 +2537,7 @@ function afterStock(d,type,note){
 }
 async function refreshData(){
   const d=await api('posLoad');ME=d.me;
-  S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
+  S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],wkc:d.wkc||[],wkcfg:d.wkcfg||{},orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
   S.orders.forEach(o=>{if(o.staffName==='Admin EYEMEDI')o.staffName='EYEMEDI'});
   if(ME&&ME.role==='admin'&&ME.full_name==='Admin EYEMEDI'){ME.full_name='EYEMEDI';api('posStaffSet',{id:ME.id,full_name:'EYEMEDI'}).catch(()=>{})}
   seenOrders=new Set(S.orders.map(o=>o.id));
@@ -3275,6 +3356,7 @@ function viewMore(el){
     ['Hệ thống',[
       ['staff','Nhân viên và chi nhánh',()=>goTo('nhan-vien'),can('quan_tri')],
       ['doc','Hợp đồng mua bán, ký gửi',()=>goTo('hop-dong'),can('quan_tri')],
+      ['doc','Hợp đồng khoán việc',workContract,1],
       ['cash','Tài khoản ngân hàng (mã QR)',()=>bankForm(),!SERVER||can('quan_tri')],
       ['truck','Kết nối SPX (mã API)',()=>spxForm(),SERVER&&can('quan_tri')],
       ['ext','Trang cộng tác viên',ctvLink,1],

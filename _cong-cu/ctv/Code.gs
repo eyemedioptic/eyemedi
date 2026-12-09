@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-08c';
+var POS_CODE_VERSION = '2026-12-09a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1362,7 +1362,8 @@ API.posChangePassword = function (r) {
 API.posLoad = function (r) {
   var nv = posAuth_(r);
   var out = { me: posPublic_(nv), products: posData_('product'), customers: posCustomersFor_(nv),
-              ctvs: posData_('ctv'), orders: posOrders_(nv), contracts: posCan_(nv, 'quan_tri') ? posData_('contract') : [], stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
+              ctvs: posData_('ctv'), orders: posOrders_(nv), contracts: posCan_(nv, 'quan_tri') ? posData_('contract') : [],
+              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
     var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
     if (kn > 0) { var kst = Math.max(2, ksh.getLastRow() - 499); k = ksh.getRange(kst, 1, ksh.getLastRow() - kst + 1, kh.length).getValues().map(function (v) { var o = {}; kh.forEach(function (h, j) { o[h] = v[j] === null ? '' : String(v[j]); }); return o; }); }
@@ -2130,6 +2131,33 @@ API.posCashEdit = function (r) {
   Logger.log(nv.full_name + ' sửa phiếu ' + row.code + ' (trước: ' + diff.join(', ') + ')');
   t.update(row, ch);
   return posCashOut_(t.find('id', row.id));
+};
+
+/* ---------------- HỢP ĐỒNG KHOÁN VIỆC: nhân sự tự điền + ký; Admin lưu thông tin Bên A ---------------- */
+function posSigOk_(d) { d = String(d || ''); if (d.length > 30000 || !/^[ML0-9 ]*$/.test(d)) throw new Error('Chữ ký không hợp lệ'); return d; }
+API.posWkCfgSave = function (r) {
+  var nv = posAuth_(r, 'quan_tri'), c = r.cfg || {}, o = { id: 'cfg' };
+  ['hkd', 'daidien', 'diachi', 'dt', 'mst', 'stk', 'nganhang', 'luong', 'luongchu', 'songay'].forEach(function (k) { o[k] = clean_(c[k], 200); });
+  o.sigA = posSigOk_(c.sigA);
+  posPut_('wkcfg', o, nv);
+  return o;
+};
+API.posWkSign = function (r) {
+  var nv = posAuth_(r, null), f0 = r.f || {}, f = {};
+  if (posData_('wkc').some(function (c) { return c.staffId === nv.id; })) throw new Error('Bạn đã ký hợp đồng khoán việc. Cần ký lại thì nhờ Admin xóa hợp đồng cũ.');
+  ['ten', 'ngaysinh', 'dt', 'diachi', 'cccd', 'noicap', 'ngaycap', 'stk', 'nganhang', 'noilam'].forEach(function (k) { f[k] = clean_(f0[k], 200); });
+  ['ten', 'ngaysinh', 'diachi', 'cccd', 'noicap', 'ngaycap'].forEach(function (k) { if (!f[k]) throw new Error('Điền đủ thông tin Bên B'); });
+  var sig = posSigOk_(r.sig); if (!sig) throw new Error('Chưa có chữ ký');
+  var p = PropertiesService.getScriptProperties(), n = Number(p.getProperty('POS_HDKV') || 0) + 1; p.setProperty('POS_HDKV', String(n));
+  var a = posData_('wkcfg')[0] || {};
+  var o = { id: Utilities.getUuid().slice(0, 12), so: ('000' + n).slice(-3) + '/HĐKV', date: Date.now(), staffId: nv.id, staffName: nv.full_name, f: f, sig: sig, a: a };
+  posPut_('wkc', o, nv);
+  return o;
+};
+API.posWkDelete = function (r) {
+  posAuth_(r, 'quan_tri');
+  posDel_('wkc', String(r.id || ''));
+  return true;
 };
 
 API.posFundSave = function (r) {
