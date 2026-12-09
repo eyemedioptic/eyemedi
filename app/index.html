@@ -2527,7 +2527,7 @@ function editCtv(x,after){
 /* ============ Máy chủ, đăng nhập, phân quyền nhân viên ============ */
 let SERVER=false,ME=null,NOTICE=null,SERVER_NOTE='',seenOrders=null,pollT=null;
 const TKEY='eyemedi_pos_token';
-const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng, cộng tác viên (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
+const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng, cộng tác viên (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
 const NV_STATUS={pending:['Chờ duyệt','warn'],active:['Đang hoạt động','good'],locked:['Đã khóa','bad']};
 const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
@@ -2704,10 +2704,10 @@ const fH=h=>(Math.round(h*100)/100).toLocaleString('vi-VN')+' giờ';
 const myShift=(sid,date)=>(S.shifts||[]).find(x=>x.staffId===sid&&x.date===date);
 /* Giờ làm việc cửa hàng 08:30–21:30, bước 30 phút */
 const SH_TIMES=Array.from({length:27},(_,i)=>{const t=510+i*30;return String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60?'30':'00')});
-const shMgr=()=>!!ME&&(can('quan_tri')||ME.role==='quan_ly');
+const shMgr=()=>!!ME&&can('lich_lam')&&(can('quan_tri')||ME.role==='quan_ly');
 const shStaff=()=>{const l=S.staffNames||[];if(can('quan_tri'))return l;const mb=(ME&&ME.branches)||[];return l.filter(x=>x.id===ME.id||(x.branches||[]).some(b=>mb.includes(b)))};
 const shPend=()=>shMgr()?(S.shifts||[]).filter(x=>x.status==='pending'&&(can('quan_tri')||x.staffId!==ME.id)&&x.date>=vnToday()):[];
-function shiftChip(){if(!SERVER||!ME)return '';const x=myShift(ME.id,vnToday()),np=shPend().length;
+function shiftChip(){if(!SERVER||!ME||!can('lich_lam'))return '';const x=myShift(ME.id,vnToday()),np=shPend().length;
   const pc=np?`<a class="nchip warn" href="#" id="shiftPend">Lịch chờ duyệt <b class="num">${np}</b></a>`:'';
   return x?`<a class="nchip ok" href="#" id="shiftChip" title="Lịch làm việc hôm nay">Hôm nay: Trực <b class="num">${esc(x.in)}–${esc(x.out)}</b>${x.status==='pending'?' <span class="small">(chờ duyệt)</span>':''}</a>${pc}`:`<a class="nchip bad" href="#" id="shiftChip" title="Hôm nay bạn chưa đăng ký giờ làm">Hôm nay: <b>Off</b></a>${pc}`}
 function shiftView(sid,month){
@@ -3521,7 +3521,7 @@ function viewMore(el){
     ['Hệ thống',[
       ['staff','Nhân viên và chi nhánh',()=>goTo('nhan-vien'),can('quan_tri')],
       ['doc','Hợp đồng mua bán, ký gửi',()=>goTo('hop-dong'),can('quan_tri')],
-      ['cal','Lịch làm việc',()=>shMgr()?shiftTeam():shiftView(),SERVER&&ME],
+      ['cal','Lịch làm việc',()=>shMgr()?shiftTeam():shiftView(),SERVER&&ME&&can('lich_lam')],
       ['doc','Hợp đồng khoán việc',workContract,1],
       ['cash','Tài khoản ngân hàng (mã QR)',()=>bankForm(),!SERVER||can('quan_tri')],
       ['truck','Kết nối SPX (mã API)',()=>spxForm(),SERVER&&can('quan_tri')],

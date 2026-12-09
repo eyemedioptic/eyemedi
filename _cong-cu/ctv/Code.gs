@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-10h';
+var POS_CODE_VERSION = '2026-12-10i';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1920,7 +1920,7 @@ API.posNotices = function (r) {
   }
   if (posCan_(nv, 'quan_tri')) out.staffPending = posTable_('NhanVien').all().filter(function (x) { return x.status === 'pending'; }).length;
   // Lịch làm việc nhân sự vừa đăng ký, chờ quản lý chi nhánh / Admin duyệt
-  if (posCan_(nv, 'quan_tri') || nv.role === 'quan_ly') {
+  if (posCan_(nv, 'quan_tri') || (nv.role === 'quan_ly' && posCan_(nv, 'lich_lam'))) {
     var td = posToday_();
     out.shiftPend = posShiftScope_(nv, posData_('shift').filter(function (x) { return x.status === 'pending' && x.date >= td && x.staffId !== nv.id; }));
   }
@@ -2081,7 +2081,7 @@ SHEETS.PosQuy = ['id', 'code', 'created_at', 'date', 'type', 'fund', 'category',
                  'staff_id', 'staff_name', 'status', 'auto', 'branch'];
 POS_PERMS.push('so_quy');
 POS_PERMS.push('kh_sua', 'kh_xoa', 'kh_tai');
-POS_PERMS.push('kien_thuc');   // xem mục Kiến thức khúc xạ: Admin cấp riêng cho từng nhân viên   // sửa / xóa / tải danh sách khách hàng: Admin cấp riêng cho từng nhân viên
+POS_PERMS.push('kien_thuc', 'lich_lam');   // xem mục Kiến thức khúc xạ: Admin cấp riêng cho từng nhân viên   // sửa / xóa / tải danh sách khách hàng: Admin cấp riêng cho từng nhân viên
 POS_ROLES.quan_ly.push('so_quy');
 var CASH_DEFAULT_FUNDS = [{ id: 'tien_mat', name: 'Tiền mặt', opening: 0 }, { id: 'ngan_hang', name: 'Ngân hàng', opening: 0 }];
 
@@ -2209,7 +2209,7 @@ function posToday_() { return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh
 // Quản lý chi nhánh (vai trò quan_ly) duyệt/sửa lịch nhân sự cùng chi nhánh; Admin duyệt/sửa tất cả
 function posShiftMgr_(nv, st) {
   if (posCan_(nv, 'quan_tri')) return true;
-  if (nv.role !== 'quan_ly' || !st || st.id === nv.id) return false;
+  if (nv.role !== 'quan_ly' || !posCan_(nv, 'lich_lam') || !st || st.id === nv.id) return false;
   var a = posMyBranches_(nv);
   return String(st.branches || '').split(',').some(function (b) { return b && a.indexOf(b) >= 0; });
 }
@@ -2219,10 +2219,12 @@ function posShiftScope_(nv, list) {
   return list.filter(function (x) { return x.staffId === nv.id || posShiftMgr_(nv, staff[x.staffId]); });
 }
 function posShifts_(nv) {
+  if (!posCan_(nv, 'lich_lam')) return [];
   var from = Utilities.formatDate(new Date(Date.now() - 100 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   return posShiftScope_(nv, posData_('shift').filter(function (x) { return x.date >= from; }));
 }
 function posShiftTarget_(nv, r) {
+  if (!posCan_(nv, 'lich_lam')) throw new Error('Bạn chưa được cấp quyền Lịch làm việc');
   var sid = String(r.staffId || nv.id);
   var st = sid === nv.id ? nv : posTable_('NhanVien').find('id', sid);
   if (!st) throw new Error('Không tìm thấy nhân viên');
@@ -2264,7 +2266,7 @@ API.posShiftApprove = function (r) {
 };
 API.posShiftList = function (r) {
   var nv = posAuth_(r, null);
-  if (!posCan_(nv, 'quan_tri') && nv.role !== 'quan_ly') throw new Error('Chỉ quản lý chi nhánh hoặc Admin xem tổng hợp');
+  if (!posCan_(nv, 'quan_tri') && !(nv.role === 'quan_ly' && posCan_(nv, 'lich_lam'))) throw new Error('Chỉ quản lý chi nhánh hoặc Admin xem tổng hợp');
   var re = /^\d{4}-\d{2}-\d{2}$/, from = String(r.from || ''), to = String(r.to || '');
   if (!re.test(from) || !re.test(to)) throw new Error('Chọn khoảng ngày');
   return { shifts: posShiftScope_(nv, posData_('shift').filter(function (x) { return x.date >= from && x.date <= to; })) };
