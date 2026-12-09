@@ -654,7 +654,7 @@ function renderCart(){
     </div>
     <div>
       ${cart.draftId?`<div class="banner" style="margin-bottom:8px">Đang sửa đơn nháp <b>${esc(cart.draftCode)}</b></div>`:''}
-      ${cart.editId?`<div class="banner" style="margin-bottom:8px">Đang sửa đơn <b>${esc(cart.editCode)}</b>. Kho tự cộng/trừ phần thay đổi.</div>`:''}
+      ${cart.editId?`<div class="banner" style="margin-bottom:8px"><span>Đang sửa đơn <b>${esc(cart.editCode)}</b>. Kho tự cộng/trừ phần thay đổi.${(()=>{const eo=S.orders.find(x=>x.id===cart.editId);return eo&&(isPaid(eo)||eo.status==='done')?' Đơn đã thanh toán: đổi tiền hoặc hình thức thanh toán thì sổ quỹ tự cập nhật.':''})()}</span></div>`:''}
       <div class="small muted" style="margin-bottom:6px">Hình thức thanh toán</div>
       <div class="seg" id="methods">${Object.entries(PAY_METHODS).map(([k,v])=>`<button data-k="${k}" class="${cart.method===k?'on':''}">${v}</button>`).join('')}</div>
       ${curStat()!=='done'&&cart.method!=='cod'&&!cart.editId?`<label class="chk" style="margin-top:10px"><input type="checkbox" id="paidNow"${cart.paidNow?' checked':''}> Khách đã thanh toán</label>`:''}
@@ -714,7 +714,7 @@ function loadDraft(o){
   Object.assign(cart,{items:o.items.map(i=>({...i})),customerId:o.customerId||null,discount:o.discount||0,discType:'vnd',method:PAY_METHODS[o.method]?o.method:'cash',note:o.note||'',channel:o.channel||'pos',address:o.address||'',shipFee:o.shipFee||0,ctvId:o.ctvId||'',carrier:o.carrier||'',draftId:o.id,draftCode:o.code});
   cart.sellerId=o.staffId||'';cart.careId=o.careId===undefined?null:o.careId;goTo('ban-hang');toast('Đã mở đơn nháp '+o.code);
 }
-const canEditItems=o=>['pending','pushed','shipping'].includes(o.status)&&!isPaid(o);
+const canEditItems=o=>(['pending','pushed','shipping'].includes(o.status)&&!isPaid(o))||(SERVER&&can('quan_tri')&&!['draft','cancelled'].includes(o.status));
 function editOrder(o){
   if(!canEditItems(o)){editShipInfo(o);return}
   resetCart();
@@ -3288,6 +3288,11 @@ async function installApp(){
   document.addEventListener('focusout',()=>setTimeout(()=>{if(!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')){window.scrollTo(window.scrollX,window.scrollY);fix()}},120));
   window.addEventListener('pageshow',fix);document.addEventListener('visibilitychange',()=>setTimeout(fix,200));
 })();
+/* Báo khi có bản phần mềm mới (trang mở lâu trên điện thoại không tự cập nhật) */
+(()=>{let base=null,shown=false;const h=t=>{let x=0;for(let i=0;i<t.length;i++)x=(x*31+t.charCodeAt(i))|0;return x};
+  const chk=()=>fetch('/app/',{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{if(!t)return;const v=h(t);if(base===null){base=v;return}
+    if(v!==base&&!shown){shown=true;const d=document.createElement('div');d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9999;background:#0f6b6b;color:#fff;padding:10px 16px;border-radius:10px;box-shadow:0 4px 16px #0004;cursor:pointer;font-weight:600';d.textContent='Đã có bản mới, bấm để tải lại';d.onclick=()=>location.reload();document.body.appendChild(d)}}).catch(()=>{});
+  window.addEventListener('load',chk);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setInterval(chk,10*60*1000)})();
 if('serviceWorker' in navigator&&window.isSecureContext)window.addEventListener('load',()=>navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(()=>{}));
 /* Đặt tồn kho hàng loạt theo nhóm hàng (ghi thành phiếu chỉnh kho) */
 function bulkStockForm(){
