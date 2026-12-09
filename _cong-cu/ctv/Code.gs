@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-10f';
+var POS_CODE_VERSION = '2026-12-10g';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2075,7 +2075,8 @@ API.posStaffResetPw = function (r) {
 SHEETS.PosQuy = ['id', 'code', 'created_at', 'date', 'type', 'fund', 'category', 'amount', 'note', 'ref',
                  'staff_id', 'staff_name', 'status', 'auto', 'branch'];
 POS_PERMS.push('so_quy');
-POS_PERMS.push('kh_sua', 'kh_xoa', 'kh_tai');   // sửa / xóa / tải danh sách khách hàng: Admin cấp riêng cho từng nhân viên
+POS_PERMS.push('kh_sua', 'kh_xoa', 'kh_tai');
+POS_PERMS.push('kien_thuc');   // xem mục Kiến thức khúc xạ: Admin cấp riêng cho từng nhân viên   // sửa / xóa / tải danh sách khách hàng: Admin cấp riêng cho từng nhân viên
 POS_ROLES.quan_ly.push('so_quy');
 var CASH_DEFAULT_FUNDS = [{ id: 'tien_mat', name: 'Tiền mặt', opening: 0 }, { id: 'ngan_hang', name: 'Ngân hàng', opening: 0 }];
 

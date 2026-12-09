@@ -896,7 +896,7 @@ Tuổi chỉ là điểm bắt đầu. Để chính xác:
 <p><b>Sai tâm gây lăng kính</b> (quy tắc Prentice): lăng kính (Δ) = độ (D) × lệch tâm (cm). Ví dụ tròng -5.00 lệch 4 mm gây 2Δ, đủ gây mỏi mắt, nhức đầu. Độ càng cao càng phải lấy tâm chính xác.</p>
 <p class="small muted" style="margin-top:6px">Tài liệu tham khảo nhanh cho nhân viên, không thay thế khám và chỉ định của bác sĩ nhãn khoa.</p>`]
 ];
-function refractionGuide(){
+function refractionGuide(){if(SERVER&&!can('kien_thuc')){toast('Bạn chưa được cấp quyền xem Kiến thức khúc xạ');return}
   modal(`<h2>Kiến thức khúc xạ</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['rt','Kết quả soi bóng'],['pd','Tính PD nhìn gần'],['ad','ADD theo tuổi']].map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
 
@@ -2527,7 +2527,7 @@ function editCtv(x,after){
 /* ============ Máy chủ, đăng nhập, phân quyền nhân viên ============ */
 let SERVER=false,ME=null,NOTICE=null,SERVER_NOTE='',seenOrders=null,pollT=null;
 const TKEY='eyemedi_pos_token';
-const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng, cộng tác viên (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
+const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng, cộng tác viên (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
 const NV_STATUS={pending:['Chờ duyệt','warn'],active:['Đang hoạt động','good'],locked:['Đã khóa','bad']};
 const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
@@ -3498,7 +3498,7 @@ function viewMore(el){
       ['truck','Đã đẩy vận chuyển',ordGo('pushed'),1,ords().filter(o=>o.status==='pushed').length],
       ['truck','Đơn đang giao',ordGo('shipping'),1,ship],
       ['users','Khách hàng',()=>goTo('khach-hang'),1],
-      ['list','Kiến thức khúc xạ',refractionGuide,1]]],
+      ['list','Kiến thức khúc xạ',refractionGuide,!SERVER||can('kien_thuc')]]],
     ['Quản lý sản phẩm',[
       ['glasses','Sản phẩm',()=>goTo('san-pham'),1],
       ['home','Tồn kho',()=>{stockTab='ton';goTo('kho')},can('kho')],
