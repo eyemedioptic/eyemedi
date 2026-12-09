@@ -2806,12 +2806,12 @@ function shiftReport(st){
   if(R[st.mode]){st.from=R[st.mode][0];st.to=R[st.mode][1]}
   modal(`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Tổng hợp giờ làm</h2><button class="btn sm" id="sr_back">‹ Lịch cả nhóm</button></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${[['day','Hôm nay'],['month','Tháng này'],['prev','Tháng trước'],['custom','Tùy chọn']].map(([k,l])=>`<button class="btn sm${st.mode===k?' pri':''}" data-sm="${k}">${l}</button>`).join('')}</div>
-    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px"><label class="f" style="margin:0;min-width:0">Từ ngày<input type="date" id="sr_from" value="${st.from}" style="width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none"></label><label class="f" style="margin:0;min-width:0">Đến ngày<input type="date" id="sr_to" value="${st.to}" style="width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none"></label></div>
+    ${st.mode==='custom'?`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px"><label class="f" style="margin:0;min-width:0">Từ ngày<input type="date" id="sr_from" value="${st.from}" style="width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none"></label><label class="f" style="margin:0;min-width:0">Đến ngày<input type="date" id="sr_to" value="${st.to}" style="width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none"></label></div>`:''}
     <div id="sr_out" style="margin-top:12px"><div class="empty">Đang tải…</div></div>
     <div class="acts"><button class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:async(m,close)=>{
     const re=x=>{close();shiftReport({...st,...x})};
     $$('[data-sm]',m).forEach(b=>b.onclick=()=>re({mode:b.dataset.sm}));
-    $('#sr_from',m).onchange=e=>re({mode:'custom',from:e.target.value});$('#sr_to',m).onchange=e=>re({mode:'custom',to:e.target.value});
+    const sf=$('#sr_from',m),stt=$('#sr_to',m);sf&&(sf.onchange=e=>re({mode:'custom',from:e.target.value}));stt&&(stt.onchange=e=>re({mode:'custom',to:e.target.value}));
     $('#sr_back',m).onclick=()=>{close();shiftTeam()};
     let L;try{L=(await api('posShiftList',{from:st.from,to:st.to})).shifts}catch(e){$('#sr_out',m).innerHTML=`<div class="empty">${esc(e.message)}</div>`;return}
     const by={};L.forEach(x=>{const k=x.staffId,o=by[k]=by[k]||{name:x.staffName,days:[],h:0,p:0};o.days.push(x);if(x.status==='pending')o.p+=shHours(x);else o.h+=shHours(x)});
