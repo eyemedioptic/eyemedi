@@ -911,6 +911,7 @@ const DCHIPS=[[33,'Điện thoại 33 cm'],[40,'Sách 40 cm'],[60,'Máy tính 60
 const half=v=>Math.round(v*2)/2;
 const pdNearCalc=(pd,dcm)=>pd*dcm*10/(dcm*10+27);
 const fxD=v=>(v>0?'+':'')+v.toFixed(2);
+const pdN=v=>{const pd=parseFloat(String(v||'').replace(',','.'));return pd>0?String(half(pdNearCalc(pd,40))).replace('.',','):'—'};
 /* ADD gợi ý theo tuổi và khoảng cách đọc (cm). null: chưa có tuổi; {none:true}: dưới 40 */
 function addAgeCalc(age,d){if(!(age>0))return null;if(age<40)return {none:true};
   const r=ADD_AGE.find(x=>age>=x[0]&&age<=x[1]);let lo=r[2],hi=r[3],note='Đọc ở 40 cm.';
@@ -1061,9 +1062,9 @@ function rxTable(rx,swap){
   if(swap){const t=e=>({...(e||{}),...rxTranspose(e||{})});const tr={...rx,od:t(rx.od),os:t(rx.os),note:''};
     const tb=x=>`<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${[['MP (OD)',x.od],['MT (OS)',x.os]].map(([lb,e])=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`}).join('')}</tbody></table>`;
     return `<div class="rxsw" data-rxj="${esc(JSON.stringify({od:rx.od||{},os:rx.os||{},pd:rx.pd||''}))}"><div data-rxv="0">${tb(rx)}</div><div data-rxv="1" hidden><div class="small" style="font-weight:600;color:var(--accent);margin-bottom:4px">Toa tương đương sau khi đổi (không bắt buộc)</div>${tb(tr)}</div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="small" style="flex:1">PD: ${esc(rx.pd||'—')} mm</div><button type="button" class="btn sm" data-rxnr>Kính đọc sách</button><button type="button" class="btn sm" data-rxtog>Đổi toa kính</button></div><div class="rxnr" hidden></div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}</div>`}
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="small" style="flex:1">PD (nhìn xa): ${esc(rx.pd||'—')} mm · PD (nhìn gần): ${pdN(rx.pd)} mm</div><button type="button" class="btn sm" data-rxtog>Đổi toa kính</button></div><div class="rxnr" hidden></div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}</div>`}
   const row=(lb,e)=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td></tr>`};
-  return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">PD: ${esc(rx.pd||'—')} mm</div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}`;
+  return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">PD (nhìn xa): ${esc(rx.pd||'—')} mm · PD (nhìn gần): ${pdN(rx.pd)} mm</div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}`;
 }
 /* Hoa hồng nhân viên của 1 đơn: theo % chi nhánh / danh mục, trên tiền hàng sau giảm giá (không gồm phí giao) */
 function orderCom(o){if(!o||o.status==='cancelled'||o.status==='draft')return 0;if(o.staffCommission!=null)return Number(o.staffCommission)||0;
