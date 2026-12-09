@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-09c';
+var POS_CODE_VERSION = '2026-12-09d';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1189,13 +1189,13 @@ function posCustOk_(nv, c) {
 function posOrderBrCheck_(nv, row) {
   if (!posCan_(nv, 'moi_chi_nhanh') && posMyBranches_(nv).indexOf(row.branch) < 0) throw new Error('Đơn này thuộc chi nhánh khác');
 }
-// Đơn "của tôi": tôi là nhân viên tạo đơn, nhân viên chăm sóc hoặc người nhập đơn
+// Đơn "của tôi": tôi là nhân viên tạo đơn, nhân viên chốt sale hoặc người nhập đơn
 function posOrderMine_(nv, row) {
   if (row.staff_id === nv.id) return true;
   if (String(row.json || '').indexOf(nv.id) < 0) return false;
   try { var j = JSON.parse(row.json); return j.careId === nv.id || j.createdById === nv.id; } catch (e) { return false; }
 }
-// Gán nhân viên tạo đơn (nhận hoa hồng) và nhân viên chăm sóc theo lựa chọn khi lên/sửa đơn
+// Gán nhân viên tạo đơn (nhận hoa hồng) và nhân viên chốt sale theo lựa chọn khi lên/sửa đơn
 function posOrderStaff_(o, n) {
   var list = null;
   function get(id) { list = list || posTable_('NhanVien').all(); for (var i = 0; i < list.length; i++) if (list[i].id === id && list[i].status === 'active') return list[i]; throw new Error('Nhân viên đã chọn không còn hoạt động'); }
@@ -1698,7 +1698,8 @@ API.posOrderUpdate = function (r) {
   if (o.status === 'cancelled' || o.status === 'draft') throw new Error('Đơn đã hủy hoặc là đơn nháp');
   ['note', 'address'].forEach(function (k) { if (n[k] !== undefined) o[k] = clean_(n[k], 500); });
   if (n.customerId !== undefined) o.customerId = n.customerId || null;
-  posOrderStaff_(o, { sellerId: n.sellerId, careId: n.careId });
+  // Đơn đã thanh toán/hoàn thành: chỉ Admin đổi nhân viên tạo đơn, nhân viên chốt sale
+  if (posCan_(nv, 'quan_tri') || !(posCashed_(o) || o.status === 'done')) posOrderStaff_(o, { sellerId: n.sellerId, careId: n.careId });
   posShipInfo_(o, { carrier: n.carrier !== undefined ? n.carrier : o.carrier, trackingCode: n.trackingCode !== undefined ? n.trackingCode : o.trackingCode });
   if (!r.infoOnly) {
     if (posCashed_(o) || o.status === 'done') throw new Error('Đơn đã thanh toán, chỉ sửa được thông tin giao hàng');
