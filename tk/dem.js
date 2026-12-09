@@ -2,7 +2,7 @@
 (function () {
   var URL = window.EM_TK_URL || 'https://script.google.com/macros/s/AKfycbzTE8l007v5XfusO_8hSE1r1J83AA2-mK9CbuE9xdfChZkwBGRMEqYTlKuPgPThX6NtBw/exec';
   /* Footer: "Đang truy cập" = số thiết bị đang mở web (2 phút gần nhất) (tối thiểu 1 = chính người đang xem).
-     "Lượt truy cập" = 1.369.000 + tổng lượt xem thật (3 số cuối nhảy theo bộ đếm). */
+     "Lượt truy cập" = 1.369.000 + tổng lượt xem thật; vượt 999 thì tự nhớ sang các số đầu (1.369.999 → 1.370.000). */
   (function () {
     var el = document.getElementById('tongTruyCap'), on = document.getElementById('online');
     if (!URL || (!el && !on)) return;
@@ -13,7 +13,9 @@
     show();
     function load() { fetch(URL).then(function (r) { return r.json(); }).then(function (d) {
       if (!d) return;
-      if (d.tong >= 0) { tong = Number(d.tong) || 0; show(); try { localStorage.setItem('em-tong', tong); } catch (e) {} }
+      /* Đọc tổng chỉ lấy chữ số (máy chủ có thể trả "1.234" / "1,234") để cộng dồn đúng khi vượt 999 */
+      var so = d.tong == null ? '' : String(d.tong).replace(/\D/g, '');
+      if (so !== '') { tong = Number(so) || 0; show(); try { localStorage.setItem('em-tong', tong); } catch (e) {} }
       if (on && d.dangXem >= 0) on.textContent = Math.max(1, Number(d.dangXem) || 0);
     }).catch(function () {}); }
     setTimeout(load, 2500); setInterval(function () { if (!document.hidden) load(); }, 3000);
