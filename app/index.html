@@ -156,9 +156,11 @@ main a:not(.btn){color:var(--accent)}
 #methods,#pm{grid-template-columns:repeat(3,1fr)}
 .seg button{border:1px solid var(--line);background:var(--surface);padding:8px 4px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500}
 .seg button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
-@media print{body.printing *{visibility:hidden!important}body.printing #rcpt,body.printing #rcpt *{visibility:visible!important;color:#000!important}
-  body.printing #rcpt{position:fixed;left:0;top:0;width:100%;max-width:80mm;border:0!important;background:#fff!important;padding:0;font-size:12px}
-  body.printing .modal-bg,body.printing .modal{box-shadow:none!important;background:none!important}@page{margin:4mm}}
+#prOut{display:none}
+@media print{body.printing>*:not(#prOut){display:none!important}body.printing{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important}
+  body.printing #prOut{display:block!important}body.printing #prOut,body.printing #prOut *{color:#000!important}
+  body.printing #prOut .receipt{position:static;width:100%;max-width:80mm;border:0!important;background:#fff!important;padding:0;font-size:12px;margin:0}
+  body.printing #prOut table{break-inside:auto}body.printing #prOut tr{break-inside:avoid}@page{margin:4mm}}
 .empty{padding:28px 10px;text-align:center;color:var(--muted)}
 .sugg{border:1px solid var(--line);border-radius:6px;margin-top:4px;max-height:180px;overflow:auto;background:var(--surface)}
 .sugg div{padding:8px 10px;cursor:pointer}
@@ -2596,7 +2598,12 @@ async function oldServerToast(e){
   const v=await serverVersion();
   toast(`Máy chủ đang chạy Code.gs bản ${v||'cũ'}, cần bản ${NEED_SERVER}. Dán Code.gs mới rồi vào Triển khai › Quản lý triển khai › Sửa › Phiên bản mới.`);
 }
-function printReceipt(){document.body.classList.add('printing');const off=()=>{document.body.classList.remove('printing');window.removeEventListener('afterprint',off)};window.addEventListener('afterprint',off);window.print();setTimeout(off,60000)}
+/* In 1 bản: chép phiếu ra ngoài, ẩn hết phần còn lại để không lặp phiếu sang trang sau. Muốn nhiều tờ thì nhập ở ô Bản sao của hộp in */
+function printReceipt(){const src=document.getElementById('rcpt');if(!src)return;
+  let out=document.getElementById('prOut');if(!out){out=document.createElement('div');out.id='prOut';document.body.appendChild(out)}
+  const cl=src.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));out.innerHTML='';out.appendChild(cl);
+  document.body.classList.add('printing');
+  const off=()=>{document.body.classList.remove('printing');out.innerHTML='';window.removeEventListener('afterprint',off)};window.addEventListener('afterprint',off);window.print();setTimeout(off,60000)}
 function payOrder(o){
   modal(`<h2>Ghi nhận thanh toán · ${esc(o.code)}</h2><div>Số tiền: <b class="num">${money(o.total)}</b></div>
     <div class="seg" id="pm">${Object.entries(PAY_METHODS).map(([k,v])=>`<button data-k="${k}" class="${(PAY_METHODS[o.method]?o.method:'cash')===k?'on':''}">${v}</button>`).join('')}</div>
