@@ -1882,33 +1882,39 @@ function workContract(){S.wkc=S.wkc||[];S.wkcfg=S.wkcfg||{};
   const mine=S.wkc.filter(c=>!ME||c.staffId===ME.id).sort((a,b)=>b.date-a.date)[0];
   if(mine)return wkView(mine);
   wkSignForm()}
-function wkSignForm(){const br=BR().find(b=>ME&&(ME.branches||[]).includes(b.id))||BR().find(b=>b.id===CUR_BR)||{};
-  const draft={so:'',date:Date.now(),a:S.wkcfg,f:{ten:(ME&&ME.full_name)||'',dt:(ME&&ME.phone)||'',noilam:br.address||br.name||''}};
-  modal(`<h2>Ký hợp đồng khoán việc</h2>
+function wkSignForm(forAdm){const br=BR().find(b=>ME&&(ME.branches||[]).includes(b.id))||BR().find(b=>b.id===CUR_BR)||{};
+  const draft={so:'',date:Date.now(),a:S.wkcfg,f:forAdm?{noilam:br.address||br.name||''}:{ten:(ME&&ME.full_name)||'',dt:(ME&&ME.phone)||'',noilam:br.address||br.name||''}};
+  const done=new Set(S.wkc.map(c=>c.staffId));
+  modal(`<h2>${forAdm?'Thêm hợp đồng khoán việc':'Ký hợp đồng khoán việc'}</h2>
     <div class="small muted" style="margin-bottom:8px">Điền thông tin của bạn, đọc kỹ hợp đồng bên dưới, ký vào ô ký tên rồi bấm <b>Lưu hợp đồng</b>. Sau khi lưu, bạn xem lại và in được hợp đồng ở mục này.</div>
+    ${forAdm?`<label class="f" style="margin-bottom:8px">Hợp đồng của nhân sự<select id="wk_st"><option value="">Đang tải danh sách nhân sự…</option></select></label>`:''}
     <div class="grid2" style="gap:8px">${WK_B.map(([k,l,req,t])=>`<label class="f">${l}${req?' *':''}<input data-wb="${k}"${t==='date'?' type="date"':t?` inputmode="${t}"`:''} value="${esc(draft.f[k]||'')}"></label>`).join('')}</div>
     <div class="wkdoc" id="wk_prev" style="background:#fff;color:#111;padding:14px;border:1px solid var(--line);border-radius:8px;margin-top:12px;max-height:46vh;overflow:auto;font-size:12.5px;line-height:1.5"></div>
     <div class="small" style="font-weight:600;margin:12px 0 4px">Chữ ký Bên B *</div><div id="wk_sig"></div>
     <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="wk_ok" style="width:auto;flex:none;margin:0"> Tôi đã đọc và đồng ý các điều khoản của hợp đồng</label>
     <div class="acts"><button class="btn" data-close>Để sau</button><button class="btn pri" id="wk_save">Lưu hợp đồng</button></div>`,{wide:true,onMount:(m,close)=>{
-    const pad=sigPad($('#wk_sig',m));
+    const pad=sigPad($('#wk_sig',m));let staff=[];
+    if(forAdm){const sel=$('#wk_st',m);const fill=()=>{sel.innerHTML=`<option value="">Người chưa có tài khoản</option>`+staff.map(x=>`<option value="${esc(x.id)}"${done.has(x.id)?' disabled':''}>${esc(x.full_name)}${x.phone?' · '+esc(x.phone):''}${done.has(x.id)?' (đã ký)':''}</option>`).join('')};
+      if(SERVER)api('posStaffList').then(d=>{staff=(d.staff||[]).filter(x=>x.status!=='locked');fill()}).catch(()=>fill());else fill();
+      sel.onchange=()=>{const x=staff.find(y=>y.id===sel.value);if(!x)return;const set=(k,v)=>{const i=$(`[data-wb="${k}"]`,m);if(i&&v)i.value=v};set('ten',x.full_name);set('dt',x.phone);draw()}}
     const get=()=>{const f={...draft.f};$$('[data-wb]',m).forEach(i=>f[i.dataset.wb]=i.value.trim());return f};
-    const draw=()=>{$('#wk_prev',m).innerHTML=wkDoc({...draft,f:get()})};m.addEventListener('input',draw);draw();
+    function draw(){$('#wk_prev',m).innerHTML=wkDoc({...draft,f:get()})};m.addEventListener('input',draw);draw();
     $('#wk_save',m).onclick=async()=>{const f=get();const miss=WK_B.filter(x=>x[2]&&!f[x[0]]);
       if(miss.length){toast('Điền '+miss.map(x=>x[1]).join(', '));return}
       if(pad.empty()){toast('Ký tên vào ô chữ ký');return}
       if(!$('#wk_ok',m).checked){toast('Tích ô đồng ý điều khoản');return}
       const b=$('#wk_save',m);b.disabled=true;let c;
-      if(SERVER){try{c=await api('posWkSign',{f,sig:pad.path()})}catch(err){oldServerToast(err);b.disabled=false;return}}
+      if(SERVER){try{c=await api('posWkSign',forAdm?{f,sig:pad.path(),forStaff:$('#wk_st',m).value}:{f,sig:pad.path()})}catch(err){oldServerToast(err);b.disabled=false;return}}
       else{c={id:uid(),so:String(S.wkc.length+1).padStart(3,'0')+'/HĐKV',date:Date.now(),staffId:'',staffName:f.ten,f,sig:pad.path(),a:{...S.wkcfg}};save()}
-      upsert(S.wkc,c);if(!SERVER)save();close();toast('Đã lưu hợp đồng');wkView(c)};
+      upsert(S.wkc,c);if(!SERVER)save();close();toast('Đã lưu hợp đồng');wkView(c,forAdm?wkAdmin:null)};
   }})}
 function wkAdmin(){const l=S.wkc.slice().sort((a,b)=>b.date-a.date);
-  modal(`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Hợp đồng khoán việc</h2><button class="btn" id="wk_cfg">Thông tin Bên A</button></div>
-    <div class="small muted" style="margin:6px 0 10px">Nhân sự mở Thêm tiện ích › Hợp đồng khoán việc để tự điền thông tin và ký. Hợp đồng đã ký hiện ở đây.${S.wkcfg.daidien?'':' <b>Chưa có thông tin Bên A</b>, bấm "Thông tin Bên A" để điền trước khi nhân sự ký.'}</div>
-    ${l.length?`<div class="tbl-wrap"><table><thead><tr><th>Số</th><th>Nhân sự</th><th>CCCD</th><th>Ngày ký</th><th></th></tr></thead><tbody>${l.map(c=>`<tr><td><b>${esc(c.so||'')}</b></td><td>${esc((c.f||{}).ten||c.staffName||'')}<div class="small muted">${esc((c.f||{}).dt||'')}</div></td><td class="num">${esc((c.f||{}).cccd||'')}</td><td class="num">${fmtDate(c.date)}</td><td style="white-space:nowrap"><button class="btn sm" data-wkv="${c.id}">Xem</button> <button class="btn sm danger" data-wkd="${c.id}">Xóa</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có nhân sự nào ký hợp đồng.</div>'}
+  modal(`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Hợp đồng khoán việc</h2><button class="btn" id="wk_cfg">Thông tin Bên A</button><button class="btn pri" id="wk_add">+ Thêm hợp đồng</button></div>
+    <div class="small muted" style="margin:6px 0 10px">Nhân sự mở Thêm tiện ích › Hợp đồng khoán việc trên tài khoản của mình để tự điền và ký. Hoặc bấm <b>+ Thêm hợp đồng</b> để nhân sự điền và ký ngay trên máy này.${S.wkcfg.daidien?'':' <b>Chưa có thông tin Bên A</b>, bấm "Thông tin Bên A" để điền trước khi nhân sự ký.'}</div>
+    ${l.length?`<div class="tbl-wrap"><table><thead><tr><th>Số</th><th>Nhân sự</th><th>CCCD</th><th>Ngày ký</th><th></th></tr></thead><tbody>${l.map(c=>`<tr><td><b>${esc(c.so||'')}</b></td><td>${esc((c.f||{}).ten||c.staffName||'')}<div class="small muted">${esc((c.f||{}).dt||'')}</div></td><td class="num">${esc((c.f||{}).cccd||'')}</td><td class="num">${fmtDate(c.date)}</td><td style="white-space:nowrap"><button class="btn sm" data-wkv="${c.id}">Xem</button> <button class="btn sm danger" data-wkd="${c.id}">Xóa</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có hợp đồng nào.</div>'}
     <div class="acts"><button class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
     $('#wk_cfg',m).onclick=()=>{close();wkCfgForm()};
+    $('#wk_add',m).onclick=()=>{close();wkSignForm(true)};
     $$('[data-wkv]',m).forEach(b=>b.onclick=()=>{close();wkView(S.wkc.find(c=>c.id===b.dataset.wkv),wkAdmin)});
     $$('[data-wkd]',m).forEach(b=>b.onclick=()=>{const c=S.wkc.find(x=>x.id===b.dataset.wkd);close();
       confirmBox(`Xóa hợp đồng ${c.so} của ${(c.f||{}).ten||''}? Nhân sự sẽ phải ký lại.`,'Xóa',async()=>{

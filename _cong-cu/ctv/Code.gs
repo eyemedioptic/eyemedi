@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-09a';
+var POS_CODE_VERSION = '2026-12-09b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2143,14 +2143,19 @@ API.posWkCfgSave = function (r) {
   return o;
 };
 API.posWkSign = function (r) {
-  var nv = posAuth_(r, null), f0 = r.f || {}, f = {};
-  if (posData_('wkc').some(function (c) { return c.staffId === nv.id; })) throw new Error('Bạn đã ký hợp đồng khoán việc. Cần ký lại thì nhờ Admin xóa hợp đồng cũ.');
+  var nv = posAuth_(r, null), f0 = r.f || {}, f = {}, sid = nv.id, sname = nv.full_name;
+  if (r.forStaff != null && posCan_(nv, 'quan_tri')) {
+    var fs = String(r.forStaff || '');
+    if (fs) { var st = posTable_('NhanVien').find('id', fs); if (!st) throw new Error('Không tìm thấy nhân sự'); sid = st.id; sname = st.full_name; }
+    else { sid = 'x-' + Utilities.getUuid().slice(0, 8); sname = ''; }
+  }
+  if (posData_('wkc').some(function (c) { return c.staffId === sid; })) throw new Error(sid === nv.id ? 'Bạn đã ký hợp đồng khoán việc. Cần ký lại thì nhờ Admin xóa hợp đồng cũ.' : 'Nhân sự này đã có hợp đồng. Xóa hợp đồng cũ nếu cần ký lại.');
   ['ten', 'ngaysinh', 'dt', 'diachi', 'cccd', 'noicap', 'ngaycap', 'stk', 'nganhang', 'noilam'].forEach(function (k) { f[k] = clean_(f0[k], 200); });
   ['ten', 'ngaysinh', 'diachi', 'cccd', 'noicap', 'ngaycap'].forEach(function (k) { if (!f[k]) throw new Error('Điền đủ thông tin Bên B'); });
   var sig = posSigOk_(r.sig); if (!sig) throw new Error('Chưa có chữ ký');
   var p = PropertiesService.getScriptProperties(), n = Number(p.getProperty('POS_HDKV') || 0) + 1; p.setProperty('POS_HDKV', String(n));
   var a = posData_('wkcfg')[0] || {};
-  var o = { id: Utilities.getUuid().slice(0, 12), so: ('000' + n).slice(-3) + '/HĐKV', date: Date.now(), staffId: nv.id, staffName: nv.full_name, f: f, sig: sig, a: a };
+  var o = { id: Utilities.getUuid().slice(0, 12), so: ('000' + n).slice(-3) + '/HĐKV', date: Date.now(), staffId: sid, staffName: sname || f.ten, f: f, sig: sig, a: a };
   posPut_('wkc', o, nv);
   return o;
 };
