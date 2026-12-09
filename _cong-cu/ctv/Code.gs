@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-09e';
+var POS_CODE_VERSION = '2026-12-10a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1379,7 +1379,7 @@ API.posLoad = function (r) {
   var nv = posAuth_(r);
   var out = { me: posPublic_(nv), products: posData_('product'), customers: posCustomersFor_(nv),
               ctvs: posData_('ctv'), orders: posOrders_(nv), contracts: posCan_(nv, 'quan_tri') ? posData_('contract') : [],
-              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String) }; }), stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
+              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, shifts: posShifts_(nv), staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String) }; }), stockLog: [], branches: posBranches_(), myBranches: posMyBranches_(nv), bank: posBank_() };
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
     var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
     if (kn > 0) { var kst = Math.max(2, ksh.getLastRow() - 499); k = ksh.getRange(kst, 1, ksh.getLastRow() - kst + 1, kh.length).getValues().map(function (v) { var o = {}; kh.forEach(function (h, j) { o[h] = v[j] === null ? '' : String(v[j]); }); return o; }); }
@@ -2197,6 +2197,38 @@ API.posWkSign = function (r) {
   var o = { id: Utilities.getUuid().slice(0, 12), so: ('000' + n).slice(-3) + '/HĐKV', date: Date.now(), staffId: sid, staffName: sname || f.ten, f: f, sig: sig, a: a };
   posPut_('wkc', o, nv);
   return o;
+};
+// Lịch làm việc: mỗi ngày của mỗi nhân viên là một bản ghi kind 'shift' (id = staffId_yyyy-MM-dd)
+function posToday_() { return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'); }
+function posShifts_(nv) {
+  var from = Utilities.formatDate(new Date(Date.now() - 100 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), adm = posCan_(nv, 'quan_tri');
+  return posData_('shift').filter(function (x) { return x.date >= from && (adm || x.staffId === nv.id); });
+}
+function posShiftTarget_(nv, r) {
+  var sid = String(r.staffId || nv.id), adm = posCan_(nv, 'quan_tri');
+  if (sid !== nv.id && !adm) throw new Error('Chỉ Admin đăng ký giờ làm cho nhân viên khác');
+  var st = sid === nv.id ? nv : posTable_('NhanVien').find('id', sid);
+  if (!st) throw new Error('Không tìm thấy nhân viên');
+  var today = posToday_(), dates = (r.dates || []).map(String).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); });
+  if (!dates.length) throw new Error('Chưa chọn ngày');
+  if (dates.length > 62) throw new Error('Chọn tối đa 62 ngày một lần');
+  if (!adm && dates.some(function (d) { return d < today; })) throw new Error('Không sửa được ngày đã qua');
+  return { st: st, dates: dates };
+}
+API.posShiftSave = function (r) {
+  var nv = posAuth_(r, null), t = posShiftTarget_(nv, r);
+  var ok = function (x) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(x); }, a = String(r['in'] || ''), b = String(r.out || '');
+  if (!ok(a) || !ok(b) || b <= a) throw new Error('Giờ ra ca phải sau giờ vào ca');
+  var out = t.dates.map(function (d) {
+    var o = { id: t.st.id + '_' + d, staffId: t.st.id, staffName: t.st.full_name, date: d, 'in': a, out: b, by: nv.full_name, at: Date.now() };
+    posPut_('shift', o, nv); return o;
+  });
+  return { shifts: out };
+};
+API.posShiftDelete = function (r) {
+  var nv = posAuth_(r, null), t = posShiftTarget_(nv, r);
+  t.dates.forEach(function (d) { posDel_('shift', t.st.id + '_' + d); });
+  return { shifts: [] };
 };
 API.posWkDelete = function (r) {
   posAuth_(r, 'quan_tri');

@@ -2562,7 +2562,7 @@ function afterStock(d,type,note){
 }
 async function refreshData(){
   const d=await api('posLoad');ME=d.me;
-  S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],wkc:d.wkc||[],staffNames:d.staffNames||[],wkcfg:d.wkcfg||{},orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
+  S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],wkc:d.wkc||[],shifts:d.shifts||[],staffNames:d.staffNames||[],wkcfg:d.wkcfg||{},orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
   S.orders.forEach(o=>{if(o.staffName==='Admin EYEMEDI')o.staffName='EYEMEDI'});
   if(ME&&ME.role==='admin'&&ME.full_name==='Admin EYEMEDI'){ME.full_name='EYEMEDI';api('posStaffSet',{id:ME.id,full_name:'EYEMEDI'}).catch(()=>{})}
   seenOrders=new Set(S.orders.map(o=>o.id));
@@ -2668,7 +2668,7 @@ function noticeInner(){
   const n=NOTICE||{};
   const latest=(n.latest||[]).slice(0,3);
   return `<div class="who"><b>${esc(ME.full_name)}</b> <span class="pill neu">${ROLE_LABEL[ME.role]||ME.role}</span><a class="btn sm ctvtop" href="${ctvLink}" target="_blank" rel="noopener">Trang cộng tác viên ↗</a></div>
-    ${branchSelect()}<div class="nchips">${chips}
+    ${branchSelect()}<div class="nchips">${shiftChip()}${chips}
       ${can('don_tat_ca')?`<a class="nchip${n.ctvNew?' warn':''}" href="/ctv/admin.html" target="_blank" rel="noopener">Đơn CTV mới <b class="num">${n.ctvNew||0}</b></a>`:''}
       ${can('quan_tri')&&n.staffPending?`<a class="nchip warn" href="#nhan-vien">Nhân viên chờ duyệt <b class="num">${n.staffPending}</b></a>`:''}
       ${can('bao_cao')&&NOTICE?`<span class="nchip ok">Hôm nay ${n.today} đơn · <b class="num">${money(n.todayRevenue)}</b></span>`:''}
@@ -2684,8 +2684,48 @@ function bindNotice(el){
   $$('[data-oid2]',el).forEach(a=>a.onclick=e=>{e.preventDefault();const o=S.orders.find(x=>x.id===a.dataset.oid2);o?showReceipt(o):toast('Đơn này do nhân viên khác phụ trách')});
   const o=$('#btnOut',el);o&&(o.onclick=logout);
   const cc=$('#careChip',el);cc&&(cc.onclick=e=>{e.preventDefault();carePanel()});
+  const sc=$('#shiftChip',el);sc&&(sc.onclick=e=>{e.preventDefault();shiftView()});
   const p=$('#btnPw',el);p&&(p.onclick=changePw);
 }
+/* ---- Lịch làm việc: nhân viên tự đăng ký giờ vào ca / ra ca theo ngày ---- */
+const ymd=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const vnToday=()=>{try{return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'})}catch(_){return ymd(Date.now())}};
+const hm=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})$/);return m?(+m[1])*60+(+m[2]):null};
+const shHours=x=>{const a=hm(x.in),b=hm(x.out);return a!=null&&b!=null&&b>a?(b-a)/60:0};
+const fH=h=>(Math.round(h*100)/100).toLocaleString('vi-VN')+' giờ';
+const myShift=(sid,date)=>(S.shifts||[]).find(x=>x.staffId===sid&&x.date===date);
+function shiftChip(){if(!SERVER||!ME)return '';const x=myShift(ME.id,vnToday());
+  return x?`<a class="nchip ok" href="#" id="shiftChip" title="Lịch làm việc hôm nay">Hôm nay: Trực <b class="num">${esc(x.in)}–${esc(x.out)}</b></a>`:`<a class="nchip" href="#" id="shiftChip" title="Hôm nay bạn chưa đăng ký giờ làm">Hôm nay: <b>Off</b></a>`}
+function shiftView(sid,month){
+  const admin=can('quan_tri');sid=sid||ME.id;const now=new Date();month=month||vnToday().slice(0,7);
+  const [Y,M]=month.split('-').map(Number);const first=new Date(Y,M-1,1),days=new Date(Y,M,0).getDate(),today=vnToday();
+  const staff=(S.staffNames||[]);const who=sid===ME.id?ME.full_name:((staff.find(x=>x.id===sid)||{}).name||'');
+  const mine=(S.shifts||[]).filter(x=>x.staffId===sid&&x.date.slice(0,7)===month);const tot=mine.reduce((a,x)=>a+shHours(x),0);
+  const sel=new Set();const pad=(first.getDay()+6)%7;
+  const cell=d=>{const ds=month+'-'+String(d).padStart(2,'0'),x=mine.find(y=>y.date===ds),past=ds<today&&!admin;
+    return `<button type="button" class="shd${x?' on':''}${ds===today?' td':''}" data-d="${ds}"${past?' disabled':''}><b>${d}</b>${x?`<span>${esc(x.in)}<br>${esc(x.out)}</span><i>${fH(shHours(x)).replace(' giờ','h')}</i>`:'<span class="muted">Off</span>'}</button>`};
+  const prev=new Date(Y,M-2,1),next=new Date(Y,M,1);
+  modal(`<style>.shg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.shg .h{font-size:11px;text-align:center;color:var(--muted)}.shd{min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);padding:4px 2px;font-size:11px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:inherit}.shd b{font-size:13px}.shd i{font-style:normal;font-weight:600;color:var(--accent)}.shd.on{background:var(--accent-soft);border-color:var(--accent)}.shd.td{outline:2px solid var(--accent)}.shd.sel{background:#fde68a;border-color:#d97706}.shd:disabled{opacity:.45;cursor:default}</style>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Lịch làm việc</h2>${admin&&staff.length?`<select id="sh_st" style="width:auto">${staff.map(x=>`<option value="${esc(x.id)}"${x.id===sid?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}</div>
+    <div style="display:flex;align-items:center;gap:8px;margin:10px 0"><button class="btn sm" id="sh_prev">‹</button><b style="flex:1;text-align:center">Tháng ${M}/${Y}</b><button class="btn sm" id="sh_next">›</button></div>
+    <div class="small" style="margin-bottom:8px">${esc(who)}: <b>${mine.length}</b> ngày làm · tổng <b>${fH(tot)}</b> trong tháng</div>
+    <div class="shg">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<div class="h">${x}</div>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:days},(_,i)=>cell(i+1)).join('')}</div>
+    <div class="small muted" style="margin:10px 0 6px">Bấm chọn một hoặc nhiều ngày, nhập giờ vào ca, giờ ra ca rồi bấm Đăng ký. Ngày không đăng ký là Off.</div>
+    <div class="grid2" style="gap:8px"><label class="f" style="margin:0">Giờ vào ca<input type="time" id="sh_in" value="08:00"></label><label class="f" style="margin:0">Giờ ra ca<input type="time" id="sh_out" value="17:00"></label></div>
+    <div class="acts"><button class="btn" data-close style="margin-right:auto">Đóng</button><button class="btn danger" id="sh_off" disabled>Đặt Off</button><button class="btn pri" id="sh_ok" disabled>Đăng ký</button></div>`,{wide:true,onMount:(m,close)=>{
+    const upd=()=>{$('#sh_ok',m).disabled=$('#sh_off',m).disabled=!sel.size;$('#sh_ok',m).textContent=sel.size?`Đăng ký ${sel.size} ngày`:'Đăng ký'};
+    $$('.shd',m).forEach(b=>b.onclick=()=>{const d=b.dataset.d;if(sel.has(d)){sel.delete(d);b.classList.remove('sel')}else{sel.add(d);b.classList.add('sel');const x=mine.find(y=>y.date===d);if(x&&sel.size===1){$('#sh_in',m).value=x.in;$('#sh_out',m).value=x.out}}upd()});
+    const re=(s2,mo)=>{close();shiftView(s2,mo)};
+    $('#sh_prev',m).onclick=()=>re(sid,ymd(prev).slice(0,7));$('#sh_next',m).onclick=()=>re(sid,ymd(next).slice(0,7));
+    const st=$('#sh_st',m);st&&(st.onchange=()=>re(st.value,month));
+    const go=async(off)=>{const a=$('#sh_in',m).value,b=$('#sh_out',m).value;
+      if(!off&&!(hm(a)!=null&&hm(b)!=null&&hm(b)>hm(a))){toast('Giờ ra ca phải sau giờ vào ca');return}
+      const btn=$(off?'#sh_off':'#sh_ok',m);btn.disabled=true;
+      try{const d=await api(off?'posShiftDelete':'posShiftSave',{staffId:sid,dates:[...sel],in:a,out:b});
+        S.shifts=(S.shifts||[]).filter(x=>!(x.staffId===sid&&sel.has(x.date))).concat(d.shifts||[])}catch(e){oldServerToast(e);btn.disabled=false;return}
+      toast(off?'Đã đặt Off':'Đã đăng ký giờ làm');renderNotice();re(sid,month)};
+    $('#sh_ok',m).onclick=()=>go(false);$('#sh_off',m).onclick=()=>go(true);
+  }})}
 function renderNotice(){const el=$('#noticeBar');if(el){el.innerHTML=noticeInner();bindNotice(el)}}
 
 /* ---- Trạng thái đơn ---- */
@@ -3333,7 +3373,7 @@ function bulkStockForm(){
   }});
 }
 /* Màn "Thêm": gom các chức năng phụ theo nhóm (dùng cho thanh điều hướng dưới cùng trên điện thoại) */
-const MI={
+const MI={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   cart:'<path d="M3 4h2l2.4 11h11.2L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>',
   list:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -3386,6 +3426,7 @@ function viewMore(el){
     ['Hệ thống',[
       ['staff','Nhân viên và chi nhánh',()=>goTo('nhan-vien'),can('quan_tri')],
       ['doc','Hợp đồng mua bán, ký gửi',()=>goTo('hop-dong'),can('quan_tri')],
+      ['cal','Lịch làm việc',()=>shiftView(),SERVER&&ME],
       ['doc','Hợp đồng khoán việc',workContract,1],
       ['cash','Tài khoản ngân hàng (mã QR)',()=>bankForm(),!SERVER||can('quan_tri')],
       ['truck','Kết nối SPX (mã API)',()=>spxForm(),SERVER&&can('quan_tri')],
