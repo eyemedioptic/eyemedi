@@ -2750,23 +2750,24 @@ function shiftView(sid,month){
   }})}
 /* Lịch cả nhóm cho quản lý: xem theo tháng, tuần, ngày (theo giờ), tên nhân sự hiện trong khung giờ */
 const SH_COL=['#0f766e','#2563eb','#9333ea','#c2410c','#be123c','#4d7c0f','#0369a1','#a16207','#7c3aed','#0e7490'];
-function shiftTeam(view,date){view=view||'week';date=date||vnToday();
+function shiftTeam(view,date,who){view=view||'week';date=date||vnToday();who=who||'';
   const staff=shStaff(),ids=new Set(staff.map(x=>x.id)),col={};staff.forEach((x,i)=>col[x.id]=SH_COL[i%SH_COL.length]);
-  const L=(S.shifts||[]).filter(x=>ids.has(x.staffId)||(x.staffId===ME.id&&!isAdm()));const on=d=>L.filter(x=>x.date===d).sort((a,b)=>a.in<b.in?-1:1);
+  const L=(S.shifts||[]).filter(x=>(ids.has(x.staffId)||(x.staffId===ME.id&&!isAdm()))&&(!who||x.staffId===who));const on=d=>L.filter(x=>x.date===d).sort((a,b)=>a.in<b.in?-1:1);
   const D=s2=>{const [y,m,d]=s2.split('-').map(Number);return new Date(y,m-1,d)},add=(s2,n)=>{const d=D(s2);d.setDate(d.getDate()+n);return ymd(d)};
   const today=vnToday(),dw=['CN','T2','T3','T4','T5','T6','T7'];
   const nm=x=>String(x.staffName||'').trim().split(/\s+/).slice(-2).join(' ');
-  const tag=x=>`<div class="stg${x.status==='pending'?' p':''}" style="--c:${col[x.staffId]||'#555'}" data-ss="${esc(x.staffId)}|${x.date}" title="${esc(x.staffName)} ${esc(x.in)}–${esc(x.out)}${x.status==='pending'?' (chờ duyệt)':''}"><b>${esc(nm(x))}</b> <span>${esc(x.in)}–${esc(x.out)}</span></div>`;
+  const given=x=>String(x.staffName||'').trim().split(/\s+/).pop();
+  const tag=(x,short)=>`<div class="stg${x.status==='pending'?' p':''}" style="--c:${col[x.staffId]||'#555'}" data-ss="${esc(x.staffId)}|${x.date}" title="${esc(x.staffName)} ${esc(x.in)}–${esc(x.out)}${x.status==='pending'?' (chờ duyệt)':''}"><b>${esc(short?given(x):nm(x))}</b>${short?'':` <span>${esc(x.in)}–${esc(x.out)}</span>`}</div>`;
   let body='',title='',step;
   if(view==='month'){const d0=D(date.slice(0,7)+'-01'),Y=d0.getFullYear(),M=d0.getMonth()+1,days=new Date(Y,M,0).getDate(),pad=(d0.getDay()+6)%7;title=`Tháng ${M}/${Y}`;step=n=>ymd(new Date(Y,M-1+n,1));
-    body=`<div class="stm">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<div class="h">${x}</div>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:days},(_,i)=>{const ds=date.slice(0,7)+'-'+String(i+1).padStart(2,'0'),l=on(ds);return `<div class="stc${ds===today?' td':''}" data-day="${ds}"><b>${i+1}</b>${l.slice(0,4).map(tag).join('')}${l.length>4?`<div class="small muted">+${l.length-4} người</div>`:''}</div>`}).join('')}</div>`}
+    body=`<div class="stm">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<div class="h">${x}</div>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:days},(_,i)=>{const ds=date.slice(0,7)+'-'+String(i+1).padStart(2,'0'),l=on(ds);return `<div class="stc${ds===today?' td':''}" data-day="${ds}"><b>${i+1}</b>${l.slice(0,4).map(x=>tag(x,1)).join('')}${l.length>4?`<div class="small muted">+${l.length-4} người</div>`:''}</div>`}).join('')}</div>`}
   else if(view==='week'){const d=D(date),mon=add(date,-((d.getDay()+6)%7));const ws=Array.from({length:7},(_,i)=>add(mon,i));title=`Tuần ${dmy(ws[0]).slice(0,5)} – ${dmy(ws[6])}`;step=n=>add(date,7*n);
     body=`<div class="stw">${ws.map(ds=>{const l=on(ds);return `<div class="stc${ds===today?' td':''}" data-day="${ds}"><div class="h">${dw[D(ds).getDay()]} ${dmy(ds).slice(0,5)}</div>${l.length?l.map(tag).join(''):'<div class="small muted">Chưa ai trực</div>'}<div class="small muted" style="margin-top:auto">${l.length} người · ${fH(l.reduce((a,x)=>a+shHours(x),0))}</div></div>`}).join('')}</div>`}
   else{const l=on(date);title=`${dw[D(date).getDay()]}, ${dmy(date)}`;step=n=>add(date,n);
     const mins=l.flatMap(x=>[hm(x.in),hm(x.out)]).filter(v=>v!=null),t0=Math.min(510,...mins.map(v=>Math.floor(v/30)*30)),t1=Math.max(1290,...mins.map(v=>Math.ceil(v/30)*30)),SL=34,Y=v=>(v-t0)/30*SL;
     const lanes=[];l.forEach(x=>{const a=hm(x.in);let k=lanes.findIndex(e=>e<=a);if(k<0){k=lanes.length;lanes.push(0)}lanes[k]=hm(x.out);x._lane=k});const W=100/Math.max(1,lanes.length);
     body=`${l.length?'':'<div class="empty" style="padding:10px">Chưa ai đăng ký trực ngày này.</div>'}<div class="std" style="height:${Y(t1)}px">${Array.from({length:(t1-t0)/30+1},(_,i)=>{const v=t0+i*30;return `<div class="hr${v%60?' hh':''}" style="top:${i*SL}px"><span>${String(Math.floor(v/60)).padStart(2,'0')}:${v%60?'30':'00'}</span></div>`}).join('')}<div class="lane">${l.map(x=>{const a=hm(x.in),b=hm(x.out);return `<div class="stb${x.status==='pending'?' p':''}" data-ss="${esc(x.staffId)}|${x.date}" style="--c:${col[x.staffId]||'#555'};top:${Y(a)}px;height:${Math.max(22,Y(b)-Y(a)-2)}px;left:${x._lane*W}%;width:calc(${W}% - 4px)"><b>${esc(x.staffName)}</b><span>${esc(x.in)}–${esc(x.out)} · ${fH(shHours(x))}${x.status==='pending'?' · chờ duyệt':''}</span></div>`}).join('')}</div></div>`}
-  modal(`<style>.stm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.stm .h{font-size:11px;text-align:center;color:var(--muted)}.stm .stc{min-height:78px}
+  modal(`<style>.stm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.stm .h{font-size:11px;text-align:center;color:var(--muted)}.stm .stc{min-height:78px}.stm .stg{white-space:normal;text-overflow:clip;word-break:break-word;padding:1px 3px}
     .stw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.stw .stc{min-height:180px}.stw .h{font-weight:600;font-size:12px;margin-bottom:2px}
     @media(max-width:700px){.stw{grid-template-columns:1fr}.stw .stc{min-height:0}}
     .stc{border:1px solid var(--line);border-radius:8px;padding:3px;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-width:0;font-size:11px}.stc>b{font-size:12px}.stc.td{outline:2px solid var(--accent)}
@@ -2775,11 +2776,13 @@ function shiftTeam(view,date){view=view||'week';date=date||vnToday();
     .std{position:relative;margin:10px 0 6px 44px}.std .hr{position:absolute;left:-44px;right:0;border-bottom:1px solid var(--line);height:0}.std .hr span{position:absolute;top:-7px;left:0;background:var(--card,#fff);padding-right:4px;font-size:11px;color:var(--muted)}.std .hr.hh{border-bottom-style:dashed}.std .lane{position:absolute;inset:0}
     .stb{position:absolute;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card,#fff));border-radius:6px;padding:3px 6px;font-size:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}.stb span{font-size:11px;opacity:.85}</style>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1 0 100%">Lịch làm việc cả nhóm</h2>${shPend().length?`<button class="btn sm" id="st_pd" style="border-color:#d97706;color:#b45309">Chờ duyệt (${shPend().length})</button>`:''}<button class="btn sm" id="st_me">${isAdm()?'Sửa lịch nhân sự':'Đăng ký / sửa lịch'}</button><button class="btn sm" id="st_rep">Tổng hợp giờ làm</button></div>
+    <div style="margin:10px 0 0"><select id="st_who" style="width:auto;max-width:100%">${'<option value="">Tất cả nhân viên</option>'+staff.filter(x=>x.lich!==false).map(x=>`<option value="${esc(x.id)}"${x.id===who?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0">${[['month','Tháng'],['week','Tuần'],['day','Ngày']].map(([k,l])=>`<button class="btn sm${view===k?' pri':''}" data-sv="${k}">${l}</button>`).join('')}<span style="flex:1"></span><span style="display:inline-flex;gap:6px;align-items:center;white-space:nowrap"><button class="btn sm" id="st_prev">‹</button><b style="min-width:120px;text-align:center">${title}</b><button class="btn sm" id="st_next">›</button><button class="btn sm" id="st_today">Hôm nay</button></span></div>
     ${body}
     <div class="small muted" style="margin-top:8px">Khung nét đứt là lịch chờ duyệt. Bấm vào tên để sửa hoặc duyệt lịch của nhân sự đó${view==='day'?'':', bấm vào ngày để xem theo giờ'}.</div>
     <div class="acts"><button class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
-    const re=(v,d)=>{close();shiftTeam(v,d)};
+    const re=(v,d,w)=>{close();shiftTeam(v,d,w===undefined?who:w)};
+    $('#st_who',m).onchange=e=>re(view,date,e.target.value);
     $$('[data-sv]',m).forEach(b=>b.onclick=()=>re(b.dataset.sv,date));
     $('#st_prev',m).onclick=()=>re(view,step(-1));$('#st_next',m).onclick=()=>re(view,step(1));$('#st_today',m).onclick=()=>re(view,today);
     $$('[data-day]',m).forEach(c=>c.onclick=()=>re('day',c.dataset.day));
