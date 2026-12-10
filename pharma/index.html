@@ -476,11 +476,13 @@ function localStore(){const KEY='nhathuoc-v1';return{
   async remove(c,id){delete S[c][id];this.persist();onData(c)}
 }}
 function apiStore(url){
-  let ver=0,token=lsGet('nt-token')||'',queue=[],flushT=null,inflight=false,syncing=null;
+  let cacheT=null;let ver=0,token=lsGet('nt-token')||'',queue=[],flushT=null,inflight=false,syncing=null;
   const pub=(c,d)=>{if(c!=='staff'&&c!=='customers')return d;const o={...d,hash:d.hash?'set':''};delete o.salt;return o};
   const st={mode:'api',hasAdmin:true,
-    async call(action,body={}){let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...body})})}catch(e){fail('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.')}
-      let j;try{j=await r.json()}catch(e){fail('Máy chủ trả lời không hợp lệ.')}if(!j.ok){const e=new Error(j.error||'Lỗi máy chủ');e.code=j.code;throw e}return j},
+    async call(action,body={}){let r,txt='';const ac=window.AbortController?new AbortController():null;const to=setTimeout(()=>ac&&ac.abort(),45000);
+      try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...body}),signal:ac?ac.signal:undefined});txt=await r.text()}catch(e){clearTimeout(to);fail(e&&e.name==='AbortError'?'Máy chủ phản hồi quá lâu (hơn 45 giây). Bấm Thử lại sau ít phút.':'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.')}
+      clearTimeout(to);
+      let j;try{j=JSON.parse(txt)}catch(e){fail(/accounts\.google|ServiceLogin|signin/i.test(txt)?'Máy chủ Google đang đòi đăng nhập: khi triển khai Apps Script, mục "Ai có quyền truy cập" phải chọn "Bất kỳ ai".':/<html/i.test(txt)?'Máy chủ Apps Script báo lỗi: '+txt.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,200):'Máy chủ trả lời không hợp lệ.')}if(!j.ok){const e=new Error(j.error||'Lỗi máy chủ');e.code=j.code;throw e}return j},
     setToken(t){token=t||'';lsSet('nt-token',token)},
     async logout(){const t=token;st.setToken('');if(t)st.call('logout',{token:t}).catch(()=>{});await st.sync(true)},
     sync(full){if(syncing&&!full)return syncing;const run=(async()=>{if(syncing&&full)await syncing.catch(()=>{});
@@ -490,13 +492,16 @@ function apiStore(url){
         if(full){COLLS.forEach(c=>{S[c]={};touched.add(c)})}
         for(const [c,rows] of Object.entries(j.changes||{})){if(!S[c])continue;rows.forEach(r=>S[c][r.id]=r);touched.add(c)}
         for(const [c,ids] of Object.entries(j.deleted||{})){if(!S[c])continue;ids.forEach(id=>delete S[c][id]);touched.add(c)}
-        ver=j.ver||ver;COLLS.forEach(c=>loaded.add(c));setStatus('Đã đồng bộ');
+        ver=j.ver||ver;COLLS.forEach(c=>loaded.add(c));setStatus('Đã đồng bộ');st.lastErr='';st.slow=false;clearTimeout(cacheT);cacheT=setTimeout(()=>{try{localStorage.setItem('nt-cache',JSON.stringify({token,ver,S}))}catch(e){try{localStorage.removeItem('nt-cache')}catch(x){}}},1500);
         if(queue.length||inflight)return;
         ['branches','settings','products','toas','lieus','orders','cash','requests','customers','staff','services','patients','cases','appts','photos'].forEach(c=>{if(touched.has(c))onData(c)});
         if(full)renderLogin();
-      }catch(e){setStatus('Mất kết nối máy chủ, đang thử lại…')}})();
+      }catch(e){st.lastErr=(e&&e.message)||String(e);setStatus('Lỗi máy chủ: '+st.lastErr);if(!me)renderLogin()}})();
       syncing=run.finally(()=>{if(syncing===sp)syncing=null});const sp=syncing;return syncing},
-    start(){setStatus('Đang tải dữ liệu…');st.sync(true).then(()=>authSync());setInterval(()=>{if(!document.hidden&&!queue.length&&!inflight)st.sync()},15000);
+    start(){let c=null;try{c=JSON.parse(lsGet('nt-cache')||'null')}catch(e){}
+      if(c&&c.S&&c.token===token){COLLS.forEach(k=>S[k]=c.S[k]||{});COLLS.forEach(k=>loaded.add(k));setStatus('Đang cập nhật…');bulkMode=false;COLLS.forEach(onData);authSync()}
+      else{setStatus('Đang tải dữ liệu…');setTimeout(()=>{if(!loaded.size){st.slow=true;if(!me)renderLogin()}},6000)}
+      st.sync(true).then(()=>authSync());setInterval(()=>{if(!document.hidden&&!queue.length&&!inflight)st.sync()},15000);
       document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!queue.length&&!inflight)st.sync()})},
     schedule(){clearTimeout(flushT);flushT=setTimeout(()=>st.flush(),60)},
     async flush(){if(inflight||!queue.length)return;inflight=true;const ops=queue.splice(0);setStatus('Đang lưu…');
@@ -1532,7 +1537,7 @@ function renderLogin(){
   const err=t=>msg.replaceChildren(h('div',{class:'msg err'},t));
   const head=h('div',{style:'display:flex;gap:10px;align-items:center'},h('span',{}),h('h2',{class:'sr-only'},'e-pharma24h'));
   head.firstChild.innerHTML='<img src="logo.png" alt="" style="height:72px;width:auto;display:block">';head.style.justifyContent='center';
-  if(!ready){box.replaceChildren(h('div',{class:'box'},head,h('div',{class:'muted'},'Đang tải dữ liệu…')));return}
+  if(!ready){const le=store?.lastErr;box.replaceChildren(h('div',{class:'box'},head,le?h('div',{class:'msg err'},le):h('div',{class:'muted'},'Đang tải dữ liệu…'),!le&&store?.slow?h('div',{class:'small muted'},'Máy chủ Google đang khởi động, lần đầu trong ngày có thể mất 10 đến 30 giây.'):null,le?h('button',{class:'btn pri',onclick:()=>{store.lastErr='';renderLogin();store.sync(true).then(()=>authSync())}},'Thử lại'):null));return}
   if(isApi()?!store.hasAdmin:!accounts().length){
     const n=h('input',{id:'suName',placeholder:'Họ tên'}),ph=h('input',{id:'suPhone',placeholder:'Số điện thoại (tên đăng nhập)',inputmode:'tel'}),pw=h('input',{id:'suPw',type:'password',placeholder:'Mật khẩu'});
     const f=h('form',{class:'box',onsubmit:async e=>{e.preventDefault();try{if(!n.value.trim())fail('Nhập họ tên.');if(normPhone(ph.value).length<8)fail('Nhập số điện thoại hợp lệ.');checkPw(pw.value);const id=uid();const hp=await hashPw(pw.value);const a={name:n.value.trim(),phone:normPhone(ph.value),role:'admin',branchId:'main',perms:{},active:true,...hp};if(isApi()){await apiSignedIn(await store.call('setupAdmin',{data:a}));return}await store.save('staff',id,a);me={...a,id};sessionSave(me);applyAuth()}catch(x){err(x.message||x.code)}}},
