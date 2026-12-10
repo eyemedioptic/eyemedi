@@ -342,7 +342,7 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
     <div class="bar">
       <h2>Khách hàng</h2>
       <input class="grow" id="khSearch" type="search" placeholder="Tìm tên, số điện thoại, email…">
-      <button class="btn pri" id="addKhach">+ Đăng ký khách</button>
+      <button class="btn pri" id="addKhach">+ Khách hàng</button>
     </div>
     <div class="panel stack" id="khTodo" style="margin-bottom:12px" hidden></div>
     <div class="presets" id="khStage" style="margin-bottom:12px"></div>
@@ -1113,7 +1113,7 @@ $('orderSearch').addEventListener('input',e=>{orderQ=e.target.value;renderReport
 periodPicker($('repPeriod'),repState,()=>renderReport());
 const stat=(k,v,cls)=>h('div',{class:'stat'},h('div',{class:'k'},k),h('div',{class:'v num'+(cls?' '+cls:'')},v));
 function ordersIn(range,branch){const[a,b]=range;return Object.values(S.orders).filter(mine).filter(realOrder).filter(o=>{const d=new Date(o.createdAt);return d>=a&&d<b&&(!branch||(o.branchId||'main')===branch)}).sort((x,y)=>y.createdAt.localeCompare(x.createdAt))}
-const REP_DIMS=[['tv','Nhân viên tư vấn'],['dd','Điều dưỡng chăm sóc'],['bstv','Bác sĩ tư vấn'],['bsth','Bác sĩ thực hiện'],['dv','Dịch vụ'],['sp','Sản phẩm'],['vt','Vật tư đã dùng'],['dp','Dược phẩm đã dùng']];
+const REP_DIMS=[['tv','Nhân viên tư vấn'],['dd','Điều dưỡng chăm sóc'],['bstv','Bác sĩ tư vấn'],['bsth','Bác sĩ thực hiện'],['dv','Dịch vụ'],['sp','Sản phẩm'],['vt','Vật tư'],['dp','Dược phẩm']];
 let repDim='dv';
 $('repDimSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){repDim=b.dataset.d;renderReport()}});
 function usedIn(range,br){const[a,b]=range;const m={};const add=(pid,k,v)=>{const t=m[pid]||(m[pid]={sold:0,svc:0});t[k]+=num(v)};
@@ -1290,7 +1290,7 @@ function customerPicker(){
         h('div',{class:'small muted'},'SĐT '+ph+' chưa có. Nhập tên để lưu khách mới:'),h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},nm,h('button',{class:'btn sm pri',type:'button',onclick:save},'Lưu khách'))));
       return}
     sug.replaceChildren(h('div',{class:'sugg'},...m.map(c=>h('button',{onclick:()=>{customer={id:c.id,name:c.name,phone:c.phone||''};renderCart()}},h('b',{},c.name),' ',h('span',{class:'muted'},[c.phone,c.birthYear].filter(Boolean).join(' · ')))),
-      h('button',{onclick:()=>{const isPh=/^[\d\s.\-+]+$/.test(v);editKhach(null,isPh?{phone:normPhone(v)}:{name:v},c=>{customer={id:c.id,name:c.name,phone:c.phone||''};renderCart()})}},'+ Đăng ký khách mới "'+v+'"')));
+      h('button',{onclick:()=>{const isPh=/^[\d\s.\-+]+$/.test(v);editKhach(null,isPh?{phone:normPhone(v)}:{name:v},c=>{customer={id:c.id,name:c.name,phone:c.phone||''};renderCart()})}},'+ Khách hàng mới "'+v+'"')));
   };
   q.addEventListener('input',draw);
   wrap.append(q,sug);if(q.value)draw();
@@ -1301,7 +1301,7 @@ function renderKhach(){
   const pipe=pipeOn()&&!!me&&!isCust();const base=custList().filter(mine);$('khStage').hidden=!pipe;
   if(pipe){if(!STAGES.some(x=>x[0]===khStage))khStage='';$('khStage').replaceChildren(h('button',{'data-s':'','aria-pressed':!khStage},'Tất cả ('+base.length+')'),...STAGES.map(([k,l])=>h('button',{'data-s':k,'aria-pressed':khStage===k},l+' ('+base.filter(c=>stageOf(c)===k).length+')')))}
   const list=base.filter(c=>(!pipe||!khStage||stageOf(c)===khStage)&&(!q||custMatch(c,q)));
-  if(!list.length){box.replaceChildren(h('div',{class:'empty'},q?'Không tìm thấy khách phù hợp.':'Chưa có khách hàng. Bấm "+ Đăng ký khách" hoặc đăng ký ngay khi bán hàng.'));return}
+  if(!list.length){box.replaceChildren(h('div',{class:'empty'},q?'Không tìm thấy khách phù hợp.':'Chưa có khách hàng. Bấm "+ Khách hàng" hoặc đăng ký ngay khi bán hàng.'));return}
   const stats={};Object.values(S.orders).filter(mine).filter(realOrder).forEach(o=>{const c=o.customerId?S.customers[o.customerId]:list.find(x=>x.phone&&x.phone===normPhone(o.phone));if(!c)return;const t=stats[c.id]||(stats[c.id]={n:0,t:0,last:''});t.n++;t.t+=num(o.total);if(o.createdAt>t.last)t.last=o.createdAt});
   box.replaceChildren(h('div',{class:'tblwrap'},h('table',{class:'tcards'},
     h('thead',{},h('tr',{},h('th',{},'Khách hàng'),h('th',{},'Liên hệ'),pipe?h('th',{},'Trạng thái'):null,h('th',{class:'r'},'Số đơn'),h('th',{class:'r'},'Tổng mua'),h('th',{}))),
@@ -1333,7 +1333,7 @@ function editKhach(c,prefill,onDone){
   const isNew=!c;c=c?{...c}:{id:uid(),name:'',phone:'',birthYear:'',address:'',email:'',...(prefill||{})};
   const n=h('input',{value:c.name,placeholder:'Họ tên'}),ph=h('input',{value:c.phone||'',placeholder:'Số điện thoại',inputmode:'tel'}),by=h('input',{type:'number',min:'1900',max:String(new Date().getFullYear()),value:c.birthYear||'',placeholder:'VD: 1985'});
   const ad=h('input',{value:c.address||'',placeholder:'Địa chỉ'}),em=h('input',{type:'email',value:c.email||'',placeholder:'Email'});
-  modal(isNew?'Đăng ký khách hàng':'Sửa thông tin khách',h('div',{class:'grid2'},h('label',{class:'f'},'Họ tên *',n),h('label',{class:'f'},'Số điện thoại',ph),h('label',{class:'f'},'Năm sinh',by),h('label',{class:'f'},'Email',em),h('label',{class:'f',style:'grid-column:1/-1'},'Địa chỉ',ad),h('div',{class:'small muted',style:'grid-column:1/-1'},'Cần họ tên và ít nhất số điện thoại hoặc email.')),async()=>{
+  modal(isNew?'Thêm khách hàng':'Sửa thông tin khách',h('div',{class:'grid2'},h('label',{class:'f'},'Họ tên *',n),h('label',{class:'f'},'Số điện thoại',ph),h('label',{class:'f'},'Năm sinh',by),h('label',{class:'f'},'Email',em),h('label',{class:'f',style:'grid-column:1/-1'},'Địa chỉ',ad),h('div',{class:'small muted',style:'grid-column:1/-1'},'Cần họ tên và ít nhất số điện thoại hoặc email.')),async()=>{
     if(!n.value.trim())fail('Nhập họ tên khách.');
     const phone=normPhone(ph.value),email=em.value.trim();
     if(!phone&&!email)fail('Nhập số điện thoại hoặc email.');
