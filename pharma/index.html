@@ -230,17 +230,23 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
       <button data-view="lich-su" class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>Lịch sử đơn</button>
       <button data-view="ban-hang">Tạo đơn</button>
       <button data-view="don-hang">Đơn hàng<span id="ordBadge"></span></button>
-      <button data-view="toa">Theo toa</button>
-      <button data-view="lieu">Theo liều</button>
-      <button data-view="benh-nhan">Hồ sơ khách hàng</button>
       <button data-view="lich-hen">Lịch hẹn</button>
       <button data-view="dich-vu">Dịch vụ &amp; giá</button>
+      <button data-view="khach">Khách hàng</button>
+      <button data-view="benh-nhan">Hồ sơ khách hàng</button>
+      <button data-view="so-quy">Sổ quỹ</button>
+      <button data-view="bao-cao">Báo cáo</button>
+      <button data-view="kho">Kho</button>
+      <button data-view="dat-hang">Đơn web</button>
+      <button data-view="toa">Theo toa</button>
+      <button data-view="lieu">Theo liều</button>
+      <button data-view="cai-dat">Chi nhánh</button>
     </nav>
   </div>
 </header>
 
 <div id="login"></div>
-<nav id="bnav" aria-label="Danh mục"><button data-view="kho"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 8h18"/><path d="M9 20v-6h6v6"/></svg><span class="lb">Kho</span></button><button data-view="dat-hang"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 8h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span class="lb">Đơn web</span><span class="badge" id="reqBadge" hidden></span></button><button data-view="bao-cao"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span class="lb">Doanh thu</span></button><button data-view="khach"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.8c1.6.9 2.6 2.6 3 5.2"/></svg><span class="lb">Khách</span><span class="badge" id="khBadge" hidden></span></button><button data-view="so-quy"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M16 14.5h2"/><path d="M6 6l9-3 1 3"/></svg><span class="lb">Sổ quỹ</span></button><button data-view="cai-dat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-5h6v5"/><circle cx="12" cy="11" r="1.6"/></svg><span class="lb">Chi nhánh</span></button></nav>
+<nav id="bnav" aria-label="Danh mục"><button data-g="tong-quan" data-view="ban-hang"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg><span class="lb">Tổng quan</span></button><button data-g="khach-hang" data-view="khach"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.8c1.6.9 2.6 2.6 3 5.2"/></svg><span class="lb">Khách hàng</span><span class="badge" id="khBadge" hidden></span></button><button data-g="so-quy" data-view="so-quy"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M16 14.5h2"/><path d="M6 6l9-3 1 3"/></svg><span class="lb">Sổ quỹ</span></button><button data-g="bao-cao" data-view="bao-cao"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span class="lb">Báo cáo</span></button><button data-g="tien-ich" data-view="kho"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="lb">Tiện ích</span><span class="badge" id="reqBadge" hidden></span></button></nav>
 
 <main class="wrap">
   <section id="v-ban-hang" hidden>
@@ -549,7 +555,7 @@ function onData(c){if(bulkMode)return;
 /* ---------- navigation ---------- */
 const VIEWS=['san-pham','gio-hang','lich-su','ban-hang','don-hang','dat-hang','kho','toa','lieu','benh-nhan','lich-hen','dich-vu','bao-cao','khach','so-quy','cai-dat'];
 let view='ban-hang';
-function show(v){if(!VIEWS.includes(v)||!viewAllowed(v))v=VIEWS.find(viewAllowed)||'kho';view=v;VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('#tabs button,#bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v));if(v==='ban-hang'){renderSaleSrc();renderCart()}if(v==='don-hang')renderPending()}
+function show(v){if(!VIEWS.includes(v)||!viewAllowed(v))v=VIEWS.find(viewAllowed)||'kho';view=v;VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v));refreshTabs();if(v==='ban-hang'){renderSaleSrc();renderCart()}if(v==='don-hang')renderPending()}
 (()=>{const touch=matchMedia('(pointer:coarse)').matches;const isField=el=>el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||(el.tagName==='INPUT'&&!['checkbox','radio','button','submit'].includes(el.type)));
   const upd=()=>{const vv=window.visualViewport;const kb=(vv&&window.innerHeight-vv.height>120)||(touch&&isField(document.activeElement));document.body.classList.toggle('kb-open',!!kb)};
   document.addEventListener('focusin',upd);document.addEventListener('focusout',()=>setTimeout(upd,50));if(window.visualViewport)visualViewport.addEventListener('resize',upd)})();
@@ -972,8 +978,8 @@ function renderCart(){
 function cartButtons(){
   const dis=!cart.length;const b=(t,mode,cls)=>h('button',{class:'btn '+(cls||''),disabled:dis,onclick:()=>checkout(mode),style:'padding:12px;flex:1 1 140px'},t);
   const row=(...x)=>h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},...x);
-  if(!editing||isDraft(editing))return row(b('Lưu nháp','nhap'),b('Lưu đơn','no'),b('Thanh toán & lưu đơn','da-tt','pri'));
-  if(isUnpaid(editing))return row(b('Lưu đơn (chưa thanh toán)','no'),b('Thanh toán & lưu đơn','da-tt','pri'));
+  if(!editing||isDraft(editing))return row(b('Lưu nháp','nhap'),b('Lưu đơn','no'),b('Thanh toán','da-tt','pri'));
+  if(isUnpaid(editing))return row(b('Lưu đơn (chưa thanh toán)','no'),b('Thanh toán','da-tt','pri'));
   return row(b('Lưu thay đổi đơn','da-tt','pri'));
 }
 var ordTab='tao',ordSt='cho',ordQ='';var ordState=newPeriod('thang-nay');
@@ -1046,7 +1052,7 @@ async function checkout(mode){
   try{
     await store.save('orders',id,order);
     for(const [pid,d] of Object.entries(delta)){if(Math.abs(d)<1e-9)continue;const p=S.products[pid];if(!p)continue;await store.save('products',pid,withStock(p,stk(p,branch)-d,branch))}
-    cartMsg={t:(draft?'Đã lưu nháp ':mode==='no'?'Đã lưu đơn (chưa thanh toán) ':editing&&!wasDraft?'Đã cập nhật đơn ':'Đã thanh toán và lưu đơn ')+code+' · '+money(order.total)+(Object.values(delta).some(d=>Math.abs(d)>1e-9)?'. Kho đã được điều chỉnh.':'.'),orderId:id};
+    cartMsg={t:(draft?'Đã lưu nháp ':mode==='no'?'Đã lưu đơn (chưa thanh toán) ':editing&&!wasDraft?'Đã cập nhật đơn ':'Đã thanh toán đơn ')+code+' · '+money(order.total)+(Object.values(delta).some(d=>Math.abs(d)>1e-9)?'. Kho đã được điều chỉnh.':'.'),orderId:id};
     if(draft){busy=false;resetCart();return renderCart()}
     if(fromReq&&S.requests[fromReq]){const r={...S.requests[fromReq],status:'da-xu-ly',orderCode:code,handledBy:me?.name||'',handledAt:nowIso()};delete r.id;await store.save('requests',fromReq,r)}
     await custAfterOrder(order);
@@ -1524,7 +1530,13 @@ const modsOf=b=>({thuoc:true,pk:false,...(branchOf(b||'main').modules||{})});
 const modOfView=v=>(MODULES.find(m=>m[2].some(x=>x[0]===v))||[])[0];
 function viewOn(v,b=curBranch){const m=modOfView(v);if(!m)return true;return !!modsOf(b)[m]&&!(branchOf(b||'main').offViews||[]).includes(v)}
 const permOn=(k,b)=>{const p=PERMS.find(x=>x[0]===k);return !p||!p[2]||!!modsOf(b)[p[2]]};
-function refreshTabs(){document.querySelectorAll('#tabs button,#bnav button').forEach(b=>b.hidden=!viewAllowed(b.dataset.view)||(b.parentNode.id==='tabs'&&['toa','lieu'].includes(b.dataset.view)&&modsOf(curBranch).pk));$('bnav').hidden=!me||![...$('bnav').children].some(b=>!b.hidden);if(me&&!viewAllowed(view))show(view)}
+var GROUPS={'tong-quan':['ban-hang','don-hang','lich-hen','dich-vu'],'khach-hang':['khach','benh-nhan'],'so-quy':['so-quy'],'bao-cao':['bao-cao'],'tien-ich':['kho','dat-hang','toa','lieu','cai-dat']};
+var groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v))||'';
+var lastIn={};
+function refreshTabs(){if(!GROUPS)return;const g=groupOf(view);if(g)lastIn[g]=view;
+  document.querySelectorAll('#tabs button').forEach(b=>{const bg=groupOf(b.dataset.view);b.hidden=!viewAllowed(b.dataset.view)||(!!bg&&(bg!==g||GROUPS[bg].filter(viewAllowed).length<2))});
+  document.querySelectorAll('#bnav button').forEach(b=>{const vs=GROUPS[b.dataset.g].filter(viewAllowed);b.hidden=!vs.length;b.dataset.view=vs.includes(lastIn[b.dataset.g])?lastIn[b.dataset.g]:(vs[0]||'');b.setAttribute('aria-current',String(b.dataset.g===g))});
+  const tb=$('tabs');tb.hidden=![...tb.children].some(b=>!b.hidden);$('bnav').hidden=!me||![...$('bnav').children].some(b=>!b.hidden);if(me&&!viewAllowed(view)&&VIEWS.some(viewAllowed))show(view)}
 const TITLES={'bac-si':'Bác sĩ','dieu-duong':'Điều dưỡng','tu-van':'Tư vấn viên','duoc-si':'Dược sĩ','thu-ngan':'Thu ngân','khac':'Khác'};
 const ROLES={admin:'Quản trị',manager:'Quản lý',staff:'Nhân viên'};
 let me=null;
