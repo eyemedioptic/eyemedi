@@ -250,7 +250,7 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
           <div class="seg" id="saleSeg">
             <button data-mode="dv">Dịch vụ</button>
             <button data-mode="sp">Sản phẩm</button>
-            <button data-mode="toa">Toa thuốc</button>
+            <button data-mode="toa">Dược phẩm</button>
           </div>
         </div>
         <div id="saleSrc"></div>
@@ -852,7 +852,7 @@ function addToCart(line){
 }
 function renderSaleSrc(){
   if(saleMode==='lieu'){saleMode='toa';saleToaKind='lieu'}
-  const dvOn=viewOn('dich-vu')&&Object.keys(S.services).length>0;$('saleSeg').querySelector('[data-mode=dv]').hidden=!dvOn;if(saleMode==='dv'&&!dvOn)saleMode='sp';
+  const dvOn=viewOn('dich-vu');$('saleSeg').querySelector('[data-mode=dv]').hidden=!dvOn;if(saleMode==='dv'&&!dvOn)saleMode='sp';
   document.querySelectorAll('#saleSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===saleMode));
   const box=$('saleSrc');
   if(saleMode==='sp'){
@@ -878,7 +878,7 @@ let svcQuery='';
 function renderSvcPane(box){
   const q=h('input',{type:'search',placeholder:'Gõ tên dịch vụ để tìm…',value:svcQuery,oninput:e=>{svcQuery=e.target.value;draw()}});const res=h('div');
   const draw=()=>{const k=norm(svcQuery);const list=svcList().filter(x=>x.active!==false&&(!k||norm(x.name+' '+(x.group||'')).includes(k)));
-    res.replaceChildren(...(list.length?list.map(x=>h('div',{class:'prod'},h('div',{style:'min-width:0;flex:1 1 180px'},h('div',{class:'nm'},x.name),h('div',{class:'small muted'},[x.group,x.note].filter(Boolean).join(' · '))),
+    res.replaceChildren(...(!Object.keys(S.services).length?[h('div',{class:'empty',style:'margin-top:10px'},'Chưa có dịch vụ. Vào tab "Dịch vụ & giá" để thêm hoặc nạp bảng dịch vụ mẫu.')]:list.length?list.map(x=>h('div',{class:'prod'},h('div',{style:'min-width:0;flex:1 1 180px'},h('div',{class:'nm'},x.name),h('div',{class:'small muted'},[x.group,x.note].filter(Boolean).join(' · '))),
       h('div',{class:'unitbtns'},h('button',{title:'Thêm dịch vụ vào đơn',onclick:()=>addToCart({pid:'',sid:x.id,name:x.name,unit:'lần',qty:1,price:num(x.price),note:'',src:'Dịch vụ'})},'+ Thêm · ',h('b',{},money(x.price)))))):[h('div',{class:'empty',style:'margin-top:10px'},'Không tìm thấy dịch vụ.')]))};
   box.replaceChildren(q,res);draw();
 }
