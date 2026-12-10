@@ -645,17 +645,17 @@ function editProduct(p){
   function drawUnits(){
     const base=units.reduce((a,b)=>b.rate<a.rate?b:a,units[0]);
     ub.replaceChildren(...units.map((u,i)=>h('div',{class:'row'},
-      h('label',{class:'f'},'Đơn vị',h('input',{value:u.name,style:'width:110px',placeholder:'hộp / vỉ / chai / viên',oninput:e=>{u.name=e.target.value.trim();drawStockUnits()}})),
+      h('label',{class:'f'},'Đơn vị',h('input',{value:u.name,list:'unitNames',style:'width:110px',placeholder:'hộp / vỉ / cái / chiếc',oninput:e=>{u.name=e.target.value.trim();drawStockUnits()}})),
       h('label',{class:'f'},u===base?'Đơn vị nhỏ nhất':'Bằng bao nhiêu '+(base?.name||'đv nhỏ nhất'),h('input',{type:'number',min:'1',step:'any',value:u.rate,disabled:u===base&&units.length===1,onchange:e=>{u.rate=Math.max(num(e.target.value),0.0001);drawUnits()}})),
       h('label',{class:'f'},'Giá bán (đ)',h('input',{type:'number',min:'0',step:'any',style:'width:120px',value:u.price,placeholder:'tự tính',oninput:e=>{u.price=e.target.value}})),
       units.length>1?h('button',{class:'btn sm ghost',title:'Bỏ đơn vị này',onclick:()=>{units.splice(i,1);drawUnits()}},'✕'):null
-    )),h('div',{class:'small muted'},'Đơn vị nhỏ nhất ghi số 1. Ví dụ hộp 10 vỉ, vỉ 10 viên: hộp = 100, vỉ = 10, viên = 1. Giá để trống sẽ tự tính theo giá của đơn vị khác.'),
+    )),h('div',{class:'small muted'},'Đơn vị nhỏ nhất ghi số 1. Ví dụ hộp 10 vỉ, vỉ 10 viên: hộp = 100, vỉ = 10, viên = 1. Vật tư: hộp 50 cái thì hộp = 50, cái = 1. Giá để trống sẽ tự tính theo giá của đơn vị khác.'),
     h('div',{},h('button',{class:'btn sm',onclick:()=>{units.push({name:'',rate:1,price:''});drawUnits()}},'+ Thêm đơn vị')));
     drawStockUnits();
   }
   function drawStockUnits(){const cur=stockUnit.value;const opts=[...units].sort((a,b)=>b.rate-a.rate).filter(u=>u.name);stockUnit.replaceChildren(...opts.map(u=>h('option',{value:u.name},u.name)));if(cur&&opts.some(u=>u.name===cur))stockUnit.value=cur;else if(!isNew&&opts.length)stockUnit.value=opts.at(-1).name}
   drawUnits();
-  const body=h('div',{class:'stack'},h('div',{class:'grid2'},h('label',{class:'f'},'Tên sản phẩm',name),h('label',{class:'f'},'Thuộc kho',khoSel),h('label',{class:'f',style:'grid-column:1/-1'},'Ghi chú',note)),h('h3',{},'Đơn vị & quy đổi'),ub,
+  const body=h('div',{class:'stack'},h('datalist',{id:'unitNames'},['hộp','vỉ','viên','vỉ','chai','lọ','tuýp','gói','ống','cái','chiếc','miếng','cuộn','đôi','bộ','sợi','túi','thùng'].filter((x,i,a)=>a.indexOf(x)===i).map(x=>h('option',{value:x}))),h('div',{class:'grid2'},h('label',{class:'f'},'Tên sản phẩm',name),h('label',{class:'f'},'Thuộc kho',khoSel),h('label',{class:'f',style:'grid-column:1/-1'},'Ghi chú',note)),h('h3',{},'Đơn vị & quy đổi'),ub,
     !can('kho_nhap',curBranch)?null:h('div',{class:'stack'},h('h3',{},(isNew?'Tồn kho ban đầu':'Số lượng tồn')+' tại '+branchName(curBranch)),h('div',{style:'display:flex;gap:8px;align-items:center'},stockQty,stockUnit)));
   modal(isNew?'Thêm sản phẩm':'Sửa sản phẩm',body,async()=>{
     const n=name.value.trim();if(!n)fail('Nhập tên sản phẩm.');
