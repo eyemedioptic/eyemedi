@@ -1735,7 +1735,7 @@ function tileHint(k){
   if(k==='dat-hang'){const n=Object.values(S.requests).filter(mine).filter(r=>r.status==='moi').length;return n?n+' đơn mới':''}
   if(k==='can-nhap'){const n=prodList().filter(p=>isLow(p)).length;return n?n+' sản phẩm':''}
   if(k==='hop-dong'){const n=ctList().filter(c=>ctState(c).warn).length;return n?n+' sắp / đã hết hạn':''}
-  if(k==='cham-cong'){const a=me&&S.attendance[me.id+'_'+todayKey()];return a?(a.out?'Đã ra ca '+a.out:a.in?'Đã vào ca '+a.in:''):'Hôm nay chưa chấm'}
+  if(k==='cham-cong'){const a=me&&S.attendance[me.id+'_'+todayKey()];return a?(a.out?'Đã check-out '+a.out:a.in?'Đã check-in '+a.in:''):'Hôm nay chưa chấm'}
   if(k==='qr-bank'){return bankInfo().accountNo?'':'Chưa cài đặt'}
   return '';
 }
@@ -1958,14 +1958,14 @@ function snapFace(title){return new Promise(res=>{let stream=null,done=false;
   if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640}},audio:false}).then(st=>{stream=st;video.srcObject=st;video.play().catch(()=>{});msg.textContent='Nhìn vào camera rồi bấm Chụp.'}).catch(()=>{msg.textContent='Không mở được camera trực tiếp. Bấm Chụp để dùng máy ảnh của điện thoại.';video.hidden=true})}
   else{msg.textContent='Bấm Chụp để dùng máy ảnh của điện thoại.';video.hidden=true}
 })}
-async function clockMe(kind){const t=todayKey();const photo=await snapFace(kind==='in'?'Vào ca · chụp ảnh':'Ra ca · chụp ảnh');if(photo===null)return;
+async function clockMe(kind){const t=todayKey();const photo=await snapFace(kind==='in'?'Check-in · chụp ảnh':'Check-out · chụp ảnh');if(photo===null)return;
   if(!photo){toast('Không lấy được ảnh, thử lại.');return}
-  const now=nowIso();await saveAtt(me,t,kind==='in'?{in:hhmm(),inAt:now,inPhoto:photo,status:'di-lam'}:{out:hhmm(),outAt:now,outPhoto:photo});toast((kind==='in'?'Đã vào ca lúc ':'Đã ra ca lúc ')+hhmm());renderCcBtn();if(view==='cham-cong')VIEW_RENDER['cham-cong']()}
+  const now=nowIso();await saveAtt(me,t,kind==='in'?{in:hhmm(),inAt:now,inPhoto:photo,status:'di-lam'}:{out:hhmm(),outAt:now,outPhoto:photo});toast((kind==='in'?'Đã check-in lúc ':'Đã check-out lúc ')+hhmm());renderCcBtn();if(view==='cham-cong')VIEW_RENDER['cham-cong']()}
 const attTime=(a,k)=>a[k+'At']?new Date(a[k+'At']).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):a[k]||'';
-function attPhotos(a){return [['in','Vào'],['out','Ra']].filter(([k])=>a[k+'Photo']).map(([k,l])=>h('img',{src:a[k+'Photo'],alt:l+' ca',title:l+' ca '+attTime(a,k),style:'width:36px;height:36px;object-fit:cover;border-radius:6px;cursor:zoom-in',onclick:()=>modal(l+' ca · '+(a.staffName||'')+' · '+attTime(a,k)+' '+dShow(new Date(a.date+'T00:00')),h('div',{style:'text-align:center'},h('img',{src:a[k+'Photo'],style:'max-width:100%;border-radius:10px'}),a[k+'At']?h('div',{class:'small muted'},'Ảnh tải lên lúc '+new Date(a[k+'At']).toLocaleString('vi-VN')):null))}))}
+function attPhotos(a){return [['in','Check-in'],['out','Check-out']].filter(([k])=>a[k+'Photo']).map(([k,l])=>h('img',{src:a[k+'Photo'],alt:l,title:l+' '+attTime(a,k),style:'width:36px;height:36px;object-fit:cover;border-radius:6px;cursor:zoom-in',onclick:()=>modal(l+' · '+(a.staffName||'')+' · '+attTime(a,k)+' '+dShow(new Date(a.date+'T00:00')),h('div',{style:'text-align:center'},h('img',{src:a[k+'Photo'],style:'max-width:100%;border-radius:10px'}),a[k+'At']?h('div',{class:'small muted'},'Ảnh tải lên lúc '+new Date(a[k+'At']).toLocaleString('vi-VN')):null))}))}
 let ccDay='',ccMonth='';
 function renderCcBtn(){const b=$('ccBtn');if(!b)return;if(!me||isCust()||!S.attendance){b.hidden=true;return}b.hidden=false;
-  const a=S.attendance[me.id+'_'+todayKey()];b.textContent=!a?.in?'⏱ Vào ca':!a.out?'⏱ Ra ca · vào '+a.in:'✓ Đã ra ca '+a.out;b.dataset.st=!a?.in?'in':!a.out?'out':'done'}
+  const a=S.attendance[me.id+'_'+todayKey()];b.textContent=!a?.in?'⏱ Check-in':!a.out?'⏱ Check-out · vào '+a.in:'✓ Đã check-out '+a.out;b.dataset.st=!a?.in?'in':!a.out?'out':'done'}
 $('ccBtn').addEventListener('click',async()=>{const st=$('ccBtn').dataset.st,t=todayKey();
   if(st==='in')await clockMe('in');
   else if(st==='out')await clockMe('out');
@@ -1976,15 +1976,15 @@ VIEW_RENDER['cham-cong']=function(){const box=$('ccBody');if(!box)return;
   if(!ccDay)ccDay=todayKey();if(!ccMonth)ccMonth=todayKey().slice(0,7);
   const t=todayKey();const mineA=me&&S.attendance[me.id+'_'+t];
   const meCard=me?h('div',{class:'panel stack'},h('h2',{},'Chấm công của tôi · '+dShow(new Date(t+'T00:00'))),
-    h('div',{},mineA?.in?'Vào ca: '+mineA.in:'Chưa vào ca',mineA?.out?' · Ra ca: '+mineA.out:''),
-    h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},!mineA?.in?h('button',{class:'btn pri',onclick:()=>clockMe('in')},'📷 Vào ca'):null,mineA?.in&&!mineA?.out?h('button',{class:'btn pri',onclick:()=>clockMe('out')},'📷 Ra ca'):null,mineA?h('span',{style:'display:inline-flex;gap:6px'},attPhotos(mineA)):null)):null;
+    h('div',{},mineA?.in?'Check-in: '+mineA.in:'Chưa check-in',mineA?.out?' · Check-out: '+mineA.out:''),
+    h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},!mineA?.in?h('button',{class:'btn pri',onclick:()=>clockMe('in')},'📷 Check-in'):null,mineA?.in&&!mineA?.out?h('button',{class:'btn pri',onclick:()=>clockMe('out')},'📷 Check-out'):null,mineA?h('span',{style:'display:inline-flex;gap:6px'},attPhotos(mineA)):null)):null;
   const staff=mgrOk()?staffPick().filter(s=>(s.branchId||'main')===curBranch):[];
   const dayBox=mgrOk()?h('div',{class:'panel stack'},h('div',{class:'bar',style:'margin:0'},h('h2',{class:'grow'},'Chấm công theo ngày · '+branchName(curBranch)),h('input',{type:'date',value:ccDay,onchange:e=>{ccDay=e.target.value||todayKey();VIEW_RENDER['cham-cong']()}})),
-    staff.length?h('div',{class:'tblwrap'},h('table',{class:'tcards'},h('thead',{},h('tr',{},h('th',{},'Nhân viên'),h('th',{},'Trạng thái'),h('th',{},'Vào'),h('th',{},'Ra'),h('th',{},'Ghi chú'))),
+    staff.length?h('div',{class:'tblwrap'},h('table',{class:'tcards'},h('thead',{},h('tr',{},h('th',{},'Nhân viên'),h('th',{},'Trạng thái'),h('th',{},'Check-in'),h('th',{},'Check-out'),h('th',{},'Ghi chú'))),
       h('tbody',{},staff.map(s=>{const a=S.attendance[s.id+'_'+ccDay]||{};return h('tr',{},h('td',{},h('b',{},s.name),a.inPhoto||a.outPhoto?h('div',{style:'display:flex;gap:6px;margin-top:4px'},attPhotos(a)):null),
         h('td',{},h('select',{onchange:e=>saveAtt(s,ccDay,{status:e.target.value})},h('option',{value:'',selected:!a.status},'— chưa chấm —'),Object.entries(ATT_ST).map(([k,l])=>h('option',{value:k,selected:a.status===k},l)))),
-        h('td',{},h('span',{style:'display:inline-flex;gap:6px;align-items:center'},h('input',{type:'time',value:a.in||'',onchange:e=>saveAtt(s,ccDay,{in:e.target.value,status:a.status||'di-lam'})}),!a.in&&ccDay===todayKey()?h('button',{class:'btn sm pri',onclick:()=>saveAtt(s,ccDay,{in:hhmm(),status:a.status||'di-lam'})},'Vào ca'):null)),
-        h('td',{},h('span',{style:'display:inline-flex;gap:6px;align-items:center'},h('input',{type:'time',value:a.out||'',onchange:e=>saveAtt(s,ccDay,{out:e.target.value})}),a.in&&!a.out&&ccDay===todayKey()?h('button',{class:'btn sm pri',onclick:()=>saveAtt(s,ccDay,{out:hhmm()})},'Ra ca'):null)),
+        h('td',{},h('span',{style:'display:inline-flex;gap:6px;align-items:center'},h('input',{type:'time',value:a.in||'',onchange:e=>saveAtt(s,ccDay,{in:e.target.value,status:a.status||'di-lam'})}),!a.in&&ccDay===todayKey()?h('button',{class:'btn sm pri',onclick:()=>saveAtt(s,ccDay,{in:hhmm(),status:a.status||'di-lam'})},'Check-in'):null)),
+        h('td',{},h('span',{style:'display:inline-flex;gap:6px;align-items:center'},h('input',{type:'time',value:a.out||'',onchange:e=>saveAtt(s,ccDay,{out:e.target.value})}),a.in&&!a.out&&ccDay===todayKey()?h('button',{class:'btn sm pri',onclick:()=>saveAtt(s,ccDay,{out:hhmm()})},'Check-out'):null)),
         h('td',{},h('input',{value:a.note||'',placeholder:'',onchange:e=>saveAtt(s,ccDay,{note:e.target.value.trim()})})))})))):h('div',{class:'empty'},'Chi nhánh chưa có nhân viên.')):null;
   const people=mgrOk()?staff:(me?[me]:[]);
   const recs=Object.values(S.attendance).filter(mine).filter(a=>(a.date||'').startsWith(ccMonth));
