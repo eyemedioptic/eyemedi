@@ -517,10 +517,11 @@ function localStore(){const KEY='nhathuoc-v1';return{
   async save(c,id,data){S[c][id]={...data,id};this.persist();onData(c)},
   async remove(c,id){delete S[c][id];this.persist();onData(c)}
 }}
+const NEED_SERVER=20261211;
 function apiStore(url){
   let cacheT=null;let ver=0,token=lsGet('nt-token')||'',queue=[],flushT=null,inflight=false,syncing=null;
   const pub=(c,d)=>{if(c!=='staff'&&c!=='customers')return d;const o={...d,hash:d.hash?'set':''};delete o.salt;return o};
-  const st={mode:'api',hasAdmin:true,
+  const st={mode:'api',hasAdmin:true,serverVer:null,oldServer(){return st.serverVer!=null&&st.serverVer<NEED_SERVER},
     async call(action,body={}){let r,txt='';const ac=window.AbortController?new AbortController():null;const to=setTimeout(()=>ac&&ac.abort(),45000);
       try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...body}),signal:ac?ac.signal:undefined});txt=await r.text()}catch(e){clearTimeout(to);fail(e&&e.name==='AbortError'?'Máy chủ phản hồi quá lâu (hơn 45 giây). Bấm Thử lại sau ít phút.':'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.')}
       clearTimeout(to);
@@ -534,7 +535,7 @@ function apiStore(url){
         if(full){COLLS.forEach(c=>{S[c]={};touched.add(c)})}
         for(const [c,rows] of Object.entries(j.changes||{})){if(!S[c])continue;rows.forEach(r=>S[c][r.id]=r);touched.add(c)}
         for(const [c,ids] of Object.entries(j.deleted||{})){if(!S[c])continue;ids.forEach(id=>delete S[c][id]);touched.add(c)}
-        ver=j.ver||ver;COLLS.forEach(c=>loaded.add(c));setStatus('Đã đồng bộ');st.lastErr='';st.slow=false;clearTimeout(cacheT);cacheT=setTimeout(()=>{try{localStorage.setItem('nt-cache',JSON.stringify({token,ver,S}))}catch(e){try{localStorage.removeItem('nt-cache')}catch(x){}}},1500);
+        ver=j.ver||ver;COLLS.forEach(c=>loaded.add(c));st.serverVer=num(j.serverVer);setStatus(st.oldServer()?'⚠ Máy chủ đang chạy mã cũ: dán lại NhaThuoc-Code.gs và triển khai Phiên bản mới':'Đã đồng bộ');st.lastErr='';st.slow=false;clearTimeout(cacheT);cacheT=setTimeout(()=>{try{localStorage.setItem('nt-cache',JSON.stringify({token,ver,S}))}catch(e){try{localStorage.removeItem('nt-cache')}catch(x){}}},1500);
         if(queue.length||inflight)return;
         ['branches','settings','products','toas','lieus','orders','cash','requests','customers','staff','services','patients','cases','appts','photos','partners','imports','contracts','attendance','packages'].forEach(c=>{if(touched.has(c))onData(c)});
         if(full)renderLogin();
@@ -547,7 +548,7 @@ function apiStore(url){
       document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!queue.length&&!inflight)st.sync()})},
     schedule(){clearTimeout(flushT);flushT=setTimeout(()=>st.flush(),60)},
     async flush(){if(inflight||!queue.length)return;inflight=true;const ops=queue.splice(0);setStatus('Đang lưu…');
-      try{const j=await st.call('batch',{ops});if(j.errors&&j.errors.length){toast(j.errors[0]);inflight=false;await st.sync(true);setStatus('⚠ Chưa lưu được: '+j.errors[0]);return}}
+      try{const j=await st.call('batch',{ops});if(j.errors&&j.errors.length){const em=j.errors[0]+(st.oldServer()?' Máy chủ đang chạy mã cũ: dán lại NhaThuoc-Code.gs rồi triển khai Phiên bản mới.':'');toast(em);inflight=false;await st.sync(true);setStatus('⚠ Chưa lưu được: '+em);return}}
       catch(e){toast(e.message||'Không lưu được');if(e.code==='auth'){st.setToken('');me=null;sessionSave(null);applyAuth()}inflight=false;await st.sync(true);setStatus('⚠ Chưa lưu được: '+(e.message||''));return}
       inflight=false;if(queue.length)return st.flush();await st.sync()},
     save(c,id,data){const d={...data};delete d.id;const prev=S[c][id];let stockDelta=null;
@@ -585,7 +586,11 @@ function onData(c){if(bulkMode)return;
 /* ---------- navigation ---------- */
 const VIEWS=['tien-ich','ton-kho','can-nhap','nhap-hang','chinh-kho','doi-tac','hop-dong','cham-cong','qr-bank','san-pham','gio-hang','lich-su','ban-hang','don-hang','dat-hang','kho','toa','lieu','benh-nhan','lich-hen','dich-vu','bao-cao','khach','so-quy','cai-dat'];
 let view='ban-hang';
-function show(v){if(!VIEWS.includes(v)||!viewAllowed(v))v=VIEWS.slice(9).find(viewAllowed)||VIEWS.find(viewAllowed)||'kho';view=v;VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v));refreshTabs();if(v==='ban-hang'){renderSaleSrc();renderCart()}if(v==='don-hang')renderPending();if(window.VIEW_RENDER&&VIEW_RENDER[v])VIEW_RENDER[v]()}
+function unfillSearch(){document.querySelectorAll('input[type=search]').forEach(i=>{i.setAttribute('autocomplete','off');if(!i.name)i.name='q-'+Math.random().toString(36).slice(2,8);if(i.value&&!i.dataset.typed){i.value='';i.dispatchEvent(new Event('input'))}})}
+document.addEventListener('keydown',e=>{const t=e.target;if(t&&t.type==='search')t.dataset.typed='1'},true);
+[400,1200,2500,5000].forEach(t=>setTimeout(unfillSearch,t));
+document.addEventListener('paste',e=>{const t=e.target;if(t&&t.type==='search')t.dataset.typed='1'},true);
+function show(v){setTimeout(unfillSearch,0);if(!VIEWS.includes(v)||!viewAllowed(v))v=VIEWS.slice(9).find(viewAllowed)||VIEWS.find(viewAllowed)||'kho';view=v;VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v));refreshTabs();if(v==='ban-hang'){renderSaleSrc();renderCart()}if(v==='don-hang')renderPending();if(window.VIEW_RENDER&&VIEW_RENDER[v])VIEW_RENDER[v]()}
 (()=>{const touch=matchMedia('(pointer:coarse)').matches;const isField=el=>el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||(el.tagName==='INPUT'&&!['checkbox','radio','button','submit'].includes(el.type)));
   const upd=()=>{const vv=window.visualViewport;const kb=!!vv&&window.innerHeight-vv.height>120&&isField(document.activeElement);document.body.classList.toggle('kb-open',!!kb)};
   document.addEventListener('focusin',upd);document.addEventListener('focusout',()=>setTimeout(upd,50));document.addEventListener('click',()=>setTimeout(upd,300));if(window.visualViewport)visualViewport.addEventListener('resize',upd)})();
@@ -1414,7 +1419,7 @@ const REQ_ST={moi:'Đơn mới','da-xu-ly':'Đã xử lý',huy:'Đã huỷ'};
 const reqLabel=r=>r.status==='moi'?(r.approved===false?'Chờ duyệt':'Đã duyệt · '+branchName(r.branchId||'main')+' chuẩn bị hàng'):(REQ_ST[r.status]||r.status);
 function shopAddLine(l){const ex=shopCart.find(c=>c.pid===l.pid&&c.unit===l.unit&&(c.note||'')===(l.note||'')&&(c.src||'')===(l.src||''));if(ex)ex.qty=+(ex.qty+l.qty).toFixed(3);else shopCart.push(l);shopMsg=null;renderShopCart();toast('Đã thêm '+l.name+' vào giỏ hàng')}
 let shopPay='chuyen-khoan';
-let toastT;function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,1800)}
+let toastT;function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,Math.min(7000,1800+40*String(t).length))}
 function shopAdd(p,unit){shopAddLine({pid:p.id,name:p.name,unit,qty:1,price:priceOf(p,unit),note:''})}
 function renderShopCart(){
   const box=$('shopCart');if(!box)return;
