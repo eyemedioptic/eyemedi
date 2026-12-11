@@ -2511,10 +2511,10 @@ function renderServices(){
 const svcMats=(sid,mult=1)=>{const m={};(S.services[sid]?.materials||[]).forEach(x=>{const p=S.products[x.pid];if(!p)return;m[x.pid]=(m[x.pid]||0)+num(x.qty)*unitOf(p,x.unit).rate*mult});return m};
 function matRows(mats){
   const box=h('div',{class:'rows'});
-  const prodOpts=val=>{const ks=[...khoList()].sort((a,b)=>(a.id==='duoc')-(b.id==='duoc'));return [h('option',{value:''},'— Chọn vật tư / thuốc —'),...ks.map(k=>h('optgroup',{label:k.name},prodList().filter(p=>khoOf(p)===k.id).map(p=>h('option',{value:p.id},p.name))))]};
+  const prodOpts=cur=>{const ks=khoList().filter(k=>k.id!=='duoc');const extra=cur&&S.products[cur]&&khoOf(S.products[cur])==='duoc'?[h('option',{value:cur,selected:true},S.products[cur].name+' (kho dược)')]:[];return [h('option',{value:''},'— Chọn vật tư —'),...extra,...ks.map(k=>h('optgroup',{label:k.name},prodList().filter(p=>khoOf(p)===k.id).map(p=>h('option',{value:p.id,selected:p.id===cur},p.name))))]};
   const draw=()=>box.replaceChildren(...mats.map((x,i)=>{const p=S.products[x.pid];
       const us=h('select',{value:x.unit,onchange:e=>x.unit=e.target.value},p?unitsOf(p).map(u=>h('option',{value:u.name},u.name)):[]);
-      return h('div',{class:'row'},h('label',{class:'f pname'},'Vật tư',h('select',{value:x.pid,onchange:e=>{x.pid=e.target.value;const q=S.products[x.pid];x.unit=q?baseUnit(q).name:'';draw()}},prodOpts())),
+      return h('div',{class:'row'},h('label',{class:'f pname'},'Vật tư',h('select',{value:x.pid,onchange:e=>{x.pid=e.target.value;const q=S.products[x.pid];x.unit=q?baseUnit(q).name:'';draw()}},prodOpts(x.pid))),
         h('label',{class:'f'},'Số lượng',h('input',{type:'number',min:'0',step:'any',value:x.qty,style:'width:80px',oninput:e=>x.qty=num(e.target.value)})),h('label',{class:'f'},'Đơn vị',us),
         h('button',{class:'btn sm ghost',type:'button',onclick:()=>{mats.splice(i,1);draw()}},'Bỏ'))}),
     h('div',{},h('button',{class:'btn sm',type:'button',onclick:()=>{mats.push({pid:'',unit:'',qty:1});draw()}},'+ Thêm vật tư')));
