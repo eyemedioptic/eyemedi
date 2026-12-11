@@ -547,8 +547,8 @@ function apiStore(url){
       document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!queue.length&&!inflight)st.sync()})},
     schedule(){clearTimeout(flushT);flushT=setTimeout(()=>st.flush(),60)},
     async flush(){if(inflight||!queue.length)return;inflight=true;const ops=queue.splice(0);setStatus('Đang lưu…');
-      try{const j=await st.call('batch',{ops});if(j.errors&&j.errors.length){toast(j.errors[0]);inflight=false;await st.sync(true);return}}
-      catch(e){toast(e.message||'Không lưu được');if(e.code==='auth'){st.setToken('');me=null;sessionSave(null);applyAuth()}inflight=false;await st.sync(true);return}
+      try{const j=await st.call('batch',{ops});if(j.errors&&j.errors.length){toast(j.errors[0]);inflight=false;await st.sync(true);setStatus('⚠ Chưa lưu được: '+j.errors[0]);return}}
+      catch(e){toast(e.message||'Không lưu được');if(e.code==='auth'){st.setToken('');me=null;sessionSave(null);applyAuth()}inflight=false;await st.sync(true);setStatus('⚠ Chưa lưu được: '+(e.message||''));return}
       inflight=false;if(queue.length)return st.flush();await st.sync()},
     save(c,id,data){const d={...data};delete d.id;const prev=S[c][id];let stockDelta=null;
       if(c==='products'&&prev){stockDelta={};const cur=b=>num(prev.stockBy&&prev.stockBy[b]!=null?prev.stockBy[b]:(b==='main'?prev.stock:0));
