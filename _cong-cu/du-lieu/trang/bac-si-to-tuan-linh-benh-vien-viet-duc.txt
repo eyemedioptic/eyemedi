@@ -1,0 +1,38 @@
+TIEU_DE: ThS.BS Tô Tuấn Linh – Tạo hình mũi, mắt, ngực và chỉnh hình xương hàm tại BV Việt Đức
+TITLE: Bác sĩ Tô Tuấn Linh – Tạo hình thẩm mỹ Việt Đức | EYEMEDI
+SLUG: bac-si-to-tuan-linh-benh-vien-viet-duc
+TU_KHOA_CHINH: bác sĩ Tô Tuấn Linh Việt Đức
+TU_KHOA_PHU: chỉnh hình xương hàm Hà Nội, tạo hình thành bụng, phẫu thuật mũi mắt bệnh viện công, sọ mặt 3D
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Tô Tuấn Linh, Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ BV Việt Đức: tạo hình mũi, mắt, ngực, thành bụng, chỉnh hình xương hàm, địa chỉ.
+NGAY_DANG: 2026-12-11
+DOAN_MO_DAU: Ở bệnh viện ngoại khoa tuyến cuối, bác sĩ tạo hình vừa làm thẩm mỹ vừa xử lý các ca hàm mặt phức tạp. ThS.BS Tô Tuấn Linh thuộc Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ của Bệnh viện Hữu nghị Việt Đức. Thông tin dưới đây lấy từ trang giới thiệu bác sĩ của bệnh viện.
+ANH_RIENG:
+anh-rieng/bac-si-to-tuan-linh-benh-vien-viet-duc-1.jpg | Thông tin ThS.BS Tô Tuấn Linh – BV Hữu nghị Việt Đức
+anh-rieng/bac-si-to-tuan-linh-benh-vien-viet-duc-2.jpg | Khách hàng thử gọng kính tại EYEMEDI
+anh-rieng/bac-si-to-tuan-linh-benh-vien-viet-duc-3.jpg | Khách hàng nhận quà tại cửa hàng EYEMEDI
+H2_1: Học tập trong và ngoài nước
+NOI_DUNG_1: <p>Trang tiếng Anh của Bệnh viện Hữu nghị Việt Đức ghi <b>ThS.BS Tô Tuấn Linh</b> tốt nghiệp Đại học Y Hà Nội năm 2009, hoàn thành nội trú chuyên ngành thẩm mỹ tại trường năm 2012. Năm 2017, bác sĩ học vi phẫu, tạo hình và tạo hình sọ mặt tại Veterans General Hospital Kaohsiung (Đài Loan), kèm khóa fellowship tại Anh về tạo hình sọ mặt và kỹ thuật 3D. Năm 2018, bác sĩ có 6 tháng đào tạo tại Ajou (Hàn Quốc).</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://eng.benhvienvietduc.org/bac-si/to-tuan-linh-m.d.-m.a" target="_blank" rel="noopener">trang chính thức của Bệnh viện Hữu nghị Việt Đức</a>.</p>
+H2_2: Dịch vụ thực hiện
+NOI_DUNG_2: <ul><li>Phẫu thuật thẩm mỹ.</li><li>Tạo hình mũi, mắt.</li><li>Tạo hình ngực và thành bụng.</li><li>Phẫu thuật hàm mặt, chỉnh hình xương hàm.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội. <b>Hotline:</b> 1900 1902; cấp cứu 24/7: (024) 3825 3531.</p>
+H2_3: Chỉnh hình xương hàm khác gì thẩm mỹ thông thường?
+NOI_DUNG_3: <p>Chỉnh hình xương hàm tác động đến khớp cắn, nên thường phải phối hợp với bác sĩ chỉnh nha, chụp phim và lên kế hoạch kỹ hơn so với nâng mũi hay cắt mí. Người bệnh nên hỏi về thời gian ăn lỏng, tê bì sau mổ và lịch tái khám. Cùng khoa có <a href="/bac-si-dao-van-giang-benh-vien-viet-duc.html">TS.BS Đào Văn Giang</a>; bạn đọc phía Nam có thể xem <a href="/bac-si-phau-thuat-tham-my-gioi-tai-tphcm.html">bác sĩ phẫu thuật thẩm mỹ tại TP.HCM</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật vùng mặt, nên tránh gọng nặng đè lên sống mũi trong thời gian lành thương. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn gọng siêu nhẹ và kính áp tròng.
+HOI_1: ThS.BS Tô Tuấn Linh làm việc ở khoa nào?
+DAP_1: Theo website bệnh viện, bác sĩ thuộc Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức.
+HOI_2: Bác sĩ được đào tạo thêm ở nước ngoài không?
+DAP_2: Có. Trang bệnh viện ghi bác sĩ học tại Đài Loan và Anh năm 2017, tại Hàn Quốc năm 2018.
+HOI_3: Liên hệ Bệnh viện Việt Đức qua số nào?
+DAP_3: Hotline 1900 1902; bệnh viện ở 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội.
+SAN_PHAM: king-braver-61006-9670, santino-one-0124, trong-174-blue-protect, eye-coffret-first-make, kinh-mat-nam-oxfrd, pk-boc-cang-silicon, miusen-tr88095, da-trong-158-kts-can
+LIEN_QUAN: bac-si-dao-van-giang-benh-vien-viet-duc | TS.BS Đào Văn Giang – BV Hữu nghị Việt Đức; bac-si-nguyen-hong-ha-benh-vien-viet-duc | PGS.TS Nguyễn Hồng Hà – BV Hữu nghị Việt Đức; bac-si-phau-thuat-tham-my-gioi-tai-tphcm | Bác sĩ phẫu thuật thẩm mỹ tại TP.HCM
+LINK_TRONG_BAI: TS.BS Đào Văn Giang → bac-si-dao-van-giang-benh-vien-viet-duc; bác sĩ phẫu thuật thẩm mỹ tại TP.HCM → bac-si-phau-thuat-tham-my-gioi-tai-tphcm
+LINK_VAO_TU: bac-si-dao-van-giang-benh-vien-viet-duc, bac-si-nguyen-hong-ha-benh-vien-viet-duc
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_8060, IMG_9084)
+NGUON_THAM_KHAO: Bệnh viện Hữu nghị Việt Đức – To Tuan Linh M.D., M.A (https://eng.benhvienvietduc.org/bac-si/to-tuan-linh-m.d.-m.a); Bệnh viện Hữu nghị Việt Đức – Đội ngũ bác sĩ Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ (https://benhvienvietduc.org/khoa/khoa-phau-thuat-ham-mat-tao-hinh-va-tham-my/doi-ngu-bac-si)

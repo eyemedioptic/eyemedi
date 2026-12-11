@@ -1,0 +1,38 @@
+TIEU_DE: BS.CKI Nguyễn Hoàng Vân – Da liễu và thẩm mỹ nội khoa tại Vinmec Smart City
+TITLE: BS Nguyễn Hoàng Vân – Da liễu thẩm mỹ Vinmec | EYEMEDI
+SLUG: bac-si-nguyen-hoang-van-da-lieu-vinmec-smart-city
+TU_KHOA_CHINH: bác sĩ Nguyễn Hoàng Vân Vinmec
+TU_KHOA_PHU: da liễu thẩm mỹ Tây Mỗ, laser HIFU RF, tiêm botulinum toxin, filler, khoa phẫu thuật tạo hình thẩm mỹ Vinmec
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS.CKI, BS nội trú Nguyễn Hoàng Vân, bác sĩ Da liễu tại Vinmec Smart City: bệnh da, laser, HIFU, RF, botulinum toxin, filler; địa chỉ Tây Mỗ, hotline.
+NGAY_DANG: 2026-12-11
+DOAN_MO_DAU: Không phải ai đến khoa thẩm mỹ cũng cần phẫu thuật: nhiều người chỉ cần điều trị da bằng laser, thiết bị năng lượng hay tiêm. Tại Bệnh viện Đa khoa Quốc tế Vinmec Smart City, nhóm này có sự tham gia của BS.CKI, BS nội trú Nguyễn Hoàng Vân, chuyên ngành Da liễu.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-hoang-van-da-lieu-vinmec-smart-city-1.jpg | Thông tin BS.CKI Nguyễn Hoàng Vân – Vinmec Smart City
+anh-rieng/bac-si-nguyen-hoang-van-da-lieu-vinmec-smart-city-2.jpg | Khách hàng tại quầy kính EYEMEDI
+anh-rieng/bac-si-nguyen-hoang-van-da-lieu-vinmec-smart-city-3.jpg | Tủ trưng bày gọng kính tại EYEMEDI
+H2_1: Đào tạo nội trú Da liễu tại Học viện Quân y
+NOI_DUNG_1: <p>Theo trang chuyên gia của Vinmec, <b>BS.CKI Nguyễn Hoàng Vân</b> tốt nghiệp bác sĩ đa khoa tại Học viện Quân y năm 2020, hoàn thành Chuyên khoa I và bác sĩ nội trú Da liễu tại đây năm 2023. Bác sĩ có chứng chỉ laser, thiết bị năng lượng cao (2023) và botulinum toxin trong da liễu thẩm mỹ (2025) tại Bệnh viện Da liễu Hà Nội.</p>
+<p>Bác sĩ từng làm việc tại Bệnh viện Đa khoa Hồng Ngọc (2023–2025) trước khi về Vinmec Smart City từ năm 2026. Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://www.vinmec.com/vie/chuyen-gia-y-te/nguyen-hoang-van-vi" target="_blank" rel="noopener">trang chính thức của Vinmec</a>.</p>
+H2_2: Dịch vụ thực hiện
+NOI_DUNG_2: <ul><li>Khám, điều trị bệnh da thường gặp, da nhiễm trùng, bệnh tóc – móng.</li><li>Bệnh da dị ứng, tự miễn.</li><li>Laser, HIFU, RF, EMS trong thẩm mỹ da.</li><li>Mesotherapy, tiêm botulinum toxin, filler.</li></ul>
+<p><b>Địa chỉ:</b> Khoa Phẫu thuật Tạo hình Thẩm mỹ, Bệnh viện Đa khoa Quốc tế Vinmec Smart City, Số 2A đường Tây Mỗ, Phường Tây Mỗ, Hà Nội. <b>Hotline:</b> 024 3208 5678.</p>
+H2_3: Chuẩn bị gì trước buổi khám da?
+NOI_DUNG_3: <p>Nên để mặt mộc, mang theo các sản phẩm đang dùng và kể rõ thuốc, thủ thuật đã làm trước đó. Với da nhạy cảm, đọc thêm <a href="/cach-chon-kem-chong-nang-cho-da-nhay-cam.html">cách chọn kem chống nắng cho da nhạy cảm</a>. Cùng khoa còn có <a href="/bac-si-hoang-thi-phuong-lan-vinmec-smart-city.html">TS.BS Hoàng Thị Phương Lan</a>, phụ trách nhóm phẫu thuật tạo hình.</p>
+<p>Thông tin chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau laser hay peel da, mắt và vùng quanh mắt cần tránh nắng; kính râm chống UV là lựa chọn đơn giản. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn kính râm và đo thị lực miễn phí.
+HOI_1: BS Nguyễn Hoàng Vân thuộc chuyên khoa nào?
+DAP_1: Theo Vinmec, bác sĩ thuộc chuyên khoa Da liễu, làm việc tại Khoa Phẫu thuật Tạo hình Thẩm mỹ, Vinmec Smart City.
+HOI_2: Bác sĩ có thực hiện tiêm botulinum toxin, filler không?
+DAP_2: Trang Vinmec liệt kê tiêm botulinum toxin, filler và mesotherapy trong nhóm thẩm mỹ nội khoa của bác sĩ.
+HOI_3: Vinmec Smart City ở đâu?
+DAP_3: Bệnh viện ở Số 2A đường Tây Mỗ, Phường Tây Mỗ, Hà Nội; hotline 024 3208 5678.
+SAN_PHAM: sun-luxury, kinh-mat-nu-g-style, vidic-sun-luxury-p29037, baby-2212, eye-coffret-base-make, pk-combo-ve-sinh, trong-156-uv420-blue-cut, eyemedi-korea-metal-style
+LIEN_QUAN: bac-si-hoang-thi-phuong-lan-vinmec-smart-city | TS.BS Hoàng Thị Phương Lan – Vinmec Smart City; bac-si-dang-van-thanh-vinmec-smart-city | ThS.BS Đặng Văn Thành – Vinmec Smart City; cach-chon-kem-chong-nang-cho-da-nhay-cam | Cách chọn kem chống nắng cho da nhạy cảm
+LINK_TRONG_BAI: cách chọn kem chống nắng cho da nhạy cảm → cach-chon-kem-chong-nang-cho-da-nhay-cam; TS.BS Hoàng Thị Phương Lan → bac-si-hoang-thi-phuong-lan-vinmec-smart-city
+LINK_VAO_TU: bac-si-hoang-thi-phuong-lan-vinmec-smart-city, bac-si-dang-van-thanh-vinmec-smart-city
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9089, IMG_9085)
+NGUON_THAM_KHAO: Vinmec – BS.CKI, BSNT Nguyễn Hoàng Vân (https://www.vinmec.com/vie/chuyen-gia-y-te/nguyen-hoang-van-vi); Vinmec – Khoa Phẫu thuật Tạo hình Thẩm mỹ Vinmec Smart City (https://www.vinmec.com/vie/co-so-y-te/khoa-phau-thuat-tao-hinh-tham-my-vinmec-smart-city)

@@ -1,0 +1,38 @@
+TIEU_DE: TS.BS Đỗ Thị Ngọc Linh – Phó Trưởng khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ BV Việt Đức
+TITLE: BS Đỗ Thị Ngọc Linh – Vi phẫu tạo hình Việt Đức | EYEMEDI
+SLUG: bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc
+TU_KHOA_CHINH: bác sĩ Đỗ Thị Ngọc Linh Việt Đức
+TU_KHOA_PHU: dị dạng mạch máu, thẩm mỹ ngực Hà Nội, tạo hình sọ mặt, vi phẫu tạo hình, bác sĩ nữ tạo hình
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: TS.BS Đỗ Thị Ngọc Linh, Phó Trưởng khoa PT Hàm mặt, Tạo hình và Thẩm mỹ BV Việt Đức: thẩm mỹ ngực, dị dạng mạch máu, sọ mặt, vi phẫu và địa chỉ.
+NGAY_DANG: 2026-12-11
+DOAN_MO_DAU: Bớt mạch máu, u máu hay dị tật vùng sọ mặt là những bệnh lý cần bác sĩ tạo hình có kinh nghiệm vi phẫu. TS.BS Đỗ Thị Ngọc Linh là Phó Trưởng khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức. Bài viết tổng hợp thông tin bệnh viện công bố về bác sĩ.
+ANH_RIENG:
+anh-rieng/bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc-1.jpg | Thông tin TS.BS Đỗ Thị Ngọc Linh – BV Hữu nghị Việt Đức
+anh-rieng/bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc-2.jpg | Khách hàng chọn kính tại EYEMEDI
+anh-rieng/bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc-3.jpg | Khu trưng bày gọng kính tại cửa hàng EYEMEDI
+H2_1: Đào tạo tại Việt Nam và nước ngoài
+NOI_DUNG_1: <p>Theo trang bác sĩ của Bệnh viện Hữu nghị Việt Đức, <b>TS.BS Đỗ Thị Ngọc Linh</b> tốt nghiệp Đại học Y Hà Nội năm 1998 và hoàn thành nội trú chuyên ngành thẩm mỹ năm 2002. Từ 2010 đến 2018, bác sĩ tham gia các chương trình fellowship tại Bệnh viện Nhi SickKids (Toronto, Canada), St George's Hospital (Anh) và St Louis (Paris, Pháp).</p>
+<p>Hiện bác sĩ là Phó Trưởng khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ. Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://eng.benhvienvietduc.org/bac-si/do-thi-ngoc-linh-m.d.-phd" target="_blank" rel="noopener">trang chính thức của Bệnh viện Hữu nghị Việt Đức</a>.</p>
+H2_2: Dịch vụ thực hiện
+NOI_DUNG_2: <ul><li>Phẫu thuật thẩm mỹ ngực và vùng sinh dục.</li><li>Điều trị dị dạng mạch máu.</li><li>Phẫu thuật tạo hình, thẩm mỹ; tạo hình sọ mặt.</li><li>Vi phẫu tạo hình.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội. <b>Hotline:</b> 1900 1902.</p>
+H2_3: Dị dạng mạch máu: khi nào nên đi khám?
+NOI_DUNG_3: <p>Vết bớt đỏ, khối mềm màu xanh tím lớn dần hay chảy máu tái diễn trên da là dấu hiệu nên được bác sĩ chuyên khoa đánh giá, nhất là khi nằm gần mắt, môi hoặc mũi. Việc điều trị thường phối hợp nhiều chuyên khoa và theo dõi lâu dài. Tham khảo thêm bài về <a href="/bac-si-pham-thi-viet-dung-benh-vien-bach-mai.html">PGS.TS Phạm Thị Việt Dung – BV Bạch Mai</a> hoặc trang tổng hợp <a href="/bac-si-tham-my.html">bác sĩ thẩm mỹ</a>.</p>
+<p>Thông tin chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Tổn thương mạch máu quanh mắt có thể ảnh hưởng thị lực, nên kiểm tra mắt định kỳ. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM đo thị lực và tư vấn kính miễn phí.
+HOI_1: TS.BS Đỗ Thị Ngọc Linh giữ chức vụ gì?
+DAP_1: Theo website Bệnh viện Hữu nghị Việt Đức, bác sĩ là Phó Trưởng khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ.
+HOI_2: Bác sĩ có thế mạnh về những lĩnh vực nào?
+DAP_2: Trang bệnh viện nêu thẩm mỹ ngực và vùng sinh dục, điều trị dị dạng mạch máu, tạo hình sọ mặt và vi phẫu.
+HOI_3: Khám tại Bệnh viện Việt Đức thì liên hệ thế nào?
+DAP_3: Gọi hotline 1900 1902 hoặc đến 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội.
+SAN_PHAM: p-ormegar-2207, shengdluo-62203, trong-160-as-blue-control, eye-coffret-rich-make, kinh-mat-noi8, pk-khan-lau-a03, vidic-ems, da-trong-156-photo-gray
+LIEN_QUAN: bac-si-pham-thi-viet-dung-benh-vien-bach-mai | PGS.TS Phạm Thị Việt Dung – BV Bạch Mai; bac-si-tham-my | Bác sĩ phẫu thuật thẩm mỹ; bac-si-nguyen-hong-ha-benh-vien-viet-duc | PGS.TS Nguyễn Hồng Hà – BV Hữu nghị Việt Đức
+LINK_TRONG_BAI: PGS.TS Phạm Thị Việt Dung – BV Bạch Mai → bac-si-pham-thi-viet-dung-benh-vien-bach-mai; bác sĩ thẩm mỹ → bac-si-tham-my
+LINK_VAO_TU: bac-si-pham-thi-viet-dung-benh-vien-bach-mai, bac-si-phau-thuat-tham-my-gioi-tai-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9091, IMG_9087)
+NGUON_THAM_KHAO: Bệnh viện Hữu nghị Việt Đức – Do Thi Ngoc Linh M.D., PhD (https://eng.benhvienvietduc.org/bac-si/do-thi-ngoc-linh-m.d.-phd); Bệnh viện Hữu nghị Việt Đức – Đội ngũ bác sĩ Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ (https://benhvienvietduc.org/khoa/khoa-phau-thuat-ham-mat-tao-hinh-va-tham-my/doi-ngu-bac-si)
