@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
-<meta name="app-build" content="20261211125756">
+<meta name="app-build" content="20261211130242">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -618,7 +618,7 @@ function modal(title,body,onSave,saveLabel='Lưu',extra){
   const bg=h('div',{class:'modal-bg'});
   const close=()=>bg.remove();
   const save=onSave?h('button',{class:'btn pri',onclick:async()=>{msg.replaceChildren();try{save.disabled=true;const r=await onSave();if(r===false){save.disabled=false;return}close()}catch(e){save.disabled=false;msg.replaceChildren(h('div',{class:'msg err'},e.message||String(e.code||e)))}}},saveLabel):null;
-  const m=h('div',{class:'modal',role:'dialog','aria-modal':'true'},h('h2',{},title),body,msg,h('div',{class:'acts'},extra||null,h('button',{class:'btn',onclick:close},onSave?'Huỷ':'Đóng'),save));
+  const m=h('div',{class:'modal',role:'dialog','aria-modal':'true'},h('h2',{},title),body,msg,h('div',{class:'acts'},extra||null,h('button',{class:'btn',onclick:close},'Đóng'),save));
   bg.append(m);bg.addEventListener('mousedown',e=>{if(e.target===bg)close()});
   document.body.append(bg);const f=m.querySelector('input,select');if(f)f.focus();
   return {msg,close};
