@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
-<meta name="app-build" content="20261211122939">
+<meta name="app-build" content="20261211125332">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -36,7 +36,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14p
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
 *{box-sizing:border-box}
 .num{font-variant-numeric:tabular-nums}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+body{margin:0}
+header.top{position:fixed;top:0;left:0;right:0;padding-top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .brand{display:flex;align-items:center;gap:10px;padding-block:12px 4px}
 .brand .cross{width:26px;height:26px;flex:none}
@@ -604,6 +605,7 @@ function show(v){setTimeout(unfillSearch,0);if(!VIEWS.includes(v)||!viewAllowed(
 (()=>{const touch=matchMedia('(pointer:coarse)').matches;const isField=el=>el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||(el.tagName==='INPUT'&&!['checkbox','radio','button','submit'].includes(el.type)));
   const upd=()=>{const vv=window.visualViewport;const kb=!!vv&&window.innerHeight-vv.height>120&&isField(document.activeElement);document.body.classList.toggle('kb-open',!!kb)};
   document.addEventListener('focusin',upd);document.addEventListener('focusout',()=>setTimeout(upd,50));document.addEventListener('click',()=>setTimeout(upd,300));if(window.visualViewport)visualViewport.addEventListener('resize',upd)})();
+{const hd=document.querySelector('header.top');let lh=-1;const fit=()=>{const x=hd.offsetHeight;if(x===lh)return;lh=x;document.body.style.paddingTop=x+'px';document.documentElement.style.scrollPaddingTop=x+'px'};fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(hd);addEventListener('resize',fit)}
 for(const id of ['tabs','bnav'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.view;show(b.dataset.view);if(id==='bnav')window.scrollTo(0,0)}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
