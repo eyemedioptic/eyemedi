@@ -191,6 +191,13 @@ main a:not(.btn){color:var(--accent)}
 .notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin-bottom:16px}
 .notice .who{display:flex;align-items:center;gap:6px;flex-basis:100%;min-width:0}
 .notice .who .ctvtop{margin-left:auto;white-space:nowrap}
+.attbox{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.attwrap{margin-top:12px}.more-hero .attbox .small{color:inherit;opacity:.85}.more-hero .attbox .btn{background:var(--surface);color:var(--fg);border-color:transparent}.more-hero .attbox .btn.danger{color:var(--bad)}
+.attcam{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:3/4;max-height:62vh;display:grid;place-items:center}
+.attcam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.attcam img{width:100%;height:100%;object-fit:contain}
+.attmsg{position:absolute;inset:auto 0 0 0;padding:12px;color:#fff;background:rgba(0,0,0,.55);font-size:14px;text-align:center}
+.attday{border:1px solid var(--line);border-radius:10px;padding:10px}.attdh{margin-bottom:8px}
+.attrow{display:flex;flex-wrap:wrap;gap:10px}.attit{display:flex;gap:8px;align-items:center}.attit img{width:64px;height:85px;object-fit:cover;border-radius:6px;display:block}
 .nchips{display:flex;flex-wrap:wrap;gap:6px}
 .nchip{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--fg)!important;text-decoration:none;font-size:13px}
 .nchip.warn{background:var(--warn-soft);color:var(--warn)!important}
@@ -2566,7 +2573,7 @@ async function refreshData(){
   S.orders.forEach(o=>{if(o.staffName==='Admin EYEMEDI')o.staffName='EYEMEDI'});
   if(ME&&ME.role==='admin'&&ME.full_name==='Admin EYEMEDI'){ME.full_name='EYEMEDI';api('posStaffSet',{id:ME.id,full_name:'EYEMEDI'}).catch(()=>{})}
   seenOrders=new Set(S.orders.map(o=>o.id));
-  BRANCHES=d.branches||DEFAULT_BRANCHES;OLD_BR=d.oldBranches||[];MY_BR=d.myBranches||[];BANK=d.bank||null;pickBranch();applyStockView();
+  ATT=d.att||null;BRANCHES=d.branches||DEFAULT_BRANCHES;OLD_BR=d.oldBranches||[];MY_BR=d.myBranches||[];BANK=d.bank||null;pickBranch();applyStockView();
   if(!S.products.length&&can('san_pham')&&!AUTO_WEB){AUTO_WEB=true;setTimeout(autoImportWeb,300)}
 }
 // Máy chủ chưa có sản phẩm nào: tự nạp toàn bộ sản phẩm, mã và giá đang bán trên eyemedi.vn
@@ -2647,7 +2654,7 @@ let SHIFT_SEEN=false;
 async function pollNotices(){
   if(!SERVER||!ME)return;
   try{
-    const n=await api('posNotices',{branch:CUR_BR==='all'?'':CUR_BR});NOTICE=n;
+    const n=await api('posNotices',{branch:CUR_BR==='all'?'':CUR_BR});NOTICE=n;if(n.att)ATT=n.att;
     const permsChanged=n.me&&(n.me.role!==ME.role||n.me.perms.join()!==ME.perms.join());
     const fresh=(n.latest||[]).filter(o=>seenOrders&&!seenOrders.has(o.id));
     if(n.shiftPend){const ids=new Set(n.shiftPend.map(x=>x.id));const neu=n.shiftPend.filter(x=>{const o=(S.shifts||[]).find(y=>y.id===x.id);return !o||o.status!=='pending'||o.in!==x.in||o.out!==x.out});
@@ -2673,7 +2680,7 @@ function noticeInner(){
   if(!SERVER)return `${branchSelect()}<div class="nchips">${chips}</div><span class="nmeta${SERVER_NOTE?' nwarn':''}">${esc(SERVER_NOTE||'Chế độ một máy: dữ liệu lưu trên trình duyệt này.')}</span><span class="grow"></span>${installBtn()}<a class="btn sm" href="${ctvLink}" target="_blank" rel="noopener">Trang cộng tác viên ↗</a>`;
   const n=NOTICE||{};
   const latest=(n.latest||[]).slice(0,3);
-  return `<div class="who"><b>${esc(ME.full_name)}</b> <span class="pill neu">${ROLE_LABEL[ME.role]||ME.role}</span><a class="btn sm ctvtop" href="${ctvLink}" target="_blank" rel="noopener">Trang cộng tác viên ↗</a></div>
+  return `<div class="who"><b>${esc(ME.full_name)}</b> <span class="pill neu">${ROLE_LABEL[ME.role]||ME.role}</span>${attBtn()}<a class="btn sm ctvtop" href="${ctvLink}" target="_blank" rel="noopener">Trang cộng tác viên ↗</a></div>
     ${branchSelect()}<div class="nchips">${shiftChip()}${chips}
       ${can('don_tat_ca')?`<a class="nchip${n.ctvNew?' warn':''}" href="/ctv/admin.html" target="_blank" rel="noopener">Đơn CTV mới <b class="num">${n.ctvNew||0}</b></a>`:''}
       ${can('quan_tri')&&n.staffPending?`<a class="nchip warn" href="#nhan-vien">Nhân viên chờ duyệt <b class="num">${n.staffPending}</b></a>`:''}
@@ -2693,6 +2700,7 @@ function bindNotice(el){
   const sc=$('#shiftChip',el);sc&&(sc.onclick=e=>{e.preventDefault();shMgr()?shiftTeam():shiftView()});
   const sp=$('#shiftPend',el);sp&&(sp.onclick=e=>{e.preventDefault();shiftPending()});
   const p=$('#btnPw',el);p&&(p.onclick=changePw);
+  bindAtt(el);
 }
 /* ---- Lịch làm việc: nhân viên tự đăng ký giờ vào ca / ra ca theo ngày ---- */
 const ymd=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -2837,7 +2845,90 @@ function deleteOrder(o){
       S.cash=(S.cash||[]).filter(e=>!(e.ref===o.code&&e.auto));save()}
     S.orders=S.orders.filter(x=>x.id!==o.id);seenOrders&&seenOrders.delete(o.id);route();renderNotice();toast('Đã xóa đơn '+o.code)});
 }
-const NEED_SERVER='2026-12-10l';let SRV_VER=null;
+/* ---- Chấm công: Check-in / Check-out bằng ảnh selfie, tự lưu lên máy chủ (Drive + tab ChamCong) ---- */
+let ATT=null;
+const attToday=()=>ATT&&ATT.date===vnToday()?ATT:null;
+const attNext=()=>{const a=attToday();return a&&a.next==='out'?'out':'in'};
+const CAM_SVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>';
+function attBtn(){if(!SERVER||!ME)return '';const o=attNext()==='out',l=(attToday()||{}).last;
+  const t=l?(l.type==='in'?'Vào ':'Ra ')+String(l.time||'').slice(0,5):'';
+  return `<span class="attbox"><button class="btn sm ${o?'danger':'pri'}" data-att title="${o?'Chụp selfie để check-out':'Chụp selfie để check-in'}">${CAM_SVG}${o?'Check-out':'Check-in'}</button>${t?`<span class="small muted">${t}</span>`:''}</span>`}
+function bindAtt(el){$$('[data-att]',el).forEach(b=>b.onclick=e=>{e.preventDefault();attCapture()})}
+function attStamp(src,w,h,type){
+  const mx=960,k=Math.min(1,mx/Math.max(w,h)),W=Math.round(w*k),H=Math.round(h*k);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(src,0,0,W,H);
+  const now=new Date(),fs=Math.max(14,Math.round(W/34)),pad=Math.round(fs*.6);
+  const l1=(type==='in'?'CHECK-IN':'CHECK-OUT')+' · '+ME.full_name;
+  const l2=now.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric'})+' '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+(CUR_BR&&CUR_BR!=='all'?' · '+brName(CUR_BR):'');
+  const bh=fs*2+pad*3;g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,H-bh,W,bh);
+  g.fillStyle='#fff';g.textBaseline='top';g.font=`600 ${fs}px system-ui,sans-serif`;g.fillText(l1,pad,H-bh+pad,W-pad*2);
+  g.font=`${fs}px system-ui,sans-serif`;g.fillText(l2,pad,H-bh+pad*2+fs,W-pad*2);
+  const photo=c.toDataURL('image/jpeg',.82);
+  const t=document.createElement('canvas'),tk=200/W;t.width=200;t.height=Math.round(H*tk);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
+  return {photo,thumb:t.toDataURL('image/jpeg',.7)};
+}
+function attCapture(){
+  if(!SERVER||!ME){toast('Cần đăng nhập để chấm công');return}
+  const type=attNext(),label=type==='in'?'Check-in':'Check-out';let stream=null,busy=false;
+  const stop=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
+  modal(`<h2>${label} · ${esc(ME.full_name)}</h2>
+    <div class="attcam"><video id="atV" playsinline autoplay muted></video><img id="atI" hidden alt="Ảnh selfie"><div class="attmsg" id="atM">Đang mở camera trước…</div></div>
+    <input type="file" id="atF" accept="image/*" capture="user" hidden>
+    <div class="small muted">Nhìn vào camera rồi bấm Chụp. Ảnh kèm tên và giờ được lưu ngay.</div>
+    <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="atC">${CAM_SVG}Chụp và ${label}</button></div>`,
+  {onMount:(m,close)=>{
+    const v=$('#atV',m),img=$('#atI',m),msg=$('#atM',m),btn=$('#atC',m),f=$('#atF',m);
+    const watch=setInterval(()=>{if(!document.body.contains(m)){stop();clearInterval(watch)}},400);
+    const say=t=>{msg.textContent=t;msg.hidden=!t};
+    const save=async shot=>{
+      busy=true;btn.disabled=true;btn.textContent='Đang lưu…';stop();v.hidden=true;img.src=shot.photo;img.hidden=false;say('');
+      try{const r=await api('posAttCheck',Object.assign({type,branch:CUR_BR==='all'?'':CUR_BR,user_agent:navigator.userAgent},shot));
+        ATT=r.state;close();renderNotice();if(location.hash==='#them')route();
+        toast(`Đã ${label} lúc ${String(r.time).slice(0,5)}`)}
+      catch(e){busy=false;btn.disabled=false;btn.innerHTML=CAM_SVG+'Chụp lại';say('Chưa lưu được: '+e.message);
+        if(/không hợp lệ/i.test(e.message))oldServerToast(e);else if(/tải lại trang/.test(e.message)){api('posAttState').then(s=>{ATT=s;renderNotice()}).catch(()=>{})}
+        img.hidden=true;open()}
+    };
+    const fromFile=()=>{const x=f.files&&f.files[0];if(!x)return;const u=URL.createObjectURL(x),im=new Image();
+      im.onload=()=>{const s=attStamp(im,im.naturalWidth,im.naturalHeight,type);URL.revokeObjectURL(u);f.value='';save(s)};im.onerror=()=>{say('Không đọc được ảnh, chụp lại');URL.revokeObjectURL(u)};im.src=u};
+    f.onchange=fromFile;
+    const open=async()=>{
+      if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){say('Trình duyệt không mở được camera ở đây. Bấm Chụp để dùng camera của máy.');return}
+      try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
+        if(!document.body.contains(m)){stop();return}
+        v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});say('')}
+      catch(e){stream=null;v.hidden=true;say(/NotAllowed|Permission/i.test(e.name||e.message)?'Bạn chưa cho phép dùng camera. Bật quyền camera cho trang này rồi mở lại, hoặc bấm Chụp để dùng camera của máy.':'Không mở được camera. Bấm Chụp để dùng camera của máy.')}
+    };
+    btn.onclick=()=>{if(busy)return;
+      if(stream&&v.videoWidth){save(attStamp(v,v.videoWidth,v.videoHeight,type));return}
+      f.click()};
+    open();
+  }});
+}
+/* Lịch sử chấm công: nhân viên xem của mình, quản lý xem nhân sự chi nhánh mình, Admin xem tất cả */
+async function attHistory(from,to,who){
+  from=from||vnToday();to=to||from;who=who||'';let d;
+  try{d=await api('posAttList',{from,to})}catch(e){oldServerToast(e);return}
+  $$('.ov').forEach(x=>x.remove());
+  const names=[...new Set(d.rows.map(x=>x.staffName))].sort();
+  const rows=d.rows.filter(x=>!who||x.staffName===who).sort((a,b)=>b.at-a.at);
+  const days=new Map();rows.forEach(x=>{const k=x.staffId+'|'+x.date;if(!days.has(k))days.set(k,{name:x.staffName,date:x.date,list:[]});days.get(k).list.push(x)});
+  const hrs=g=>{const l=g.list.slice().sort((a,b)=>a.at-b.at);let t=0,st=null;l.forEach(x=>{if(x.type==='in')st=x.at;else if(st){t+=x.at-st;st=null}});return t/36e5};
+  modal(`<h2>Chấm công</h2>
+    <div class="grid2" style="gap:8px"><label class="f">Từ ngày<input type="date" id="ahF" value="${from}"></label><label class="f">Đến ngày<input type="date" id="ahT" value="${to}"></label></div>
+    ${d.all&&names.length>1?`<label class="f">Nhân viên<select id="ahW"><option value="">Tất cả</option>${names.map(n=>`<option${n===who?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}
+    ${rows.length?[...days.values()].map(g=>`<div class="attday"><div class="attdh"><b>${esc(g.name)}</b> · ${esc(g.date.split('-').reverse().join('/'))}${hrs(g)>=.01?` · <span class="small">${fH(hrs(g))}</span>`:''}</div>
+      <div class="attrow">${g.list.slice().sort((a,b)=>a.at-b.at).map(x=>`<div class="attit">${x.thumb?`${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">`:''}<img src="${esc(x.thumb)}" alt="Ảnh ${x.type==='in'?'check-in':'check-out'}">${x.url?'</a>':''}`:''}
+        <div><span class="pill ${x.type==='in'?'good':'neu'}">${x.type==='in'?'Check-in':'Check-out'}</span> <b class="num">${esc(String(x.time).slice(0,5))}</b>${x.branch?`<div class="small muted">${esc(brName(x.branch))}</div>`:''}</div></div>`).join('')}</div></div>`).join(''):'<div class="empty">Chưa có lượt chấm công nào trong khoảng này</div>'}
+    ${d.all&&can('quan_tri')?'<div class="small muted">Bấm vào ảnh để mở ảnh gốc trên Google Drive (thư mục EYEMEDI - Cham cong).</div>':''}
+    <div class="acts"><button class="btn" data-close>Đóng</button>${SERVER&&ME?`<button class="btn pri" id="ahNow">${CAM_SVG}${attNext()==='out'?'Check-out':'Check-in'}</button>`:''}</div>`,
+  {wide:true,onMount:(m,close)=>{
+    const go=()=>{const a=$('#ahF',m).value,b=$('#ahT',m).value;if(!a||!b)return;attHistory(a<b?a:b,a<b?b:a,($('#ahW',m)||{}).value||'')};
+    $('#ahF',m).onchange=go;$('#ahT',m).onchange=go;const w=$('#ahW',m);w&&(w.onchange=go);
+    const n=$('#ahNow',m);n&&(n.onclick=()=>{close();attCapture()});
+  }});
+}
+const NEED_SERVER='2026-12-11a';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}
@@ -3540,6 +3631,7 @@ function viewMore(el){
     ['Hệ thống',[
       ['staff','Nhân viên và chi nhánh',()=>goTo('nhan-vien'),can('quan_tri')],
       ['doc','Hợp đồng mua bán, ký gửi',()=>goTo('hop-dong'),can('quan_tri')],
+      ['clock','Chấm công (ảnh check-in, check-out)',()=>attHistory(),SERVER&&ME],
       ['cal','Lịch làm việc',()=>shMgr()?shiftTeam():shiftView(),SERVER&&ME&&can('lich_lam')],
       ['doc','Hợp đồng khoán việc',workContract,1],
       ['cash','Tài khoản ngân hàng (mã QR)',()=>bankForm(),!SERVER||can('quan_tri')],
@@ -3553,12 +3645,13 @@ function viewMore(el){
     return typeof act==='string'?`<a class="more-row" href="${act}" target="_blank" rel="noopener" data-k="${esc(t.toLowerCase())}">${inner}</a>`:`<button class="more-row${ic==='out'?' out':''}" data-mi="${i}" data-k="${esc(t.toLowerCase())}">${inner}</button>`};
   const name=ME?ME.full_name:'Eyemedi',ini=name.split(/\s+/).filter(Boolean).slice(-2).map(w=>w[0]).join('').toUpperCase();
   el.innerHTML=`<div class="more-hero"><div class="acc"><div class="av">${esc(ini)}</div><div><small>${ME?esc(ROLE_LABEL[ME.role]||ME.role):'Tài khoản'}</small><b>${esc(name)}</b></div></div>
-    ${BR().length?`<div class="brbox">${branchSelect()}</div>`:''}</div>
+    ${SERVER&&ME?`<div class="attwrap">${attBtn()}</div>`:''}${BR().length?`<div class="brbox">${branchSelect()}</div>`:''}</div>
     <input class="more-search" id="mq" type="search" placeholder="Tìm chức năng…">
     ${G.map(([h,items])=>{const r=items.map(row).join('');return r?`<div class="more-grp"><h3>${h}</h3>${r}</div>`:''}).join('')}
     <div class="small muted" style="text-align:center">${SERVER?'':'Dữ liệu lưu trên trình duyệt này'}<div id="srvVer"></div></div>`;
   if(SERVER)serverVersion().then(v=>{const x=$('#srvVer',el);if(x)x.textContent=v?'Máy chủ: Code.gs bản '+v+(v<NEED_SERVER?' (cần cập nhật lên '+NEED_SERVER+')':''):''});
   $$('[data-mi]',el).forEach(b=>b.onclick=()=>acts[b.dataset.mi]());
+  bindAtt(el);
   const bs=$('#brSel',el);bs&&(bs.onchange=()=>setBranch(bs.value));
   $('#mq',el).oninput=e=>{const q=e.target.value.trim().toLowerCase();$$('.more-grp',el).forEach(g=>{let any=0;$$('.more-row',g).forEach(r=>{const v=!q||r.dataset.k.includes(q);r.hidden=!v;any+=v});g.hidden=!any})};
 }
