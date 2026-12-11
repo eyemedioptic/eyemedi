@@ -410,7 +410,7 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
   </section>
 
   <section id="v-dich-vu" hidden>
-    <div class="bar"><h2>Dịch vụ &amp; bảng giá</h2><input class="grow" id="svcSearch" type="search" placeholder="Tìm dịch vụ…"><button class="btn" id="svcImport" hidden>Nạp bảng dịch vụ mẫu</button><button class="btn pri" id="addSvc">+ Dịch vụ</button></div>
+    <div class="bar"><h2>Dịch vụ &amp; bảng giá</h2><input class="grow" id="svcSearch" type="search" placeholder="Tìm dịch vụ…"><button class="btn" id="svcImport" hidden>Nạp bảng dịch vụ mẫu</button><button class="btn" id="svcLoad" hidden>Nạp bảng giá</button><button class="btn pri" id="addSvc">+ Dịch vụ</button></div>
     <div class="panel stack" style="margin-bottom:14px"><div class="bar" style="margin:0"><h2 class="grow">Gói dịch vụ</h2></div><div id="pkgList"></div><div class="small muted">Tạo gói: lên đơn ở Tạo đơn (dịch vụ, sản phẩm, dược phẩm) rồi bấm "Lưu thành gói". Gói được lưu để dùng lại mãi.</div></div>
     <div class="panel"><div id="svcList"></div></div>
   </section>
@@ -2428,6 +2428,67 @@ function addPhotos(p){
 $('svcSearch').addEventListener('input',renderServices);
 $('addSvc').addEventListener('click',()=>editService());
 $('svcImport').addEventListener('click',importServices);
+/* nạp bảng giá dịch vụ từ link Google Sheet hoặc file CSV / Excel */
+function parseCsv(t){t=String(t||'').replace(/^﻿/,'');const first=t.split(/\r?\n/)[0]||'';const cnt=c=>first.split(c).length;const d=cnt('\t')>cnt(',')&&cnt('\t')>cnt(';')?'\t':cnt(';')>cnt(',')?';':',';
+  const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===d){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>String(x).trim()))}
+/* đọc file .xlsx không cần thư viện ngoài (zip + XML) */
+async function readXlsx(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);let e=-1;for(let i=u8.length-22;i>=Math.max(0,u8.length-65558);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('File Excel không hợp lệ. Lưu lại dạng .xlsx hoặc .csv.');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};const td=new TextDecoder();
+  for(let k=0;k<n;k++){const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);files[td.decode(u8.subarray(p+46,p+46+nl))]={meth,csz,off};p+=46+nl+xl+cl}
+  const get=async name=>{const f=files[name];if(!f)return null;const lo=f.off,ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);const raw=u8.subarray(ds,ds+f.csz);
+    if(f.meth===0)return td.decode(raw);if(!window.DecompressionStream)throw new Error('Trình duyệt này chưa đọc được Excel. Lưu file thành CSV rồi thử lại.');
+    return await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()};
+  const X=s=>new DOMParser().parseFromString(s,'application/xml');
+  const ss=[];const sx=await get('xl/sharedStrings.xml');if(sx)[...X(sx).getElementsByTagName('si')].forEach(si=>ss.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join('')));
+  let sheet='xl/worksheets/sheet1.xml';try{const wb=X(await get('xl/workbook.xml')),rel=X(await get('xl/_rels/workbook.xml.rels'));const s0=wb.getElementsByTagName('sheet')[0];const rid=s0&&(s0.getAttribute('r:id')||s0.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'));
+    const r=[...rel.getElementsByTagName('Relationship')].find(x=>x.getAttribute('Id')===rid);if(r){const t=r.getAttribute('Target');sheet=t.startsWith('/')?t.slice(1):'xl/'+t}}catch(err){}
+  const sh=await get(sheet);if(!sh)throw new Error('Không tìm thấy trang tính trong file.');
+  const col=ref=>{let c=0;for(const ch of ref.replace(/\d+/g,''))c=c*26+ch.charCodeAt(0)-64;return c-1};
+  return [...X(sh).getElementsByTagName('row')].map(r=>{const out=[];[...r.getElementsByTagName('c')].forEach(c=>{const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val='';
+    if(t==='s')val=ss[+(v&&v.textContent)]||'';else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else val=v?v.textContent:'';out[col(c.getAttribute('r')||'A')]=val});return [...out].map(x=>x??'')})}
+function svcRowsFrom(rows){if(!rows.length)return [];
+  const hd=rows[0].map(x=>norm(String(x)).trim());const col={};
+  hd.forEach((x,i)=>{if(col.name==null&&/(^| )ten|dich vu|service/.test(x)&&!/nhom/.test(x))col.name=i;else if(col.group==null&&/nhom|loai|danh muc/.test(x))col.group=i;else if(col.price==null&&/gia|price|tien/.test(x))col.price=i;else if(col.fd==null&&/tai kham|ngay/.test(x))col.fd=i;else if(col.note==null&&/ghi chu|mo ta|note/.test(x))col.note=i});
+  let body=rows.slice(1);if(col.name==null){Object.assign(col,{name:0,group:1,price:2,fd:3,note:4});if(!/\d/.test(String(rows[0][2]||'')))body=rows.slice(1);else body=rows}
+  const g=(r,k)=>col[k]==null?'':String(r[col[k]]??'').trim();
+  return body.map(r=>{const name=g(r,'name');if(!name)return null;const ps=g(r,'price');let price=null;if(ps){const m=ps.replace(/\s/g,'').match(/^([\d.,]+)(tr|triệu|trieu|k)?/i);if(m){let v=m[2]?parseFloat(m[1].replace(',','.')):+m[1].replace(/[.,]/g,'');if(m[2])v*=/k/i.test(m[2])?1e3:1e6;price=Math.round(v)}}
+    return {name,group:g(r,'group'),price,fd:g(r,'fd').replace(/[^\d,]/g,''),note:g(r,'note')}}).filter(Boolean)}
+function sheetCsvUrl(link){const m=String(link).match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);if(!m)return null;const gid=(String(link).match(/[#&?]gid=(\d+)/)||[])[1];
+  return 'https://docs.google.com/spreadsheets/d/'+m[1]+'/gviz/tq?tqx=out:csv'+(gid?'&gid='+gid:'')}
+function loadSvcPrices(){let items=[];
+  const link=h('input',{type:'url',style:'flex:1;min-width:0',placeholder:'https://docs.google.com/spreadsheets/d/…'});
+  const prev=h('div',{class:'stack',style:'gap:6px'});const st=h('div',{class:'small muted'});
+  const show=rows=>{items=svcRowsFrom(rows);const ex=new Map(svcList().map(x=>[norm(x.name),x]));
+    const nNew=items.filter(i=>!ex.has(norm(i.name))).length;
+    if(!items.length){fillBox(prev,h('div',{class:'msg err'},'Không đọc được dịch vụ nào. Cột đầu tiên cần là tên dịch vụ.'));return}
+    fillBox(prev,h('div',{},h('b',{},items.length+' dịch vụ'),': '+nNew+' mới, '+(items.length-nNew)+' cập nhật theo tên trùng.'),
+      h('div',{class:'tblwrap',style:'max-height:260px;overflow:auto'},h('table',{},h('thead',{},h('tr',{},h('th',{},'Dịch vụ'),h('th',{},'Nhóm'),h('th',{class:'r'},'Giá'),h('th',{},'Tái khám'),h('th',{}))),
+        h('tbody',{},items.slice(0,200).map(i=>h('tr',{},h('td',{},i.name),h('td',{},i.group),h('td',{class:'r'},i.price==null?'—':money(i.price)),h('td',{},i.fd),h('td',{class:'small'},ex.has(norm(i.name))?'cập nhật':'mới')))))))};
+  const fromLink=async()=>{const u=sheetCsvUrl(link.value.trim());if(!u){st.textContent='Link chưa đúng dạng link Google Sheet.';return}st.textContent='Đang đọc Sheet…';
+    try{const r=await fetch(u);const t=await r.text();if(!r.ok||/<html/i.test(t.slice(0,200)))throw new Error();show(parseCsv(t));st.textContent=''}
+    catch(e){st.textContent='Không đọc được Sheet. Mở Sheet → Chia sẻ → "Bất kỳ ai có đường liên kết" được xem, rồi thử lại.'}};
+  const file=h('input',{type:'file',accept:'.csv,.tsv,.txt,.xlsx,text/csv',onchange:async e=>{const f=e.target.files[0];if(!f)return;st.textContent='Đang đọc file…';
+    try{if(/\.xls$/i.test(f.name))throw new Error('File .xls đời cũ: mở bằng Excel rồi lưu lại dạng .xlsx hoặc .csv.');if(/\.xlsx$/i.test(f.name))show(await readXlsx(await f.arrayBuffer()))
+      else show(parseCsv(await f.text()));st.textContent=''}catch(err){st.textContent=err.message||'Không đọc được file.'}}});
+  const tpl=h('button',{type:'button',class:'btn sm ghost',onclick:async()=>{const csv='﻿Tên dịch vụ,Nhóm,Giá,Tái khám (ngày),Ghi chú\nNâng mũi sụn nhân tạo,Mũi,25000000,"1,3,7,30,90",\nCắt mí mắt trên,Mắt,10000000,"1,7,30",\n';
+    if(downloads){await downloads.save({filename:'bang-gia-dich-vu.csv',data:csv,mimeType:'text/csv'});return}
+    const a=h('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:'bang-gia-dich-vu.csv'});document.body.append(a);a.click();a.remove()}},'Tải file mẫu');
+  modal('Nạp bảng giá dịch vụ',h('div',{class:'stack'},
+    h('div',{class:'small muted'},'Cột: Tên dịch vụ · Nhóm · Giá · Tái khám (ngày) · Ghi chú. Dịch vụ trùng tên sẽ được cập nhật giá, chưa có sẽ được thêm mới.'),
+    h('label',{class:'f'},'Link Google Sheet',h('div',{style:'display:flex;gap:8px'},link,h('button',{type:'button',class:'btn',onclick:fromLink},'Đọc'))),
+    h('label',{class:'f'},'Hoặc tải file lên (Excel .xlsx hoặc .csv)',file),h('div',{},tpl),st,prev),
+  async()=>{if(!items.length)fail('Chưa có dữ liệu. Dán link Sheet rồi bấm Đọc, hoặc chọn file.');
+    const ex=new Map(svcList().map(x=>[norm(x.name),x]));let a=0,u=0;
+    for(const i of items){const o=ex.get(norm(i.name));
+      if(o){const d={...o,group:i.group||o.group||'',price:i.price==null?o.price:i.price,followDays:i.fd||o.followDays||'',note:i.note||o.note||''};delete d.id;await store.save('services',o.id,d);u++}
+      else{const id='sv-'+uid();await store.save('services',id,{name:i.name,group:i.group,price:i.price||0,followDays:i.fd,note:i.note,active:true,createdAt:nowIso()});ex.set(norm(i.name),{id});a++}}
+    toast('Đã nạp: '+a+' dịch vụ mới, '+u+' cập nhật.')},'Nạp vào bảng giá')}
+$('svcLoad').addEventListener('click',loadSvcPrices);
+
 const SVC_SAMPLE=[['Mũi','Nâng mũi sụn nhân tạo',25e6,'1,3,7,30,90'],['Mũi','Nâng mũi cấu trúc sụn sườn',60e6,'1,3,7,30,90,180'],['Mũi','Thu gọn cánh mũi',10e6,'1,7,30'],
   ['Mắt','Cắt mí mắt trên',10e6,'1,7,30'],['Mắt','Lấy mỡ bọng mắt dưới',12e6,'1,7,30'],['Mắt','Treo cung mày',15e6,'1,7,30'],
   ['Mặt','Độn cằm',18e6,'1,7,30,90'],['Mặt','Căng da mặt',60e6,'1,3,7,30,90'],['Ngực','Nâng ngực túi',80e6,'1,3,7,30,90,180'],
@@ -2438,7 +2499,7 @@ async function importServices(){let n=0;
   toast(n?'Đã thêm '+n+' dịch vụ mẫu. Nhớ sửa giá.':'Bảng dịch vụ mẫu đã có sẵn.')}
 function renderServices(){
   const box=$('svcList');if(!box)return;const q=$('svcSearch').value.trim();
-  $('svcImport').hidden=!can('pk_dich_vu')||Object.keys(S.services).length>0;$('addSvc').hidden=!can('pk_dich_vu');
+  $('svcImport').hidden=!can('pk_dich_vu')||Object.keys(S.services).length>0;$('addSvc').hidden=!can('pk_dich_vu');$('svcLoad').hidden=!can('pk_dich_vu');
   const list=svcList().filter(x=>!q||norm(x.name+' '+(x.group||'')).includes(norm(q)));
   if(!list.length){box.replaceChildren(h('div',{class:'empty'},q?'Không tìm thấy dịch vụ.':'Chưa có dịch vụ. Bấm "+ Dịch vụ" hoặc "Nạp bảng dịch vụ mẫu".'));return}
   const used={};Object.values(S.cases).forEach(c=>c.status!=='huy'&&(c.items||[]).forEach(i=>used[i.sid]=(used[i.sid]||0)+1));
