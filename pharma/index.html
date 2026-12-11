@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
-<meta name="app-build" content="20261211125332">
+<meta name="app-build" content="20261211125756">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="application-name" content="e-pharma24h">
-<meta name="apple-mobile-web-app-title" content="e-pharma24h">
+<meta name="application-name" content="epharma24h">
+<meta name="apple-mobile-web-app-title" content="epharma24h">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>e-pharma24h – Nhà thuốc online</title>
+<title>epharma24h - Nhà Thuốc &amp; Phòng khám</title>
 <meta name="claude:search" content="Phần mềm quản lý nhà thuốc và phòng khám thẩm mỹ bằng tiếng Việt. Bán thuốc, kho, toa thuốc, sổ quỹ; hồ sơ khách hàng, lịch hẹn, dịch vụ và bảng giá, tư vấn báo giá, thu cọc, ảnh trước sau, lịch tái khám hậu phẫu. Bật tắt nhóm chức năng theo chi nhánh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
@@ -233,7 +233,7 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
   <div class="wrap">
     <div class="brand">
       <img class="logo" src="logo.png" alt="" width="66" height="40">
-      <h1 class="sr-only">e-pharma24h</h1>
+      <h1 class="sr-only">epharma24h</h1>
       <div class="ctx">
         <select id="ctxBranch" title="Chi nhánh đang làm việc" aria-label="Chi nhánh"></select>
         <button class="userbtn" id="userBtn" type="button">—</button><button class="userbtn" id="ccBtn" type="button" hidden></button>
@@ -1695,7 +1695,7 @@ function renderLogin(){
   const ready=store&&(store.mode==='local'||(loaded.has('staff')&&loaded.has('customers')));
   const msg=h('div');
   const err=t=>msg.replaceChildren(h('div',{class:'msg err'},t));
-  const head=h('div',{style:'display:flex;gap:10px;align-items:center'},h('span',{}),h('h2',{class:'sr-only'},'e-pharma24h'));
+  const head=h('div',{style:'display:flex;gap:10px;align-items:center'},h('span',{}),h('h2',{class:'sr-only'},'epharma24h'));
   head.firstChild.innerHTML='<img src="logo.png" alt="" style="height:72px;width:auto;display:block">';head.style.justifyContent='center';
   if(!ready){const le=store?.lastErr;box.replaceChildren(h('div',{class:'box'},head,le?h('div',{class:'msg err'},le):h('div',{class:'muted'},'Đang tải dữ liệu…'),!le&&store?.slow?h('div',{class:'small muted'},'Máy chủ Google đang khởi động, lần đầu trong ngày có thể mất 10 đến 30 giây.'):null,le?h('button',{class:'btn pri',onclick:()=>{store.lastErr='';renderLogin();store.sync(true).then(()=>authSync())}},'Thử lại'):null));return}
   if(isApi()?!store.hasAdmin:!accounts().length){

@@ -1,7 +1,7 @@
 {
- "name": "e-pharma24h",
- "short_name": "e-pharma24h",
- "description": "Nhà thuốc online e-pharma24h: mua thuốc, đặt hàng, quản lý bán hàng",
+ "name": "epharma24h - Nhà Thuốc & Phòng khám",
+ "short_name": "epharma24h",
+ "description": "epharma24h - Nhà Thuốc & Phòng khám: bán thuốc, phòng khám, đặt hàng, quản lý bán hàng",
  "lang": "vi",
  "id": "./",
  "start_url": "./",
