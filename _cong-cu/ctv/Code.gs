@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-11a';
+var POS_CODE_VERSION = '2026-12-13a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2452,4 +2452,119 @@ API.posAttList = function (r) {
   var rows = posAttRows_(from, true).filter(function (x) { return x.date <= to && ok(x); }).slice(-400);
   return { rows: rows.map(function (x) { return { id: x.id, at: x.at, date: x.date, time: x.time, staffId: x.staff_id, staffName: x.staff_name, type: x.type, branch: x.branch, thumb: x.thumb, url: admin ? x.file_url : '' }; }),
            all: admin || nv.role === 'quan_ly' };
+};
+
+/* ---------------- TÍNH LƯƠNG theo bảng chấm công ----------------
+   Lương cơ bản (tab LuongNV, mỗi nhân viên 1 dòng): kiểu 'gio' (theo giờ) hoặc 'thang' (cố định theo tháng) và mức lương.
+   - Theo giờ:  mức lương/giờ × tổng giờ làm trong tháng (cộng các cặp check-in → check-out trong cùng ngày).
+   - Cố định:   lương tháng ÷ số ngày công chuẩn của tháng × số ngày công thực tế (ngày có check-in).
+   Thu nhập thêm từng tháng (tab LuongThang): hoa hồng (tự tính theo 10 mức doanh thu hoặc nhập tay), thưởng, phạt, ứng lương.
+   Thực nhận = lương cơ bản + hoa hồng + thưởng − phạt − ứng lương.
+   Doanh thu lấy như Báo cáo doanh thu: tổng tiền các đơn hoàn thành do nhân viên tạo, theo ngày tạo đơn.
+   Số ngày công chuẩn từng tháng và 10 mức hoa hồng lưu ở Script Properties (PAY_STD_DAYS, PAY_TIERS).
+   Chỉ Admin (quyền quản trị) đặt lương và xem bảng lương cả công ty; nhân viên chỉ xem lương của mình. */
+SHEETS.LuongNV = ['staff_id', 'type', 'rate', 'updated_at', 'updated_by'];
+SHEETS.LuongThang = ['id', 'month', 'staff_id', 'com_mode', 'com_amount', 'bonus', 'bonus_note', 'penalty', 'penalty_note', 'advance', 'advance_note', 'updated_at', 'updated_by'];
+var PAY_STD_DEFAULT = 26;
+function posPayProp_(k) { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(k) || 'null'); } catch (e) { return null; } }
+function posPayStd_(month) { var m = posPayProp_('PAY_STD_DAYS') || {}, v = Number(m[month]); return v > 0 ? v : PAY_STD_DEFAULT; }
+// 10 mức: [{from: doanh thu từ (đồng), pct: % hoa hồng}], sắp tăng dần; đạt mức nào thì cả doanh thu hưởng % mức đó
+function posPayTiers_() {
+  var t = posPayProp_('PAY_TIERS');
+  return Array.isArray(t) ? t.map(function (x) { return { from: Math.max(0, Math.round(num_(x.from))), pct: posPct_(x.pct) }; }).sort(function (a, b) { return a.from - b.from; }) : [];
+}
+function posPayTierOf_(tiers, rev) {
+  var hit = null; tiers.forEach(function (t, i) { if (rev >= t.from && (t.from > 0 || t.pct > 0)) hit = { level: i + 1, from: t.from, pct: t.pct }; });
+  return hit;
+}
+// Tổng giờ, số ngày công của từng nhân viên trong tháng (yyyy-MM)
+function posPaySum_(month) {
+  var rows = posAttRows_(month + '-01').filter(function (x) { return x.date.slice(0, 7) === month; }).sort(function (a, b) { return a.at - b.at; });
+  var by = {};
+  rows.forEach(function (x) {
+    var s = by[x.staff_id] || (by[x.staff_id] = { days: {}, ms: 0, open: 0, st: null, stDate: '' });
+    if (x.type === 'in') { s.days[x.date] = 1; if (s.st) s.open++; s.st = x.at; s.stDate = x.date; }
+    else if (s.st && s.stDate === x.date) { s.ms += x.at - s.st; s.st = null; }
+  });
+  Object.keys(by).forEach(function (k) { if (by[k].st) by[k].open++; by[k].st = null; });
+  return by;
+}
+// Doanh thu đơn hoàn thành theo nhân viên tạo đơn trong tháng
+function posPayRev_(month) {
+  var by = {};
+  posTable_('PosDon').all().forEach(function (row) {
+    if (row.status !== 'done' || !row.staff_id) return;
+    var o; try { o = JSON.parse(row.json); } catch (e) { return; }
+    var t = Number(o.date) || 0; if (!t) return;
+    if (Utilities.formatDate(new Date(t), 'Asia/Ho_Chi_Minh', 'yyyy-MM') !== month) return;
+    var x = by[row.staff_id] || (by[row.staff_id] = { rev: 0, n: 0 }); x.rev += num_(o.total); x.n++;
+  });
+  return by;
+}
+API.posPayroll = function (r) {
+  var nv = posAuth_(r), month = String(r.month || '').slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(month)) throw new Error('Chọn tháng');
+  var admin = posCan_(nv, 'quan_tri'), std = posPayStd_(month), tiers = posPayTiers_(), sum = posPaySum_(month), rev = posPayRev_(month), cfg = {}, adj = {};
+  posTable_('LuongNV').all().forEach(function (x) { cfg[x.staff_id] = x; });
+  posTable_('LuongThang').all().forEach(function (x) { if (x.month === month) adj[x.staff_id] = x; });
+  var staff = posTable_('NhanVien').all().filter(function (x) { return !x.ctv_id && (admin ? (x.status === 'active' || sum[x.id] || adj[x.id]) : x.id === nv.id); });
+  var list = staff.map(function (x) {
+    var c = cfg[x.id] || {}, s = sum[x.id] || { days: {}, ms: 0, open: 0 }, a = adj[x.id] || {}, rv = rev[x.id] || { rev: 0, n: 0 };
+    var type = c.type === 'gio' || c.type === 'thang' ? c.type : '', rate = num_(c.rate), days = Object.keys(s.days).length, base = 0;
+    if (type === 'gio') base = Math.round(rate * s.ms / 36e5);
+    else if (type === 'thang') base = Math.round(rate / std * days);
+    var tier = posPayTierOf_(tiers, rv.rev), manual = a.com_mode === 'tay';
+    var com = manual ? Math.round(num_(a.com_amount)) : tier ? Math.round(rv.rev * tier.pct / 100) : 0;
+    var bonus = Math.round(num_(a.bonus)), pen = Math.round(num_(a.penalty)), adv = Math.round(num_(a.advance));
+    return { staffId: x.id, name: x.full_name, role: x.role, type: type, rate: rate, hours: Math.round(s.ms / 36e3) / 100, days: days, open: s.open, base: base,
+             rev: rv.rev, orders: rv.n, tier: tier, comMode: manual ? 'tay' : 'auto', com: com, bonus: bonus, bonusNote: a.bonus_note || '', penalty: pen, penaltyNote: a.penalty_note || '', advance: adv, advanceNote: a.advance_note || '',
+             pay: base + com + bonus - pen - adv };
+  }).sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); });
+  var tot = function (k) { return list.reduce(function (t, x) { return t + x[k]; }, 0); };
+  return { month: month, std: std, tiers: tiers, rows: list, admin: admin,
+           total: { base: tot('base'), com: tot('com'), bonus: tot('bonus'), penalty: tot('penalty'), advance: tot('advance'), pay: tot('pay') } };
+};
+// Admin đặt lương cơ bản (kiểu + mức) và thu nhập tháng (hoa hồng tay/tự động, thưởng, phạt, ứng lương) cho 1 nhân viên
+API.posPaySet = function (r) {
+  var me = posAuth_(r, 'quan_tri');
+  var nv = posTable_('NhanVien').find('id', String(r.staffId || ''));
+  if (!nv) throw new Error('Không tìm thấy nhân viên');
+  var money = function (v, lb) { var n = Math.round(num_(v)); if (n < 0 || n > 1e10) throw new Error(lb + ' không hợp lệ'); return n; };
+  if (r.type !== undefined) {
+    var type = String(r.type || '');
+    if (['gio', 'thang', ''].indexOf(type) < 0) throw new Error('Kiểu lương không hợp lệ');
+    var rate = money(r.rate, 'Mức lương');
+    if (type && !rate) throw new Error('Nhập mức lương');
+    var t = posTable_('LuongNV'), row = t.find('staff_id', nv.id), ch = { type: type, rate: type ? rate : '', updated_at: now_(), updated_by: me.full_name };
+    if (row) t.update(row, ch); else { ch.staff_id = nv.id; t.insert(ch); }
+  }
+  if (r.month !== undefined) {
+    var month = String(r.month || '').slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(month)) throw new Error('Chọn tháng');
+    var t2 = posTable_('LuongThang'), id = nv.id + '_' + month, row2 = t2.find('id', id);
+    var ch2 = { com_mode: r.comMode === 'tay' ? 'tay' : 'auto', com_amount: r.comMode === 'tay' ? money(r.comAmount, 'Hoa hồng') : '',
+                bonus: money(r.bonus, 'Thưởng'), bonus_note: clean_(r.bonusNote, 200), penalty: money(r.penalty, 'Phạt'), penalty_note: clean_(r.penaltyNote, 200),
+                advance: money(r.advance, 'Ứng lương'), advance_note: clean_(r.advanceNote, 200),
+                updated_at: now_(), updated_by: me.full_name };
+    if (row2) t2.update(row2, ch2); else { ch2.id = id; ch2.month = month; ch2.staff_id = nv.id; t2.insert(ch2); }
+  }
+  return true;
+};
+// Admin đặt ngày công chuẩn của tháng và/hoặc 10 mức hoa hồng theo doanh thu
+API.posPayConfig = function (r) {
+  posAuth_(r, 'quan_tri');
+  var p = PropertiesService.getScriptProperties();
+  if (r.std !== undefined) {
+    var month = String(r.month || '').slice(0, 7), d = Number(r.std);
+    if (!/^\d{4}-\d{2}$/.test(month)) throw new Error('Chọn tháng');
+    if (!(d >= 1 && d <= 31)) throw new Error('Số ngày công chuẩn từ 1 đến 31');
+    var m = posPayProp_('PAY_STD_DAYS') || {}; m[month] = Math.round(d * 2) / 2; p.setProperty('PAY_STD_DAYS', JSON.stringify(m));
+  }
+  if (r.tiers !== undefined) {
+    if (!Array.isArray(r.tiers) || r.tiers.length > 10) throw new Error('Tối đa 10 mức hoa hồng');
+    var tiers = r.tiers.map(function (x) { return { from: Math.max(0, Math.round(num_(x.from))), pct: posPct_(x.pct) }; })
+      .filter(function (x) { return x.from > 0 || x.pct > 0; }).sort(function (a, b) { return a.from - b.from; });
+    p.setProperty('PAY_TIERS', JSON.stringify(tiers));
+  }
+  return { std: posPayStd_(String(r.month || '').slice(0, 7)), tiers: posPayTiers_() };
 };
