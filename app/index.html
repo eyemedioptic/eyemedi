@@ -3917,7 +3917,7 @@ function camScan(onCode,{title='Quét mã vạch',multi=false}={}){
       s.onchange=()=>{const c=cams.find(x=>x.id===s.value);try{localStorage.setItem('eyemedi_scan_cam',c&&c.label||'')}catch(e){}run(s.value)}}
   }});
 }
-/* camera sau ưu tiên: đã chọn trước đó > camera kép > camera ba ống kính > camera sau chính (không lấy góc siêu rộng, tele) */
+/* camera sau ưu tiên (anh Trọng chọn): đã chọn trước đó > camera kép rộng (Back Dual Wide) > camera kép > camera ba ống kính > camera sau chính (không lấy góc siêu rộng, tele) */
 function bestBackCam(cams){
   if(!cams||!cams.length)return null;
   let saved='';try{saved=localStorage.getItem('eyemedi_scan_cam')||''}catch(e){}
@@ -3926,7 +3926,7 @@ function bestBackCam(cams){
   const back=cams.filter(c=>/back|rear|environment|sau|facing back/.test(L(c)));
   if(!back.length)return null;
   const notOdd=c=>!/ultra|siêu rộng|tele|macro|depth|độ sâu/.test(L(c));
-  return back.find(c=>/back dual camera|camera kép mặt sau/.test(L(c)))||back.find(c=>/dual|kép/.test(L(c))&&!/ultra|siêu/.test(L(c)))||back.find(c=>/dual|kép/.test(L(c)))
+  return back.find(c=>/dual wide|kép góc rộng|kép rộng/.test(L(c)))||back.find(c=>/back dual camera|camera kép mặt sau/.test(L(c)))||back.find(c=>/dual|kép/.test(L(c))&&!/ultra|siêu/.test(L(c)))||back.find(c=>/dual|kép/.test(L(c)))
     ||back.find(c=>/triple|ba ống/.test(L(c)))
     ||back.find(c=>/camera2 0\b|camera 0\b/.test(L(c)))
     ||back.find(notOdd)||back[0];
