@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-14b';
+var POS_CODE_VERSION = '2026-12-14c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2581,8 +2581,12 @@ API.posPayroll = function (r) {
   var list = staff.map(function (x) {
     var c = cfg[x.id] || {}, s = sum[x.id] || { days: {}, first: {}, last: {}, ms: 0, open: 0 }, a = adj[x.id] || {}, rv = rev[x.id] || { rev: 0, n: 0 };
     var type = c.type === 'gio' || c.type === 'thang' ? c.type : '', rate = num_(c.rate), days = Object.keys(s.days).length, base = 0;
+    // lịch làm việc đã duyệt trong tháng: số ngày + số giờ đã xếp. Lương cố định chia cho số ngày có lịch (nếu có), chưa xếp lịch thì dùng ngày công chuẩn
+    var schDays = 0, schMin = 0;
+    Object.keys(shm).forEach(function (k) { if (k.indexOf(x.id + '_') !== 0) return; schDays++; schMin += Math.max(0, posHm_(shm[k].out) - posHm_(shm[k]['in'])); });
+    var stdX = schDays > 0 ? schDays : std;
     if (type === 'gio') base = Math.round(rate * s.ms / 36e5);
-    else if (type === 'thang') base = Math.round(rate / std * days);
+    else if (type === 'thang') base = Math.round(rate / stdX * Math.min(days, stdX));
     // đi trễ / về sớm theo lịch đã duyệt; lương cố định trừ theo lương 1 giờ của ca hôm đó (lương ngày ÷ số giờ ca),
     // lương theo giờ đã không tính giờ đi trễ / về sớm nên không trừ thêm
     var lateMin = 0, earlyMin = 0, lateDays = [], deduct = 0;
@@ -2591,7 +2595,7 @@ API.posPayroll = function (r) {
       var l = posLate_(sh, s.first[d], s.last[d] || ''); if (!l.late && !l.early) return;
       lateMin += l.late; earlyMin += l.early; lateDays.push({ date: d, late: l.late, early: l.early, 'in': sh['in'], out: sh.out, ca: sh.ca || 'gio' });
       var hrs = (posHm_(sh.out) - posHm_(sh['in'])) / 60;
-      if (type === 'thang' && hrs > 0) deduct += rate / std / hrs * (l.late + l.early) / 60;
+      if (type === 'thang' && hrs > 0) deduct += rate / stdX / hrs * (l.late + l.early) / 60;
     });
     deduct = Math.round(deduct);
     // thưởng chuyên cần: mọi ngày có lịch đã duyệt trong tháng (tới hôm nay) đều có check-in đúng/sớm hơn giờ vào ca và check-out đúng/sau giờ ra ca
@@ -2610,7 +2614,7 @@ API.posPayroll = function (r) {
     var com = manual ? Math.round(num_(a.com_amount)) : step ? Math.round(rv.rev * step.pct / 100) : tier ? Math.round(rv.rev * tier.pct / 100) : 0;
     var kpi = target > 0 && rv.rev >= target ? Math.round(rv.rev * rule.kpi / 100) : 0;
     var bonus = Math.round(num_(a.bonus)), pen = Math.round(num_(a.penalty)), adv = Math.round(num_(a.advance));
-    return { staffId: x.id, name: x.full_name, role: x.role, type: type, rate: rate, hours: Math.round(s.ms / 36e3) / 100, days: days, open: s.open, base: base,
+    return { staffId: x.id, name: x.full_name, role: x.role, type: type, rate: rate, hours: Math.round(s.ms / 36e3) / 100, days: days, open: s.open, base: base, schDays: schDays, schHours: Math.round(schMin / 0.6) / 100, stdX: stdX,
              rev: rv.rev, orders: rv.n, target: target, targetMonth: String(a.target || '') !== '', ratio: target > 0 ? Math.round(rv.rev / target * 1000) / 10 : null,
              step: step, kpi: kpi, cc: cc, ccDays: ccDays, ccMiss: ccMiss.slice(0, 5), ccMissN: ccMiss.length, top: !!top0 && x.id === top0, top3: !!top3 && x.id === top3, tier: tier, comMode: manual ? 'tay' : 'auto', com: com, bonus: bonus, bonusNote: a.bonus_note || '', penalty: pen, penaltyNote: a.penalty_note || '', advance: adv, advanceNote: a.advance_note || '',
              lateMin: lateMin, earlyMin: earlyMin, lateDays: lateDays, deduct: deduct,
