@@ -1166,7 +1166,7 @@ function ordersTable(list){
 }
 function bindOrderRows(el){$$('[data-oid]',el).forEach(r=>r.onclick=()=>showReceipt(S.orders.find(o=>o.id===r.dataset.oid)))}
 function viewOrders(el){
-  el.innerHTML=`<div class="head"><h1>Đơn hàng</h1><span class="grow"></span>${SERVER&&can('don_tat_ca')?'<button class="btn" id="ctvSite">Đơn trên trang CTV</button>':''}${can('ban_hang')?'<button class="btn" id="impSheet">Nhập đơn từ Sheet / Excel</button>':''}${can('ban_hang')?`<button class="btn" data-scango title="Quét mã vạch sản phẩm để bán">${SCAN_IC} Quét mã</button>`:''}<a class="btn pri" href="#ban-hang">+ Tạo đơn</a></div>
+  el.innerHTML=`<div class="head"><h1>Đơn hàng</h1><span class="grow"></span>${SERVER&&can('don_tat_ca')?'<button class="btn" id="ctvSite">Đơn trên trang CTV</button>':''}${can('ban_hang')?'<button class="btn" id="impSheet">Nhập đơn từ Sheet / Excel</button>':''}${can('ban_hang')||can('kho')?`<button class="btn" data-scango title="Quét mã vạch sản phẩm để bán">${SCAN_IC} Quét mã</button>`:''}<a class="btn pri" href="#ban-hang">+ Tạo đơn</a></div>
   <div class="card">
     <div class="grid4" style="margin-bottom:12px">
       <input id="oq" placeholder="Tìm mã đơn, khách, SĐT hoặc nhân viên" value="${esc(ordFilter.q)}">
@@ -1706,7 +1706,7 @@ function stockForm(type){
       const fill=p=>{$('#n_sku',m).value=p.sku;$('#n_name',m).value=p.name;$('#n_price',m).value=p.price||'';$('#n_cat',m).value=p.cat;hint(`Đã có trong danh mục: ${p.name}, đang tồn ${p.stock}. Số lượng nhập sẽ được cộng thêm.`)};
       $('#n_sku',m).oninput=()=>{const p=bySku($('#n_sku',m).value);if(p)fill(p);else hint($('#n_sku',m).value.trim()?'Mã mới: sẽ tạo sản phẩm mới khi nhập kho.':'')};
       $('#n_name',m).oninput=()=>{const p=byName($('#n_name',m).value);if(p&&!$('#n_sku',m).value.trim())fill(p)};
-      const ncam=$('#n_cam',m);ncam&&(ncam.onclick=()=>camScan(c=>{const i=$('#n_sku',m);i.value=c;i.oninput();if(bySku(c))add();else $('#n_name',m).focus();return bySku(c)?'Đã thêm '+bySku(c).name:'Mã mới '+c+': nhập tên rồi bấm Thêm'},{title:'Quét mã vạch nhập hàng'}));
+      const ncam=$('#n_cam',m);ncam&&(ncam.onclick=()=>camScan(c=>{const i=$('#n_sku',m);i.value=c;i.oninput();const p=bySku(c);if(p){add();return 'Đã thêm vào phiếu nhập: '+p.name}setTimeout(()=>$('#n_name',m).focus(),50);toast('Mã mới '+c+': nhập tên sản phẩm rồi bấm Thêm');return {close:true}},{title:'Quét mã vạch nhập hàng',multi:true}));
       const add=()=>{
         const sku=$('#n_sku',m).value.trim(),name=$('#n_name',m).value.trim(),price=parseNum($('#n_price',m).value),qty=parseNum($('#n_qty',m).value),cat=$('#n_cat',m).value;
         if(!sku){toast('Nhập mã sản phẩm');$('#n_sku',m).focus();return}
@@ -3837,9 +3837,20 @@ function scannerPanel(){
   }});
 }
 /* nút Quét mã cạnh Tạo đơn (Tổng quan, Đơn hàng): sang Bán hàng rồi mở quét */
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-scango]');if(!b)return;e.preventDefault();
-  const go=()=>{const s=$('#posScanB');if(s)s.click();else if(!isTouchDev())scannerPanel()};
-  if(location.hash==='#ban-hang')go();else goTo('ban-hang',go)});
+function scanSell(){const go=()=>{const s=$('#posScanB');if(s)s.click();else if(!isTouchDev())scannerPanel()};
+  if(location.hash==='#ban-hang')go();else goTo('ban-hang',go)}
+function scanImport(){const go=()=>{stockForm('nhap');setTimeout(()=>{const c=$('#n_cam');if(c)c.click();else{const i=$('#n_sku');i&&i.focus();toast('Quét mã bằng máy quét vào ô Mã sản phẩm, mỗi lần quét thêm 1 cái')}},80)};
+  if(location.hash==='#kho')go();else goTo('kho',go)}
+function scanChooser(){
+  const sell=can('ban_hang'),imp=can('kho');
+  if(!(sell&&imp)){(imp?scanImport:scanSell)();return}
+  modal(`<h2>Quét mã vạch để…</h2>
+    <div class="grid2" style="margin-top:6px"><button type="button" class="btn pri" id="sc_sell" style="padding:16px">${SCAN_IC} Bán hàng<br><span class="small" style="font-weight:400">thêm vào giỏ hàng</span></button>
+    <button type="button" class="btn" id="sc_imp" style="padding:16px">${SCAN_IC} Nhập hàng<br><span class="small" style="font-weight:400">thêm vào phiếu nhập kho</span></button></div>
+    <div class="acts"><button type="button" class="btn" data-close>Thôi</button></div>`,{onMount:(m,close)=>{
+    $('#sc_sell',m).onclick=()=>{close();scanSell()};$('#sc_imp',m).onclick=()=>{close();scanImport()}}});
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-scango]');if(!b)return;e.preventDefault();scanChooser()});
 /* nhận máy quét toàn cục: chuỗi ký tự gõ rất nhanh (<35ms/ký tự) kết thúc bằng Enter */
 (()=>{let buf='',lastT=0,startT=0,tgt=null,before='';
   const editable=el=>el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
