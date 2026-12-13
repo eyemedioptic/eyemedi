@@ -1,0 +1,35 @@
+TIEU_DE: Gọng kính titan có tốt không? Ưu, nhược điểm và cách chọn
+TITLE: Gọng kính titan: nhẹ, bền, nên chọn loại nào? | EYEMEDI
+SLUG: gong-kinh-titan-co-tot-khong
+TU_KHOA_CHINH: gọng kính titan
+TU_KHOA_PHU: gọng titan có tốt không, gọng beta titan, gọng titan nguyên chất, gọng kính nhẹ không gây dị ứng, giá gọng kính titan
+DANH_MUC: Gọng kính cận
+SLUG_DANH_MUC: gong-kinh
+Y_KHOA: không
+MO_TA_SEO: Gọng kính titan có tốt không? So sánh titan nguyên chất, beta titan và gọng mạ; ưu điểm nhẹ, bền, ít kích ứng da, nhược điểm về giá và mẹo chọn gọng titan thật.
+NGAY_DANG: 2026-12-13
+DOAN_MO_DAU: Gọng titan được nhiều người đeo kính lâu năm ưa chuộng vì nhẹ, bền và ít bị gỉ sét. Tuy vậy, trên thị trường có nhiều loại "titan" khác nhau, giá chênh lệch lớn. Biết cách phân biệt sẽ giúp bạn chọn đúng gọng đáng tiền.
+ANH_RIENG:
+anh-rieng/gong-kinh-titan-co-tot-khong-1.jpg | Gọng kính titan có tốt không – thông tin do EYEMEDI tổng hợp
+anh-rieng/gong-kinh-titan-co-tot-khong-2.jpg | Khách hàng thử kính và đo mắt tại EYEMEDI
+anh-rieng/gong-kinh-titan-co-tot-khong-3.jpg | Quầy trưng bày gọng kính kim loại tại EYEMEDI
+H2_1: Ưu điểm của gọng titan
+NOI_DUNG_1: <ul><li><b>Nhẹ:</b> nhẹ hơn đáng kể so với gọng thép hay hợp kim đồng cùng kích thước, đeo cả ngày ít hằn mũi.</li><li><b>Bền, chống ăn mòn:</b> ít bị gỉ do mồ hôi, phù hợp khí hậu nóng ẩm.</li><li><b>Ít gây kích ứng:</b> titan có tính tương thích sinh học cao, phù hợp người da nhạy cảm với niken.</li><li><b>Giữ dáng tốt:</b> gọng ít bị biến dạng sau thời gian dài.</li></ul>
+H2_2: Phân biệt các loại titan
+NOI_DUNG_2: <p><b>Titan nguyên chất</b> (thường khắc "Titanium" hoặc "Pure Ti") cứng cáp, nhẹ, giá cao hơn. <b>Beta titan</b> là hợp kim titan có độ đàn hồi tốt, thường dùng cho càng kính mảnh, ôm đầu êm. <b>Gọng mạ titan hoặc phủ IP</b> có lõi kim loại khác, lớp phủ ion giúp bền màu hơn nhưng không có đầy đủ ưu điểm của titan thật. Khi mua, hãy hỏi rõ chất liệu từng bộ phận và chính sách <a href="/che-do-bao-hanh.html">bảo hành gọng kính</a>.</p>
+H2_3: Nhược điểm và ai nên chọn
+NOI_DUNG_3: <p>Gọng titan có giá cao hơn gọng nhựa hoặc hợp kim thường, khó hàn sửa khi gãy và ít kiểu dáng bản to. Gọng phù hợp người đeo kính thường xuyên, da nhạy cảm, làm việc ngoài trời hoặc muốn một cặp kính dùng lâu dài. Bạn có thể xem thêm các mẫu <a href="/gong-kinh-can-nam.html">gọng kính cận nam</a> có chất liệu kim loại nhẹ. Để gọng bền lâu, hãy tháo kính bằng hai tay, cất vào hộp khi không dùng, lau mồ hôi bám ở càng và đệm mũi mỗi tối, và định kỳ ghé cửa hàng siết ốc, chỉnh lại độ ôm. Khi thử gọng, nên cầm cân thử trên tay và đeo vài phút: gọng titan thật thường nhẹ rõ rệt so với gọng kim loại thông thường cùng kích cỡ.</p>
+LOI_KEU_GOI: Xem và thử các mẫu gọng kim loại, titan tại EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM, mở cửa 08:30 – 21:30 hằng ngày.
+HOI_1: Gọng titan có bị dị ứng không?
+DAP_1: Titan nguyên chất rất ít gây kích ứng. Nếu bạn dị ứng niken, nên hỏi rõ gọng có phải titan thật hay chỉ mạ bên ngoài.
+HOI_2: Gọng titan có bẻ cong được không?
+DAP_2: Gọng có thể được kỹ thuật viên chỉnh nhẹ cho vừa mặt. Không nên tự bẻ mạnh vì dễ làm lệch tròng hoặc gãy mối hàn.
+HOI_3: Gọng titan dùng được bao lâu?
+DAP_3: Nếu bảo quản đúng cách, gọng titan có thể dùng nhiều năm; đệm mũi và bọc càng nên thay khi ố vàng hoặc cứng.
+SAN_PHAM: tommy-gold-titanium-ip, mayblass-s11890, eyemedi-korea-metal-style, king-braver-61006-9670, p-rrolexr, p-ormegar-2207, pk-dem-mui-silicon, pk-combo-ve-sinh
+LIEN_QUAN: gong-kinh-can-nam | Gọng kính cận nam đẹp, chính hãng; che-do-bao-hanh | Chế độ bảo hành gọng và tròng kính; phu-kien-mat-kinh | Phụ kiện mắt kính chính hãng
+LINK_TRONG_BAI: bảo hành gọng kính → che-do-bao-hanh; gọng kính cận nam → gong-kinh-can-nam
+LINK_VAO_TU: kinh-da-trong-la-gi-ai-nen-dung, trong-kinh-doi-mau-co-tot-khong
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_8060, IMG_9080)
+NGUON_THAM_KHAO: All About Vision – Eyeglass frame materials (allaboutvision.com/eyewear/eyeglasses/frame-materials/); Vision Center – Titanium glasses frames (visioncenter.org); hướng dẫn chất liệu gọng của các hãng gọng kính.

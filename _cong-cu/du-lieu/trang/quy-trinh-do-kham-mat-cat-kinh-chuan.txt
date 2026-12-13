@@ -1,0 +1,35 @@
+TIEU_DE: Quy trình đo khám mắt chuẩn trước khi cắt kính cận
+TITLE: Quy trình đo khám mắt chuẩn trước khi cắt kính | EYEMEDI
+SLUG: quy-trinh-do-kham-mat-cat-kinh-chuan
+TU_KHOA_CHINH: quy trình đo khám mắt
+TU_KHOA_PHU: đo mắt cắt kính gồm những bước nào, đo khúc xạ chủ quan, đo mắt bằng máy có chính xác không, đo khoảng cách đồng tử, khám mắt trước khi cắt kính
+DANH_MUC: Dịch vụ đo mắt
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: có
+MO_TA_SEO: Quy trình đo khám mắt chuẩn trước khi cắt kính gồm những bước nào? Từ hỏi bệnh sử, đo máy, đo khúc xạ chủ quan đến đo đồng tử và thử kính, giúp kính đeo rõ, êm.
+NGAY_DANG: 2026-12-13
+DOAN_MO_DAU: Một cặp kính đeo rõ và không nhức đầu bắt đầu từ lần đo mắt cẩn thận. Đo bằng máy chỉ là bước khởi đầu; số kính cuối cùng cần được kỹ thuật viên khúc xạ kiểm tra lại bằng phương pháp chủ quan và cho bạn thử thực tế trước khi cắt.
+ANH_RIENG:
+anh-rieng/quy-trinh-do-kham-mat-cat-kinh-chuan-1.jpg | Quy trình đo khám mắt trước khi cắt kính – thông tin do EYEMEDI tổng hợp
+anh-rieng/quy-trinh-do-kham-mat-cat-kinh-chuan-2.jpg | Kỹ thuật viên dùng gọng thử để kiểm tra độ kính tại EYEMEDI
+anh-rieng/quy-trinh-do-kham-mat-cat-kinh-chuan-3.jpg | Đo khúc xạ bằng máy tự động tại EYEMEDI
+H2_1: Các bước đo mắt cơ bản
+NOI_DUNG_1: <ol><li><b>Hỏi thông tin:</b> thói quen nhìn gần, thời gian dùng màn hình, kính đang đeo, bệnh lý mắt và toàn thân.</li><li><b>Đo thị lực</b> từng mắt khi chưa và đang đeo kính.</li><li><b>Đo khúc xạ tự động</b> để có số tham khảo ban đầu.</li><li><b>Đo khúc xạ chủ quan</b> bằng gọng thử hoặc phoropter, chỉnh từng nấc độ cầu, độ loạn và trục.</li><li><b>Cân bằng hai mắt</b> để tránh mỏi khi nhìn lâu.</li><li><b>Đo khoảng cách đồng tử</b> và chiều cao tâm theo gọng.</li><li><b>Thử kính</b> đi lại vài phút trước khi chốt số.</li></ol>
+H2_2: Vì sao không chỉ dựa vào số đo máy?
+NOI_DUNG_2: <p>Máy đo khúc xạ tự động cho kết quả nhanh nhưng có thể lệch khi mắt điều tiết, đặc biệt ở trẻ em và người trẻ. Bước đo chủ quan giúp tìm độ thấp nhất mà vẫn nhìn rõ, hạn chế tình trạng đeo kính dư độ. Với trẻ nhỏ, bác sĩ có thể chỉ định nhỏ thuốc liệt điều tiết để đo chính xác hơn; xem thêm về <a href="/can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat.html">cận thị ở trẻ em</a>.</p>
+H2_3: Khi nào cần khám bác sĩ nhãn khoa?
+NOI_DUNG_3: <p>Nếu thị lực không đạt tối đa dù đã chỉnh kính, mắt đỏ, đau, nhìn méo hình, thấy chớp sáng hoặc mờ đột ngột, bạn nên đi khám chuyên khoa mắt trước khi làm kính. Người lớn tuổi, người có đái tháo đường hoặc tăng nhãn áp cũng nên khám định kỳ. Bạn có thể <a href="/dat-lich-do-mat.html">đặt lịch đo mắt</a> trước để giảm thời gian chờ. Bài viết mang tính tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đo mắt, kiểm tra khúc xạ và tư vấn kính tại EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM, mở cửa 08:30 – 21:30 hằng ngày.
+HOI_1: Đo mắt cắt kính mất bao lâu?
+DAP_1: Thường khoảng 15–30 phút cho một người, lâu hơn nếu cần thử nhiều phương án hoặc làm kính đa tròng.
+HOI_2: Bao lâu nên đo lại mắt một lần?
+DAP_2: Người lớn nên kiểm tra khoảng 1–2 năm/lần; trẻ em đang tăng độ nên kiểm tra theo hẹn của bác sĩ, thường 6 tháng/lần.
+HOI_3: Có cần mang kính cũ khi đi đo mắt?
+DAP_3: Nên mang theo. Kính cũ giúp kỹ thuật viên so sánh độ, biết bạn đã quen loại tròng nào và điều chỉnh mức thay đổi phù hợp.
+SAN_PHAM: trong-156-uv420-blue-cut, trong-160-x-drive, baby-2212, vidic-sun-luxury-p29037, gala-21061, merriandy-29392, pk-hop-kinh-eyemedi, pk-nuoc-xit-ao
+LIEN_QUAN: dat-lich-do-mat | Đặt lịch đo mắt tại EYEMEDI; dia-chi-do-mat-cat-kinh-can | Địa chỉ đo mắt, cắt tròng kính uy tín; kham-mat-ngoai-gio-tphcm | Khám mắt ngoài giờ tại TP.HCM
+LINK_TRONG_BAI: cận thị ở trẻ em → can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat; đặt lịch đo mắt → dat-lich-do-mat
+LINK_VAO_TU: dia-chi-do-mat-cat-kinh-can, kham-mat-ngoai-gio-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9101, IMG_6015)
+NGUON_THAM_KHAO: American Academy of Ophthalmology – What is refraction (aao.org/eye-health); All About Vision – What to expect during an eye exam (allaboutvision.com); Mayo Clinic – Eye exam (mayoclinic.org/tests-procedures/eye-exam).

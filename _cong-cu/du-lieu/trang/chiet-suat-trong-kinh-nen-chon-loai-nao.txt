@@ -1,0 +1,35 @@
+TIEU_DE: Chiết suất tròng kính là gì? Nên chọn 1.56, 1.60 hay 1.67
+TITLE: Chiết suất tròng kính: 1.56, 1.60 hay 1.67? | EYEMEDI
+SLUG: chiet-suat-trong-kinh-nen-chon-loai-nao
+TU_KHOA_CHINH: chiết suất tròng kính
+TU_KHOA_PHU: tròng kính 1.56 hay 1.60, tròng kính 1.67, tròng kính 1.74 siêu mỏng, tròng kính mỏng cho người cận nặng, chiết suất tròng kính là gì
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh
+Y_KHOA: có
+MO_TA_SEO: Chiết suất tròng kính là gì, tròng 1.56, 1.60, 1.67 và 1.74 khác nhau ra sao? Gợi ý chọn chiết suất theo độ cận, loại gọng và ngân sách để kính mỏng, nhẹ, rõ.
+NGAY_DANG: 2026-12-13
+DOAN_MO_DAU: Chiết suất là con số in trên phong bì tròng như 1.56, 1.60, 1.67 hay 1.74. Con số này cho biết vật liệu bẻ cong ánh sáng mạnh đến đâu: chiết suất càng cao, tròng cùng độ càng mỏng và nhẹ. Hiểu đúng chiết suất giúp bạn không trả tiền thừa mà kính vẫn đẹp, đeo êm.
+ANH_RIENG:
+anh-rieng/chiet-suat-trong-kinh-nen-chon-loai-nao-1.jpg | Chiết suất tròng kính 1.56, 1.60, 1.67, 1.74 – thông tin do EYEMEDI tổng hợp
+anh-rieng/chiet-suat-trong-kinh-nen-chon-loai-nao-2.jpg | Đo khúc xạ trước khi chọn chiết suất tròng kính tại EYEMEDI
+anh-rieng/chiet-suat-trong-kinh-nen-chon-loai-nao-3.jpg | Tư vấn chọn gọng và tròng kính tại cửa hàng EYEMEDI
+H2_1: Chiết suất tròng kính là gì?
+NOI_DUNG_1: <p>Cùng một độ cận, tròng chiết suất thấp phải dày hơn ở rìa để đạt đủ công suất. Khi tăng chiết suất, nhà sản xuất có thể làm tròng mỏng hơn khoảng 15–40% so với tròng 1.50 thông thường, tùy độ và thiết kế.</p><p>Đổi lại, vật liệu chiết suất cao thường có hệ số Abbe thấp hơn, nghĩa là rìa tròng dễ xuất hiện viền màu nhẹ khi nhìn lệch tâm. Vì vậy tròng cao nhất không phải lúc nào cũng là lựa chọn tốt nhất. Ngoài ra còn có vật liệu polycarbonate (khoảng 1.59) chịu va đập tốt, hay được dùng cho kính trẻ em và kính thể thao.</p>
+H2_2: Gợi ý chọn chiết suất theo độ
+NOI_DUNG_2: <ul><li><b>1.56:</b> phù hợp độ thấp (khoảng dưới 2 độ), giá dễ tiếp cận.</li><li><b>1.60:</b> cân bằng giữa độ mỏng, độ bền và độ trong, hợp độ trung bình khoảng 2–4 độ, gọng khoan hoặc nửa viền.</li><li><b>1.67:</b> cho độ khá cao khoảng 4–6 độ hoặc khi có loạn thị kèm theo.</li><li><b>1.74:</b> dành cho độ rất cao, muốn kính mỏng tối đa.</li></ul><p>Mốc trên chỉ mang tính tham khảo; độ loạn, kích thước gọng và khoảng cách đồng tử đều ảnh hưởng độ dày thực tế. Xem thêm <a href="/trong-kinh-can-vien-loan.html">bảng giá tròng kính cận, viễn, loạn</a> để so sánh.</p>
+H2_3: Gọng cũng quyết định độ dày tròng
+NOI_DUNG_3: <p>Gọng nhỏ, cân đối với khuôn mặt giúp tâm quang học nằm gần giữa tròng, rìa tròng sẽ mỏng hơn đáng kể. Người cận nặng nên tránh gọng quá to hoặc gọng khoan nếu chọn chiết suất thấp. Trước khi quyết định, nên <a href="/dat-lich-do-mat.html">đặt lịch đo mắt</a> để có số đo chính xác. Bài viết mang tính tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Cần tư vấn chiết suất tròng phù hợp với độ mắt và gọng: ghé EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM, mở cửa 08:30 – 21:30 hằng ngày.
+HOI_1: Tròng 1.60 có tốt hơn 1.56 không?
+DAP_1: Tròng 1.60 mỏng và nhẹ hơn với cùng độ, đồng thời bền va đập hơn khi lắp gọng khoan. Với độ thấp, khác biệt về độ dày không nhiều nên 1.56 vẫn đủ dùng.
+HOI_2: Cận 3 độ nên chọn chiết suất bao nhiêu?
+DAP_2: Thường 1.60 là lựa chọn cân bằng. Nếu gọng nhỏ, có thể cân nhắc 1.56; nếu có thêm loạn thị hoặc gọng lớn, nên hỏi kỹ thuật viên về 1.67.
+HOI_3: Chiết suất cao có làm mắt nhìn kém rõ hơn?
+DAP_3: Vùng trung tâm vẫn rõ. Ở rìa tròng có thể thấy viền màu nhẹ do hệ số Abbe thấp hơn, đa số người dùng quen sau vài ngày.
+SAN_PHAM: trong-trang-cung-156, trong-160-as-blue-control, trong-167-blue-protect, trong-174-blue-protect, mayblass-s11890, swallow-s12019, p-sufiar-fc7721, pk-khan-lau-a03
+LIEN_QUAN: trong-kinh-can-vien-loan | Bảng giá tròng kính cận, viễn, loạn; top-10-trong-kinh-can-tot-va-pho-bien-nhat-hien-nay | Top 10 tròng kính cận tốt và phổ biến; trong-kinh-chemi-sieu-mong-chinh-hang-han-quoc | Tròng kính Chemi siêu mỏng Hàn Quốc
+LINK_TRONG_BAI: bảng giá tròng kính cận, viễn, loạn → trong-kinh-can-vien-loan; đặt lịch đo mắt → dat-lich-do-mat
+LINK_VAO_TU: top-10-trong-kinh-can-tot-va-pho-bien-nhat-hien-nay, trong-kinh-chemi-sieu-mong-chinh-hang-han-quoc
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_6020, IMG_9083)
+NGUON_THAM_KHAO: All About Vision – High-index lenses (allaboutvision.com/eyewear/eyeglasses/lenses/high-index-lenses/); Zeiss – Lens index guide (zeiss.com/vision-care); American Academy of Ophthalmology – Eyeglasses for vision correction (aao.org).

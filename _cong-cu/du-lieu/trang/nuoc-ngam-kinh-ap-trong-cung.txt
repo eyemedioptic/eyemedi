@@ -1,0 +1,35 @@
+TIEU_DE: Nước ngâm kính áp tròng cứng RGP, Ortho-K: chọn và dùng đúng
+TITLE: Nước ngâm kính áp tròng cứng RGP, Ortho-K | EYEMEDI
+SLUG: nuoc-ngam-kinh-ap-trong-cung
+TU_KHOA_CHINH: nước ngâm kính áp tròng cứng
+TU_KHOA_PHU: nước ngâm ortho-k, dung dịch rửa kính cứng RGP, nước ngâm lens cứng loại nào, dung dịch oxy già cho lens cứng, tẩy protein lens cứng
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: có
+MO_TA_SEO: Nước ngâm kính áp tròng cứng RGP và Ortho-K khác nước ngâm lens mềm thế nào? Các loại dung dịch, quy trình rửa ngâm hằng ngày, tẩy protein và sai lầm cần tránh.
+NGAY_DANG: 2026-12-13
+DOAN_MO_DAU: Kính áp tròng cứng thấm khí (RGP) và Ortho-K có chất liệu khác lens mềm nên cần dung dịch dành riêng. Chọn sai dung dịch hoặc rửa không kỹ có thể làm lens bám cặn, giảm thấm khí và tăng nguy cơ viêm nhiễm giác mạc.
+ANH_RIENG:
+anh-rieng/nuoc-ngam-kinh-ap-trong-cung-1.jpg | Nước ngâm kính áp tròng cứng RGP, Ortho-K – thông tin do EYEMEDI tổng hợp
+anh-rieng/nuoc-ngam-kinh-ap-trong-cung-2.jpg | Hướng dẫn sử dụng dung dịch kính áp tròng tại EYEMEDI
+anh-rieng/nuoc-ngam-kinh-ap-trong-cung-3.jpg | Tư vấn bảo quản kính áp tròng tại EYEMEDI
+H2_1: Các loại dung dịch cho lens cứng
+NOI_DUNG_1: <ul><li><b>Dung dịch đa năng cho lens cứng:</b> vừa làm sạch, khử khuẩn, vừa ngâm bảo quản; trên nhãn ghi rõ dùng cho RGP/hard lens.</li><li><b>Hệ oxy già (hydrogen peroxide):</b> khử khuẩn mạnh, bắt buộc dùng đúng cốc trung hòa và chờ đủ thời gian; tuyệt đối không nhỏ thẳng vào mắt.</li><li><b>Dung dịch tẩy protein:</b> dùng định kỳ theo hướng dẫn để loại cặn bám.</li><li><b>Nước nhỏ bôi trơn khi đeo:</b> giúp lens dễ đeo, đỡ cộm.</li></ul><p>Mỗi hệ dung dịch có cách dùng riêng, vì vậy nên dùng trọn một hệ theo hướng dẫn của bác sĩ hoặc nhà sản xuất, không tự trộn lẫn nhiều loại.</p><p>Không tự ý dùng dung dịch lens mềm cho lens cứng khi nhãn không ghi tương thích.</p>
+H2_2: Quy trình vệ sinh hằng ngày
+NOI_DUNG_2: <p>Rửa tay bằng xà phòng, lau khô. Tháo lens, nhỏ dung dịch và chà nhẹ hai mặt lens trong lòng bàn tay theo hướng dẫn, tráng lại bằng dung dịch, rồi ngâm trong khay với dung dịch mới. Đổ bỏ dung dịch cũ mỗi lần, không châm thêm. Khay ngâm rửa bằng dung dịch, để khô úp ngược và thay mới định kỳ. Với Ortho-K, tuân thủ thêm lịch tái khám của bác sĩ; tham khảo <a href="/ortho-k-va-dia-chi-shop-lens-tphcm.html">địa chỉ tư vấn Ortho-K tại TP.HCM</a>.</p>
+H2_3: Sai lầm cần tránh
+NOI_DUNG_3: <p>Không rửa lens hay khay bằng nước máy, nước lọc, nước muối tự pha; không dùng nước bọt làm ướt lens; không dùng dung dịch quá hạn sau khi mở nắp. Khi mắt đỏ, đau, chói sáng, hãy tháo lens và đi khám. Tham khảo thêm cách dùng <a href="/nuoc-ngam-kinh-ap-trong.html">nước ngâm kính áp tròng</a> nói chung. Bài viết mang tính tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Cần tư vấn phụ kiện bảo quản kính áp tròng: ghé EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM, mở cửa 08:30 – 21:30 hằng ngày.
+HOI_1: Có dùng nước ngâm lens mềm cho Ortho-K được không?
+DAP_1: Chỉ dùng khi nhãn sản phẩm ghi rõ dùng được cho lens cứng hoặc khi bác sĩ chỉ định. Tốt nhất dùng đúng dòng dành cho RGP/Ortho-K.
+HOI_2: Bao lâu tẩy protein lens cứng một lần?
+DAP_2: Tùy loại dung dịch, thường hằng tuần hoặc theo hướng dẫn của nhà sản xuất và bác sĩ theo dõi.
+HOI_3: Bao lâu nên thay khay ngâm?
+DAP_3: Thông thường mỗi 1–3 tháng, hoặc sớm hơn nếu khay nứt, đổi màu hay có cặn bám.
+SAN_PHAM: pk-combo-ve-sinh, pk-nuoc-xit-ao, lens-can-loan, eye-coffret-first-make, gold-optic-2231, vidic-ems, trong-160-as-blue-control, kinh-bao-ho-victor
+LIEN_QUAN: nuoc-ngam-kinh-ap-trong | Nước ngâm kính áp tròng: cách chọn và dùng; ortho-k-va-dia-chi-shop-lens-tphcm | Ortho-K ở đâu TP.HCM? Bác sĩ và shop lens; deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao | Đeo kính áp tròng bị khô mắt phải làm sao
+LINK_TRONG_BAI: địa chỉ tư vấn Ortho-K tại TP.HCM → ortho-k-va-dia-chi-shop-lens-tphcm; nước ngâm kính áp tròng → nuoc-ngam-kinh-ap-trong
+LINK_VAO_TU: nuoc-ngam-kinh-ap-trong, ortho-k-va-dia-chi-shop-lens-tphcm
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9072, IMG_9076)
+NGUON_THAM_KHAO: CDC – Contact lens care systems and solutions (cdc.gov/contact-lenses); American Academy of Ophthalmology – Contact lens care (aao.org/eye-health); All About Vision – Gas permeable contact lens care (allaboutvision.com).

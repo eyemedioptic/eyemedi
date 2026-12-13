@@ -1,0 +1,35 @@
+TIEU_DE: Nước ngâm lens mở nắp dùng được bao lâu? Lưu ý bảo quản
+TITLE: Nước ngâm lens mở nắp dùng được bao lâu? | EYEMEDI
+SLUG: nuoc-ngam-lens-mo-nap-dung-bao-lau
+TU_KHOA_CHINH: nước ngâm lens dùng được bao lâu
+TU_KHOA_PHU: nước ngâm lens hết hạn, có dùng lại nước ngâm lens, nước muối sinh lý ngâm lens được không, bao lâu thay khay ngâm lens, nước ngâm lens mở nắp
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Nước ngâm lens sau khi mở nắp dùng được bao lâu, có dùng lại nước cũ hay thay bằng nước muối sinh lý? Hướng dẫn thay nước, khay ngâm và bảo quản lens an toàn.
+NGAY_DANG: 2026-12-13
+DOAN_MO_DAU: Nhiều người chỉ để ý hạn sử dụng in trên vỏ chai mà quên rằng nước ngâm lens còn có hạn dùng sau khi mở nắp. Dùng chai đã mở quá lâu, châm thêm nước vào khay cũ hay thay bằng nước muối là những thói quen làm tăng nguy cơ nhiễm khuẩn mắt.
+ANH_RIENG:
+anh-rieng/nuoc-ngam-lens-mo-nap-dung-bao-lau-1.jpg | Nước ngâm lens mở nắp dùng bao lâu – thông tin do EYEMEDI tổng hợp
+anh-rieng/nuoc-ngam-lens-mo-nap-dung-bao-lau-2.jpg | Tư vấn cách dùng nước ngâm lens tại EYEMEDI
+anh-rieng/nuoc-ngam-lens-mo-nap-dung-bao-lau-3.jpg | Hướng dẫn bảo quản kính áp tròng tại EYEMEDI
+H2_1: Hạn dùng sau khi mở nắp
+NOI_DUNG_1: <p>Phần lớn dung dịch đa năng được khuyến cáo dùng trong khoảng <b>60–90 ngày</b> kể từ khi mở nắp, tùy thương hiệu; con số chính xác in trên nhãn hoặc tờ hướng dẫn. Nên ghi ngày mở lên chai. Sau thời gian này, chất bảo quản và khả năng khử khuẩn có thể giảm dù chai vẫn còn nước. Đậy nắp ngay sau khi dùng, không để đầu chai chạm tay, lens hay mặt bàn. Bảo quản chai ở nơi khô mát, tránh nắng trực tiếp và không để trong xe hơi nóng. Chai còn nhiều mà đã quá hạn sau mở nắp thì vẫn nên bỏ, đừng tiếc.</p>
+H2_2: Những thói quen cần bỏ
+NOI_DUNG_2: <ul><li><b>Châm thêm nước</b> vào dung dịch cũ trong khay: dung dịch đã dùng không còn đủ khả năng khử khuẩn.</li><li><b>Dùng nước muối sinh lý</b> để ngâm qua đêm: nước muối chỉ tráng rửa, không khử khuẩn.</li><li><b>Rửa khay bằng nước máy:</b> nước máy có thể chứa vi sinh vật nguy hiểm cho giác mạc.</li><li><b>Sang chai nhỏ</b> để mang đi: dễ nhiễm bẩn; nên mua chai du lịch còn niêm phong.</li></ul>
+H2_3: Thay khay ngâm và lens đúng hạn
+NOI_DUNG_3: <p>Mỗi ngày đổ bỏ dung dịch cũ, tráng khay bằng dung dịch mới, úp ngược cho khô tự nhiên. Khay nên thay mỗi 1–3 tháng. Lens cũng phải bỏ đúng chu kỳ; nếu đang phân vân, xem bài <a href="/nen-chon-lens-1-ngay-hay-lens-1-thang.html">nên chọn lens 1 ngày hay lens 1 tháng</a>. Khi mắt khô, cộm, tham khảo <a href="/deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao.html">đeo kính áp tròng bị khô mắt</a>. Bài viết mang tính tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mua lens, nước ngâm và khay đựng chính hãng tại EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM, mở cửa 08:30 – 21:30 hằng ngày.
+HOI_1: Nước ngâm lens để trong khay bao lâu thì phải thay?
+DAP_1: Nên thay mới mỗi lần ngâm. Nếu lens không dùng nhiều ngày, hãy theo hướng dẫn trên nhãn về thời gian ngâm tối đa trước khi phải ngâm lại.
+HOI_2: Nước ngâm lens hết hạn có dùng được không?
+DAP_2: Không nên. Dung dịch quá hạn in trên vỏ hoặc quá hạn sau mở nắp có thể không còn khử khuẩn hiệu quả.
+HOI_3: Nhỏ nước ngâm lens vào mắt được không?
+DAP_3: Một số dung dịch đa năng cho phép, nhưng hãy đọc nhãn; tuyệt đối không nhỏ dung dịch oxy già chưa trung hòa vào mắt.
+SAN_PHAM: eye-coffret-natural-make, eye-coffret-sheer-make, pk-combo-ve-sinh, pk-boc-cang-silicon, kinh-mat-nam-g-style, kinh-mat-noi8, swallow-m2027, razza-sports
+LIEN_QUAN: nuoc-ngam-kinh-ap-trong | Nước ngâm kính áp tròng: cách chọn và dùng; deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao | Đeo kính áp tròng bị khô mắt phải làm sao; kinh-ap-trong | Kính áp tròng chính hãng tại EYEMEDI
+LINK_TRONG_BAI: nên chọn lens 1 ngày hay lens 1 tháng → nen-chon-lens-1-ngay-hay-lens-1-thang; đeo kính áp tròng bị khô mắt → deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao
+LINK_VAO_TU: deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao, cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9077, IMG_9078)
+NGUON_THAM_KHAO: CDC – Healthy contact lens wear and care (cdc.gov/contact-lenses); U.S. FDA – Focusing on contact lens safety (fda.gov); American Academy of Ophthalmology – Contact lens care (aao.org/eye-health).
