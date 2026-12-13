@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-14a';
+var POS_CODE_VERSION = '2026-12-14b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2682,6 +2682,20 @@ function posPayTgtScope_(nv) {
   var mb = posMyBranches_(nv);
   return all.filter(function (x) { return x.id !== nv.id && x.role !== 'admin' && String(x.branches || '').split(',').some(function (b) { return b && mb.indexOf(b) >= 0; }); });
 }
+// Quy chế lương thưởng: mọi nhân viên đăng nhập được xem; chỉ Admin sửa. Nội dung lưu ở PosData (kind paydoc), không để trong mã nguồn.
+API.posPayDoc = function (r) {
+  posAuth_(r);
+  // Nội dung mặc định (nếu Admin chưa lưu) đặt ở khối CẤU HÌNH RIÊNG trong trình soạn Apps Script: var POS_PAYDOC_SEED = { text: '...', link: '...' };
+  var d = posData0_('paydoc')[0] || (typeof POS_PAYDOC_SEED === 'object' && POS_PAYDOC_SEED) || {};
+  return { doc: { title: d.title || 'Quy chế lương thưởng', text: d.text || '', link: d.link || '', at: d.at || 0, by: d.by || '' } };
+};
+API.posPayDocSave = function (r) {
+  var nv = posAuth_(r, 'quan_tri'), text = String(r.text || '').replace(/\r\n?/g, '\n').trim(), link = String(r.link || '').trim();
+  if (text.length > 40000) throw new Error('Nội dung quá dài (tối đa 40.000 ký tự)');
+  if (link && !/^https:\/\//.test(link)) throw new Error('Liên kết phải bắt đầu bằng https://');
+  posPut_('paydoc', { id: 'qc', title: String(r.title || '').trim().slice(0, 120) || 'Quy chế lương thưởng', text: text, link: link.slice(0, 500), at: Date.now(), by: nv.full_name || '' }, nv);
+  return API.posPayDoc(r);
+};
 API.posPayTargets = function (r) {
   var nv = posAuth_(r), month = String(r.month || '').slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(month)) throw new Error('Chọn tháng');
