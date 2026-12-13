@@ -118,6 +118,9 @@ tr.click:hover td{background:var(--surface-2)}
 .banner .grow{flex:1;min-width:200px}
 /* POS */
 .pos{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.scanrow{display:flex;gap:8px;align-items:stretch}.scanrow>input{flex:1;min-width:0}.scanrow>.btn{padding:6px 12px}
+.scanbox{width:100%;background:#000;border-radius:8px;overflow:hidden;min-height:220px;margin:10px 0}.scanbox video{width:100%!important;display:block}
+.scanlog{max-height:150px;overflow:auto;display:flex;flex-direction:column;gap:4px;margin-top:6px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
 .pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left}
 .pcard:hover{border-color:var(--accent)}
@@ -547,7 +550,7 @@ function viewPOS(el){
   <div class="head"><h1>Bán hàng${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><button class="btn" id="newProdPos">+ Sản phẩm mới</button><button class="btn" id="pasteMsg">Tạo đơn từ tin nhắn</button><span class="small muted">Phím tắt: <span class="kbd">F3</span> tìm hàng · <span class="kbd">F9</span> thanh toán</span></div>
   <div class="pos">
     <div style="min-width:0">
-      <input id="posQ" placeholder="Tìm theo tên, mã SKU hoặc quét mã vạch rồi Enter" value="${esc(posQ)}" autocomplete="off">
+      <div class="scanrow"><input id="posQ" data-scan="1" placeholder="Tìm theo tên, mã SKU hoặc quét mã vạch" value="${esc(posQ)}" autocomplete="off"><button class="btn" id="posScanB" type="button" title="${isTouchDev()?'Quét mã vạch bằng camera sau':'Máy quét mã vạch / webcam'}">${SCAN_IC} Quét mã</button></div>
       <div class="chips" style="margin-top:10px" id="posCats">${['Tất cả',...CATS.filter(c=>S.products.some(p=>p.cat===c)&&(!sellCats()||sellCats().includes(c)))].map(c=>`<button class="chip${c===posCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
       <div class="pgrid" id="pgrid"></div>
     </div>
@@ -555,7 +558,8 @@ function viewPOS(el){
   </div>`;
   const q=$('#posQ',el);
   q.oninput=()=>{posQ=q.value;renderGrid()};
-  q.onkeydown=e=>{if(e.key==='Enter'){const list=filterProducts();const exact=S.products.find(p=>p.barcode&&p.barcode===q.value.trim()||p.sku.toLowerCase()===q.value.trim().toLowerCase());const p=exact||(list.length===1?list[0]:null);if(p){addToCart(p);q.value='';posQ='';renderGrid()}}};
+  q.onkeydown=e=>{if(e.key==='Enter'){const v=q.value.trim();if(!v)return;const list=filterProducts();const exact=findByCode(v);const p=exact||(list.length===1?list[0]:null);if(p){addToCart(p);q.value='';posQ='';renderGrid();if(exact)toast('Đã thêm: '+p.name)}else if(looksBarcode(v)){q.value='';posQ='';renderGrid();posScanMiss(v)}}};
+  $('#posScanB',el).onclick=()=>isTouchDev()?camScan(posScan,{title:'Quét mã vạch bán hàng',multi:true}):scannerPanel();
   $$('#posCats .chip',el).forEach(b=>b.onclick=()=>{posCat=b.dataset.c;$$('#posCats .chip',el).forEach(x=>x.classList.toggle('on',x===b));renderGrid()});
   $('#pasteMsg',el).onclick=pasteOrder;
   $('#newProdPos',el).onclick=()=>quickProduct(posQ);
@@ -597,7 +601,8 @@ function renderGrid(){
   $$('.pcard',g).forEach(b=>b.onclick=()=>b.dataset.grp?variantPick(b.dataset.grp):addToCart(prod(b.dataset.id)));
 }
 /* Tạo nhanh sản phẩm khi lên đơn: gõ tên, mã (để trống tự tạo), giá; tạo xong thêm luôn vào giỏ */
-function quickProduct(q,onDone){
+function quickProduct(q,onDone,opt){
+  const bar=String((opt&&opt.barcode)||'').trim();
   q=String(q||'').trim();const looksSku=/^[A-Za-z0-9._-]{2,20}$/.test(q)&&/\d/.test(q);
   modal(`<h2>Sản phẩm mới</h2><div class="small muted">${onDone?'Tạo nhanh sản phẩm, xong sẽ điền sẵn mã và giá vào tem.':'Tạo nhanh và thêm vào đơn. Có thể bán khi chưa có tồn, nhớ nhập kho bổ sung sau.'}</div>
     <form id="qpf" style="display:flex;flex-direction:column;gap:12px">
@@ -605,9 +610,10 @@ function quickProduct(q,onDone){
     <div class="grid3"><label class="f">Mã sản phẩm<input id="qp_sku" value="${looksSku?esc(q):''}" placeholder="Để trống tự tạo"></label>
     <label class="f">Giá bán *<input id="qp_price" inputmode="numeric" required></label>
     <label class="f">Nhóm hàng<select id="qp_cat">${catOpts(onDone?'Gọng kính':posCat!=='Tất cả'?posCat:'Tròng kính')}</select></label></div>
+    ${bar?`<label class="f">Mã vạch<input id="qp_bar" value="${esc(bar)}" readonly></label>`:''}
     <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri" id="qp_ok">${onDone?'Tạo sản phẩm':'Tạo và thêm vào đơn'}</button></div></form>`,
   {onMount:(m,close)=>{
-    if(looksSku)setTimeout(()=>$('#qp_name',m).focus(),30);
+    if(looksSku||bar)setTimeout(()=>$('#qp_name',m).focus(),30);
     $('#qpf',m).onsubmit=async e=>{e.preventDefault();
       const name=$('#qp_name',m).value.trim(),price=parseNum($('#qp_price',m).value),cat=$('#qp_cat',m).value;
       let sku=$('#qp_sku',m).value.trim();
@@ -615,7 +621,7 @@ function quickProduct(q,onDone){
       if(!sku){do{sku='SP'+Date.now().toString(36).slice(-5).toUpperCase()}while(S.products.some(x=>x.sku.toLowerCase()===sku.toLowerCase()))}
       if(S.products.some(x=>x.sku.toLowerCase()===sku.toLowerCase())){toast('Mã sản phẩm đã có, chọn sản phẩm đó trong danh sách');return}
       const br=CUR_BR&&CUR_BR!=='all'?CUR_BR:firstBr();
-      const item={id:uid(),name,sku,cat,brand:'',barcode:'',price,cost:0,stock:0,service:cat==='Dịch vụ'};
+      const item={id:uid(),name,sku,cat,brand:'',barcode:bar,price,cost:0,stock:0,service:cat==='Dịch vụ'};
       const b=$('#qp_ok',m);b.disabled=true;
       if(SERVER){try{upsert(S.products,await api('posSave',{kind:'product',item,branch:br}))}catch(err){oldServerToast(err);b.disabled=false;return}}
       else{item.stocks=item.service?null:{[br]:0};S.products.push(item);save()}
@@ -1513,15 +1519,19 @@ function editProduct(p,pre){
   modal(`<h2>${isNew?'Thêm sản phẩm':'Sửa sản phẩm'}</h2>
     <form id="pf" style="display:flex;flex-direction:column;gap:12px">
       <label class="f">Tên sản phẩm *<input id="p_name" required value="${esc(p.name)}"></label>
-      <div class="grid2"><label class="f">Mã SKU *<input id="p_sku" required value="${esc(p.sku)}"></label><label class="f">Mã vạch<input id="p_bar" value="${esc(p.barcode)}"></label></div>
+      <div class="grid2"><label class="f">Mã SKU *<input id="p_sku" required value="${esc(p.sku)}"></label><label class="f">Mã vạch<span class="scanrow"><input id="p_bar" data-scan="1" value="${esc(p.barcode)}" placeholder="Quét hoặc gõ mã vạch" autocomplete="off">${isTouchDev()?`<button type="button" class="btn" id="p_barCam" title="Quét bằng camera">${SCAN_IC}</button>`:''}</span></label></div>
       <div class="grid2"><label class="f">Nhóm hàng<select id="p_cat">${catOpts(p.cat)}</select></label><label class="f">Thương hiệu<input id="p_brand" value="${esc(p.brand)}"></label></div>
       <div id="p_fsW"${FRAME_CATS.includes(p.cat)?'':' hidden'}><div class="small" style="margin-bottom:4px">Thông số gọng (mm)</div>${fsBox('p_fs',p.frameSize)}${isNew?'':webFsBtn('p_fs',p)}</div>
       <div class="grid3"><label class="f">Giá bán (₫)<input id="p_price" inputmode="numeric" value="${p.price||''}"></label><label class="f">Giá vốn (₫)<input id="p_cost" inputmode="numeric" value="${p.cost||''}"></label><label class="f">${isNew?'Tồn ban đầu tại '+esc(brName(CUR_BR&&CUR_BR!=='all'?CUR_BR:firstBr())):'Tồn kho (sửa ở Kho hàng)'}<input id="p_stock" inputmode="numeric" value="${p.service?'':p.stock??0}" ${isNew?'':'disabled'}></label></div>
       <div class="acts">${isNew?'':'<button type="button" class="btn danger" id="delP" style="margin-right:auto">Xóa</button><button type="button" class="btn" id="temP">In tem</button><button type="button" class="btn" id="varP">Thêm màu</button>'+(FRAME_CATS.includes(p.cat)?'<button type="button" class="btn" id="fsP">Thông số gọng</button>':'')}<button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
     </form>`,{onMount:(m,close)=>{
+      $('#p_bar',m).onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+      const pbc=$('#p_barCam',m);pbc&&(pbc.onclick=()=>camScan(c=>{$('#p_bar',m).value=c},{title:'Quét mã vạch sản phẩm'}));
       $('#pf',m).onsubmit=async e=>{e.preventDefault();
         if(!can('san_pham')){toast('Bạn chưa được cấp quyền sửa sản phẩm');return}
         const sku=$('#p_sku',m).value.trim();
+        const barv=$('#p_bar',m).value.trim(),dupB=barv&&S.products.find(x=>x.id!==p.id&&String(x.barcode||'').trim().toLowerCase()===barv.toLowerCase());
+        if(dupB){toast('Mã vạch này đã gắn cho "'+dupB.name+'"');return}
         if(S.products.some(x=>x.id!==p.id&&x.sku.toLowerCase()===sku.toLowerCase())){toast('Mã SKU đã tồn tại');return}
         const cat=$('#p_cat',m).value;
         const item={...p,name:$('#p_name',m).value.trim(),sku,barcode:$('#p_bar',m).value.trim(),cat,brand:$('#p_brand',m).value.trim(),price:parseNum($('#p_price',m).value),cost:parseNum($('#p_cost',m).value),service:cat==='Dịch vụ'};
@@ -1666,7 +1676,7 @@ function stockForm(type){
   modal(`<h2>${isN?'Phiếu nhập hàng':'Phiếu chỉnh kho'}</h2>
     <div class="small muted">${isN?'Gõ mã sản phẩm, tên, giá bán và số lượng rồi bấm Thêm (hoặc Enter). Mã đã có thì cộng thêm tồn; mã mới sẽ tự tạo sản phẩm mới.':'Nhập số lượng thực tế đếm được. Hệ thống sẽ điều chỉnh tồn kho theo số thực tế.'}</div>
     ${isN?`<div class="nrow">
-      <label class="f">Mã sản phẩm *<input id="n_sku" list="n_dls" autocomplete="off" placeholder="VD: 2804-1"></label>
+      <label class="f">Mã sản phẩm / mã vạch *<span class="scanrow"><input id="n_sku" data-scan="1" list="n_dls" autocomplete="off" placeholder="VD: 2804-1">${isTouchDev()?`<button type="button" class="btn" id="n_cam" title="Quét bằng camera">${SCAN_IC}</button>`:''}</span></label>
       <label class="f">Tên sản phẩm *<input id="n_name" list="n_dln" autocomplete="off" placeholder="VD: Gọng Sufiar 2804"></label>
       <label class="f">Giá bán<input id="n_price" inputmode="numeric" placeholder="0"></label>
       <label class="f">Số lượng<input id="n_qty" inputmode="numeric" value="1"></label>
@@ -1696,6 +1706,7 @@ function stockForm(type){
       const fill=p=>{$('#n_sku',m).value=p.sku;$('#n_name',m).value=p.name;$('#n_price',m).value=p.price||'';$('#n_cat',m).value=p.cat;hint(`Đã có trong danh mục: ${p.name}, đang tồn ${p.stock}. Số lượng nhập sẽ được cộng thêm.`)};
       $('#n_sku',m).oninput=()=>{const p=bySku($('#n_sku',m).value);if(p)fill(p);else hint($('#n_sku',m).value.trim()?'Mã mới: sẽ tạo sản phẩm mới khi nhập kho.':'')};
       $('#n_name',m).oninput=()=>{const p=byName($('#n_name',m).value);if(p&&!$('#n_sku',m).value.trim())fill(p)};
+      const ncam=$('#n_cam',m);ncam&&(ncam.onclick=()=>camScan(c=>{const i=$('#n_sku',m);i.value=c;i.oninput();if(bySku(c))add();else $('#n_name',m).focus();return bySku(c)?'Đã thêm '+bySku(c).name:'Mã mới '+c+': nhập tên rồi bấm Thêm'},{title:'Quét mã vạch nhập hàng'}));
       const add=()=>{
         const sku=$('#n_sku',m).value.trim(),name=$('#n_name',m).value.trim(),price=parseNum($('#n_price',m).value),qty=parseNum($('#n_qty',m).value),cat=$('#n_cat',m).value;
         if(!sku){toast('Nhập mã sản phẩm');$('#n_sku',m).focus();return}
@@ -3760,6 +3771,91 @@ function resetSubForm(){
       applyStockView();close();route();toast('Đã đặt lại '+list.length+' kho phụ')}
     catch(e){b.disabled=false;b.textContent='Đặt lại';oldServerToast(e)}}}});
 }
+/* ============ Quét mã vạch ============
+   Máy tính: máy quét USB/Bluetooth gõ mã như bàn phím rồi Enter, không cần cài. Ở màn Bán hàng quét lúc nào cũng được,
+   kể cả khi con trỏ đang ở ô khác (nhận ra nhờ tốc độ gõ rất nhanh).
+   Điện thoại: mở camera sau, dùng html5-qrcode (tải khi cần). */
+const SCAN_IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>';
+function isTouchDev(){try{return matchMedia('(pointer:coarse)').matches&&matchMedia('(max-width:1100px)').matches}catch(e){return false}}
+const looksBarcode=v=>/^[0-9]{6,14}$/.test(String(v).trim())||/^[A-Z0-9\-.$/+%]{6,30}$/.test(String(v).trim())&&/\d/.test(v);
+function findByCode(code){const c=String(code||'').trim().toLowerCase();if(!c)return null;
+  return S.products.find(p=>p.barcode&&String(p.barcode).trim().toLowerCase()===c)||S.products.find(p=>String(p.sku).toLowerCase()===c)||null}
+function scanBeep(ok=true){try{const A=window.AudioContext||window.webkitAudioContext;const a=scanBeep.a||(scanBeep.a=new A());const o=a.createOscillator(),g=a.createGain();o.frequency.value=ok?1800:400;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+(ok?.09:.25))}catch(e){}}
+/* màn Bán hàng: thêm vào giỏ, chưa có thì mở tạo nhanh sản phẩm gắn mã vạch này */
+function posScan(code){
+  const p=findByCode(code);
+  if(!p){scanBeep(false);posScanMiss(code);return {close:true}}
+  if(!sellOk(p)){scanBeep(false);toast('"'+p.name+'" không bán tại chi nhánh này');return 'Không bán tại chi nhánh này: '+p.name}
+  addToCart(p);renderGrid();const it=cart.items.find(i=>i.pid===p.id);
+  const t='Đã thêm: '+p.name+(it&&it.qty>1?' (×'+it.qty+')':'');toast(t);return t;
+}
+function posScanMiss(code){
+  toast('Chưa có sản phẩm mã '+code+', tạo mới nhé');quickProduct('',null,{barcode:code});
+}
+let SCAN_LIB=null;
+function loadScanLib(){if(window.Html5Qrcode)return Promise.resolve();
+  return SCAN_LIB||(SCAN_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='html5-qrcode.min.js?v=239';s.onload=()=>ok();s.onerror=()=>{SCAN_LIB=null;no(new Error('Không tải được bộ quét, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
+/* mở camera (sau) quét mã. onCode(code) trả về chữ để hiện (quét tiếp) hoặc {close:true}; multi=false thì quét 1 mã rồi đóng */
+function camScan(onCode,{title='Quét mã vạch',multi=false}={}){
+  modal(`<h2>${esc(title)}</h2><div id="cs_v" class="scanbox"></div>
+    <div id="cs_msg" class="small muted">Đang mở camera…</div><div id="cs_log" class="scanlog small"></div>
+    <div class="acts"><select id="cs_cam" hidden style="width:auto;margin-right:auto"></select><button type="button" class="btn pri" data-close>Xong</button></div>`,{onMount:async(m,close)=>{
+    let sc=null,on=false,dead=false,last='',lastT=0;
+    const msg=t=>{$('#cs_msg',m).textContent=t};
+    const stop=async()=>{if(sc&&on){on=false;try{await sc.stop()}catch(e){}}};
+    const obs=new MutationObserver(()=>{if(!m.isConnected){dead=true;obs.disconnect();stop()}});obs.observe(document.body,{childList:true});
+    if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('Trình duyệt này không mở được camera. Hãy mở app bằng đường https://eyemedi.vn/app trên Chrome hoặc Safari.');return}
+    try{await loadScanLib()}catch(e){msg(e.message);return}
+    if(dead)return;
+    const F=Html5QrcodeSupportedFormats;
+    sc=new Html5Qrcode('cs_v',{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128,F.CODE_39,F.CODE_93,F.ITF,F.CODABAR,F.QR_CODE,F.DATA_MATRIX],experimentalFeatures:{useBarCodeDetectorIfSupported:true},verbose:false});
+    const hit=txt=>{txt=String(txt||'').trim();const now=Date.now();if(!txt)return;const same=txt===last&&now-lastT<1500;lastT=now;if(same)return;last=txt; /* cùng mã còn trong khung thì không cộng thêm; đưa ra khỏi khung rồi quét lại để cộng */
+      try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}scanBeep(true);
+      if(!multi){close();onCode(txt);return}
+      const r=onCode(txt);if(r&&r.close){close();return}
+      const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString('vi-VN').slice(0,8)+' · '+(r||txt);$('#cs_log',m).prepend(d);msg('Quét tiếp, hoặc bấm Xong. Cùng một mã: đưa ra khỏi khung rồi quét lại để cộng thêm 1.')};
+    const cfg={fps:12,qrbox:(w,h)=>({width:Math.max(150,Math.floor(w*.85)),height:Math.max(100,Math.floor(Math.min(h*.55,w*.5)))}),disableFlip:false};
+    const run=async cam=>{await stop();if(dead)return;try{await sc.start(cam,cfg,hit,()=>{});on=true;if(dead){stop();return}msg('Đưa mã vạch vào giữa khung, giữ máy cách 10–20 cm.')}
+      catch(e){const n=String(e&&(e.name||e)||'');msg(/NotAllowed|Permission/i.test(n)?'Chưa cho phép dùng camera. Mở cài đặt trình duyệt, cho trang eyemedi.vn dùng camera rồi thử lại.':/NotFound|Overconstrained|DevicesNotFound/i.test(n)?'Không tìm thấy camera trên máy này.':'Không mở được camera: '+n)}};
+    await run({facingMode:'environment'});
+    try{const cams=await Html5Qrcode.getCameras();if(!dead&&cams&&cams.length>1){const s=$('#cs_cam',m);s.hidden=false;s.innerHTML='<option value="">Camera sau</option>'+cams.map(c=>`<option value="${esc(c.id)}">${esc(c.label||'Camera')}</option>`).join('');s.onchange=()=>run(s.value?s.value:{facingMode:'environment'})}}catch(e){}
+  }});
+}
+/* máy tính: hướng dẫn + thử máy quét, có nút dùng webcam */
+function scannerPanel(){
+  modal(`<h2>Máy quét mã vạch</h2>
+    <div class="small muted">Cắm máy quét USB (hoặc ghép Bluetooth với máy tính) là dùng được ngay, không cần cài thêm. Ở màn Bán hàng cứ quét là sản phẩm vào giỏ, không cần bấm vào ô tìm. Máy quét cần đặt chế độ gửi Enter sau mỗi mã (mặc định của hầu hết máy).</div>
+    <label class="f">Quét thử vào đây<input id="sp_t" data-scan="1" placeholder="Quét một sản phẩm…" autocomplete="off"></label>
+    <div id="sp_r" class="small" style="min-height:20px"></div>
+    <div class="acts"><button type="button" class="btn" id="sp_cam" style="margin-right:auto">${SCAN_IC} Dùng webcam</button><button type="button" class="btn pri" data-close>Đóng</button></div>`,{onMount:(m,close)=>{
+    const t=$('#sp_t',m);let t0=0,n=0;
+    t.oninput=()=>{const now=Date.now();if(!t0||t.value.length<=1){t0=now;n=0}n++};
+    t.onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const v=t.value.trim();if(!v)return;const p=findByCode(v),ms=n>1?(Date.now()-t0)/(n-1):0;
+      $('#sp_r',m).innerHTML=(n>3&&ms<50?'<b style="color:var(--good)">Máy quét hoạt động tốt.</b> ':'')+'Mã: <b>'+esc(v)+'</b> · '+(p?esc(p.name)+' · '+money(p.price)+(p.service?'':' · tồn '+p.stock):'chưa có sản phẩm nào gắn mã này');
+      scanBeep(!!p);t.value='';t0=0;n=0};
+    $('#sp_cam',m).onclick=()=>{close();camScan(posScan,{title:'Quét bằng webcam',multi:true})};
+  }});
+}
+/* nhận máy quét toàn cục: chuỗi ký tự gõ rất nhanh (<35ms/ký tự) kết thúc bằng Enter */
+(()=>{let buf='',lastT=0,startT=0,tgt=null,before='';
+  const editable=el=>el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    const now=Date.now(),el=e.target;
+    if(e.key==='Enter'){
+      const fast=buf.length>=5&&(now-lastT)<80&&(now-startT)/Math.max(1,buf.length-1)<35,code=buf;buf='';
+      if(!fast)return;
+      if(el&&el.dataset&&el.dataset.scan)return; /* ô dành cho mã vạch tự xử lý */
+      if(location.hash!=='#ban-hang'||$('.ov'))return;
+      e.preventDefault();e.stopPropagation();
+      if(editable(tgt)&&tgt===el&&'value' in el){const v=el.value;if(v.endsWith(code)){el.value=v.slice(0,v.length-code.length);el.dispatchEvent(new Event('input',{bubbles:true}))}}
+      posScan(code);return;
+    }
+    if(e.key.length!==1){return}
+    if(now-lastT>80){buf='';startT=now;tgt=el}
+    buf+=e.key;lastT=now;
+  },true);
+})();
 /* ============ Khởi động ============ */
 document.addEventListener('keydown',e=>{
   if(e.key==='F3'){e.preventDefault();if(location.hash!=='#ban-hang')location.hash='ban-hang';setTimeout(()=>$('#posQ')&&$('#posQ').focus(),0)}
