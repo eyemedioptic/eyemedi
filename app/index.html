@@ -2582,7 +2582,7 @@ function afterStock(d,type,note){
 }
 async function refreshData(){
   const d=await api('posLoad');ME=d.me;
-  S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],wkc:d.wkc||[],shifts:d.shifts||[],staffNames:d.staffNames||[],wkcfg:d.wkcfg||{},orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
+  S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],wkc:d.wkc||[],shifts:d.shifts||[],shiftCa:d.shiftCa||null,staffNames:d.staffNames||[],wkcfg:d.wkcfg||{},orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
   S.orders.forEach(o=>{if(o.staffName==='Admin EYEMEDI')o.staffName='EYEMEDI'});
   if(ME&&ME.role==='admin'&&ME.full_name==='Admin EYEMEDI'){ME.full_name='EYEMEDI';api('posStaffSet',{id:ME.id,full_name:'EYEMEDI'}).catch(()=>{})}
   seenOrders=new Set(S.orders.map(o=>o.id));
@@ -2720,6 +2720,10 @@ const vnNowHM=()=>{try{return new Date().toLocaleTimeString('en-GB',{timeZone:'A
 const hm=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})$/);return m?(+m[1])*60+(+m[2]):null};
 const shHours=x=>{const a=hm(x.in),b=hm(x.out);return a!=null&&b!=null&&b>a?(b-a)/60:0};
 const fH=h=>(Math.round(h*100)/100).toLocaleString('vi-VN')+' giờ';
+const SH_CA_DEF={1:{in:'08:30',out:'13:00'},2:{in:'13:00',out:'17:30'},3:{in:'17:30',out:'21:30'}};
+const shCa=()=>S.shiftCa||SH_CA_DEF;
+const caLb=x=>x&&x.ca&&x.ca!=='gio'?'Ca '+x.ca:'Theo giờ';
+const lateTxt=(l,e)=>[l?'Trễ '+l+' phút':'',e?'Về sớm '+e+' phút':''].filter(Boolean).join(' · ');
 const myShift=(sid,date)=>(S.shifts||[]).find(x=>x.staffId===sid&&x.date===date);
 /* Giờ làm việc cửa hàng 08:30–21:30, bước 30 phút */
 const SH_TIMES=Array.from({length:27},(_,i)=>{const t=510+i*30;return String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60?'30':'00')});
@@ -2730,7 +2734,7 @@ const shPend=()=>shMgr()?(S.shifts||[]).filter(x=>x.status==='pending'&&(can('qu
 function shiftChip(){if(!SERVER||!ME||!can('lich_lam'))return '';const x=isAdm()?null:myShift(ME.id,vnToday()),np=shPend().length;
   const pc=np?`<a class="nchip warn" href="#" id="shiftPend">Lịch chờ duyệt <b class="num">${np}</b></a>`:'';
   if(isAdm())return pc;
-  return x?`<a class="nchip ok" href="#" id="shiftChip" title="Lịch làm việc hôm nay">Hôm nay: Trực <b class="num">${esc(x.in)}–${esc(x.out)}</b>${x.status==='pending'?' <span class="small">(chờ duyệt)</span>':''}</a>${pc}`:`<a class="nchip bad" href="#" id="shiftChip" title="Hôm nay bạn chưa đăng ký giờ làm">Hôm nay: <b>Off</b></a>${pc}`}
+  return x?`<a class="nchip ok" href="#" id="shiftChip" title="Lịch làm việc hôm nay">Hôm nay: ${x.ca&&x.ca!=='gio'?'Ca '+esc(x.ca):'Trực'} <b class="num">${esc(x.in)}–${esc(x.out)}</b>${x.status==='pending'?' <span class="small">(chờ duyệt)</span>':''}</a>${pc}`:`<a class="nchip bad" href="#" id="shiftChip" title="Hôm nay bạn chưa đăng ký giờ làm">Hôm nay: <b>Off</b></a>${pc}`}
 function shiftView(sid,month){
   const admin=can('quan_tri'),mgr=shMgr();sid=sid||(isAdm()?((shStaff()[0]||{}).id||ME.id):ME.id);const now=new Date();month=month||vnToday().slice(0,7);
   const [Y,M]=month.split('-').map(Number);const first=new Date(Y,M-1,1),days=new Date(Y,M,0).getDate(),today=vnToday();
@@ -2738,19 +2742,23 @@ function shiftView(sid,month){
   const mine=(S.shifts||[]).filter(x=>x.staffId===sid&&x.date.slice(0,7)===month);const tot=mine.reduce((a,x)=>a+shHours(x),0);
   const sel=new Set();const pad=(first.getDay()+6)%7;
   const cell=d=>{const ds=month+'-'+String(d).padStart(2,'0'),x=mine.find(y=>y.date===ds),past=ds<today&&!mgr;
-    return `<button type="button" class="shd${x?' on':''}${x&&x.status==='pending'?' pd':''}${ds===today?' td':''}" data-d="${ds}"${past?' disabled':''}><b>${d}</b>${x?`<span>${esc(x.in)}<br>${esc(x.out)}</span><i>${fH(shHours(x)).replace(' giờ','h')}</i>${x.status==='pending'?'<em>chờ duyệt</em>':''}`:'<span class="off">Off</span>'}</button>`};
+    return `<button type="button" class="shd${x?' on':''}${x&&x.status==='pending'?' pd':''}${ds===today?' td':''}" data-d="${ds}"${past?' disabled':''}><b>${d}</b>${x?`${x.ca&&x.ca!=='gio'?`<em style="color:inherit;font-weight:600">Ca ${esc(x.ca)}</em>`:''}<span>${esc(x.in)}<br>${esc(x.out)}</span><i>${fH(shHours(x)).replace(' giờ','h')}</i>${x.status==='pending'?'<em>chờ duyệt</em>':''}`:'<span class="off">Off</span>'}</button>`};
   const prev=new Date(Y,M-2,1),next=new Date(Y,M,1);
   modal(`<style>.shg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.shg .h{font-size:11px;text-align:center;color:var(--muted)}.shd{min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);padding:4px 2px;font-size:11px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:inherit}.shd b{font-size:13px}.shd i{font-style:normal;font-weight:600;color:var(--accent)}.shd.on{background:#dcfce7;border-color:#16a34a;color:#14532d}.shd.on i{color:#15803d}.shd .off{color:#dc2626;font-weight:600}.shd.td{outline:2px solid var(--accent)}.shd.pd{background:#fff7e6;border:1px dashed #d97706}.shd em{font-style:normal;font-size:10px;color:#b45309}.shd.sel{background:#fde68a;border-color:#d97706}.shd:disabled{opacity:.45;cursor:default}</style>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Lịch làm việc</h2>${mgr&&np?`<button class="btn sm" id="sh_pd" style="border-color:#d97706;color:#b45309">Chờ duyệt (${np})</button>`:''}${mgr?'<button class="btn sm" id="sh_team">Lịch cả nhóm</button><button class="btn sm" id="sh_rep">Tổng hợp giờ làm</button>':''}${mgr&&staff.length>1?`<select id="sh_st" style="width:auto">${staff.map(x=>`<option value="${esc(x.id)}"${x.id===sid?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}</div>
     <div style="display:flex;align-items:center;gap:8px;margin:10px 0"><button class="btn sm" id="sh_prev">‹</button><b style="flex:1;text-align:center">Tháng ${M}/${Y}</b><button class="btn sm" id="sh_next">›</button></div>
     <div class="small" style="margin-bottom:8px">${esc(who)}: <b>${mine.length}</b> ngày làm · tổng <b>${fH(tot)}</b> trong tháng${mine.some(x=>x.status==='pending')?` · <span style="color:#b45309">${mine.filter(x=>x.status==='pending').length} ngày chờ duyệt</span>`:''}</div>
     <div class="shg">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<div class="h">${x}</div>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:days},(_,i)=>cell(i+1)).join('')}</div>
-    <div class="small muted" style="margin:10px 0 6px">Bấm chọn một hoặc nhiều ngày, nhập giờ vào ca, giờ ra ca rồi bấm Đăng ký. Ngày không đăng ký là Off.${mgr?' Lịch bạn đăng ký hoặc sửa cho nhân sự khác được duyệt luôn.':' Lịch đăng ký xong chờ quản lý chi nhánh hoặc Admin duyệt.'}</div>
-    <div class="grid2" style="gap:8px"><label class="f" style="margin:0">Giờ vào ca<select id="sh_in">${SH_TIMES.map(x=>`<option${x==='08:30'?' selected':''}>${x}</option>`).join('')}</select></label><label class="f" style="margin:0">Giờ ra ca<select id="sh_out">${SH_TIMES.map(x=>`<option${x==='17:30'?' selected':''}>${x}</option>`).join('')}</select></label></div>
+    <div class="small muted" style="margin:10px 0 6px">Bấm chọn một hoặc nhiều ngày, chọn ca (hoặc Theo giờ rồi nhập giờ vào, giờ ra) rồi bấm Đăng ký. Check-in sau giờ vào ca là đi trễ, check-out trước giờ ra ca là về sớm. Ngày không đăng ký là Off.${mgr?' Lịch bạn đăng ký hoặc sửa cho nhân sự khác được duyệt luôn.':' Lịch đăng ký xong chờ quản lý chi nhánh hoặc Admin duyệt.'}</div>
+    <label class="f" style="margin:0 0 8px">Ca làm<select id="sh_ca">${['1','2','3'].map(k=>`<option value="${k}">Ca ${k} (${shCa()[k].in}–${shCa()[k].out})</option>`).join('')}<option value="gio">Theo giờ (tự chọn giờ vào, giờ ra)</option></select></label>
+    <div class="grid2" style="gap:8px" id="sh_hrs"><label class="f" style="margin:0">Giờ vào ca<select id="sh_in">${SH_TIMES.map(x=>`<option${x==='08:30'?' selected':''}>${x}</option>`).join('')}</select></label><label class="f" style="margin:0">Giờ ra ca<select id="sh_out">${SH_TIMES.map(x=>`<option${x==='17:30'?' selected':''}>${x}</option>`).join('')}</select></label></div>
+    ${admin?'<div class="small" style="margin-top:6px"><a href="#" id="sh_cfg">Đặt giờ Ca 1, 2, 3</a></div>':''}
     <div class="acts"><button class="btn" data-close style="margin-right:auto">Đóng</button><button class="btn danger" id="sh_off" disabled>Đặt Off</button>${mgr&&(sid!==ME.id||admin)?'<button class="btn" id="sh_ap" disabled>Duyệt</button>':''}<button class="btn pri" id="sh_ok" disabled>Đăng ký</button></div>`,{wide:true,onMount:(m,close)=>{
+    const caS=$('#sh_ca',m),hrs=$('#sh_hrs',m);const caUpd=()=>{hrs.hidden=caS.value!=='gio'};caS.onchange=caUpd;caUpd();
+    const cf=$('#sh_cfg',m);cf&&(cf.onclick=e=>{e.preventDefault();shiftCaForm(()=>re(sid,month))});
     const apb=$('#sh_ap',m);const pendSel=()=>mine.filter(x=>sel.has(x.date)&&x.status==='pending');
     const upd=()=>{if(apb){const n=pendSel().length;apb.disabled=!n;apb.textContent=n?`Duyệt ${n} ngày`:'Duyệt'};$('#sh_ok',m).disabled=$('#sh_off',m).disabled=!sel.size;$('#sh_ok',m).textContent=sel.size?`Đăng ký ${sel.size} ngày`:'Đăng ký'};
-    $$('.shd',m).forEach(b=>b.onclick=()=>{const d=b.dataset.d;if(sel.has(d)){sel.delete(d);b.classList.remove('sel')}else{sel.add(d);b.classList.add('sel');const x=mine.find(y=>y.date===d);if(x&&sel.size===1){[['#sh_in',x.in],['#sh_out',x.out]].forEach(([q,v])=>{const e=$(q,m);if(![...e.options].some(o=>o.value===v))e.add(new Option(v,v));e.value=v})}}upd()});
+    $$('.shd',m).forEach(b=>b.onclick=()=>{const d=b.dataset.d;if(sel.has(d)){sel.delete(d);b.classList.remove('sel')}else{sel.add(d);b.classList.add('sel');const x=mine.find(y=>y.date===d);if(x&&sel.size===1){caS.value=x.ca&&x.ca!=='gio'?x.ca:'gio';caUpd();[['#sh_in',x.in],['#sh_out',x.out]].forEach(([q,v])=>{const e=$(q,m);if(![...e.options].some(o=>o.value===v))e.add(new Option(v,v));e.value=v})}}upd()});
     const re=(s2,mo)=>{close();shiftView(s2,mo)};
     $('#sh_prev',m).onclick=()=>re(sid,ymd(prev).slice(0,7));$('#sh_next',m).onclick=()=>re(sid,ymd(next).slice(0,7));
     const st=$('#sh_st',m);st&&(st.onchange=()=>re(st.value,month));
@@ -2758,15 +2766,24 @@ function shiftView(sid,month){
     const pb=$('#sh_pd',m);pb&&(pb.onclick=()=>{close();shiftPending()});
     const tm=$('#sh_team',m);tm&&(tm.onclick=()=>{close();shiftTeam('month',month+'-01')});
     apb&&(apb.onclick=async()=>{apb.disabled=true;if(await shiftApprove(pendSel().map(x=>x.id)))re(sid,month);else apb.disabled=false});
-    const go=async(off)=>{const a=$('#sh_in',m).value,b=$('#sh_out',m).value;
+    const go=async(off)=>{const ca=caS.value,t=shCa()[ca],a=t?t.in:$('#sh_in',m).value,b=t?t.out:$('#sh_out',m).value;
       if(!off&&!(hm(a)!=null&&hm(b)!=null&&hm(b)>hm(a))){toast('Giờ ra ca phải sau giờ vào ca');return}
       if(!off&&!admin&&sid===ME.id&&sel.has(today)&&hm(a)<hm(vnNowHM())){toast('Hôm nay đã qua '+a+', chọn giờ vào ca từ '+vnNowHM()+' trở đi');return}
       const btn=$(off?'#sh_off':'#sh_ok',m);btn.disabled=true;
-      try{const d=await api(off?'posShiftDelete':'posShiftSave',{staffId:sid,dates:[...sel],in:a,out:b});
+      try{const d=await api(off?'posShiftDelete':'posShiftSave',{staffId:sid,dates:[...sel],ca,in:a,out:b});
         S.shifts=(S.shifts||[]).filter(x=>!(x.staffId===sid&&sel.has(x.date))).concat(d.shifts||[])}catch(e){oldServerToast(e);btn.disabled=false;return}
       toast(off?'Đã đặt Off':'Đã đăng ký giờ làm');renderNotice();re(sid,month)};
     $('#sh_ok',m).onclick=()=>go(false);$('#sh_off',m).onclick=()=>go(true);
   }})}
+/* Admin đặt giờ vào, giờ ra của Ca 1, 2, 3. Lịch theo ca từ hôm nay trở đi đổi giờ theo */
+function shiftCaForm(done){const C=shCa();
+  modal(`<h2>Giờ các ca làm việc</h2>
+    ${['1','2','3'].map(k=>`<div class="grid2" style="gap:8px"><label class="f">Ca ${k} · giờ vào<input type="time" id="ca${k}i" value="${C[k].in}"></label><label class="f">Ca ${k} · giờ ra<input type="time" id="ca${k}o" value="${C[k].out}"></label></div>`).join('')}
+    <div class="small muted">Check-in sau giờ vào ca tính là đi trễ, check-out trước giờ ra ca tính là về sớm. Lịch theo ca từ hôm nay trở đi đổi theo giờ mới.</div>
+    <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="caOk">Lưu</button></div>`,{onMount:(m,close)=>{
+    $('#caOk',m).onclick=async()=>{const ca={};for(const k of ['1','2','3']){const a=$('#ca'+k+'i',m).value,b=$('#ca'+k+'o',m).value;if(!a||!b||b<=a){toast('Ca '+k+': giờ ra ca phải sau giờ vào ca');return}ca[k]={in:a,out:b}}
+      try{const d=await api('posShiftCaSave',{ca});S.shiftCa=d.shiftCa;if(d.shifts)S.shifts=d.shifts}catch(e){oldServerToast(e);return}
+      close();toast('Đã lưu giờ các ca');renderNotice();done&&done()}}})}
 /* Lịch cả nhóm cho quản lý: xem theo tháng, tuần, ngày (theo giờ), tên nhân sự hiện trong khung giờ */
 const SH_COL=['#0f766e','#2563eb','#9333ea','#c2410c','#be123c','#4d7c0f','#0369a1','#a16207','#7c3aed','#0e7490'];
 function shiftTeam(view,date,who){view=view||'week';date=date||vnToday();who=who||'';
@@ -2776,7 +2793,7 @@ function shiftTeam(view,date,who){view=view||'week';date=date||vnToday();who=who
   const today=vnToday(),dw=['CN','T2','T3','T4','T5','T6','T7'];
   const nm=x=>String(x.staffName||'').trim().split(/\s+/).slice(-2).join(' ');
   const given=x=>String(x.staffName||'').trim().split(/\s+/).pop();
-  const tag=(x,short)=>`<div class="stg${x.status==='pending'?' p':''}" style="--c:${col[x.staffId]||'#555'}" data-ss="${esc(x.staffId)}|${x.date}" title="${esc(x.staffName)} ${esc(x.in)}–${esc(x.out)}${x.status==='pending'?' (chờ duyệt)':''}"><b>${esc(short?given(x):nm(x))}</b>${short?'':` <span>${esc(x.in)}–${esc(x.out)}</span>`}</div>`;
+  const tag=(x,short)=>`<div class="stg${x.status==='pending'?' p':''}" style="--c:${col[x.staffId]||'#555'}" data-ss="${esc(x.staffId)}|${x.date}" title="${esc(x.staffName)} ${esc(x.in)}–${esc(x.out)}${x.status==='pending'?' (chờ duyệt)':''}"><b>${esc(short?given(x):nm(x))}</b>${short?'':` <span>${x.ca&&x.ca!=='gio'?'Ca '+esc(x.ca)+' · ':''}${esc(x.in)}–${esc(x.out)}</span>`}</div>`;
   let body='',title='',step;
   if(view==='month'){const d0=D(date.slice(0,7)+'-01'),Y=d0.getFullYear(),M=d0.getMonth()+1,days=new Date(Y,M,0).getDate(),pad=(d0.getDay()+6)%7;title=`Tháng ${M}/${Y}`;step=n=>ymd(new Date(Y,M-1+n,1));
     body=`<div class="stm">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<div class="h">${x}</div>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:days},(_,i)=>{const ds=date.slice(0,7)+'-'+String(i+1).padStart(2,'0'),l=on(ds);return `<div class="stc${ds===today?' td':''}" data-day="${ds}"><b>${i+1}</b>${l.slice(0,4).map(x=>tag(x,1)).join('')}${l.length>4?`<div class="small muted">+${l.length-4} người</div>`:''}</div>`}).join('')}</div>`}
@@ -2895,7 +2912,8 @@ function attCapture(){
       busy=true;btn.disabled=true;btn.textContent='Đang lưu…';stop();v.hidden=true;img.src=shot.photo;img.hidden=false;say('');
       try{const r=await api('posAttCheck',Object.assign({type,branch:CUR_BR==='all'?'':CUR_BR,user_agent:navigator.userAgent},shot));
         ATT=r.state;close();renderNotice();if(location.hash==='#them')route();
-        toast(`Đã ${label} lúc ${String(r.time).slice(0,5)}`)}
+        const lt=r.late;const lm=lt&&(lt.late||lt.early)?' · '+(lt.late?'đi trễ '+lt.late+' phút':'về sớm '+lt.early+' phút')+' so với '+caLb(lt.shift)+' ('+(lt.late!=null?lt.shift.in:lt.shift.out)+')':lt?' · đúng giờ':'';
+        toast(`Đã ${label} lúc ${String(r.time).slice(0,5)}${lm}`)}
       catch(e){busy=false;btn.disabled=false;btn.innerHTML=CAM_SVG+'Chụp lại';say('Chưa lưu được: '+e.message);
         if(/không hợp lệ/i.test(e.message))oldServerToast(e);else if(/tải lại trang/.test(e.message)){api('posAttState').then(s=>{ATT=s;renderNotice()}).catch(()=>{})}
         img.hidden=true;open()}
@@ -2924,11 +2942,14 @@ async function attHistory(from,to,who){
   const names=[...new Set(d.rows.map(x=>x.staffName))].sort();
   const rows=d.rows.filter(x=>!who||x.staffName===who).sort((a,b)=>b.at-a.at);
   const days=new Map();rows.forEach(x=>{const k=x.staffId+'|'+x.date;if(!days.has(k))days.set(k,{name:x.staffName,date:x.date,list:[]});days.get(k).list.push(x)});
+  const SHM=d.shifts||{};const lateOf=g=>{const sh=SHM[g.list[0].staffId+'_'+g.date];if(!sh)return null;const l=g.list.slice().sort((a,b)=>a.at-b.at),fi=l.find(x=>x.type==='in'),lo=l.filter(x=>x.type==='out').pop();
+    const mm=t=>{const p=String(t||'').split(':').map(Number);return p.length>1?p[0]*60+p[1]+(p[2]||0)/60:null};
+    return {sh,late:fi?Math.max(0,Math.floor(mm(fi.time)-mm(sh.in))):0,early:lo?Math.max(0,Math.ceil(mm(sh.out)-mm(lo.time))):0}};
   const hrs=g=>{const l=g.list.slice().sort((a,b)=>a.at-b.at);let t=0,st=null;l.forEach(x=>{if(x.type==='in')st=x.at;else if(st){t+=x.at-st;st=null}});return t/36e5};
   modal(`<h2>Chấm công</h2>
     <div class="grid2" style="gap:8px"><label class="f">Từ ngày<input type="date" id="ahF" value="${from}"></label><label class="f">Đến ngày<input type="date" id="ahT" value="${to}"></label></div>
     ${d.all&&names.length>1?`<label class="f">Nhân viên<select id="ahW"><option value="">Tất cả</option>${names.map(n=>`<option${n===who?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}
-    ${rows.length?[...days.values()].map(g=>`<div class="attday"><div class="attdh"><b>${esc(g.name)}</b> · ${esc(g.date.split('-').reverse().join('/'))}${hrs(g)>=.01?` · <span class="small">${fH(hrs(g))}</span>`:''}</div>
+    ${rows.length?[...days.values()].map(g=>`<div class="attday"><div class="attdh"><b>${esc(g.name)}</b> · ${esc(g.date.split('-').reverse().join('/'))}${hrs(g)>=.01?` · <span class="small">${fH(hrs(g))}</span>`:''}${(t=>t?` · <span class="small">${caLb(t.sh)} ${esc(t.sh.in)}–${esc(t.sh.out)}</span> ${t.late||t.early?`<span class="pill warn">${lateTxt(t.late,t.early)}</span>`:'<span class="pill good">Đúng giờ</span>'}`:'')(lateOf(g))}</div>
       <div class="attrow">${g.list.slice().sort((a,b)=>a.at-b.at).map(x=>`<div class="attit">${x.thumb?`${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">`:''}<img src="${esc(x.thumb)}" alt="Ảnh ${x.type==='in'?'check-in':'check-out'}">${x.url?'</a>':''}`:''}
         <div><span class="pill ${x.type==='in'?'good':'neu'}">${x.type==='in'?'Check-in':'Check-out'}</span> <b class="num">${esc(String(x.time).slice(0,5))}</b>${x.branch?`<div class="small muted">${esc(brName(x.branch))}</div>`:''}</div></div>`).join('')}</div></div>`).join(''):'<div class="empty">Chưa có lượt chấm công nào trong khoảng này</div>'}
     ${d.all&&can('quan_tri')?'<div class="small muted">Bấm vào ảnh để mở ảnh gốc trên Google Drive (thư mục EYEMEDI - Cham cong).</div>':''}
@@ -2941,19 +2962,20 @@ async function attHistory(from,to,who){
 }
 /* ---- Bảng lương theo chấm công ----
    Lương cơ bản: theo giờ = mức/giờ × tổng giờ; cố định = lương tháng ÷ ngày công chuẩn × ngày công thực tế.
-   Thu nhập thêm: hoa hồng (10 mức doanh thu như Báo cáo, hoặc nhập tay), thưởng, phạt, ứng lương. Thực nhận = cơ bản + hoa hồng + thưởng − phạt − ứng lương */
+   Thu nhập thêm: hoa hồng (10 mức doanh thu như Báo cáo, hoặc nhập tay), thưởng, phạt, ứng lương. Thực nhận = cơ bản + hoa hồng + thưởng − phạt − ứng lương − trừ đi trễ/về sớm */
 const PAY_TYPE={gio:'Theo giờ',thang:'Cố định'};
 const payNum=v=>Number(String(v||'').replace(/\D/g,''))||0;
 const payInp=(id,v,ph)=>`<input type="text" inputmode="numeric" id="${id}" value="${v?Number(v).toLocaleString('vi-VN'):''}" placeholder="${ph||'0'}" data-money>`;
 const payBindMoney=m=>$$('[data-money]',m).forEach(r=>r.oninput=()=>{const n=r.value.replace(/\D/g,'');r.value=n?Number(n).toLocaleString('vi-VN'):''});
 const payBaseHow=(x,std)=>x.type==='gio'?`${money(x.rate)}/giờ × ${fH(x.hours)}`:x.type==='thang'?`${money(x.rate)} ÷ ${std} × ${x.days} ngày`:'Chưa đặt lương';
+const payLateHow=x=>x.lateMin||x.earlyMin?lateTxt(x.lateMin,x.earlyMin)+(x.type==='gio'?' (đã không tính giờ)':''):'';
 const payComHow=x=>x.comMode==='tay'?'Nhập tay':x.tier?`Mức ${x.tier.level}: ${x.tier.pct}% × ${money(x.rev)}`:x.rev?`${money(x.rev)} chưa đạt mức`:'';
 function payXlsx(d){
   const [y,m]=d.month.split('-');
-  const rows=[['Nhân viên','Kiểu lương','Mức lương','Ngày công','Ngày công chuẩn','Giờ làm','Lương cơ bản','Doanh thu','Mức hoa hồng','Hoa hồng','Thưởng','Ghi chú thưởng','Phạt','Ghi chú phạt','Ứng lương','Ghi chú ứng','Thực nhận']]
-    .concat(d.rows.map(x=>[x.name,PAY_TYPE[x.type]||'Chưa đặt',x.rate,x.days,x.type==='thang'?d.std:'',x.hours,x.base,x.rev,x.comMode==='tay'?'Nhập tay':x.tier?'Mức '+x.tier.level+' ('+x.tier.pct+'%)':'',x.com,x.bonus,x.bonusNote,x.penalty,x.penaltyNote,x.advance,x.advanceNote,x.pay]));
-  rows.push(['Tổng cộng','','','','','',d.total.base,'','',d.total.com,d.total.bonus,'',d.total.penalty,'',d.total.advance,'',d.total.pay]);
-  loadXlsx().then(X=>{const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[24,10,12,9,9,9,13,13,14,12,11,20,11,20,11,20,14].map(w=>({wch:w}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Luong T'+m+'-'+y);X.writeFile(wb,'bang-luong-'+d.month+'.xlsx')})
+  const rows=[['Nhân viên','Kiểu lương','Mức lương','Ngày công','Ngày công chuẩn','Giờ làm','Lương cơ bản','Doanh thu','Mức hoa hồng','Hoa hồng','Thưởng','Ghi chú thưởng','Phạt','Ghi chú phạt','Ứng lương','Ghi chú ứng','Phút trễ','Phút về sớm','Trừ trễ/về sớm','Thực nhận']]
+    .concat(d.rows.map(x=>[x.name,PAY_TYPE[x.type]||'Chưa đặt',x.rate,x.days,x.type==='thang'?d.std:'',x.hours,x.base,x.rev,x.comMode==='tay'?'Nhập tay':x.tier?'Mức '+x.tier.level+' ('+x.tier.pct+'%)':'',x.com,x.bonus,x.bonusNote,x.penalty,x.penaltyNote,x.advance,x.advanceNote,x.lateMin,x.earlyMin,x.deduct,x.pay]));
+  rows.push(['Tổng cộng','','','','','',d.total.base,'','',d.total.com,d.total.bonus,'',d.total.penalty,'',d.total.advance,'','','',d.total.deduct,d.total.pay]);
+  loadXlsx().then(X=>{const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[24,10,12,9,9,9,13,13,14,12,11,20,11,20,11,20,9,9,12,14].map(w=>({wch:w}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Luong T'+m+'-'+y);X.writeFile(wb,'bang-luong-'+d.month+'.xlsx')})
     .catch(e=>toast(e.message));
 }
 async function payroll(month){
@@ -2964,17 +2986,18 @@ async function payroll(month){
   modal(`<h2>${d.admin?'Bảng lương':'Lương của tôi'} tháng ${m}/${y}</h2>
     <div class="grid2" style="gap:8px"><label class="f">Tháng<input type="month" id="pyM" value="${month}"></label>
       <label class="f">Ngày công chuẩn của tháng<input type="number" id="pyS" min="1" max="31" step="0.5" value="${d.std}"${d.admin?'':' disabled'}></label></div>
-    <div class="small muted" style="margin:-2px 0 8px">Lương theo giờ = mức lương/giờ × tổng giờ làm (cộng các lần check-in đến check-out trong ngày). Lương cố định = lương tháng ÷ ngày công chuẩn × số ngày có check-in. Hoa hồng tính trên doanh thu đơn hoàn thành do nhân viên tạo, giống Báo cáo doanh thu. Thực nhận = lương cơ bản + hoa hồng + thưởng − phạt − ứng lương.</div>
-    ${d.rows.length?`<div class="tbl-wrap"><table><thead><tr><th style="min-width:150px">Nhân viên</th><th class="r">Lương cơ bản</th><th class="r">Hoa hồng</th><th class="r">Thưởng</th><th class="r">Phạt</th><th class="r">Ứng lương</th><th class="r">Thực nhận</th>${d.admin?'<th></th>':''}</tr></thead><tbody>
+    <div class="small muted" style="margin:-2px 0 8px">Lương theo giờ = mức lương/giờ × tổng giờ làm (cộng các lần check-in đến check-out trong ngày). Lương cố định = lương tháng ÷ ngày công chuẩn × số ngày có check-in. Hoa hồng tính trên doanh thu đơn hoàn thành do nhân viên tạo, giống Báo cáo doanh thu. Đi trễ, về sớm so với lịch ca đã duyệt: lương cố định trừ theo lương 1 giờ của ca (lương ngày ÷ số giờ ca). Thực nhận = lương cơ bản + hoa hồng + thưởng − phạt − ứng lương − trừ trễ/về sớm.</div>
+    ${d.rows.length?`<div class="tbl-wrap"><table><thead><tr><th style="min-width:150px">Nhân viên</th><th class="r">Lương cơ bản</th><th class="r">Hoa hồng</th><th class="r">Thưởng</th><th class="r">Phạt</th><th class="r">Ứng lương</th><th class="r">Trễ, về sớm</th><th class="r">Thực nhận</th>${d.admin?'<th></th>':''}</tr></thead><tbody>
       ${d.rows.map((x,i)=>`<tr><td><b>${esc(x.name)}</b><div class="small muted">${x.days} ngày công · ${fH(x.hours)}</div>${x.open?`<div class="small" style="color:var(--warn)">${x.open} lần thiếu check-out (không tính giờ)</div>`:''}</td>
         <td class="r num">${x.type?money(x.base):'<span class="muted">—</span>'}<div class="small muted">${payBaseHow(x,d.std)}</div></td>
         <td class="r num">${money(x.com)}<div class="small muted">${payComHow(x)}</div></td>
         <td class="r num">${x.bonus?money(x.bonus):'—'}${x.bonusNote?`<div class="small muted">${esc(x.bonusNote)}</div>`:''}</td>
         <td class="r num">${x.penalty?'−'+money(x.penalty):'—'}${x.penaltyNote?`<div class="small muted">${esc(x.penaltyNote)}</div>`:''}</td>
         <td class="r num">${x.advance?'−'+money(x.advance):'—'}${x.advanceNote?`<div class="small muted">${esc(x.advanceNote)}</div>`:''}</td>
+        <td class="r num">${x.deduct?'−'+money(x.deduct):'—'}${payLateHow(x)?`<div class="small muted">${payLateHow(x)}</div>`:''}</td>
         <td class="r num"><b>${money(x.pay)}</b></td>
         ${d.admin?`<td class="r"><button class="btn sm" data-pe="${i}">Sửa</button></td>`:''}</tr>`).join('')}
-      </tbody>${d.admin&&d.rows.length>1?`<tfoot><tr><th>Tổng cộng</th><th class="r num">${money(T.base)}</th><th class="r num">${money(T.com)}</th><th class="r num">${money(T.bonus)}</th><th class="r num">${T.penalty?'−'+money(T.penalty):'—'}</th><th class="r num">${T.advance?'−'+money(T.advance):'—'}</th><th class="r num">${money(T.pay)}</th><th></th></tr></tfoot>`:''}</table></div>`:'<div class="empty">Chưa có nhân viên nào</div>'}
+      </tbody>${d.admin&&d.rows.length>1?`<tfoot><tr><th>Tổng cộng</th><th class="r num">${money(T.base)}</th><th class="r num">${money(T.com)}</th><th class="r num">${money(T.bonus)}</th><th class="r num">${T.penalty?'−'+money(T.penalty):'—'}</th><th class="r num">${T.advance?'−'+money(T.advance):'—'}</th><th class="r num">${T.deduct?'−'+money(T.deduct):'—'}</th><th class="r num">${money(T.pay)}</th><th></th></tr></tfoot>`:''}</table></div>`:'<div class="empty">Chưa có nhân viên nào</div>'}
     <div class="acts"><button class="btn" data-close>Đóng</button>${d.admin?'<button class="btn" id="pyT">10 mức hoa hồng</button>':''}${d.rows.length?'<button class="btn" id="pyX">Tải Excel</button>':''}</div>`,
   {wide:true,onMount:(mm)=>{
     $('#pyM',mm).onchange=e=>{if(e.target.value)payroll(e.target.value)};
@@ -3028,7 +3051,7 @@ function paySet(x,d,month){
         close();toast('Đã lưu lương '+x.name);payroll(month)}catch(e){oldServerToast(e)}};
   }});
 }
-const NEED_SERVER='2026-12-13a';let SRV_VER=null;
+const NEED_SERVER='2026-12-13b';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}
