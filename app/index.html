@@ -3627,7 +3627,8 @@ function viewMore(el){
       ['web','Lấy sản phẩm từ website',()=>goTo('san-pham',importWebForm),can('san_pham')]]],
     ['Tài chính và báo cáo',[
       ['chart','Báo cáo doanh thu',()=>goTo('bao-cao'),can('bao_cao')],
-      ['cash','Sổ quỹ',()=>goTo('so-quy'),can('so_quy')]]],
+      ['cash','Sổ quỹ',()=>goTo('so-quy'),can('so_quy')],
+      ['chart','Thống kê truy cập web',()=>webStats(),!SERVER||can('bao_cao')]]],
     ['Hệ thống',[
       ['staff','Nhân viên và chi nhánh',()=>goTo('nhan-vien'),can('quan_tri')],
       ['doc','Hợp đồng mua bán, ký gửi',()=>goTo('hop-dong'),can('quan_tri')],
@@ -3654,6 +3655,32 @@ function viewMore(el){
   bindAtt(el);
   const bs=$('#brSel',el);bs&&(bs.onchange=()=>setBranch(bs.value));
   $('#mq',el).oninput=e=>{const q=e.target.value.trim().toLowerCase();$$('.more-grp',el).forEach(g=>{let any=0;$$('.more-row',g).forEach(r=>{const v=!q||r.dataset.k.includes(q);r.hidden=!v;any+=v});g.hidden=!any})};
+}
+/* Thống kê truy cập web eyemedi.vn: số nhanh từ bộ đếm (/tk/dem.js) + báo cáo chi tiết (Artifact đọc Sheet "Khách truy cập") */
+const WEB_STATS_API='https://script.google.com/macros/s/AKfycbzTE8l007v5XfusO_8hSE1r1J83AA2-mK9CbuE9xdfChZkwBGRMEqYTlKuPgPThX6NtBw/exec';
+const WEB_STATS_REPORT='https://claude.ai/artifact/NZ2ocMsbp64NJBd9dAedba';
+const WEB_STATS_SHEET='https://docs.google.com/spreadsheets/d/1XDX_WZl9ZLeNHF-VHzdvKf4cGizXmqGzOrTDpuWq2HA/edit';
+function webStats(){
+  modal(`<h2>Thống kê truy cập web</h2>
+    <div class="small muted">Số liệu của website eyemedi.vn (không tính phần mềm bán hàng), tự cập nhật mỗi 10 giây khi cửa sổ này mở.</div>
+    <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">
+      <div class="card stat"><div class="lb">Đang xem web</div><div class="v num" id="ws_on">…</div><div class="d muted">Thiết bị đang mở</div></div>
+      <div class="card stat"><div class="lb">Lượt xem hôm nay</div><div class="v num" id="ws_today">…</div><div class="d muted">Từ 0 giờ</div></div>
+      <div class="card stat"><div class="lb">Tổng lượt xem</div><div class="v num" id="ws_total">…</div><div class="d muted">Từ 08/12/2026</div></div>
+    </div>
+    <div class="small" id="ws_err" style="color:var(--bad)" hidden>Chưa đọc được bộ đếm. Kiểm tra mạng rồi mở lại.</div>
+    <div class="small muted">Báo cáo chi tiết có thời gian xem, lượt bấm mua, sản phẩm được bấm, nguồn khách và thiết bị. Cần đăng nhập tài khoản có quyền xem Sheet "Khách truy cập".</div>
+    <div class="acts"><a class="btn" href="${WEB_STATS_SHEET}" target="_blank" rel="noopener">Mở Google Sheet</a><a class="btn pri" href="${WEB_STATS_REPORT}" target="_blank" rel="noopener">Báo cáo chi tiết</a><button class="btn" data-close>Đóng</button></div>`,
+  {onMount:(m)=>{
+    const fmt=n=>Number(String(n==null?'':n).replace(/\D/g,'')||0).toLocaleString('vi-VN');
+    const load=()=>fetch(WEB_STATS_API,{credentials:'omit'}).then(r=>r.json()).then(d=>{
+      if(!document.body.contains(m)){clearInterval(t);return}
+      $('#ws_err',m).hidden=true;
+      $('#ws_on',m).textContent=fmt(d.dangXem);$('#ws_today',m).textContent=fmt(d.homNay);$('#ws_total',m).textContent=fmt(d.tong);
+    }).catch(()=>{if(document.body.contains(m))$('#ws_err',m).hidden=false});
+    const t=setInterval(()=>{if(!document.body.contains(m))clearInterval(t);else if(!document.hidden)load()},10000);
+    load();
+  }});
 }
 /* Cài đặt kết nối SPX: mã lưu ở máy chủ Apps Script (Script Properties), app chỉ hiện 4 ký tự cuối */
 async function spxForm(){
