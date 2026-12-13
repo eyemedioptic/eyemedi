@@ -518,7 +518,7 @@ function viewDashboard(el){
   const pend=ords().filter(o=>['pending','pushed','shipping'].includes(o.status));
   const recent=[...ords()].sort((a,b)=>b.date-a.date).slice(0,8);
   el.innerHTML=`
-  <div class="head"><h1>Tổng quan hôm nay${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><a class="btn pri" href="#ban-hang">+ Tạo đơn bán</a></div>
+  <div class="head"><h1>Tổng quan hôm nay${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><button class="btn" data-scango title="Quét mã vạch sản phẩm để bán">${SCAN_IC} Quét mã</button><a class="btn pri" href="#ban-hang">+ Tạo đơn bán</a></div>
   <div class="stats">
     <div class="card stat"><div class="lb">Doanh thu hôm nay</div><div class="v num">${money(tRev)}</div><div class="d ${delta==null?'muted':delta>=0?'':'muted'}" style="color:${delta==null?'':delta>=0?'var(--good)':'var(--bad)'}">${delta==null?'Hôm qua chưa có đơn':(delta>=0?'▲ ':'▼ ')+Math.abs(delta)+'% so với hôm qua'}</div></div>
     <div class="card stat"><div class="lb">Số đơn hôm nay</div><div class="v num">${tOrders.length}</div><div class="d muted">Hôm qua: ${yOrders.length} đơn</div></div>
@@ -1166,7 +1166,7 @@ function ordersTable(list){
 }
 function bindOrderRows(el){$$('[data-oid]',el).forEach(r=>r.onclick=()=>showReceipt(S.orders.find(o=>o.id===r.dataset.oid)))}
 function viewOrders(el){
-  el.innerHTML=`<div class="head"><h1>Đơn hàng</h1><span class="grow"></span>${SERVER&&can('don_tat_ca')?'<button class="btn" id="ctvSite">Đơn trên trang CTV</button>':''}${can('ban_hang')?'<button class="btn" id="impSheet">Nhập đơn từ Sheet / Excel</button>':''}<a class="btn pri" href="#ban-hang">+ Tạo đơn</a></div>
+  el.innerHTML=`<div class="head"><h1>Đơn hàng</h1><span class="grow"></span>${SERVER&&can('don_tat_ca')?'<button class="btn" id="ctvSite">Đơn trên trang CTV</button>':''}${can('ban_hang')?'<button class="btn" id="impSheet">Nhập đơn từ Sheet / Excel</button>':''}${can('ban_hang')||can('kho')?`<button class="btn" data-scango title="Quét mã vạch sản phẩm để bán">${SCAN_IC} Quét mã</button>`:''}<a class="btn pri" href="#ban-hang">+ Tạo đơn</a></div>
   <div class="card">
     <div class="grid4" style="margin-bottom:12px">
       <input id="oq" placeholder="Tìm mã đơn, khách, SĐT hoặc nhân viên" value="${esc(ordFilter.q)}">
@@ -1706,7 +1706,7 @@ function stockForm(type){
       const fill=p=>{$('#n_sku',m).value=p.sku;$('#n_name',m).value=p.name;$('#n_price',m).value=p.price||'';$('#n_cat',m).value=p.cat;hint(`Đã có trong danh mục: ${p.name}, đang tồn ${p.stock}. Số lượng nhập sẽ được cộng thêm.`)};
       $('#n_sku',m).oninput=()=>{const p=bySku($('#n_sku',m).value);if(p)fill(p);else hint($('#n_sku',m).value.trim()?'Mã mới: sẽ tạo sản phẩm mới khi nhập kho.':'')};
       $('#n_name',m).oninput=()=>{const p=byName($('#n_name',m).value);if(p&&!$('#n_sku',m).value.trim())fill(p)};
-      const ncam=$('#n_cam',m);ncam&&(ncam.onclick=()=>camScan(c=>{const i=$('#n_sku',m);i.value=c;i.oninput();if(bySku(c))add();else $('#n_name',m).focus();return bySku(c)?'Đã thêm '+bySku(c).name:'Mã mới '+c+': nhập tên rồi bấm Thêm'},{title:'Quét mã vạch nhập hàng'}));
+      const ncam=$('#n_cam',m);ncam&&(ncam.onclick=()=>camScan(c=>{const i=$('#n_sku',m);i.value=c;i.oninput();const p=bySku(c);if(p){add();return 'Đã thêm vào phiếu nhập: '+p.name}setTimeout(()=>$('#n_name',m).focus(),50);toast('Mã mới '+c+': nhập tên sản phẩm rồi bấm Thêm');return {close:true}},{title:'Quét mã vạch nhập hàng',multi:true}));
       const add=()=>{
         const sku=$('#n_sku',m).value.trim(),name=$('#n_name',m).value.trim(),price=parseNum($('#n_price',m).value),qty=parseNum($('#n_qty',m).value),cat=$('#n_cat',m).value;
         if(!sku){toast('Nhập mã sản phẩm');$('#n_sku',m).focus();return}
@@ -3907,9 +3907,29 @@ function camScan(onCode,{title='Quét mã vạch',multi=false}={}){
     const cfg={fps:12,qrbox:(w,h)=>({width:Math.max(150,Math.floor(w*.85)),height:Math.max(100,Math.floor(Math.min(h*.55,w*.5)))}),disableFlip:false};
     const run=async cam=>{await stop();if(dead)return;try{await sc.start(cam,cfg,hit,()=>{});on=true;if(dead){stop();return}msg('Đưa mã vạch vào giữa khung, giữ máy cách 10–20 cm.')}
       catch(e){const n=String(e&&(e.name||e)||'');msg(/NotAllowed|Permission/i.test(n)?'Chưa cho phép dùng camera. Mở cài đặt trình duyệt, cho trang eyemedi.vn dùng camera rồi thử lại.':/NotFound|Overconstrained|DevicesNotFound/i.test(n)?'Không tìm thấy camera trên máy này.':'Không mở được camera: '+n)}};
-    await run({facingMode:'environment'});
-    try{const cams=await Html5Qrcode.getCameras();if(!dead&&cams&&cams.length>1){const s=$('#cs_cam',m);s.hidden=false;s.innerHTML='<option value="">Camera sau</option>'+cams.map(c=>`<option value="${esc(c.id)}">${esc(c.label||'Camera')}</option>`).join('');s.onchange=()=>run(s.value?s.value:{facingMode:'environment'})}}catch(e){}
+    /* chọn mặc định camera kép mặt sau (lấy nét gần tốt nhất); anh/chị chọn camera khác thì máy nhớ lựa chọn đó */
+    let cams=[];try{cams=await Html5Qrcode.getCameras()||[]}catch(e){}
+    if(dead)return;
+    const pick=bestBackCam(cams);
+    await run(pick?pick.id:{facingMode:'environment'});
+    if(cams.length>1&&!dead){const s=$('#cs_cam',m);s.hidden=false;
+      s.innerHTML=cams.map(c=>`<option value="${esc(c.id)}"${pick&&c.id===pick.id?' selected':''}>${esc(c.label||'Camera')}</option>`).join('');
+      s.onchange=()=>{const c=cams.find(x=>x.id===s.value);try{localStorage.setItem('eyemedi_scan_cam',c&&c.label||'')}catch(e){}run(s.value)}}
   }});
+}
+/* camera sau ưu tiên: đã chọn trước đó > camera kép > camera ba ống kính > camera sau chính (không lấy góc siêu rộng, tele) */
+function bestBackCam(cams){
+  if(!cams||!cams.length)return null;
+  let saved='';try{saved=localStorage.getItem('eyemedi_scan_cam')||''}catch(e){}
+  if(saved){const c=cams.find(x=>x.label===saved);if(c)return c}
+  const L=c=>String(c.label||'').toLowerCase();
+  const back=cams.filter(c=>/back|rear|environment|sau|facing back/.test(L(c)));
+  if(!back.length)return null;
+  const notOdd=c=>!/ultra|siêu rộng|tele|macro|depth|độ sâu/.test(L(c));
+  return back.find(c=>/back dual camera|camera kép mặt sau/.test(L(c)))||back.find(c=>/dual|kép/.test(L(c))&&!/ultra|siêu/.test(L(c)))||back.find(c=>/dual|kép/.test(L(c)))
+    ||back.find(c=>/triple|ba ống/.test(L(c)))
+    ||back.find(c=>/camera2 0\b|camera 0\b/.test(L(c)))
+    ||back.find(notOdd)||back[0];
 }
 /* máy tính: hướng dẫn + thử máy quét, có nút dùng webcam */
 function scannerPanel(){
@@ -3926,6 +3946,21 @@ function scannerPanel(){
     $('#sp_cam',m).onclick=()=>{close();camScan(posScan,{title:'Quét bằng webcam',multi:true})};
   }});
 }
+/* nút Quét mã cạnh Tạo đơn (Tổng quan, Đơn hàng): sang Bán hàng rồi mở quét */
+function scanSell(){const go=()=>{const s=$('#posScanB');if(s)s.click();else if(!isTouchDev())scannerPanel()};
+  if(location.hash==='#ban-hang')go();else goTo('ban-hang',go)}
+function scanImport(){const go=()=>{stockForm('nhap');setTimeout(()=>{const c=$('#n_cam');if(c)c.click();else{const i=$('#n_sku');i&&i.focus();toast('Quét mã bằng máy quét vào ô Mã sản phẩm, mỗi lần quét thêm 1 cái')}},80)};
+  if(location.hash==='#kho')go();else goTo('kho',go)}
+function scanChooser(){
+  const sell=can('ban_hang'),imp=can('kho');
+  if(!(sell&&imp)){(imp?scanImport:scanSell)();return}
+  modal(`<h2>Quét mã vạch để…</h2>
+    <div class="grid2" style="margin-top:6px"><button type="button" class="btn pri" id="sc_sell" style="padding:16px">${SCAN_IC} Bán hàng<br><span class="small" style="font-weight:400">thêm vào giỏ hàng</span></button>
+    <button type="button" class="btn" id="sc_imp" style="padding:16px">${SCAN_IC} Nhập hàng<br><span class="small" style="font-weight:400">thêm vào phiếu nhập kho</span></button></div>
+    <div class="acts"><button type="button" class="btn" data-close>Thôi</button></div>`,{onMount:(m,close)=>{
+    $('#sc_sell',m).onclick=()=>{close();scanSell()};$('#sc_imp',m).onclick=()=>{close();scanImport()}}});
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-scango]');if(!b)return;e.preventDefault();scanChooser()});
 /* nhận máy quét toàn cục: chuỗi ký tự gõ rất nhanh (<35ms/ký tự) kết thúc bằng Enter */
 (()=>{let buf='',lastT=0,startT=0,tgt=null,before='';
   const editable=el=>el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
