@@ -2969,80 +2969,107 @@ const payInp=(id,v,ph)=>`<input type="text" inputmode="numeric" id="${id}" value
 const payBindMoney=m=>$$('[data-money]',m).forEach(r=>r.oninput=()=>{const n=r.value.replace(/\D/g,'');r.value=n?Number(n).toLocaleString('vi-VN'):''});
 const payBaseHow=(x,std)=>x.type==='gio'?`${money(x.rate)}/giờ × ${fH(x.hours)}`:x.type==='thang'?`${money(x.rate)} ÷ ${std} × ${x.days} ngày`:'Chưa đặt lương';
 const payLateHow=x=>x.lateMin||x.earlyMin?lateTxt(x.lateMin,x.earlyMin)+(x.type==='gio'?' (đã không tính giờ)':''):'';
-const payComHow=x=>x.comMode==='tay'?'Nhập tay':x.tier?`Mức ${x.tier.level}: ${x.tier.pct}% × ${money(x.rev)}`:x.rev?`${money(x.rev)} chưa đạt mức`:'';
+const payStepLb=s=>(s.over?'vượt ':'từ ')+(Math.abs(s.ratio-33.33)<.01?'1/3':s.ratio===50?'1/2':s.ratio+'%')+' mục tiêu';
+const payTgtHow=x=>x.target>0?`Doanh thu ${money(x.rev)} / mục tiêu ${money(x.target)} = ${String(x.ratio).replace('.',',')}%`:'';
+const payComHow=x=>x.comMode==='tay'?'Nhập tay':x.step?`Đạt ${payStepLb(x.step)}: ${x.step.pct}% × ${money(x.rev)}`:x.target>0?(x.rev?'Chưa đạt mốc hoa hồng':''):x.tier?`Mức ${x.tier.level}: ${x.tier.pct}% × ${money(x.rev)}`:x.rev?`${money(x.rev)} chưa đạt mức`:'';
+const payKpiHow=(x,d)=>x.kpi?`${d.rule.kpi}% × ${money(x.rev)} (đạt mục tiêu)`:x.target>0?'Chưa đạt mục tiêu':'Chưa đặt mục tiêu';
+const payBadge=x=>(x.top3?'<span class="pill good">Bán tốt nhất 3 tháng liền</span> ':x.top?'<span class="pill good">Bán tốt nhất tháng</span> ':'');
 function payXlsx(d){
   const [y,m]=d.month.split('-');
-  const rows=[['Nhân viên','Kiểu lương','Mức lương','Ngày công','Ngày công chuẩn','Giờ làm','Lương cơ bản','Doanh thu','Mức hoa hồng','Hoa hồng','Thưởng','Ghi chú thưởng','Phạt','Ghi chú phạt','Ứng lương','Ghi chú ứng','Phút trễ','Phút về sớm','Trừ trễ/về sớm','Thực nhận']]
-    .concat(d.rows.map(x=>[x.name,PAY_TYPE[x.type]||'Chưa đặt',x.rate,x.days,x.type==='thang'?d.std:'',x.hours,x.base,x.rev,x.comMode==='tay'?'Nhập tay':x.tier?'Mức '+x.tier.level+' ('+x.tier.pct+'%)':'',x.com,x.bonus,x.bonusNote,x.penalty,x.penaltyNote,x.advance,x.advanceNote,x.lateMin,x.earlyMin,x.deduct,x.pay]));
-  rows.push(['Tổng cộng','','','','','',d.total.base,'','',d.total.com,d.total.bonus,'',d.total.penalty,'',d.total.advance,'','','',d.total.deduct,d.total.pay]);
-  loadXlsx().then(X=>{const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[24,10,12,9,9,9,13,13,14,12,11,20,11,20,11,20,9,9,12,14].map(w=>({wch:w}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Luong T'+m+'-'+y);X.writeFile(wb,'bang-luong-'+d.month+'.xlsx')})
+  const rows=[['Nhân viên','Kiểu lương','Mức lương','Ngày công','Ngày công chuẩn','Giờ làm','Lương cơ bản','Doanh thu','Mục tiêu','% mục tiêu','Mức hoa hồng','Hoa hồng','Thưởng KPI','Thưởng','Ghi chú thưởng','Phạt','Ghi chú phạt','Ứng lương','Ghi chú ứng','Phút trễ','Phút về sớm','Trừ trễ/về sớm','Thực nhận','Ghi nhận']]
+    .concat(d.rows.map(x=>[x.name,PAY_TYPE[x.type]||'Chưa đặt',x.rate,x.days,x.type==='thang'?d.std:'',x.hours,x.base,x.rev,x.target||'',x.ratio==null?'':x.ratio,
+      x.comMode==='tay'?'Nhập tay':x.step?x.step.pct+'% ('+payStepLb(x.step)+')':x.tier?'Mức '+x.tier.level+' ('+x.tier.pct+'%)':'',x.com,x.kpi,x.bonus,x.bonusNote,x.penalty,x.penaltyNote,x.advance,x.advanceNote,x.lateMin,x.earlyMin,x.deduct,x.pay,
+      x.top3?'Bán tốt nhất 3 tháng liền':x.top?'Bán tốt nhất tháng':'']));
+  rows.push(['Tổng cộng','','','','','',d.total.base,'','','','',d.total.com,d.total.kpi,d.total.bonus,'',d.total.penalty,'',d.total.advance,'','','',d.total.deduct,d.total.pay,'']);
+  loadXlsx().then(X=>{const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[24,10,12,9,9,9,13,13,13,9,20,12,12,11,20,11,20,11,20,9,9,12,14,22].map(w=>({wch:w}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Luong T'+m+'-'+y);X.writeFile(wb,'bang-luong-'+d.month+'.xlsx')})
     .catch(e=>toast(e.message));
 }
 async function payroll(month){
   month=month||vnToday().slice(0,7);let d;
   try{d=await api('posPayroll',{month})}catch(e){oldServerToast(e);return}
   $$('.ov').forEach(x=>x.remove());
-  const [y,m]=month.split('-'),T=d.total;
+  d.rule=d.rule||{kpi:0,steps:[]};
+  const [y,m]=month.split('-'),T=d.total;T.kpi=T.kpi||0;
+  const neg=v=>v?'−'+money(v):'—',note=t=>t?`<div class="small muted">${esc(t)}</div>`:'',how=t=>t?`<div class="small muted">${t}</div>`:'';
   modal(`<h2>${d.admin?'Bảng lương':'Lương của tôi'} tháng ${m}/${y}</h2>
     <div class="grid2" style="gap:8px"><label class="f">Tháng<input type="month" id="pyM" value="${month}"></label>
       <label class="f">Ngày công chuẩn của tháng<input type="number" id="pyS" min="1" max="31" step="0.5" value="${d.std}"${d.admin?'':' disabled'}></label></div>
-    <div class="small muted" style="margin:-2px 0 8px">Lương theo giờ = mức lương/giờ × tổng giờ làm (cộng các lần check-in đến check-out trong ngày). Lương cố định = lương tháng ÷ ngày công chuẩn × số ngày có check-in. Hoa hồng tính trên doanh thu đơn hoàn thành do nhân viên tạo, giống Báo cáo doanh thu. Đi trễ, về sớm so với lịch ca đã duyệt: lương cố định trừ theo lương 1 giờ của ca (lương ngày ÷ số giờ ca). Thực nhận = lương cơ bản + hoa hồng + thưởng − phạt − ứng lương − trừ trễ/về sớm.</div>
+    <details class="small muted" style="margin:-2px 0 8px"><summary>Cách tính</summary>Lương theo giờ = mức lương/giờ × tổng giờ làm (cộng các lần check-in đến check-out trong ngày). Lương cố định = lương tháng ÷ ngày công chuẩn × số ngày có check-in.
+      Doanh thu = đơn hoàn thành do nhân viên tạo, giống Báo cáo doanh thu. Hoa hồng theo mức cao nhất đạt được so với doanh thu mục tiêu (${d.rule.steps.map(s=>payStepLb(s)+' '+s.pct+'%').join(', ')||'chưa đặt'}), tính trên toàn bộ doanh thu, không cộng dồn. Thưởng KPI ${d.rule.kpi}% doanh thu khi đạt từ 100% mục tiêu.
+      Đi trễ, về sớm so với lịch ca đã duyệt: lương cố định trừ theo lương 1 giờ của ca. Thực nhận = lương cơ bản + hoa hồng + thưởng KPI + thưởng − phạt − ứng lương − trừ trễ/về sớm.</details>
     ${!d.admin&&d.rows.length===1?(x=>{const L=[['Ngày công',`${x.days} ngày · ${fH(x.hours)}`+(x.open?` <div class="small" style="color:var(--warn)">${x.open} lần thiếu check-out (không tính giờ)</div>`:'')],
-        ['Lương cơ bản',(x.type?money(x.base):'<span class="muted">Chưa đặt lương</span>')+`<div class="small muted">${payBaseHow(x,d.std)}</div>`],
-        ['Hoa hồng',money(x.com)+(payComHow(x)?`<div class="small muted">${payComHow(x)}</div>`:'')],
-        ['Thưởng',(x.bonus?money(x.bonus):'—')+(x.bonusNote?`<div class="small muted">${esc(x.bonusNote)}</div>`:'')],
-        ['Phạt',(x.penalty?'−'+money(x.penalty):'—')+(x.penaltyNote?`<div class="small muted">${esc(x.penaltyNote)}</div>`:'')],
-        ['Ứng lương',(x.advance?'−'+money(x.advance):'—')+(x.advanceNote?`<div class="small muted">${esc(x.advanceNote)}</div>`:'')],
-        ['Trễ, về sớm',(x.deduct?'−'+money(x.deduct):'—')+(payLateHow(x)?`<div class="small muted">${payLateHow(x)}</div>`:'')]];
+        ['Lương cơ bản',(x.type?money(x.base):'<span class="muted">Chưa đặt lương</span>')+how(payBaseHow(x,d.std))],
+        ['Doanh thu',money(x.rev)+how(x.target>0?'Mục tiêu '+money(x.target)+' · đạt '+String(x.ratio).replace('.',',')+'%':'')],
+        ['Hoa hồng',money(x.com)+how(payComHow(x))],
+        ['Thưởng KPI',(x.kpi?money(x.kpi):'—')+how(payKpiHow(x,d))],
+        ['Thưởng',(x.bonus?money(x.bonus):'—')+note(x.bonusNote)],
+        ['Phạt',neg(x.penalty)+note(x.penaltyNote)],
+        ['Ứng lương',neg(x.advance)+note(x.advanceNote)],
+        ['Trễ, về sớm',neg(x.deduct)+how(payLateHow(x))]];
       return `<div class="tbl-wrap"><table><tbody>${L.map(([k,v])=>`<tr><td>${k}</td><td class="r num">${v}</td></tr>`).join('')}</tbody><tfoot><tr><th>Thực nhận</th><th class="r num" style="font-size:16px">${money(x.pay)}</th></tr></tfoot></table></div>`})(d.rows[0]):
-    d.rows.length?`<div class="tbl-wrap"><table><thead><tr><th style="min-width:150px">Nhân viên</th><th class="r">Lương cơ bản</th><th class="r">Hoa hồng</th><th class="r">Thưởng</th><th class="r">Phạt</th><th class="r">Ứng lương</th><th class="r">Trễ, về sớm</th><th class="r">Thực nhận</th>${d.admin?'<th></th>':''}</tr></thead><tbody>
-      ${d.rows.map((x,i)=>`<tr><td><b>${esc(x.name)}</b><div class="small muted">${x.days} ngày công · ${fH(x.hours)}</div>${x.open?`<div class="small" style="color:var(--warn)">${x.open} lần thiếu check-out (không tính giờ)</div>`:''}</td>
-        <td class="r num">${x.type?money(x.base):'<span class="muted">—</span>'}<div class="small muted">${payBaseHow(x,d.std)}</div></td>
-        <td class="r num">${money(x.com)}<div class="small muted">${payComHow(x)}</div></td>
-        <td class="r num">${x.bonus?money(x.bonus):'—'}${x.bonusNote?`<div class="small muted">${esc(x.bonusNote)}</div>`:''}</td>
-        <td class="r num">${x.penalty?'−'+money(x.penalty):'—'}${x.penaltyNote?`<div class="small muted">${esc(x.penaltyNote)}</div>`:''}</td>
-        <td class="r num">${x.advance?'−'+money(x.advance):'—'}${x.advanceNote?`<div class="small muted">${esc(x.advanceNote)}</div>`:''}</td>
-        <td class="r num">${x.deduct?'−'+money(x.deduct):'—'}${payLateHow(x)?`<div class="small muted">${payLateHow(x)}</div>`:''}</td>
+    d.rows.length?`<div class="tbl-wrap"><table><thead><tr><th style="min-width:150px">Nhân viên</th><th class="r">Lương cơ bản</th><th class="r">Doanh thu</th><th class="r">Hoa hồng</th><th class="r">Thưởng KPI</th><th class="r">Thưởng</th><th class="r">Phạt</th><th class="r">Ứng lương</th><th class="r">Trễ, về sớm</th><th class="r">Thực nhận</th>${d.admin?'<th></th>':''}</tr></thead><tbody>
+      ${d.rows.map((x,i)=>`<tr><td><b>${esc(x.name)}</b><div class="small muted">${x.days} ngày công · ${fH(x.hours)}</div>${x.open?`<div class="small" style="color:var(--warn)">${x.open} lần thiếu check-out (không tính giờ)</div>`:''}${payBadge(x)?`<div style="margin-top:2px">${payBadge(x)}</div>`:''}</td>
+        <td class="r num">${x.type?money(x.base):'<span class="muted">—</span>'}${how(payBaseHow(x,d.std))}</td>
+        <td class="r num">${money(x.rev)}${how(x.target>0?'Mục tiêu '+money(x.target)+'<br>Đạt '+String(x.ratio).replace('.',',')+'%':'Chưa đặt mục tiêu')}</td>
+        <td class="r num">${money(x.com)}${how(payComHow(x))}</td>
+        <td class="r num">${x.kpi?money(x.kpi):'—'}${how(x.kpi?d.rule.kpi+'% doanh thu':'')}</td>
+        <td class="r num">${x.bonus?money(x.bonus):'—'}${note(x.bonusNote)}</td>
+        <td class="r num">${neg(x.penalty)}${note(x.penaltyNote)}</td>
+        <td class="r num">${neg(x.advance)}${note(x.advanceNote)}</td>
+        <td class="r num">${neg(x.deduct)}${how(payLateHow(x))}</td>
         <td class="r num"><b>${money(x.pay)}</b></td>
         ${d.admin?`<td class="r"><button class="btn sm" data-pe="${i}">Sửa</button></td>`:''}</tr>`).join('')}
-      </tbody>${d.admin&&d.rows.length>1?`<tfoot><tr><th>Tổng cộng</th><th class="r num">${money(T.base)}</th><th class="r num">${money(T.com)}</th><th class="r num">${money(T.bonus)}</th><th class="r num">${T.penalty?'−'+money(T.penalty):'—'}</th><th class="r num">${T.advance?'−'+money(T.advance):'—'}</th><th class="r num">${T.deduct?'−'+money(T.deduct):'—'}</th><th class="r num">${money(T.pay)}</th><th></th></tr></tfoot>`:''}</table></div>`:'<div class="empty">Chưa có nhân viên nào</div>'}
-    <div class="acts"><button class="btn" data-close>Đóng</button>${d.admin?'<button class="btn" id="pyT">10 mức hoa hồng</button>':''}${d.rows.length?'<button class="btn" id="pyX">Tải Excel</button>':''}</div>`,
+      </tbody>${d.admin&&d.rows.length>1?`<tfoot><tr><th>Tổng cộng</th><th class="r num">${money(T.base)}</th><th></th><th class="r num">${money(T.com)}</th><th class="r num">${money(T.kpi)}</th><th class="r num">${money(T.bonus)}</th><th class="r num">${neg(T.penalty)}</th><th class="r num">${neg(T.advance)}</th><th class="r num">${neg(T.deduct)}</th><th class="r num">${money(T.pay)}</th><th></th></tr></tfoot>`:''}</table></div>
+      ${d.admin&&d.rows.some(x=>x.top)?'<div class="small muted" style="margin-top:6px">Người bán tốt nhất tháng, 3 tháng liền được đánh dấu để ban giám đốc khen thưởng riêng: nhập số tiền ở mục Thưởng của người đó.</div>':''}`:'<div class="empty">Chưa có nhân viên nào</div>'}
+    <div class="acts"><button class="btn" data-close>Đóng</button>${d.admin?'<button class="btn" id="pyK">KPI mục tiêu</button><button class="btn" id="pyT">Quy chế hoa hồng, KPI</button>':''}${d.rows.length?'<button class="btn" id="pyX">Tải Excel</button>':''}</div>`,
   {wide:true,onMount:(mm)=>{
     $('#pyM',mm).onchange=e=>{if(e.target.value)payroll(e.target.value)};
     const s=$('#pyS',mm);if(d.admin)s.onchange=async()=>{const v=Number(s.value);if(!(v>=1&&v<=31)){toast('Số ngày công chuẩn từ 1 đến 31');return}
       try{await api('posPayConfig',{month,std:v});toast('Đã lưu ngày công chuẩn tháng '+m+'/'+y);payroll(month)}catch(e){oldServerToast(e)}};
     const x=$('#pyX',mm);x&&(x.onclick=()=>payXlsx(d));
     const t=$('#pyT',mm);t&&(t.onclick=()=>payTiers(d,month));
+    const k=$('#pyK',mm);k&&(k.onclick=()=>kpiTargets(month));
     $$('[data-pe]',mm).forEach(b=>b.onclick=()=>paySet(d.rows[+b.dataset.pe],d,month));
   }});
 }
+/* Quy chế: mốc % doanh thu mục tiêu → % hoa hồng, thưởng KPI; 10 mức doanh thu cho nhân viên chưa có mục tiêu */
 function payTiers(d,month){
+  const S6=Array.from({length:6},(_,i)=>d.rule.steps[i]||{ratio:'',over:false,pct:''});
   const L=Array.from({length:10},(_,i)=>d.tiers[i]||{from:'',pct:''});
-  modal(`<h2>10 mức hoa hồng theo doanh thu</h2>
-    <div class="small muted" style="margin-bottom:8px">Doanh thu tháng của nhân viên đạt mức nào thì hưởng % của mức đó trên toàn bộ doanh thu. Để trống mức không dùng.</div>
+  modal(`<h2>Quy chế hoa hồng, thưởng KPI</h2>
+    <h3 style="margin:4px 0 6px">Theo doanh thu mục tiêu</h3>
+    <div class="small muted" style="margin-bottom:6px">Áp mức cao nhất nhân viên đạt được, tính % trên toàn bộ doanh thu cá nhân, không cộng dồn. "Vượt" nghĩa là phải cao hơn mốc, bỏ tích là đạt từ mốc trở lên.</div>
+    <div class="tbl-wrap"><table><thead><tr><th>Mốc (% mục tiêu)</th><th>Vượt</th><th>% hoa hồng</th></tr></thead><tbody>
+      ${S6.map((t,i)=>`<tr><td><input type="number" id="prR${i}" min="0" max="1000" step="0.01" value="${t.ratio===''?'':t.ratio}" style="width:110px"></td><td><input type="checkbox" id="prO${i}"${t.over?' checked':''}></td><td><input type="number" id="prP${i}" min="0" max="100" step="0.1" value="${t.pct===''?'':t.pct}" style="width:90px"></td></tr>`).join('')}
+    </tbody></table></div>
+    <label class="f" style="margin-top:8px">Thưởng KPI khi đạt từ 100% mục tiêu (% doanh thu)<input type="number" id="prK" min="0" max="100" step="0.1" value="${d.rule.kpi}"></label>
+    <details style="margin-top:8px"><summary class="small">10 mức theo doanh thu (cho nhân viên chưa đặt mục tiêu)</summary>
     <div class="tbl-wrap"><table><thead><tr><th>Mức</th><th>Doanh thu từ (đồng)</th><th>% hoa hồng</th></tr></thead><tbody>
       ${L.map((t,i)=>`<tr><td class="num">${i+1}</td><td>${payInp('ptF'+i,t.from,'')}</td><td><input type="number" id="ptP${i}" min="0" max="100" step="0.1" value="${t.pct===''?'':t.pct}" style="width:90px"></td></tr>`).join('')}
-    </tbody></table></div>
+    </tbody></table></div></details>
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="ptOk">Lưu</button></div>`,
   {onMount:(m,close)=>{payBindMoney(m);
     $('#ptOk',m).onclick=async()=>{
+      const steps=S6.map((_,i)=>({ratio:Number($('#prR'+i,m).value)||0,over:$('#prO'+i,m).checked,pct:Number($('#prP'+i,m).value)||0})).filter(t=>t.ratio||t.pct);
       const tiers=L.map((_,i)=>({from:payNum($('#ptF'+i,m).value),pct:Number($('#ptP'+i,m).value)||0})).filter(t=>t.from||t.pct);
       const fs=tiers.map(t=>t.from);if(new Set(fs).size!==fs.length){toast('Hai mức đang trùng doanh thu');return}
-      try{await api('posPayConfig',{month,tiers});close();toast('Đã lưu '+tiers.length+' mức hoa hồng');payroll(month)}catch(e){oldServerToast(e)}};
+      try{await api('posPayConfig',{month,tiers,rule:{kpi:Number($('#prK',m).value)||0,steps}});close();toast('Đã lưu quy chế hoa hồng');payroll(month)}catch(e){oldServerToast(e)}};
   }});
 }
 function paySet(x,d,month){
   const [y,mo]=month.split('-');
   modal(`<h2>${esc(x.name)} · tháng ${mo}/${y}</h2>
-    <h3 style="margin:4px 0 6px">Lương cơ bản (áp dụng mọi tháng)</h3>
+    <h3 style="margin:4px 0 6px">Lương cơ bản, mục tiêu (áp dụng mọi tháng)</h3>
     <div class="grid2" style="gap:8px"><label class="f">Kiểu lương<select id="psT"><option value="">Chưa đặt</option><option value="gio"${x.type==='gio'?' selected':''}>Theo giờ</option><option value="thang"${x.type==='thang'?' selected':''}>Cố định theo tháng</option></select></label>
       <label class="f"><span id="psL">Mức lương</span>${payInp('psR',x.rate)}</label></div>
     <div class="small muted" id="psH"></div>
+    <label class="f">Doanh thu mục tiêu mỗi tháng (đồng)${payInp('psG',x.targetMonth?'':x.target,'Để trống = chưa giao mục tiêu')}</label>
     <h3 style="margin:12px 0 6px">Thu nhập tháng ${mo}/${y}</h3>
-    <label class="f">Hoa hồng<select id="psCM"><option value="auto"${x.comMode!=='tay'?' selected':''}>Tự tính theo 10 mức doanh thu</option><option value="tay"${x.comMode==='tay'?' selected':''}>Nhập tay</option></select></label>
-    <div class="small muted" id="psCA">Doanh thu ${money(x.rev)} (${x.orders} đơn hoàn thành) · ${x.tier?`đạt mức ${x.tier.level} (${x.tier.pct}%) = ${money(Math.round(x.rev*x.tier.pct/100))}`:d.tiers.length?'chưa đạt mức nào':'chưa đặt 10 mức hoa hồng'}</div>
+    <label class="f">Mục tiêu riêng tháng này (để trống = dùng mục tiêu mỗi tháng)${payInp('psGM',x.targetMonth?x.target:'','')}</label>
+    <div class="small muted">${payTgtHow(x)||'Doanh thu '+money(x.rev)} (${x.orders} đơn hoàn thành)${x.target>0?` · hoa hồng tự tính ${x.step?x.step.pct+'% = '+money(Math.round(x.rev*x.step.pct/100)):'0₫'} · thưởng KPI ${money(x.kpi)}`:''}</div>
+    <label class="f">Hoa hồng<select id="psCM"><option value="auto"${x.comMode!=='tay'?' selected':''}>Tự tính theo quy chế</option><option value="tay"${x.comMode==='tay'?' selected':''}>Nhập tay</option></select></label>
     <label class="f" id="psCW">Số tiền hoa hồng${payInp('psC',x.comMode==='tay'?x.com:'')}</label>
-    <div class="grid2" style="gap:8px"><label class="f">Thưởng${payInp('psB',x.bonus)}</label><label class="f">Lý do thưởng<input id="psBN" maxlength="200" value="${esc(x.bonusNote)}"></label>
+    <div class="grid2" style="gap:8px"><label class="f">Thưởng${payInp('psB',x.bonus)}</label><label class="f">Lý do thưởng<input id="psBN" maxlength="200" value="${esc(x.bonusNote||(x.top3?'Bán tốt nhất 3 tháng liền':x.top?'Bán tốt nhất tháng':''))}"></label>
       <label class="f">Phạt${payInp('psP',x.penalty)}</label><label class="f">Lý do phạt<input id="psPN" maxlength="200" value="${esc(x.penaltyNote)}"></label>
       <label class="f">Ứng lương${payInp('psA',x.advance)}</label><label class="f">Ghi chú ứng lương<input id="psAN" maxlength="200" value="${esc(x.advanceNote)}"></label></div>
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="psOk">Lưu</button></div>`,
@@ -3053,13 +3080,36 @@ function paySet(x,d,month){
       cw.hidden=cm.value!=='tay'};
     t.onchange=upd;cm.onchange=upd;upd();
     $('#psOk',m).onclick=async()=>{const rate=payNum(r.value);if(t.value&&!rate){toast('Nhập mức lương');return}
-      try{await api('posPaySet',{staffId:x.staffId,type:t.value,rate,month,comMode:cm.value,comAmount:payNum($('#psC',m).value),
-          bonus:payNum($('#psB',m).value),bonusNote:$('#psBN',m).value.trim(),penalty:payNum($('#psP',m).value),penaltyNote:$('#psPN',m).value.trim(),
+      const gm=$('#psGM',m).value.trim();
+      try{await api('posPaySet',{staffId:x.staffId,type:t.value,rate,target:payNum($('#psG',m).value),month,monthTarget:gm?payNum(gm):'',comMode:cm.value,comAmount:payNum($('#psC',m).value),
+          bonus:payNum($('#psB',m).value),bonusNote:$('#psB',m).value.trim()?$('#psBN',m).value.trim():$('#psBN',m).value.trim()===(x.top3?'Bán tốt nhất 3 tháng liền':x.top?'Bán tốt nhất tháng':'')?'':$('#psBN',m).value.trim(),penalty:payNum($('#psP',m).value),penaltyNote:$('#psPN',m).value.trim(),
           advance:payNum($('#psA',m).value),advanceNote:$('#psAN',m).value.trim()});
         close();toast('Đã lưu lương '+x.name);payroll(month)}catch(e){oldServerToast(e)}};
   }});
 }
-const NEED_SERVER='2026-12-13b';let SRV_VER=null;
+/* KPI doanh thu mục tiêu: Admin, quản lý chi nhánh nhập cho từng nhân viên (mục tiêu mỗi tháng + mục tiêu riêng tháng đang xem) */
+async function kpiTargets(month){
+  month=month||vnToday().slice(0,7);let d;
+  try{d=await api('posPayTargets',{month})}catch(e){oldServerToast(e);return}
+  $$('.ov').forEach(x=>x.remove());
+  const [y,m]=month.split('-');
+  modal(`<h2>KPI doanh thu mục tiêu</h2>
+    <label class="f">Tháng<input type="month" id="kpM" value="${month}"></label>
+    <div class="small muted" style="margin-bottom:8px">Mục tiêu mỗi tháng áp dụng cho mọi tháng. Muốn giao riêng tháng ${m}/${y} thì nhập ô "Riêng tháng này" (để trống = dùng mục tiêu mỗi tháng). Doanh thu là đơn hoàn thành do nhân viên tạo.</div>
+    ${d.rows.length?d.rows.map((x,i)=>`<div style="border-top:1px solid var(--line);padding:10px 0"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b style="flex:1">${esc(x.name)}</b><span class="num small">Doanh thu ${money(x.rev)}${x.target>0?` · đạt ${(Math.round(x.rev/x.target*1000)/10).toLocaleString('vi-VN')}%`:''}</span></div>
+        ${x.branches.length?`<div class="small muted">${x.branches.map(b=>esc(brName(b))).join(', ')}</div>`:''}
+        <div class="grid2" style="gap:8px;margin-top:6px"><label class="f" style="margin:0">Mục tiêu mỗi tháng${payInp('kd'+i,x.def,'Chưa giao')}</label><label class="f" style="margin:0">Riêng tháng ${m}/${y}${payInp('km'+i,x.month,'')}</label></div></div>`).join(''):'<div class="empty">Chưa có nhân viên nào thuộc chi nhánh bạn quản lý</div>'}
+    <div class="acts"><button class="btn" data-close>Đóng</button>${d.rows.length?'<button class="btn pri" id="kpOk">Lưu</button>':''}</div>`,
+  {wide:true,onMount:(mm,close)=>{payBindMoney(mm);
+    $('#kpM',mm).onchange=e=>{if(e.target.value)kpiTargets(e.target.value)};
+    const ok=$('#kpOk',mm);ok&&(ok.onclick=async()=>{
+      const items=d.rows.map((x,i)=>{const a=$('#kd'+i,mm).value.trim(),b=$('#km'+i,mm).value.trim();return {staffId:x.staffId,def:a?payNum(a):'',month:b?payNum(b):''}})
+        .filter((it,i)=>it.def!==(d.rows[i].def||'')||it.month!==(d.rows[i].month==null?'':d.rows[i].month));
+      if(!items.length){toast('Chưa có thay đổi');return}
+      ok.disabled=true;try{await api('posPayTargetSet',{month,items});toast('Đã lưu KPI mục tiêu');kpiTargets(month)}catch(e){ok.disabled=false;oldServerToast(e)}});
+  }});
+}
+const NEED_SERVER='2026-12-13c';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}
@@ -3760,6 +3810,7 @@ function viewMore(el){
       ['chart','Báo cáo doanh thu',()=>goTo('bao-cao'),can('bao_cao')],
       ['cash','Sổ quỹ',()=>goTo('so-quy'),can('so_quy')],
       ['cash',can('quan_tri')?'Bảng lương nhân viên':'Lương của tôi',()=>payroll(),SERVER&&ME],
+      ['chart','KPI doanh thu mục tiêu',()=>kpiTargets(),SERVER&&ME&&(can('quan_tri')||ME.role==='quan_ly')],
       ['chart','Thống kê truy cập web',()=>webStats(),!SERVER||can('bao_cao')]]],
     ['Hệ thống',[
       ['staff','Nhân viên và chi nhánh',()=>goTo('nhan-vien'),can('quan_tri')],
