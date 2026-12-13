@@ -27,13 +27,13 @@ function baoCao_(ngay) {
   var mua = bang_(BUY);
   var theoNgay = {}, trang = {}, nguon = {}, tb = {}, sp = {}, gio = [];
   for (var i = 0; i < 24; i++) gio.push(0);
-  var khach = {}, phien = {}, tong = { luotXem: 0, khachMoi: 0, giay: 0, bamMua: 0, donGui: 0 };
+  var khach = {}, phien = {}, moi = {}, tong = { luotXem: 0, khachMoi: 0, giay: 0, bamMua: 0, donGui: 0 };
   xem.forEach(function (r) {
     var d = ngay_(r['Thời gian'], r['Ngày']);
     if (!d || (tu && d < tu)) return;
     var g = num_(r['Thời gian xem (giây)']), k = r['Mã khách'];
     tong.luotXem++; tong.giay += g; khach[k] = 1; phien[r['Phiên'] || k] = 1;
-    if (num_(r['Khách mới']) === 1) tong.khachMoi++;
+    if (num_(r['Khách mới']) === 1) moi[k] = 1;
     var n = nhom_(theoNgay, d, function () { return { ngay: d, xem: 0, kh: {}, giay: 0, bamMua: 0, don: 0 }; });
     n.xem++; n.kh[k] = 1; n.giay += g;
     var p = trang_(r['Trang']);
@@ -67,7 +67,7 @@ function baoCao_(ngay) {
   var soKhach = dem(khach);
   var res = {
     ok: true, tu: tu, homNay: homNay, soNgay: soNgay,
-    tong: { luotXem: tong.luotXem, khach: soKhach, khachMoi: tong.khachMoi, phien: dem(phien),
+    tong: { luotXem: tong.luotXem, khach: soKhach, khachMoi: dem(moi), phien: dem(phien),
       tbGiay: tbg(tong.giay, tong.luotXem), tongPhut: Math.round(tong.giay / 60),
       bamMua: tong.bamMua, donGui: tong.donGui, tyLe: soKhach ? Math.round(tong.bamMua / soKhach * 1000) / 10 : 0 },
     theoNgay: vals(theoNgay).sort(function (a, b) { return a.ngay < b.ngay ? -1 : 1; }).map(function (n) {
