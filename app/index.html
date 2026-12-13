@@ -2980,7 +2980,7 @@ const payCcHow=(x,d)=>x.cc?`Đúng giờ cả ${x.ccDays} ngày có lịch`:x.cc
 const payBadge=x=>(x.top3?'<span class="pill good">Bán tốt nhất 3 tháng liền</span> ':x.top?'<span class="pill good">Bán tốt nhất tháng</span> ':'');
 function payXlsx(d){
   const [y,m]=d.month.split('-');
-  const rows=[['Nhân viên','Kiểu lương','Mức lương','Ngày công','Ngày công chuẩn','Giờ làm','Lương cơ bản','Doanh thu','Mục tiêu','% mục tiêu','Mức hoa hồng','Hoa hồng','Thưởng KPI','Chuyên cần','Thưởng','Ghi chú thưởng','Phạt','Ghi chú phạt','Ứng lương','Ghi chú ứng','Phút trễ','Phút về sớm','Trừ trễ/về sớm','Thực nhận','Ghi nhận']]
+  const rows=[['Nhân viên','Kiểu lương','Mức lương','Ngày công','Ngày công chuẩn','Giờ làm','Lương cơ bản','Doanh thu','Mục tiêu','% mục tiêu','Mức hoa hồng','Hoa hồng','Thưởng KPI','Chuyên cần','Thưởng','Ghi chú thưởng','Phạt','Ghi chú phạt','Ứng lương','Ghi chú ứng','Phút trễ','Phút về sớm','Phạt đi trễ, về sớm','Thực nhận','Ghi nhận']]
     .concat(d.rows.map(x=>[x.name,PAY_TYPE[x.type]||'Chưa đặt',x.rate,x.days,x.type==='thang'?d.std:'',x.hours,x.base,x.rev,x.target||'',x.ratio==null?'':x.ratio,
       x.comMode==='tay'?'Nhập tay':x.step?x.step.pct+'% ('+payStepLb(x.step)+')':x.tier?'Mức '+x.tier.level+' ('+x.tier.pct+'%)':'',x.com,x.kpi,x.cc||0,x.bonus,x.bonusNote,x.penalty,x.penaltyNote,x.advance,x.advanceNote,x.lateMin,x.earlyMin,x.deduct,x.pay,
       x.top3?'Bán tốt nhất 3 tháng liền':x.top?'Bán tốt nhất tháng':'']));
@@ -3024,7 +3024,7 @@ function paySlipLines(x,d){const neg=payNeg,note=payNote,how=payHow;return [['L�
         ['Thưởng',(x.bonus?money(x.bonus):'—')+note(x.bonusNote)],
         ['Phạt',neg(x.penalty)+note(x.penaltyNote)],
         ['Ứng lương',neg(x.advance)+note(x.advanceNote)],
-        ['Trễ, về sớm',neg(x.deduct)+how(payLateHow(x))]]}
+        ['Phạt đi trễ, về sớm',neg(x.deduct)+how(payLateHow(x))]]}
 function paySlipTable(x,d){return `<div class="tbl-wrap"><table><tbody>${paySlipLines(x,d).map(([k,v])=>`<tr><td>${k}</td><td class="r num">${v}</td></tr>`).join('')}</tbody><tfoot><tr><th>Thực nhận</th><th class="r num" style="font-size:16px">${money(x.pay)}</th></tr></tfoot></table></div>`}
 /* Phiếu lương 1 nhân viên: xem chi tiết, in, gửi ảnh qua Zalo */
 function paySlip(x,d,month){
@@ -3059,11 +3059,11 @@ async function payroll(month){
       <label class="f">Ngày công chuẩn (khi chưa xếp lịch)<input type="number" id="pyS" min="1" max="31" step="0.5" value="${d.std}"${d.admin?'':' disabled'}></label></div>
     <details class="small muted" style="margin:-2px 0 8px"><summary>Cách tính</summary>Lương theo giờ = mức lương/giờ × số giờ ca đã duyệt trong lịch làm việc của những ngày có check-in (chưa xếp lịch thì theo giờ check-in đến check-out), trừ phút đi trễ, về sớm. Lương cố định = lương tháng ÷ số ngày có lịch làm việc đã duyệt trong tháng × số ngày có check-in (chưa xếp lịch thì chia cho ngày công chuẩn).
       Doanh thu = đơn hoàn thành do nhân viên tạo, giống Báo cáo doanh thu. Hoa hồng theo mức cao nhất đạt được so với doanh thu mục tiêu (${d.rule.steps.map(s=>payStepLb(s)+' '+s.pct+'%').join(', ')||'chưa đặt'}), tính trên toàn bộ doanh thu, không cộng dồn. Thưởng KPI ${d.rule.kpi}% doanh thu khi đạt từ 100% mục tiêu. Thưởng chuyên cần ${money(d.rule.cc||0)} khi mọi ngày có lịch ca đã duyệt đều check-in đúng hoặc sớm hơn giờ vào ca và check-out đúng hoặc sau giờ ra ca (ngày có lịch mà không chấm công là chưa đạt).
-      Đi trễ, về sớm so với lịch ca đã duyệt: lương cố định trừ theo lương 1 giờ của ca, lương theo giờ trừ theo mức lương/giờ. Thực nhận = lương cơ bản + hoa hồng + thưởng KPI + chuyên cần + thưởng − phạt − ứng lương − trừ trễ/về sớm.</details>
+      Lương cơ bản không bị trừ khi đi trễ, về sớm. Đi trễ, về sớm so với lịch ca đã duyệt tính thành khoản phạt riêng: lương cố định phạt theo lương 1 giờ của ca, lương theo giờ phạt theo mức lương/giờ, tính theo số phút. Đi sớm hơn giờ vào ca và về sau giờ ra ca mọi ngày thì được thưởng chuyên cần. Thực nhận = lương cơ bản + hoa hồng + thưởng KPI + chuyên cần + thưởng − phạt − phạt đi trễ, về sớm − ứng lương.</details>
     ${!d.admin&&d.rows.length===1?paySlipTable(d.rows[0],d):
     d.rows.length?`<div class="paym">${d.rows.map((x,i)=>`<div class="pmr" data-sl="${i}"><div><b>${esc(x.name)}</b><div class="small muted">${paySchTxt(x)} · Chấm công ${x.days} ngày · ${fH(x.hours)}</div>${payBadge(x)?`<div style="margin-top:2px">${payBadge(x)}</div>`:''}</div><div class="r num"><b>${money(x.pay)}</b><div class="small muted">Xem phiếu ›</div></div></div>`).join('')}
       ${d.rows.length>1?`<div class="pmr" style="cursor:default"><div><b>Tổng thực nhận</b></div><div class="r num"><b>${money(T.pay)}</b></div></div>`:''}</div>
-      <div class="tbl-wrap payd"><table><thead><tr><th style="min-width:150px">Nhân viên</th><th class="r">Lương cơ bản</th><th class="r">Doanh thu</th><th class="r">Hoa hồng</th><th class="r">Thưởng KPI</th><th class="r">Chuyên cần</th><th class="r">Thưởng</th><th class="r">Phạt</th><th class="r">Ứng lương</th><th class="r">Trễ, về sớm</th><th class="r">Thực nhận</th>${d.admin?'<th></th>':''}</tr></thead><tbody>
+      <div class="tbl-wrap payd"><table><thead><tr><th style="min-width:150px">Nhân viên</th><th class="r">Lương cơ bản</th><th class="r">Doanh thu</th><th class="r">Hoa hồng</th><th class="r">Thưởng KPI</th><th class="r">Chuyên cần</th><th class="r">Thưởng</th><th class="r">Phạt</th><th class="r">Ứng lương</th><th class="r">Phạt đi trễ, về sớm</th><th class="r">Thực nhận</th>${d.admin?'<th></th>':''}</tr></thead><tbody>
       ${d.rows.map((x,i)=>`<tr><td><a href="#" data-sl="${i}" style="font-weight:700" title="Xem phiếu lương">${esc(x.name)}</a><div class="small muted">${paySchTxt(x)}</div><div class="small muted">Chấm công: ${x.days} ngày · ${fH(x.hours)}</div>${x.open?`<div class="small" style="color:var(--warn)">${x.open} lần thiếu check-out (không tính giờ)</div>`:''}${payBadge(x)?`<div style="margin-top:2px">${payBadge(x)}</div>`:''}</td>
         <td class="r num">${x.type?money(x.base):'<span class="muted">—</span>'}${how(payBaseHow(x,d.std))}</td>
         <td class="r num">${money(x.rev)}${how(x.target>0?'Mục tiêu '+money(x.target)+'<br>Đạt '+String(x.ratio).replace('.',',')+'%':'Chưa đặt mục tiêu')}</td>
