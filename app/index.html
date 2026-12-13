@@ -160,6 +160,8 @@ main a:not(.btn){color:var(--accent)}
 .seg button{border:1px solid var(--line);background:var(--surface);padding:8px 4px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500}
 .seg button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 #prOut{display:none}
+.paym{display:none}@media (max-width:760px){.payd{display:none}.paym{display:block}}
+.paym .pmr{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}.paym .pmr>div:first-child{flex:1;min-width:0}
 @media print{body.printing>*:not(#prOut){display:none!important}body.printing{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important}
   body.printing #prOut{display:block!important}body.printing #prOut,body.printing #prOut *{color:#000!important}
   body.printing #prOut .receipt{position:static;width:100%;max-width:80mm;border:0!important;background:#fff!important;padding:0;font-size:12px;margin:0}
@@ -3059,7 +3061,9 @@ async function payroll(month){
       Doanh thu = đơn hoàn thành do nhân viên tạo, giống Báo cáo doanh thu. Hoa hồng theo mức cao nhất đạt được so với doanh thu mục tiêu (${d.rule.steps.map(s=>payStepLb(s)+' '+s.pct+'%').join(', ')||'chưa đặt'}), tính trên toàn bộ doanh thu, không cộng dồn. Thưởng KPI ${d.rule.kpi}% doanh thu khi đạt từ 100% mục tiêu. Thưởng chuyên cần ${money(d.rule.cc||0)} khi mọi ngày có lịch ca đã duyệt đều check-in đúng hoặc sớm hơn giờ vào ca và check-out đúng hoặc sau giờ ra ca (ngày có lịch mà không chấm công là chưa đạt).
       Đi trễ, về sớm so với lịch ca đã duyệt: lương cố định trừ theo lương 1 giờ của ca. Thực nhận = lương cơ bản + hoa hồng + thưởng KPI + chuyên cần + thưởng − phạt − ứng lương − trừ trễ/về sớm.</details>
     ${!d.admin&&d.rows.length===1?paySlipTable(d.rows[0],d):
-    d.rows.length?`<div class="tbl-wrap"><table><thead><tr><th style="min-width:150px">Nhân viên</th><th class="r">Lương cơ bản</th><th class="r">Doanh thu</th><th class="r">Hoa hồng</th><th class="r">Thưởng KPI</th><th class="r">Chuyên cần</th><th class="r">Thưởng</th><th class="r">Phạt</th><th class="r">Ứng lương</th><th class="r">Trễ, về sớm</th><th class="r">Thực nhận</th>${d.admin?'<th></th>':''}</tr></thead><tbody>
+    d.rows.length?`<div class="paym">${d.rows.map((x,i)=>`<div class="pmr" data-sl="${i}"><div><b>${esc(x.name)}</b><div class="small muted">${paySchTxt(x)} · Chấm công ${x.days} ngày · ${fH(x.hours)}</div>${payBadge(x)?`<div style="margin-top:2px">${payBadge(x)}</div>`:''}</div><div class="r num"><b>${money(x.pay)}</b><div class="small muted">Xem phiếu ›</div></div></div>`).join('')}
+      ${d.rows.length>1?`<div class="pmr" style="cursor:default"><div><b>Tổng thực nhận</b></div><div class="r num"><b>${money(T.pay)}</b></div></div>`:''}</div>
+      <div class="tbl-wrap payd"><table><thead><tr><th style="min-width:150px">Nhân viên</th><th class="r">Lương cơ bản</th><th class="r">Doanh thu</th><th class="r">Hoa hồng</th><th class="r">Thưởng KPI</th><th class="r">Chuyên cần</th><th class="r">Thưởng</th><th class="r">Phạt</th><th class="r">Ứng lương</th><th class="r">Trễ, về sớm</th><th class="r">Thực nhận</th>${d.admin?'<th></th>':''}</tr></thead><tbody>
       ${d.rows.map((x,i)=>`<tr><td><a href="#" data-sl="${i}" style="font-weight:700" title="Xem phiếu lương">${esc(x.name)}</a><div class="small muted">${paySchTxt(x)}</div><div class="small muted">Chấm công: ${x.days} ngày · ${fH(x.hours)}</div>${x.open?`<div class="small" style="color:var(--warn)">${x.open} lần thiếu check-out (không tính giờ)</div>`:''}${payBadge(x)?`<div style="margin-top:2px">${payBadge(x)}</div>`:''}</td>
         <td class="r num">${x.type?money(x.base):'<span class="muted">—</span>'}${how(payBaseHow(x,d.std))}</td>
         <td class="r num">${money(x.rev)}${how(x.target>0?'Mục tiêu '+money(x.target)+'<br>Đạt '+String(x.ratio).replace('.',',')+'%':'Chưa đặt mục tiêu')}</td>
