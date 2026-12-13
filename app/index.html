@@ -2718,6 +2718,7 @@ function bindNotice(el){
 /* ---- Lịch làm việc: nhân viên tự đăng ký giờ vào ca / ra ca theo ngày ---- */
 const ymd=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const vnToday=()=>{try{return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'})}catch(_){return ymd(Date.now())}};
+const vnAddDays=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
 const vnNowHM=()=>{try{return new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hour12:false})}catch(_){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}};
 const hm=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})$/);return m?(+m[1])*60+(+m[2]):null};
 const shHours=x=>{const a=hm(x.in),b=hm(x.out);return a!=null&&b!=null&&b>a?(b-a)/60:0};
@@ -2941,8 +2942,8 @@ async function attHistory(from,to,who){
   from=from||vnToday();to=to||from;who=who||'';let d;
   try{d=await api('posAttList',{from,to})}catch(e){oldServerToast(e);return}
   $$('.ov').forEach(x=>x.remove());
-  const names=[...new Set(d.rows.map(x=>x.staffName))].sort();
-  const rows=d.rows.filter(x=>!who||x.staffName===who).sort((a,b)=>b.at-a.at);
+  const staff=(d.staff&&d.staff.length?d.staff:[...new Map(d.rows.map(x=>[x.staffId,{id:x.staffId,name:x.staffName}])).values()]);
+  const rows=d.rows.filter(x=>!who||x.staffId===who).sort((a,b)=>b.at-a.at);
   const days=new Map();rows.forEach(x=>{const k=x.staffId+'|'+x.date;if(!days.has(k))days.set(k,{name:x.staffName,date:x.date,list:[]});days.get(k).list.push(x)});
   const SHM=d.shifts||{};const lateOf=g=>{const sh=SHM[g.list[0].staffId+'_'+g.date];if(!sh)return null;const l=g.list.slice().sort((a,b)=>a.at-b.at),fi=l.find(x=>x.type==='in'),lo=l.filter(x=>x.type==='out').pop();
     const mm=t=>{const p=String(t||'').split(':').map(Number);return p.length>1?p[0]*60+p[1]+(p[2]||0)/60:null};
@@ -2950,7 +2951,10 @@ async function attHistory(from,to,who){
   const hrs=g=>{const l=g.list.slice().sort((a,b)=>a.at-b.at);let t=0,st=null;l.forEach(x=>{if(x.type==='in')st=x.at;else if(st){t+=x.at-st;st=null}});return t/36e5};
   modal(`<h2>Chấm công</h2>
     <div class="grid2" style="gap:8px"><label class="f">Từ ngày<input type="date" id="ahF" value="${from}"></label><label class="f">Đến ngày<input type="date" id="ahT" value="${to}"></label></div>
-    ${d.all&&names.length>1?`<label class="f">Nhân viên<select id="ahW"><option value="">Tất cả</option>${names.map(n=>`<option${n===who?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${[['Hôm nay',vnToday(),vnToday()],['7 ngày',vnAddDays(vnToday(),-6),vnToday()],['Tháng này',vnToday().slice(0,8)+'01',vnToday()]].map(([t,a,b])=>`<button class="btn sm${a===from&&b===to?' pri':''}" data-rg="${a}|${b}">${t}</button>`).join('')}</div>
+    ${d.all&&staff.length?`<label class="f">Nhân viên<select id="ahW"><option value="">Tất cả nhân viên</option>${staff.map(x=>`<option value="${esc(x.id)}"${x.id===who?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}
+    ${who&&rows.length?(()=>{const gs=[...days.values()];let h=0,lt=0,el=0,nl=0;gs.forEach(g=>{h+=hrs(g);const t=lateOf(g);if(t){lt+=t.late;el+=t.early;if(t.late||t.early)nl++}});
+      return `<div class="small" style="margin:4px 0 8px;padding:8px 10px;border-radius:8px;background:var(--surface-2)"><b>${gs.length} ngày công · ${fH(h)}</b>${lt||el?` · ${nl} ngày ${lateTxt(lt,el).toLowerCase()}`:' · đúng giờ'}</div>`})():''}
     ${rows.length?[...days.values()].map(g=>`<div class="attday"><div class="attdh"><b>${esc(g.name)}</b> · ${esc(g.date.split('-').reverse().join('/'))}${hrs(g)>=.01?` · <span class="small">${fH(hrs(g))}</span>`:''}${(t=>t?` · <span class="small">${caLb(t.sh)} ${esc(t.sh.in)}–${esc(t.sh.out)}</span> ${t.late||t.early?`<span class="pill warn">${lateTxt(t.late,t.early)}</span>`:'<span class="pill good">Đúng giờ</span>'}`:'')(lateOf(g))}</div>
       <div class="attrow">${g.list.slice().sort((a,b)=>a.at-b.at).map(x=>`<div class="attit">${x.thumb?`${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">`:''}<img src="${esc(x.thumb)}" alt="Ảnh ${x.type==='in'?'check-in':'check-out'}">${x.url?'</a>':''}`:''}
         <div><span class="pill ${x.type==='in'?'good':'neu'}">${x.type==='in'?'Check-in':'Check-out'}</span> <b class="num">${esc(String(x.time).slice(0,5))}</b>${x.branch?`<div class="small muted">${esc(brName(x.branch))}</div>`:''}</div></div>`).join('')}</div></div>`).join(''):'<div class="empty">Chưa có lượt chấm công nào trong khoảng này</div>'}
@@ -2958,6 +2962,7 @@ async function attHistory(from,to,who){
     <div class="acts"><button class="btn" data-close>Đóng</button>${SERVER&&ME?`<button class="btn pri" id="ahNow">${CAM_SVG}${attNext()==='out'?'Check-out':'Check-in'}</button>`:''}</div>`,
   {wide:true,onMount:(m,close)=>{
     const go=()=>{const a=$('#ahF',m).value,b=$('#ahT',m).value;if(!a||!b)return;attHistory(a<b?a:b,a<b?b:a,($('#ahW',m)||{}).value||'')};
+    $$('[data-rg]',m).forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.rg.split('|');attHistory(a,c,($('#ahW',m)||{}).value||'')});
     $('#ahF',m).onchange=go;$('#ahT',m).onchange=go;const w=$('#ahW',m);w&&(w.onchange=go);
     const n=$('#ahNow',m);n&&(n.onclick=()=>{close();attCapture()});
   }});
@@ -3170,7 +3175,7 @@ async function kpiTargets(month){
       ok.disabled=true;try{await api('posPayTargetSet',{month,items});toast('Đã lưu KPI mục tiêu');kpiTargets(month)}catch(e){ok.disabled=false;oldServerToast(e)}});
   }});
 }
-const NEED_SERVER='2026-12-14d';let SRV_VER=null;
+const NEED_SERVER='2026-12-14e';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}

@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-14d';
+var POS_CODE_VERSION = '2026-12-14e';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2494,7 +2494,13 @@ API.posAttList = function (r) {
   var rows = posAttRows_(from, true).filter(function (x) { return x.date <= to && ok(x); }).slice(-400);
   return { rows: rows.map(function (x) { return { id: x.id, at: x.at, date: x.date, time: x.time, staffId: x.staff_id, staffName: x.staff_name, type: x.type, branch: x.branch, thumb: x.thumb, url: admin ? x.file_url : '' }; }),
            shifts: (function () { var m = posShiftMap_(from, to), o = {}; Object.keys(m).forEach(function (k) { o[k] = { ca: m[k].ca || 'gio', 'in': m[k]['in'], out: m[k].out }; }); return o; })(),
-           all: admin || nv.role === 'quan_ly' };
+           all: admin || nv.role === 'quan_ly',
+           // danh sách nhân sự được xem (Admin: tất cả; quản lý: cùng chi nhánh, không gồm Admin) để chọn xem từng người
+           staff: admin || nv.role === 'quan_ly' ? posTable_('NhanVien').all().filter(function (x) {
+             if (x.ctv_id || x.status !== 'active') return false;
+             if (admin || x.id === nv.id) return true;
+             return x.role !== 'admin' && String(x.branches || '').split(',').some(function (b) { return b && mb.indexOf(b) >= 0; });
+           }).map(function (x) { return { id: x.id, name: x.full_name }; }).sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); }) : [] };
 };
 
 /* ---------------- TÍNH LƯƠNG theo bảng chấm công ----------------
