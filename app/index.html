@@ -2969,7 +2969,7 @@ const payInp=(id,v,ph)=>`<input type="text" inputmode="numeric" id="${id}" value
 const payBindMoney=m=>$$('[data-money]',m).forEach(r=>r.oninput=()=>{const n=r.value.replace(/\D/g,'');r.value=n?Number(n).toLocaleString('vi-VN'):''});
 const payBaseHow=(x,std)=>x.type==='gio'?`${money(x.rate)}/giờ × ${fH(x.hours)}`:x.type==='thang'?`${money(x.rate)} ÷ ${std} × ${x.days} ngày`:'Chưa đặt lương';
 const payLateHow=x=>x.lateMin||x.earlyMin?lateTxt(x.lateMin,x.earlyMin)+(x.type==='gio'?' (đã không tính giờ)':''):'';
-const payStepLb=s=>(s.over?'vượt ':'từ ')+(Math.abs(s.ratio-33.33)<.01?'1/3':s.ratio===50?'1/2':s.ratio+'%')+' mục tiêu';
+const payStepLb=s=>!(s.ratio>0)?'dưới 1/3 mục tiêu':(s.over?'vượt ':'từ ')+(Math.abs(s.ratio-33.33)<.01?'1/3':s.ratio===50?'1/2':s.ratio+'%')+' mục tiêu';
 const payTgtHow=x=>x.target>0?`Doanh thu ${money(x.rev)} / mục tiêu ${money(x.target)} = ${String(x.ratio).replace('.',',')}%`:'';
 const payComHow=x=>x.comMode==='tay'?'Nhập tay':x.step?`Đạt ${payStepLb(x.step)}: ${x.step.pct}% × ${money(x.rev)}`:x.target>0?(x.rev?'Chưa đạt mốc hoa hồng':''):x.tier?`Mức ${x.tier.level}: ${x.tier.pct}% × ${money(x.rev)}`:x.rev?`${money(x.rev)} chưa đạt mức`:'';
 const payKpiHow=(x,d)=>x.kpi?`${d.rule.kpi}% × ${money(x.rev)} (đạt mục tiêu)`:x.target>0?'Chưa đạt mục tiêu':'Chưa đặt mục tiêu';
@@ -3024,7 +3024,7 @@ async function payroll(month){
         ${d.admin?`<td class="r"><button class="btn sm" data-pe="${i}">Sửa</button></td>`:''}</tr>`).join('')}
       </tbody>${d.admin&&d.rows.length>1?`<tfoot><tr><th>Tổng cộng</th><th class="r num">${money(T.base)}</th><th></th><th class="r num">${money(T.com)}</th><th class="r num">${money(T.kpi)}</th><th class="r num">${money(T.cc)}</th><th class="r num">${money(T.bonus)}</th><th class="r num">${neg(T.penalty)}</th><th class="r num">${neg(T.advance)}</th><th class="r num">${neg(T.deduct)}</th><th class="r num">${money(T.pay)}</th><th></th></tr></tfoot>`:''}</table></div>
       ${d.admin&&d.rows.some(x=>x.top)?'<div class="small muted" style="margin-top:6px">Người bán tốt nhất tháng, 3 tháng liền được đánh dấu để ban giám đốc khen thưởng riêng: nhập số tiền ở mục Thưởng của người đó.</div>':''}`:'<div class="empty">Chưa có nhân viên nào</div>'}
-    <div class="acts"><button class="btn" data-close>Đóng</button>${d.admin?'<button class="btn" id="pyK">KPI mục tiêu</button><button class="btn" id="pyT">Quy chế hoa hồng, KPI</button>':''}${d.rows.length?'<button class="btn" id="pyX">Tải Excel</button>':''}</div>`,
+    <div class="acts"><button class="btn" data-close>Đóng</button>${d.admin?'<button class="btn" id="pyK">KPI mục tiêu</button><button class="btn" id="pyT">Hoa hồng theo KPI</button>':''}${d.rows.length?'<button class="btn" id="pyX">Tải Excel</button>':''}</div>`,
   {wide:true,onMount:(mm)=>{
     $('#pyM',mm).onchange=e=>{if(e.target.value)payroll(e.target.value)};
     const s=$('#pyS',mm);if(d.admin)s.onchange=async()=>{const v=Number(s.value);if(!(v>=1&&v<=31)){toast('Số ngày công chuẩn từ 1 đến 31');return}
@@ -3039,7 +3039,7 @@ async function payroll(month){
 function payTiers(d,month){
   const S6=Array.from({length:6},(_,i)=>d.rule.steps[i]||{ratio:'',over:false,pct:''});
   const L=Array.from({length:10},(_,i)=>d.tiers[i]||{from:'',pct:''});
-  modal(`<h2>Quy chế hoa hồng, thưởng KPI</h2>
+  modal(`<h2>Hoa hồng theo KPI</h2>
     <h3 style="margin:4px 0 6px">Theo doanh thu mục tiêu</h3>
     <div class="small muted" style="margin-bottom:6px">Áp mức cao nhất nhân viên đạt được, tính % trên toàn bộ doanh thu cá nhân, không cộng dồn. "Vượt" nghĩa là phải cao hơn mốc, bỏ tích là đạt từ mốc trở lên.</div>
     <div class="tbl-wrap"><table><thead><tr><th>Mốc (% mục tiêu)</th><th>Vượt</th><th>% hoa hồng</th></tr></thead><tbody>
@@ -3058,7 +3058,7 @@ function payTiers(d,month){
       const steps=S6.map((_,i)=>({ratio:Number($('#prR'+i,m).value)||0,over:$('#prO'+i,m).checked,pct:Number($('#prP'+i,m).value)||0})).filter(t=>t.ratio||t.pct);
       const tiers=L.map((_,i)=>({from:payNum($('#ptF'+i,m).value),pct:Number($('#ptP'+i,m).value)||0})).filter(t=>t.from||t.pct);
       const fs=tiers.map(t=>t.from);if(new Set(fs).size!==fs.length){toast('Hai mức đang trùng doanh thu');return}
-      try{await api('posPayConfig',{month,tiers,rule:{kpi:Number($('#prK',m).value)||0,cc:payNum($('#prC',m).value),steps}});close();toast('Đã lưu quy chế hoa hồng');payroll(month)}catch(e){oldServerToast(e)}};
+      try{await api('posPayConfig',{month,tiers,rule:{kpi:Number($('#prK',m).value)||0,cc:payNum($('#prC',m).value),steps}});close();toast('Đã lưu hoa hồng theo KPI');payroll(month)}catch(e){oldServerToast(e)}};
   }});
 }
 function paySet(x,d,month){
@@ -3114,7 +3114,7 @@ async function kpiTargets(month){
       ok.disabled=true;try{await api('posPayTargetSet',{month,items});toast('Đã lưu KPI mục tiêu');kpiTargets(month)}catch(e){ok.disabled=false;oldServerToast(e)}});
   }});
 }
-const NEED_SERVER='2026-12-13c';let SRV_VER=null;
+const NEED_SERVER='2026-12-14a';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}
