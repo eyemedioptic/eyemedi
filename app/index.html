@@ -2987,7 +2987,15 @@ async function payroll(month){
     <div class="grid2" style="gap:8px"><label class="f">Tháng<input type="month" id="pyM" value="${month}"></label>
       <label class="f">Ngày công chuẩn của tháng<input type="number" id="pyS" min="1" max="31" step="0.5" value="${d.std}"${d.admin?'':' disabled'}></label></div>
     <div class="small muted" style="margin:-2px 0 8px">Lương theo giờ = mức lương/giờ × tổng giờ làm (cộng các lần check-in đến check-out trong ngày). Lương cố định = lương tháng ÷ ngày công chuẩn × số ngày có check-in. Hoa hồng tính trên doanh thu đơn hoàn thành do nhân viên tạo, giống Báo cáo doanh thu. Đi trễ, về sớm so với lịch ca đã duyệt: lương cố định trừ theo lương 1 giờ của ca (lương ngày ÷ số giờ ca). Thực nhận = lương cơ bản + hoa hồng + thưởng − phạt − ứng lương − trừ trễ/về sớm.</div>
-    ${d.rows.length?`<div class="tbl-wrap"><table><thead><tr><th style="min-width:150px">Nhân viên</th><th class="r">Lương cơ bản</th><th class="r">Hoa hồng</th><th class="r">Thưởng</th><th class="r">Phạt</th><th class="r">Ứng lương</th><th class="r">Trễ, về sớm</th><th class="r">Thực nhận</th>${d.admin?'<th></th>':''}</tr></thead><tbody>
+    ${!d.admin&&d.rows.length===1?(x=>{const L=[['Ngày công',`${x.days} ngày · ${fH(x.hours)}`+(x.open?` <div class="small" style="color:var(--warn)">${x.open} lần thiếu check-out (không tính giờ)</div>`:'')],
+        ['Lương cơ bản',(x.type?money(x.base):'<span class="muted">Chưa đặt lương</span>')+`<div class="small muted">${payBaseHow(x,d.std)}</div>`],
+        ['Hoa hồng',money(x.com)+(payComHow(x)?`<div class="small muted">${payComHow(x)}</div>`:'')],
+        ['Thưởng',(x.bonus?money(x.bonus):'—')+(x.bonusNote?`<div class="small muted">${esc(x.bonusNote)}</div>`:'')],
+        ['Phạt',(x.penalty?'−'+money(x.penalty):'—')+(x.penaltyNote?`<div class="small muted">${esc(x.penaltyNote)}</div>`:'')],
+        ['Ứng lương',(x.advance?'−'+money(x.advance):'—')+(x.advanceNote?`<div class="small muted">${esc(x.advanceNote)}</div>`:'')],
+        ['Trễ, về sớm',(x.deduct?'−'+money(x.deduct):'—')+(payLateHow(x)?`<div class="small muted">${payLateHow(x)}</div>`:'')]];
+      return `<div class="tbl-wrap"><table><tbody>${L.map(([k,v])=>`<tr><td>${k}</td><td class="r num">${v}</td></tr>`).join('')}</tbody><tfoot><tr><th>Thực nhận</th><th class="r num" style="font-size:16px">${money(x.pay)}</th></tr></tfoot></table></div>`})(d.rows[0]):
+    d.rows.length?`<div class="tbl-wrap"><table><thead><tr><th style="min-width:150px">Nhân viên</th><th class="r">Lương cơ bản</th><th class="r">Hoa hồng</th><th class="r">Thưởng</th><th class="r">Phạt</th><th class="r">Ứng lương</th><th class="r">Trễ, về sớm</th><th class="r">Thực nhận</th>${d.admin?'<th></th>':''}</tr></thead><tbody>
       ${d.rows.map((x,i)=>`<tr><td><b>${esc(x.name)}</b><div class="small muted">${x.days} ngày công · ${fH(x.hours)}</div>${x.open?`<div class="small" style="color:var(--warn)">${x.open} lần thiếu check-out (không tính giờ)</div>`:''}</td>
         <td class="r num">${x.type?money(x.base):'<span class="muted">—</span>'}<div class="small muted">${payBaseHow(x,d.std)}</div></td>
         <td class="r num">${money(x.com)}<div class="small muted">${payComHow(x)}</div></td>
