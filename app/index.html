@@ -3941,7 +3941,8 @@ function scannerPanel(){
     const t=$('#sp_t',m);let t0=0,n=0;
     t.oninput=()=>{const now=Date.now();if(!t0||t.value.length<=1){t0=now;n=0}n++};
     t.onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const v=t.value.trim();if(!v)return;const p=findByCode(v),ms=n>1?(Date.now()-t0)/(n-1):0;
-      $('#sp_r',m).innerHTML=(n>3&&ms<50?'<b style="color:var(--good)">Máy quét hoạt động tốt.</b> ':'')+'Mã: <b>'+esc(v)+'</b> · '+(p?esc(p.name)+' · '+money(p.price)+(p.service?'':' · tồn '+p.stock):'chưa có sản phẩm nào gắn mã này');
+      const ok=t.dataset.scanned||n>3&&ms<50;delete t.dataset.scanned;
+      $('#sp_r',m).innerHTML=(ok?'<b style="color:var(--good)">Máy quét hoạt động tốt.</b> ':'<b style="color:var(--warn)">Chưa nhận ra máy quét (gõ tay hoặc máy quét gõ chậm).</b> ')+'Mã: <b>'+esc(v)+'</b> · '+(p?esc(p.name)+' · '+money(p.price)+(p.service?'':' · tồn '+p.stock):'chưa có sản phẩm nào gắn mã này');
       scanBeep(!!p);t.value='';t0=0;n=0};
     $('#sp_cam',m).onclick=()=>{close();camScan(posScan,{title:'Quét bằng webcam',multi:true})};
   }});
@@ -3961,24 +3962,50 @@ function scanChooser(){
     $('#sc_sell',m).onclick=()=>{close();scanSell()};$('#sc_imp',m).onclick=()=>{close();scanImport()}}});
 }
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-scango]');if(!b)return;e.preventDefault();scanChooser()});
-/* nhận máy quét toàn cục: chuỗi ký tự gõ rất nhanh (<35ms/ký tự) kết thúc bằng Enter */
-(()=>{let buf='',lastT=0,startT=0,tgt=null,before='';
+/* nhận máy quét toàn cục (máy quét USB/Bluetooth gõ như bàn phím):
+   chuỗi ≥4 ký tự gõ rất nhanh (trung bình <80ms/ký tự, trong ô nhập thường <35ms), kết thúc bằng Enter, Tab, hoặc không có gì (ngừng 0,25 giây).
+   Đọc ký tự theo vị trí phím (e.code) nên không bị bộ gõ tiếng Việt (Unikey/EVKey) hay bố cục bàn phím làm sai mã.
+   Bán hàng: vào giỏ · Kho hàng: vào phiếu nhập · màn khác: chuyển sang Bán hàng rồi thêm vào giỏ. */
+function scanImportCode(code){
+  const go=()=>{let i=$('#n_sku');if(!i){stockForm('nhap');i=$('#n_sku')}if(!i)return;
+    i.value=code;i.dispatchEvent(new Event('input',{bubbles:true}));i.oninput&&i.oninput();
+    i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))};
+  if(location.hash==='#kho')go();else goTo('kho',go)}
+(()=>{let buf='',lastT=0,startT=0,tgt=null,before=null,idleT=null;
   const editable=el=>el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  const chr=e=>{const c=e.code||'';
+    if(/^Digit\d$/.test(c))return c[5];if(/^Numpad\d$/.test(c))return c[6];
+    if(/^Key[A-Z]$/.test(c)){const up=e.shiftKey!==!!(e.getModifierState&&e.getModifierState('CapsLock'));return up?c[3]:c[3].toLowerCase()}
+    if(c==='Minus'||c==='NumpadSubtract')return '-';if(c==='Period'||c==='NumpadDecimal')return '.';if(c==='Slash'||c==='NumpadDivide')return '/';
+    if(c==='Space')return ' ';
+    if(!c)return null; /* ký tự do bộ gõ chèn vào */
+    return e.key&&e.key.length===1?e.key:null};
+  /* ô nhập thường (tên, SĐT…): chỉ nhận khi rất nhanh (<35ms) để không nhầm người gõ nhanh; ngoài ô nhập hoặc ô mã vạch: <80ms (máy quét Bluetooth chậm hơn) */
+  const lim=()=>editable(tgt)&&!(tgt.dataset&&tgt.dataset.scan)?35:80;
+  const fastNow=t=>buf.length>=4&&(t-startT)/Math.max(1,buf.length-1)<lim();
+  const handle=(code,el,ev)=>{
+    code=code.trim();if(!code)return;
+    if(el&&el.dataset&&el.dataset.scan&&el.id!=='posQ'){ /* ô dành cho mã vạch: điền mã sạch, thiếu Enter thì tự Enter */
+      if('value' in el){el.dataset.scanned='1';el.value=code;el.dispatchEvent(new Event('input',{bubbles:true}));el.oninput&&el.oninput()}
+      if(!ev||ev.key!=='Enter'){ev&&ev.preventDefault();el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}
+      return}
+    if($('.ov'))return;
+    if(ev){ev.preventDefault();ev.stopPropagation()}
+    if(editable(tgt)&&before!=null&&'value' in tgt){tgt.value=before;tgt.dispatchEvent(new Event('input',{bubbles:true}))}
+    const h=location.hash;
+    if(h==='#ban-hang')posScan(code);
+    else if(h==='#kho'&&can('kho'))scanImportCode(code);
+    else if(can('ban_hang'))goTo('ban-hang',()=>setTimeout(()=>posScan(code),0));
+  };
   document.addEventListener('keydown',e=>{
-    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!e.isTrusted||e.ctrlKey||e.metaKey)return;
     const now=Date.now(),el=e.target;
-    if(e.key==='Enter'){
-      const fast=buf.length>=5&&(now-lastT)<80&&(now-startT)/Math.max(1,buf.length-1)<35,code=buf;buf='';
-      if(!fast)return;
-      if(el&&el.dataset&&el.dataset.scan)return; /* ô dành cho mã vạch tự xử lý */
-      if(location.hash!=='#ban-hang'||$('.ov'))return;
-      e.preventDefault();e.stopPropagation();
-      if(editable(tgt)&&tgt===el&&'value' in el){const v=el.value;if(v.endsWith(code)){el.value=v.slice(0,v.length-code.length);el.dispatchEvent(new Event('input',{bubbles:true}))}}
-      posScan(code);return;
-    }
-    if(e.key.length!==1){return}
-    if(now-lastT>80){buf='';startT=now;tgt=el}
-    buf+=e.key;lastT=now;
+    if(e.key==='Enter'||e.key==='Tab'){clearTimeout(idleT);const ok=fastNow(now)&&now-lastT<300,code=buf;buf='';if(ok)handle(code,el,e);return}
+    if(e.key==='Shift'||e.key==='CapsLock'||e.key==='Backspace')return;
+    const ch=chr(e);if(ch==null)return;
+    if(now-lastT>160){buf='';startT=now;tgt=el;before=editable(el)&&'value' in el?el.value:null}
+    buf+=ch;lastT=now;
+    clearTimeout(idleT);idleT=setTimeout(()=>{if(buf.length>=6&&fastNow(lastT)){const code=buf;buf='';handle(code,tgt,null)}},250);
   },true);
 })();
 /* ============ Khởi động ============ */
