@@ -3817,9 +3817,29 @@ function camScan(onCode,{title='Quét mã vạch',multi=false}={}){
     const cfg={fps:12,qrbox:(w,h)=>({width:Math.max(150,Math.floor(w*.85)),height:Math.max(100,Math.floor(Math.min(h*.55,w*.5)))}),disableFlip:false};
     const run=async cam=>{await stop();if(dead)return;try{await sc.start(cam,cfg,hit,()=>{});on=true;if(dead){stop();return}msg('Đưa mã vạch vào giữa khung, giữ máy cách 10–20 cm.')}
       catch(e){const n=String(e&&(e.name||e)||'');msg(/NotAllowed|Permission/i.test(n)?'Chưa cho phép dùng camera. Mở cài đặt trình duyệt, cho trang eyemedi.vn dùng camera rồi thử lại.':/NotFound|Overconstrained|DevicesNotFound/i.test(n)?'Không tìm thấy camera trên máy này.':'Không mở được camera: '+n)}};
-    await run({facingMode:'environment'});
-    try{const cams=await Html5Qrcode.getCameras();if(!dead&&cams&&cams.length>1){const s=$('#cs_cam',m);s.hidden=false;s.innerHTML='<option value="">Camera sau</option>'+cams.map(c=>`<option value="${esc(c.id)}">${esc(c.label||'Camera')}</option>`).join('');s.onchange=()=>run(s.value?s.value:{facingMode:'environment'})}}catch(e){}
+    /* chọn mặc định camera kép mặt sau (lấy nét gần tốt nhất); anh/chị chọn camera khác thì máy nhớ lựa chọn đó */
+    let cams=[];try{cams=await Html5Qrcode.getCameras()||[]}catch(e){}
+    if(dead)return;
+    const pick=bestBackCam(cams);
+    await run(pick?pick.id:{facingMode:'environment'});
+    if(cams.length>1&&!dead){const s=$('#cs_cam',m);s.hidden=false;
+      s.innerHTML=cams.map(c=>`<option value="${esc(c.id)}"${pick&&c.id===pick.id?' selected':''}>${esc(c.label||'Camera')}</option>`).join('');
+      s.onchange=()=>{const c=cams.find(x=>x.id===s.value);try{localStorage.setItem('eyemedi_scan_cam',c&&c.label||'')}catch(e){}run(s.value)}}
   }});
+}
+/* camera sau ưu tiên: đã chọn trước đó > camera kép > camera ba ống kính > camera sau chính (không lấy góc siêu rộng, tele) */
+function bestBackCam(cams){
+  if(!cams||!cams.length)return null;
+  let saved='';try{saved=localStorage.getItem('eyemedi_scan_cam')||''}catch(e){}
+  if(saved){const c=cams.find(x=>x.label===saved);if(c)return c}
+  const L=c=>String(c.label||'').toLowerCase();
+  const back=cams.filter(c=>/back|rear|environment|sau|facing back/.test(L(c)));
+  if(!back.length)return null;
+  const notOdd=c=>!/ultra|siêu rộng|tele|macro|depth|độ sâu/.test(L(c));
+  return back.find(c=>/back dual camera|camera kép mặt sau/.test(L(c)))||back.find(c=>/dual|kép/.test(L(c))&&!/ultra|siêu/.test(L(c)))||back.find(c=>/dual|kép/.test(L(c)))
+    ||back.find(c=>/triple|ba ống/.test(L(c)))
+    ||back.find(c=>/camera2 0\b|camera 0\b/.test(L(c)))
+    ||back.find(notOdd)||back[0];
 }
 /* máy tính: hướng dẫn + thử máy quét, có nút dùng webcam */
 function scannerPanel(){
