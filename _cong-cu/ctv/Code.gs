@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-10l';
+var POS_CODE_VERSION = '2026-12-11a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1380,6 +1380,7 @@ API.posLoad = function (r) {
   var out = { me: posPublic_(nv), products: posData_('product'), customers: posCustomersFor_(nv),
               ctvs: posData_('ctv'), orders: posOrders_(nv), contracts: posCan_(nv, 'quan_tri') ? posData_('contract') : [],
               wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, shifts: posShifts_(nv), staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String), lich: x.role !== 'admin' && posPerms_(x).indexOf('lich_lam') >= 0 }; }), stockLog: [], branches: posBranches_(), oldBranches: posBranchesAll_().filter(function (b) { return b.deleted; }).map(function (b) { return { id: b.id, name: b.name }; }), myBranches: posMyBranches_(nv), bank: posBank_() };
+  try { out.att = posAttState_(nv); } catch (e) {}
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
     var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
     if (kn > 0) { var kst = Math.max(2, ksh.getLastRow() - 499); k = ksh.getRange(kst, 1, ksh.getLastRow() - kst + 1, kh.length).getValues().map(function (v) { var o = {}; kh.forEach(function (h, j) { o[h] = v[j] === null ? '' : String(v[j]); }); return o; }); }
@@ -1904,6 +1905,7 @@ API.posNotices = function (r) {
   var mineB = posMyBranches_(nv), allB = posCan_(nv, 'moi_chi_nhanh');
   var rows = posTable_('PosDon').all().filter(function (o) { return (all || posOrderMine_(nv, o)) && (allB || mineB.indexOf(o.branch) >= 0) && (!r.branch || o.branch === r.branch); });
   var out = { pending: 0, shipping: 0, today: 0, todayRevenue: 0, latest: [], ctvNew: 0, ctvConfirmed: 0, staffPending: 0, me: posPublic_(nv) };
+  try { out.att = posAttState_(nv); } catch (e) {}
   var today = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   rows.forEach(function (o) {
     if (o.status === 'pending') out.pending++;
@@ -2386,4 +2388,68 @@ API.posBranchDelete = function (r) {
   posPut_('branch', b, nv);
   _posBr = null;
   return { branches: posBranches_(), staff: nvs, products: changed.length };
+};
+
+/* ---------------- CHẤM CÔNG: check-in / check-out bằng ảnh selfie ----------------
+   Mỗi lần bấm là 1 dòng ở tab ChamCong (dòng ghi theo thứ tự thời gian). Ảnh gốc lưu Google Drive,
+   thư mục "EYEMEDI - Cham cong" / yyyy-MM (chỉ tài khoản chủ Apps Script mở được); ảnh nhỏ lưu luôn ở cột thumb để xem trong phần mềm.
+   Trạng thái nút tính theo ngày (giờ Việt Nam): lần cuối hôm nay là check-in thì nút là Check-out, ngược lại là Check-in. */
+SHEETS.ChamCong = ['id', 'created_at', 'date', 'time', 'staff_id', 'staff_name', 'type', 'branch', 'file_id', 'file_url', 'user_agent', 'thumb'];
+var ATT_THUMB_COL = 12;   // cột thumb để cuối, đọc danh sách không cần cột này
+function posAttFolder_(month) {
+  var props = PropertiesService.getScriptProperties(), id = props.getProperty('ATT_FOLDER_ID'), root = null;
+  if (id) { try { root = DriveApp.getFolderById(id); } catch (e) {} }
+  if (!root) { root = DriveApp.createFolder('EYEMEDI - Cham cong'); props.setProperty('ATT_FOLDER_ID', root.getId()); }
+  var it = root.getFoldersByName(month);
+  return it.hasNext() ? it.next() : root.createFolder(month);
+}
+// Đọc các dòng ChamCong (không gồm ảnh nhỏ) từ cuối lên, dừng khi gặp ngày < from
+function posAttRows_(from, withThumb) {
+  var sh = posSheet_('ChamCong'), h = SHEETS.ChamCong, n = sh.getLastRow() - 1, out = [];
+  if (n <= 0) return out;
+  if (sh.getLastColumn() < h.length) sh.getRange(1, 1, 1, h.length).setValues([h]).setFontWeight('bold');
+  var dates = sh.getRange(2, 3, n, 1).getValues(), first = n;
+  for (var i = n - 1; i >= 0; i--) { if (String(dates[i][0]) < from) break; first = i; }
+  if (first >= n) return out;
+  var cols = withThumb ? h.length : ATT_THUMB_COL - 1;
+  var vals = sh.getRange(first + 2, 1, n - first, cols).getValues();
+  return vals.map(function (v) { var o = {}; for (var j = 0; j < cols; j++) o[h[j]] = v[j] === null ? '' : String(v[j]); o.at = Number(o.created_at); return o; });
+}
+function posAttState_(nv) {
+  var today = posToday_(), mine = posAttRows_(today).filter(function (x) { return x.staff_id === nv.id; });
+  var last = mine[mine.length - 1];
+  return { date: today, last: last ? { type: last.type, at: last.at, time: last.time } : null, next: last && last.type === 'in' ? 'out' : 'in', count: mine.length };
+}
+API.posAttState = function (r) { return posAttState_(posAuth_(r)); };
+API.posAttCheck = function (r) {
+  var nv = posAuth_(r), st = posAttState_(nv), type = st.next;
+  if (r.type && r.type !== type) throw new Error(type === 'in' ? 'Bạn đã check-out rồi, tải lại trang để check-in' : 'Bạn đã check-in rồi, tải lại trang để check-out');
+  var photo = String(r.photo || ''), thumb = String(r.thumb || '');
+  if (photo.indexOf('data:image/jpeg;base64,') !== 0 || photo.length < 3000) throw new Error('Chưa có ảnh selfie, vui lòng chụp lại');
+  if (photo.length > 3000000) throw new Error('Ảnh quá lớn');
+  if (thumb && (thumb.indexOf('data:image/jpeg;base64,') !== 0 || thumb.length > 40000)) thumb = '';
+  var d = new Date(), date = Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), time = Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'HH:mm:ss');
+  var label = type === 'in' ? 'Check-in' : 'Check-out', br = clean_(r.branch, 40);
+  var name = date + ' ' + time.replace(/:/g, '-') + ' ' + label + ' - ' + nv.full_name + '.jpg';
+  var file = posAttFolder_(date.slice(0, 7)).createFile(Utilities.newBlob(Utilities.base64Decode(photo.split(',')[1]), 'image/jpeg', name));
+  var o = { id: Utilities.getUuid().slice(0, 12), created_at: String(d.getTime()), date: date, time: time, staff_id: nv.id, staff_name: nv.full_name,
+            type: type, branch: br, file_id: file.getId(), file_url: file.getUrl(), user_agent: clean_(r.user_agent, 200), thumb: thumb };
+  var h = SHEETS.ChamCong, sh = posSheet_('ChamCong');
+  sh.getRange(sh.getLastRow() + 1, 1, 1, h.length).setValues([h.map(function (k) { return o[k] === undefined ? '' : String(o[k]); })]);
+  return { type: type, at: d.getTime(), time: time, date: date, state: { date: date, last: { type: type, at: d.getTime(), time: time }, next: type === 'in' ? 'out' : 'in', count: st.count + 1 } };
+};
+// Xem lịch sử: nhân viên xem của mình; quản lý chi nhánh xem nhân sự chi nhánh mình; Admin xem tất cả
+API.posAttList = function (r) {
+  var nv = posAuth_(r), re = /^\d{4}-\d{2}-\d{2}$/, from = String(r.from || ''), to = String(r.to || from);
+  if (!re.test(from) || !re.test(to) || to < from) throw new Error('Chọn khoảng ngày');
+  var admin = posCan_(nv, 'quan_tri'), staff = {}, mb = posMyBranches_(nv);
+  if (!admin && nv.role === 'quan_ly') posTable_('NhanVien').all().forEach(function (x) { staff[x.id] = x; });
+  var ok = function (x) {
+    if (admin || x.staff_id === nv.id) return true;
+    var st = staff[x.staff_id];
+    return !!st && st.role !== 'admin' && String(st.branches || '').split(',').some(function (b) { return b && mb.indexOf(b) >= 0; });
+  };
+  var rows = posAttRows_(from, true).filter(function (x) { return x.date <= to && ok(x); }).slice(-400);
+  return { rows: rows.map(function (x) { return { id: x.id, at: x.at, date: x.date, time: x.time, staffId: x.staff_id, staffName: x.staff_name, type: x.type, branch: x.branch, thumb: x.thumb, url: admin ? x.file_url : '' }; }),
+           all: admin || nv.role === 'quan_ly' };
 };
