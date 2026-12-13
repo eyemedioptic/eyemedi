@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-13a';
+var POS_CODE_VERSION = '2026-12-13b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1379,7 +1379,7 @@ API.posLoad = function (r) {
   var nv = posAuth_(r);
   var out = { me: posPublic_(nv), products: posData_('product'), customers: posCustomersFor_(nv),
               ctvs: posData_('ctv'), orders: posOrders_(nv), contracts: posCan_(nv, 'quan_tri') ? posData_('contract') : [],
-              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, shifts: posShifts_(nv), staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String), lich: x.role !== 'admin' && posPerms_(x).indexOf('lich_lam') >= 0 }; }), stockLog: [], branches: posBranches_(), oldBranches: posBranchesAll_().filter(function (b) { return b.deleted; }).map(function (b) { return { id: b.id, name: b.name }; }), myBranches: posMyBranches_(nv), bank: posBank_() };
+              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, shifts: posShifts_(nv), shiftCa: posShiftCa_(), staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String), lich: x.role !== 'admin' && posPerms_(x).indexOf('lich_lam') >= 0 }; }), stockLog: [], branches: posBranches_(), oldBranches: posBranchesAll_().filter(function (b) { return b.deleted; }).map(function (b) { return { id: b.id, name: b.name }; }), myBranches: posMyBranches_(nv), bank: posBank_() };
   try { out.att = posAttState_(nv); } catch (e) {}
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
     var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
@@ -2208,6 +2208,39 @@ API.posWkSign = function (r) {
 };
 // Lịch làm việc: mỗi ngày của mỗi nhân viên là một bản ghi kind 'shift' (id = staffId_yyyy-MM-dd)
 function posToday_() { return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'); }
+// Giờ vào ca, ra ca của Ca 1, 2, 3 (Admin đặt). Lịch chọn "Theo giờ" thì tự chọn giờ vào, giờ ra.
+var SHIFT_CA_DEFAULT = { '1': { 'in': '08:30', out: '13:00' }, '2': { 'in': '13:00', out: '17:30' }, '3': { 'in': '17:30', out: '21:30' } };
+function posShiftCa_() {
+  var c = posData0_('shiftca')[0] || {}, out = {};
+  ['1', '2', '3'].forEach(function (k) { out[k] = c[k] && c[k]['in'] && c[k].out ? { 'in': c[k]['in'], out: c[k].out } : SHIFT_CA_DEFAULT[k]; });
+  return out;
+}
+API.posShiftCaSave = function (r) {
+  var nv = posAuth_(r, 'quan_tri'), o = { id: 'ca' }, re = /^([01]\d|2[0-3]):[0-5]\d$/;
+  ['1', '2', '3'].forEach(function (k) {
+    var x = (r.ca || {})[k] || {}, a = String(x['in'] || ''), b = String(x.out || '');
+    if (!re.test(a) || !re.test(b) || b <= a) throw new Error('Ca ' + k + ': giờ ra ca phải sau giờ vào ca');
+    o[k] = { 'in': a, out: b };
+  });
+  posPut_('shiftca', o, nv);
+  // cập nhật giờ cho lịch từ hôm nay trở đi đang theo ca
+  var today = posToday_();
+  posData_('shift').forEach(function (x) {
+    var t = o[x.ca]; if (!t || x.date < today || (x['in'] === t['in'] && x.out === t.out)) return;
+    x['in'] = t['in']; x.out = t.out; posPut_('shift', x, nv);
+  });
+  return { shiftCa: posShiftCa_(), shifts: posShifts_(nv) };
+};
+// Phút đi trễ / về sớm so với lịch đã duyệt: vào sau giờ vào ca là trễ, ra trước giờ ra ca là về sớm
+function posHm_(t) { var m = String(t || '').match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/); return m ? (+m[1]) * 60 + (+m[2]) + (+(m[3] || 0)) / 60 : null; }
+function posLate_(sh, firstIn, lastOut) {
+  var a = posHm_(sh['in']), b = posHm_(sh.out), i = posHm_(firstIn), o = posHm_(lastOut);
+  return { late: a != null && i != null ? Math.max(0, Math.floor(i - a)) : 0, early: b != null && o != null ? Math.max(0, Math.ceil(b - o)) : 0 };
+}
+function posShiftMap_(from, to) {
+  var m = {}; posData_('shift').forEach(function (x) { if (x.status === 'ok' && x.date >= from && x.date <= to) m[x.staffId + '_' + x.date] = x; });
+  return m;
+}
 // Quản lý chi nhánh (vai trò quan_ly) duyệt/sửa lịch nhân sự cùng chi nhánh; Admin duyệt/sửa tất cả
 function posShiftMgr_(nv, st) {
   if (posCan_(nv, 'quan_tri')) return true;
@@ -2242,16 +2275,19 @@ function posShiftTarget_(nv, r) {
 }
 API.posShiftSave = function (r) {
   var nv = posAuth_(r, null), t = posShiftTarget_(nv, r);
-  var ok = function (x) { return /^([01]\d|2[0-3]):(00|30)$/.test(x); }, a = String(r['in'] || ''), b = String(r.out || '');
-  if (!ok(a) || !ok(b) || b <= a) throw new Error('Giờ ra ca phải sau giờ vào ca');
-  if (a < '08:30' || b > '21:30') throw new Error('Giờ làm việc của cửa hàng từ 08:30 đến 21:30');
+  var ca = ['1', '2', '3'].indexOf(String(r.ca || '')) >= 0 ? String(r.ca) : 'gio', tpl = posShiftCa_()[ca];
+  var ok = function (x) { return /^([01]\d|2[0-3]):(00|30)$/.test(x); }, a = tpl ? tpl['in'] : String(r['in'] || ''), b = tpl ? tpl.out : String(r.out || '');
+  if (!tpl) {
+    if (!ok(a) || !ok(b) || b <= a) throw new Error('Giờ ra ca phải sau giờ vào ca');
+    if (a < '08:30' || b > '21:30') throw new Error('Giờ làm việc của cửa hàng từ 08:30 đến 21:30');
+  }
   // Nhân sự tự đăng ký: không đăng ký giờ đã qua trong ngày hôm nay
   if (t.st.id === nv.id && !posCan_(nv, 'quan_tri') && t.dates.indexOf(posToday_()) >= 0) {
     var nowHM = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'HH:mm');
     if (a < nowHM) throw new Error('Hôm nay đã qua ' + a + ', chọn giờ vào ca từ ' + nowHM + ' trở đi');
   }
   var out = t.dates.map(function (d) {
-    var o = { id: t.st.id + '_' + d, staffId: t.st.id, staffName: t.st.full_name, date: d, 'in': a, out: b, by: nv.full_name, at: Date.now(),
+    var o = { id: t.st.id + '_' + d, staffId: t.st.id, staffName: t.st.full_name, date: d, ca: ca, 'in': a, out: b, by: nv.full_name, at: Date.now(),
               status: t.mgr ? 'ok' : 'pending', approvedBy: t.mgr ? nv.full_name : '' };
     posPut_('shift', o, nv); return o;
   });
@@ -2436,7 +2472,13 @@ API.posAttCheck = function (r) {
             type: type, branch: br, file_id: file.getId(), file_url: file.getUrl(), user_agent: clean_(r.user_agent, 200), thumb: thumb };
   var h = SHEETS.ChamCong, sh = posSheet_('ChamCong');
   sh.getRange(sh.getLastRow() + 1, 1, 1, h.length).setValues([h.map(function (k) { return o[k] === undefined ? '' : String(o[k]); })]);
-  return { type: type, at: d.getTime(), time: time, date: date, state: { date: date, last: { type: type, at: d.getTime(), time: time }, next: type === 'in' ? 'out' : 'in', count: st.count + 1 } };
+  var shT = posShiftMap_(date, date)[nv.id + '_' + date], lt = null;
+  if (shT) {
+    if (type === 'in') { var firstIn = posAttRows_(date).filter(function (x) { return x.staff_id === nv.id && x.type === 'in'; })[0]; lt = { late: posLate_(shT, firstIn ? firstIn.time : time, '').late }; }
+    else lt = { early: posLate_(shT, '', time).early };
+    lt.shift = { ca: shT.ca || 'gio', 'in': shT['in'], out: shT.out };
+  }
+  return { type: type, at: d.getTime(), time: time, date: date, late: lt, state: { date: date, last: { type: type, at: d.getTime(), time: time }, next: type === 'in' ? 'out' : 'in', count: st.count + 1 } };
 };
 // Xem lịch sử: nhân viên xem của mình; quản lý chi nhánh xem nhân sự chi nhánh mình; Admin xem tất cả
 API.posAttList = function (r) {
@@ -2451,6 +2493,7 @@ API.posAttList = function (r) {
   };
   var rows = posAttRows_(from, true).filter(function (x) { return x.date <= to && ok(x); }).slice(-400);
   return { rows: rows.map(function (x) { return { id: x.id, at: x.at, date: x.date, time: x.time, staffId: x.staff_id, staffName: x.staff_name, type: x.type, branch: x.branch, thumb: x.thumb, url: admin ? x.file_url : '' }; }),
+           shifts: (function () { var m = posShiftMap_(from, to), o = {}; Object.keys(m).forEach(function (k) { o[k] = { ca: m[k].ca || 'gio', 'in': m[k]['in'], out: m[k].out }; }); return o; })(),
            all: admin || nv.role === 'quan_ly' };
 };
 
@@ -2459,7 +2502,7 @@ API.posAttList = function (r) {
    - Theo giờ:  mức lương/giờ × tổng giờ làm trong tháng (cộng các cặp check-in → check-out trong cùng ngày).
    - Cố định:   lương tháng ÷ số ngày công chuẩn của tháng × số ngày công thực tế (ngày có check-in).
    Thu nhập thêm từng tháng (tab LuongThang): hoa hồng (tự tính theo 10 mức doanh thu hoặc nhập tay), thưởng, phạt, ứng lương.
-   Thực nhận = lương cơ bản + hoa hồng + thưởng − phạt − ứng lương.
+   Thực nhận = lương cơ bản + hoa hồng + thưởng − phạt − ứng lương − trừ đi trễ/về sớm (theo lịch ca đã duyệt).
    Doanh thu lấy như Báo cáo doanh thu: tổng tiền các đơn hoàn thành do nhân viên tạo, theo ngày tạo đơn.
    Số ngày công chuẩn từng tháng và 10 mức hoa hồng lưu ở Script Properties (PAY_STD_DAYS, PAY_TIERS).
    Chỉ Admin (quyền quản trị) đặt lương và xem bảng lương cả công ty; nhân viên chỉ xem lương của mình. */
@@ -2482,7 +2525,9 @@ function posPaySum_(month) {
   var rows = posAttRows_(month + '-01').filter(function (x) { return x.date.slice(0, 7) === month; }).sort(function (a, b) { return a.at - b.at; });
   var by = {};
   rows.forEach(function (x) {
-    var s = by[x.staff_id] || (by[x.staff_id] = { days: {}, ms: 0, open: 0, st: null, stDate: '' });
+    var s = by[x.staff_id] || (by[x.staff_id] = { days: {}, first: {}, last: {}, ms: 0, open: 0, st: null, stDate: '' });
+    if (x.type === 'in' && !s.first[x.date]) s.first[x.date] = x.time;
+    if (x.type === 'out') s.last[x.date] = x.time;
     if (x.type === 'in') { s.days[x.date] = 1; if (s.st) s.open++; s.st = x.at; s.stDate = x.date; }
     else if (s.st && s.stDate === x.date) { s.ms += x.at - s.st; s.st = null; }
   });
@@ -2504,25 +2549,37 @@ function posPayRev_(month) {
 API.posPayroll = function (r) {
   var nv = posAuth_(r), month = String(r.month || '').slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(month)) throw new Error('Chọn tháng');
-  var admin = posCan_(nv, 'quan_tri'), std = posPayStd_(month), tiers = posPayTiers_(), sum = posPaySum_(month), rev = posPayRev_(month), cfg = {}, adj = {};
+  var admin = posCan_(nv, 'quan_tri'), std = posPayStd_(month), shm = posShiftMap_(month + '-01', month + '-31'), tiers = posPayTiers_(), sum = posPaySum_(month), rev = posPayRev_(month), cfg = {}, adj = {};
   posTable_('LuongNV').all().forEach(function (x) { cfg[x.staff_id] = x; });
   posTable_('LuongThang').all().forEach(function (x) { if (x.month === month) adj[x.staff_id] = x; });
   var staff = posTable_('NhanVien').all().filter(function (x) { return !x.ctv_id && (admin ? (x.status === 'active' || sum[x.id] || adj[x.id]) : x.id === nv.id); });
   var list = staff.map(function (x) {
-    var c = cfg[x.id] || {}, s = sum[x.id] || { days: {}, ms: 0, open: 0 }, a = adj[x.id] || {}, rv = rev[x.id] || { rev: 0, n: 0 };
+    var c = cfg[x.id] || {}, s = sum[x.id] || { days: {}, first: {}, last: {}, ms: 0, open: 0 }, a = adj[x.id] || {}, rv = rev[x.id] || { rev: 0, n: 0 };
     var type = c.type === 'gio' || c.type === 'thang' ? c.type : '', rate = num_(c.rate), days = Object.keys(s.days).length, base = 0;
     if (type === 'gio') base = Math.round(rate * s.ms / 36e5);
     else if (type === 'thang') base = Math.round(rate / std * days);
+    // đi trễ / về sớm theo lịch đã duyệt; lương cố định trừ theo lương 1 giờ của ca hôm đó (lương ngày ÷ số giờ ca),
+    // lương theo giờ đã không tính giờ đi trễ / về sớm nên không trừ thêm
+    var lateMin = 0, earlyMin = 0, lateDays = [], deduct = 0;
+    Object.keys(s.first).sort().forEach(function (d) {
+      var sh = shm[x.id + '_' + d]; if (!sh) return;
+      var l = posLate_(sh, s.first[d], s.last[d] || ''); if (!l.late && !l.early) return;
+      lateMin += l.late; earlyMin += l.early; lateDays.push({ date: d, late: l.late, early: l.early, 'in': sh['in'], out: sh.out, ca: sh.ca || 'gio' });
+      var hrs = (posHm_(sh.out) - posHm_(sh['in'])) / 60;
+      if (type === 'thang' && hrs > 0) deduct += rate / std / hrs * (l.late + l.early) / 60;
+    });
+    deduct = Math.round(deduct);
     var tier = posPayTierOf_(tiers, rv.rev), manual = a.com_mode === 'tay';
     var com = manual ? Math.round(num_(a.com_amount)) : tier ? Math.round(rv.rev * tier.pct / 100) : 0;
     var bonus = Math.round(num_(a.bonus)), pen = Math.round(num_(a.penalty)), adv = Math.round(num_(a.advance));
     return { staffId: x.id, name: x.full_name, role: x.role, type: type, rate: rate, hours: Math.round(s.ms / 36e3) / 100, days: days, open: s.open, base: base,
              rev: rv.rev, orders: rv.n, tier: tier, comMode: manual ? 'tay' : 'auto', com: com, bonus: bonus, bonusNote: a.bonus_note || '', penalty: pen, penaltyNote: a.penalty_note || '', advance: adv, advanceNote: a.advance_note || '',
-             pay: base + com + bonus - pen - adv };
+             lateMin: lateMin, earlyMin: earlyMin, lateDays: lateDays, deduct: deduct,
+             pay: base + com + bonus - pen - adv - deduct };
   }).sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); });
   var tot = function (k) { return list.reduce(function (t, x) { return t + x[k]; }, 0); };
   return { month: month, std: std, tiers: tiers, rows: list, admin: admin,
-           total: { base: tot('base'), com: tot('com'), bonus: tot('bonus'), penalty: tot('penalty'), advance: tot('advance'), pay: tot('pay') } };
+           total: { base: tot('base'), com: tot('com'), bonus: tot('bonus'), penalty: tot('penalty'), advance: tot('advance'), deduct: tot('deduct'), pay: tot('pay') } };
 };
 // Admin đặt lương cơ bản (kiểu + mức) và thu nhập tháng (hoa hồng tay/tự động, thưởng, phạt, ứng lương) cho 1 nhân viên
 API.posPaySet = function (r) {
