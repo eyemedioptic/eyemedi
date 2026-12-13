@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-14c';
+var POS_CODE_VERSION = '2026-12-14d';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2582,10 +2582,11 @@ API.posPayroll = function (r) {
     var c = cfg[x.id] || {}, s = sum[x.id] || { days: {}, first: {}, last: {}, ms: 0, open: 0 }, a = adj[x.id] || {}, rv = rev[x.id] || { rev: 0, n: 0 };
     var type = c.type === 'gio' || c.type === 'thang' ? c.type : '', rate = num_(c.rate), days = Object.keys(s.days).length, base = 0;
     // lịch làm việc đã duyệt trong tháng: số ngày + số giờ đã xếp. Lương cố định chia cho số ngày có lịch (nếu có), chưa xếp lịch thì dùng ngày công chuẩn
-    var schDays = 0, schMin = 0;
-    Object.keys(shm).forEach(function (k) { if (k.indexOf(x.id + '_') !== 0) return; schDays++; schMin += Math.max(0, posHm_(shm[k].out) - posHm_(shm[k]['in'])); });
-    var stdX = schDays > 0 ? schDays : std;
-    if (type === 'gio') base = Math.round(rate * s.ms / 36e5);
+    // lương theo giờ: nhân số giờ ca đã duyệt của những ngày có đi làm (có check-in); chưa xếp lịch thì theo giờ chấm công
+    var schDays = 0, schMin = 0, paidMin = 0;
+    Object.keys(shm).forEach(function (k) { if (k.indexOf(x.id + '_') !== 0) return; var mi = Math.max(0, posHm_(shm[k].out) - posHm_(shm[k]['in'])); schDays++; schMin += mi; if (s.days[k.slice(x.id.length + 1)]) paidMin += mi; });
+    var stdX = schDays > 0 ? schDays : std, bySch = type === 'gio' && schDays > 0;
+    if (type === 'gio') base = Math.round(bySch ? rate * paidMin / 60 : rate * s.ms / 36e5);
     else if (type === 'thang') base = Math.round(rate / stdX * Math.min(days, stdX));
     // đi trễ / về sớm theo lịch đã duyệt; lương cố định trừ theo lương 1 giờ của ca hôm đó (lương ngày ÷ số giờ ca),
     // lương theo giờ đã không tính giờ đi trễ / về sớm nên không trừ thêm
@@ -2596,6 +2597,7 @@ API.posPayroll = function (r) {
       lateMin += l.late; earlyMin += l.early; lateDays.push({ date: d, late: l.late, early: l.early, 'in': sh['in'], out: sh.out, ca: sh.ca || 'gio' });
       var hrs = (posHm_(sh.out) - posHm_(sh['in'])) / 60;
       if (type === 'thang' && hrs > 0) deduct += rate / stdX / hrs * (l.late + l.early) / 60;
+      else if (bySch) deduct += rate * (l.late + l.early) / 60;
     });
     deduct = Math.round(deduct);
     // thưởng chuyên cần: mọi ngày có lịch đã duyệt trong tháng (tới hôm nay) đều có check-in đúng/sớm hơn giờ vào ca và check-out đúng/sau giờ ra ca
@@ -2614,7 +2616,7 @@ API.posPayroll = function (r) {
     var com = manual ? Math.round(num_(a.com_amount)) : step ? Math.round(rv.rev * step.pct / 100) : tier ? Math.round(rv.rev * tier.pct / 100) : 0;
     var kpi = target > 0 && rv.rev >= target ? Math.round(rv.rev * rule.kpi / 100) : 0;
     var bonus = Math.round(num_(a.bonus)), pen = Math.round(num_(a.penalty)), adv = Math.round(num_(a.advance));
-    return { staffId: x.id, name: x.full_name, role: x.role, type: type, rate: rate, hours: Math.round(s.ms / 36e3) / 100, days: days, open: s.open, base: base, schDays: schDays, schHours: Math.round(schMin / 0.6) / 100, stdX: stdX,
+    return { staffId: x.id, name: x.full_name, role: x.role, type: type, rate: rate, hours: Math.round(s.ms / 36e3) / 100, days: days, open: s.open, base: base, schDays: schDays, schHours: Math.round(schMin / 0.6) / 100, stdX: stdX, bySch: bySch, paidHours: Math.round(paidMin / 0.6) / 100,
              rev: rv.rev, orders: rv.n, target: target, targetMonth: String(a.target || '') !== '', ratio: target > 0 ? Math.round(rv.rev / target * 1000) / 10 : null,
              step: step, kpi: kpi, cc: cc, ccDays: ccDays, ccMiss: ccMiss.slice(0, 5), ccMissN: ccMiss.length, top: !!top0 && x.id === top0, top3: !!top3 && x.id === top3, tier: tier, comMode: manual ? 'tay' : 'auto', com: com, bonus: bonus, bonusNote: a.bonus_note || '', penalty: pen, penaltyNote: a.penalty_note || '', advance: adv, advanceNote: a.advance_note || '',
              lateMin: lateMin, earlyMin: earlyMin, lateDays: lateDays, deduct: deduct,

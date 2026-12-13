@@ -2969,9 +2969,9 @@ const PAY_TYPE={gio:'Theo giờ',thang:'Cố định'};
 const payNum=v=>Number(String(v||'').replace(/\D/g,''))||0;
 const payInp=(id,v,ph)=>`<input type="text" inputmode="numeric" id="${id}" value="${v?Number(v).toLocaleString('vi-VN'):''}" placeholder="${ph||'0'}" data-money>`;
 const payBindMoney=m=>$$('[data-money]',m).forEach(r=>r.oninput=()=>{const n=r.value.replace(/\D/g,'');r.value=n?Number(n).toLocaleString('vi-VN'):''});
-const payBaseHow=(x,std)=>x.type==='gio'?`${money(x.rate)}/giờ × ${fH(x.hours)}`:x.type==='thang'?`${money(x.rate)} ÷ ${x.stdX||std} ngày${x.schDays?' có lịch':' công chuẩn'} × ${Math.min(x.days,x.stdX||std)} ngày`:'Chưa đặt lương';
+const payBaseHow=(x,std)=>x.type==='gio'?(x.bySch?`${money(x.rate)}/giờ × ${fH(x.paidHours)} theo lịch đã duyệt (ngày có đi làm)`:`${money(x.rate)}/giờ × ${fH(x.hours)} chấm công`):x.type==='thang'?`${money(x.rate)} ÷ ${x.stdX||std} ngày${x.schDays?' có lịch':' công chuẩn'} × ${Math.min(x.days,x.stdX||std)} ngày`:'Chưa đặt lương';
 const paySchTxt=x=>x.schDays?`Lịch: ${x.schDays} ngày · ${fH(x.schHours)}`:'Chưa xếp lịch';
-const payLateHow=x=>x.lateMin||x.earlyMin?lateTxt(x.lateMin,x.earlyMin)+(x.type==='gio'?' (đã không tính giờ)':''):'';
+const payLateHow=x=>x.lateMin||x.earlyMin?lateTxt(x.lateMin,x.earlyMin)+(x.type==='gio'&&!x.bySch?' (đã không tính giờ)':''):'';
 const payStepLb=s=>!(s.ratio>0)?'dưới 1/3 mục tiêu':(s.over?'vượt ':'từ ')+(Math.abs(s.ratio-33.33)<.01?'1/3':s.ratio===50?'1/2':s.ratio+'%')+' mục tiêu';
 const payTgtHow=x=>x.target>0?`Doanh thu ${money(x.rev)} / mục tiêu ${money(x.target)} = ${String(x.ratio).replace('.',',')}%`:'';
 const payComHow=x=>x.comMode==='tay'?'Nhập tay':x.step?`Đạt ${payStepLb(x.step)}: ${x.step.pct}% × ${money(x.rev)}`:x.target>0?(x.rev?'Chưa đạt mốc hoa hồng':''):x.tier?`Mức ${x.tier.level}: ${x.tier.pct}% × ${money(x.rev)}`:x.rev?`${money(x.rev)} chưa đạt mức`:'';
@@ -3057,9 +3057,9 @@ async function payroll(month){
   modal(`<h2>${d.admin?'Bảng lương':'Lương của tôi'} tháng ${m}/${y}</h2>
     <div class="grid2" style="gap:8px"><label class="f">Tháng<input type="month" id="pyM" value="${month}"></label>
       <label class="f">Ngày công chuẩn (khi chưa xếp lịch)<input type="number" id="pyS" min="1" max="31" step="0.5" value="${d.std}"${d.admin?'':' disabled'}></label></div>
-    <details class="small muted" style="margin:-2px 0 8px"><summary>Cách tính</summary>Lương theo giờ = mức lương/giờ × tổng giờ làm (cộng các lần check-in đến check-out trong ngày). Lương cố định = lương tháng ÷ số ngày có lịch làm việc đã duyệt trong tháng × số ngày có check-in (chưa xếp lịch thì chia cho ngày công chuẩn).
+    <details class="small muted" style="margin:-2px 0 8px"><summary>Cách tính</summary>Lương theo giờ = mức lương/giờ × số giờ ca đã duyệt trong lịch làm việc của những ngày có check-in (chưa xếp lịch thì theo giờ check-in đến check-out), trừ phút đi trễ, về sớm. Lương cố định = lương tháng ÷ số ngày có lịch làm việc đã duyệt trong tháng × số ngày có check-in (chưa xếp lịch thì chia cho ngày công chuẩn).
       Doanh thu = đơn hoàn thành do nhân viên tạo, giống Báo cáo doanh thu. Hoa hồng theo mức cao nhất đạt được so với doanh thu mục tiêu (${d.rule.steps.map(s=>payStepLb(s)+' '+s.pct+'%').join(', ')||'chưa đặt'}), tính trên toàn bộ doanh thu, không cộng dồn. Thưởng KPI ${d.rule.kpi}% doanh thu khi đạt từ 100% mục tiêu. Thưởng chuyên cần ${money(d.rule.cc||0)} khi mọi ngày có lịch ca đã duyệt đều check-in đúng hoặc sớm hơn giờ vào ca và check-out đúng hoặc sau giờ ra ca (ngày có lịch mà không chấm công là chưa đạt).
-      Đi trễ, về sớm so với lịch ca đã duyệt: lương cố định trừ theo lương 1 giờ của ca. Thực nhận = lương cơ bản + hoa hồng + thưởng KPI + chuyên cần + thưởng − phạt − ứng lương − trừ trễ/về sớm.</details>
+      Đi trễ, về sớm so với lịch ca đã duyệt: lương cố định trừ theo lương 1 giờ của ca, lương theo giờ trừ theo mức lương/giờ. Thực nhận = lương cơ bản + hoa hồng + thưởng KPI + chuyên cần + thưởng − phạt − ứng lương − trừ trễ/về sớm.</details>
     ${!d.admin&&d.rows.length===1?paySlipTable(d.rows[0],d):
     d.rows.length?`<div class="paym">${d.rows.map((x,i)=>`<div class="pmr" data-sl="${i}"><div><b>${esc(x.name)}</b><div class="small muted">${paySchTxt(x)} · Chấm công ${x.days} ngày · ${fH(x.hours)}</div>${payBadge(x)?`<div style="margin-top:2px">${payBadge(x)}</div>`:''}</div><div class="r num"><b>${money(x.pay)}</b><div class="small muted">Xem phiếu ›</div></div></div>`).join('')}
       ${d.rows.length>1?`<div class="pmr" style="cursor:default"><div><b>Tổng thực nhận</b></div><div class="r num"><b>${money(T.pay)}</b></div></div>`:''}</div>
@@ -3170,7 +3170,7 @@ async function kpiTargets(month){
       ok.disabled=true;try{await api('posPayTargetSet',{month,items});toast('Đã lưu KPI mục tiêu');kpiTargets(month)}catch(e){ok.disabled=false;oldServerToast(e)}});
   }});
 }
-const NEED_SERVER='2026-12-14c';let SRV_VER=null;
+const NEED_SERVER='2026-12-14d';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}
