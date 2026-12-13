@@ -2503,7 +2503,8 @@ API.posAttList = function (r) {
    - Cố định:   lương tháng ÷ số ngày công chuẩn của tháng × số ngày công thực tế (ngày có check-in).
    Thu nhập thêm từng tháng (tab LuongThang): hoa hồng (tự tính theo 10 mức doanh thu hoặc nhập tay), thưởng, phạt, ứng lương.
    Có doanh thu mục tiêu (LuongNV.target, sửa riêng từng tháng ở LuongThang.target): hoa hồng theo mốc % mục tiêu (PAY_RULE), thưởng KPI khi đạt 100%.
-   Thực nhận = lương cơ bản + hoa hồng + thưởng KPI + thưởng − phạt − ứng lương − trừ đi trễ/về sớm (theo lịch ca đã duyệt).
+   Thưởng chuyên cần (PAY_RULE.cc, mặc định 100.000): mọi ngày có lịch đã duyệt đều vào đúng/sớm, ra đúng/muộn; thiếu chấm công ngày có lịch là không đạt.
+   Thực nhận = lương cơ bản + hoa hồng + thưởng KPI + chuyên cần + thưởng − phạt − ứng lương − trừ đi trễ/về sớm (theo lịch ca đã duyệt).
    Doanh thu lấy như Báo cáo doanh thu: tổng tiền các đơn hoàn thành do nhân viên tạo, theo ngày tạo đơn.
    Số ngày công chuẩn từng tháng và 10 mức hoa hồng lưu ở Script Properties (PAY_STD_DAYS, PAY_TIERS).
    Chỉ Admin (quyền quản trị) đặt lương và xem bảng lương cả công ty; nhân viên chỉ xem lương của mình. */
@@ -2552,10 +2553,10 @@ function posPayRevM_(months) {
 function posPrevMonth_(m, k) { var y = +m.slice(0, 4), mo = +m.slice(5, 7) - k; while (mo < 1) { mo += 12; y--; } return y + '-' + ('0' + mo).slice(-2); }
 // Quy chế theo doanh thu mục tiêu (PAY_RULE): các mốc % mục tiêu → % hoa hồng (áp mức cao nhất đạt được, không cộng dồn, trên toàn doanh thu),
 // over = true nghĩa là phải VƯỢT mốc; thưởng KPI kpi% doanh thu khi đạt từ 100% mục tiêu, không đạt thì 0.
-var PAY_RULE_DEFAULT = { kpi: 1, steps: [{ ratio: 33.33, pct: 3 }, { ratio: 50, pct: 4 }, { ratio: 50, over: true, pct: 5 }, { ratio: 100, pct: 7 }] };
+var PAY_RULE_DEFAULT = { kpi: 1, cc: 100000, steps: [{ ratio: 33.33, pct: 3 }, { ratio: 50, pct: 4 }, { ratio: 50, over: true, pct: 5 }, { ratio: 100, pct: 7 }] };
 function posPayRule_() {
   var r = posPayProp_('PAY_RULE') || PAY_RULE_DEFAULT;
-  return { kpi: posPct_(r.kpi), steps: (r.steps || []).map(function (x) { return { ratio: Math.max(0, Math.min(1000, num_(x.ratio))), over: !!x.over, pct: posPct_(x.pct) }; })
+  return { kpi: posPct_(r.kpi), cc: r.cc === undefined ? PAY_RULE_DEFAULT.cc : Math.max(0, Math.round(num_(r.cc))), steps: (r.steps || []).map(function (x) { return { ratio: Math.max(0, Math.min(1000, num_(x.ratio))), over: !!x.over, pct: posPct_(x.pct) }; })
     .sort(function (a, b) { return a.ratio - b.ratio || (a.over ? 1 : 0) - (b.over ? 1 : 0); }) };
 }
 function posPayStepOf_(rule, rev, target) {
@@ -2591,6 +2592,16 @@ API.posPayroll = function (r) {
       if (type === 'thang' && hrs > 0) deduct += rate / std / hrs * (l.late + l.early) / 60;
     });
     deduct = Math.round(deduct);
+    // thưởng chuyên cần: mọi ngày có lịch đã duyệt trong tháng (tới hôm nay) đều có check-in đúng/sớm hơn giờ vào ca và check-out đúng/sau giờ ra ca
+    var today = posToday_(), ccDays = 0, ccMiss = [];
+    Object.keys(shm).forEach(function (k) {
+      if (k.indexOf(x.id + '_') !== 0) return;
+      var d = k.slice(x.id.length + 1); if (d > today) return; ccDays++;
+      var fi = s.first[d], lo = s.last[d];
+      if (!fi || !lo) { ccMiss.push({ date: d, why: !fi ? 'không chấm công' : 'thiếu check-out' }); return; }
+      var l = posLate_(shm[k], fi, lo); if (l.late || l.early) ccMiss.push({ date: d, why: l.late ? 'trễ ' + l.late + ' phút' : 'về sớm ' + l.early + ' phút' });
+    });
+    var cc = ccDays && !ccMiss.length ? rule.cc : 0;
     // có doanh thu mục tiêu: hoa hồng theo quy chế mốc % mục tiêu + thưởng KPI; chưa có mục tiêu: dùng 10 mức doanh thu (nếu có)
     var target = String(a.target || '') !== '' ? num_(a.target) : num_(c.target), step = posPayStepOf_(rule, rv.rev, target);
     var tier = target > 0 ? null : posPayTierOf_(tiers, rv.rev), manual = a.com_mode === 'tay';
@@ -2599,14 +2610,14 @@ API.posPayroll = function (r) {
     var bonus = Math.round(num_(a.bonus)), pen = Math.round(num_(a.penalty)), adv = Math.round(num_(a.advance));
     return { staffId: x.id, name: x.full_name, role: x.role, type: type, rate: rate, hours: Math.round(s.ms / 36e3) / 100, days: days, open: s.open, base: base,
              rev: rv.rev, orders: rv.n, target: target, targetMonth: String(a.target || '') !== '', ratio: target > 0 ? Math.round(rv.rev / target * 1000) / 10 : null,
-             step: step, kpi: kpi, top: !!top0 && x.id === top0, top3: !!top3 && x.id === top3, tier: tier, comMode: manual ? 'tay' : 'auto', com: com, bonus: bonus, bonusNote: a.bonus_note || '', penalty: pen, penaltyNote: a.penalty_note || '', advance: adv, advanceNote: a.advance_note || '',
+             step: step, kpi: kpi, cc: cc, ccDays: ccDays, ccMiss: ccMiss.slice(0, 5), ccMissN: ccMiss.length, top: !!top0 && x.id === top0, top3: !!top3 && x.id === top3, tier: tier, comMode: manual ? 'tay' : 'auto', com: com, bonus: bonus, bonusNote: a.bonus_note || '', penalty: pen, penaltyNote: a.penalty_note || '', advance: adv, advanceNote: a.advance_note || '',
              lateMin: lateMin, earlyMin: earlyMin, lateDays: lateDays, deduct: deduct,
-             pay: base + com + kpi + bonus - pen - adv - deduct };
+             pay: base + com + kpi + cc + bonus - pen - adv - deduct };
   }).sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); });
   var tot = function (k) { return list.reduce(function (t, x) { return t + x[k]; }, 0); };
   if (!admin) list.forEach(function (x) { delete x.top; delete x.top3; });
   return { month: month, std: std, tiers: tiers, rule: rule, rows: list, admin: admin,
-           total: { base: tot('base'), com: tot('com'), kpi: tot('kpi'), bonus: tot('bonus'), penalty: tot('penalty'), advance: tot('advance'), deduct: tot('deduct'), pay: tot('pay') } };
+           total: { base: tot('base'), com: tot('com'), kpi: tot('kpi'), cc: tot('cc'), bonus: tot('bonus'), penalty: tot('penalty'), advance: tot('advance'), deduct: tot('deduct'), pay: tot('pay') } };
 };
 // Admin đặt lương cơ bản (kiểu + mức) và thu nhập tháng (hoa hồng tay/tự động, thưởng, phạt, ứng lương) cho 1 nhân viên
 API.posPaySet = function (r) {
@@ -2655,7 +2666,8 @@ API.posPayConfig = function (r) {
     var ru = r.rule || {}, steps = Array.isArray(ru.steps) ? ru.steps : [];
     if (steps.length > 10) throw new Error('Tối đa 10 mốc hoa hồng');
     var clean = steps.map(function (x) { return { ratio: Math.max(0, Math.min(1000, num_(x.ratio))), over: !!x.over, pct: posPct_(x.pct) }; }).filter(function (x) { return x.ratio > 0 || x.pct > 0; });
-    p.setProperty('PAY_RULE', JSON.stringify({ kpi: posPct_(ru.kpi), steps: clean }));
+    var cc0 = Math.round(num_(ru.cc)); if (cc0 < 0 || cc0 > 1e9) throw new Error('Thưởng chuyên cần không hợp lệ');
+    p.setProperty('PAY_RULE', JSON.stringify({ kpi: posPct_(ru.kpi), cc: cc0, steps: clean }));
   }
   return { std: posPayStd_(String(r.month || '').slice(0, 7)), tiers: posPayTiers_(), rule: posPayRule_() };
 };
