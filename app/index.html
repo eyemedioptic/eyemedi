@@ -2985,6 +2985,32 @@ function payXlsx(d){
   loadXlsx().then(X=>{const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[24,10,12,9,9,9,13,13,13,9,20,12,12,11,11,20,11,20,11,20,9,9,12,14,22].map(w=>({wch:w}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Luong T'+m+'-'+y);X.writeFile(wb,'bang-luong-'+d.month+'.xlsx')})
     .catch(e=>toast(e.message));
 }
+/* Quy chế lương thưởng: mọi nhân viên xem, Admin sửa (nội dung lưu trên máy chủ) */
+function payDocHtml(t){
+  return String(t||'').split(/\n{1,}/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const e=esc(l);
+    if(/^(QUY CHẾ|CỘNG HÒA|Độc lập)/.test(l))return `<div style="text-align:center;font-weight:700;margin:4px 0">${e}</div>`;
+    if(/^(Điều \d+\.|\d+\.\d+\.)/.test(l))return `<h3 style="margin:14px 0 6px;font-size:15px">${e}</h3>`;
+    if(/^[●•\-–]\s*/.test(l))return `<div style="margin:3px 0 3px 14px">• ${esc(l.replace(/^[●•\-–]\s*/,''))}</div>`;
+    return `<p style="margin:4px 0;line-height:1.55">${e}</p>`}).join('')}
+async function payDoc(){
+  let d;try{d=(await api('posPayDoc')).doc}catch(e){oldServerToast(e);return}
+  const admin=can('quan_tri');
+  modal(`<h2>${esc(d.title)}</h2>
+    <div style="max-height:65vh;overflow:auto;padding-right:4px">${d.text?payDocHtml(d.text):'<div class="empty">Chưa có nội dung quy chế.'+(admin?' Bấm Sửa để dán nội dung.':'')+'</div>'}</div>
+    ${d.at?`<div class="small muted" style="margin-top:8px">Cập nhật ${fmtDT(d.at)}${d.by?' · '+esc(d.by):''}</div>`:''}
+    <div class="acts"><button class="btn" data-close>Đóng</button>${d.link?`<a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener">Xem bản gốc</a>`:''}${admin?'<button class="btn primary" id="pdE">Sửa</button>':''}</div>`,
+  {wide:true,onMount:(m,close)=>{const b=$('#pdE',m);if(b)b.onclick=()=>{close();payDocEdit(d)}}});
+}
+function payDocEdit(d){
+  modal(`<h2>Sửa quy chế lương thưởng</h2>
+    <label class="f">Tiêu đề<input id="pdT" value="${esc(d.title)}" maxlength="120"></label>
+    <label class="f">Nội dung (mỗi đoạn một dòng; dòng bắt đầu bằng "Điều 1." hoặc "4.1." thành đề mục)<textarea id="pdX" rows="16" style="width:100%;font:inherit">${esc(d.text)}</textarea></label>
+    <label class="f">Liên kết bản gốc (không bắt buộc)<input id="pdL" value="${esc(d.link)}" placeholder="https://drive.google.com/..."></label>
+    <div class="acts"><button class="btn" data-close>Hủy</button><button class="btn primary" id="pdS">Lưu</button></div>`,
+  {wide:true,onMount:(m,close)=>{$('#pdS',m).onclick=async()=>{
+    try{await api('posPayDocSave',{title:$('#pdT',m).value,text:$('#pdX',m).value,link:$('#pdL',m).value});close();toast('Đã lưu quy chế lương thưởng');payDoc()}catch(e){oldServerToast(e)}}}});
+}
 async function payroll(month){
   month=month||vnToday().slice(0,7);let d;
   try{d=await api('posPayroll',{month})}catch(e){oldServerToast(e);return}
@@ -3024,9 +3050,10 @@ async function payroll(month){
         ${d.admin?`<td class="r"><button class="btn sm" data-pe="${i}">Sửa</button></td>`:''}</tr>`).join('')}
       </tbody>${d.admin&&d.rows.length>1?`<tfoot><tr><th>Tổng cộng</th><th class="r num">${money(T.base)}</th><th></th><th class="r num">${money(T.com)}</th><th class="r num">${money(T.kpi)}</th><th class="r num">${money(T.cc)}</th><th class="r num">${money(T.bonus)}</th><th class="r num">${neg(T.penalty)}</th><th class="r num">${neg(T.advance)}</th><th class="r num">${neg(T.deduct)}</th><th class="r num">${money(T.pay)}</th><th></th></tr></tfoot>`:''}</table></div>
       ${d.admin&&d.rows.some(x=>x.top)?'<div class="small muted" style="margin-top:6px">Người bán tốt nhất tháng, 3 tháng liền được đánh dấu để ban giám đốc khen thưởng riêng: nhập số tiền ở mục Thưởng của người đó.</div>':''}`:'<div class="empty">Chưa có nhân viên nào</div>'}
-    <div class="acts"><button class="btn" data-close>Đóng</button>${d.admin?'<button class="btn" id="pyK">KPI mục tiêu</button><button class="btn" id="pyT">Hoa hồng theo KPI</button>':''}${d.rows.length?'<button class="btn" id="pyX">Tải Excel</button>':''}</div>`,
+    <div class="acts"><button class="btn" data-close>Đóng</button>${d.admin?'<button class="btn" id="pyK">KPI mục tiêu</button><button class="btn" id="pyT">Hoa hồng theo KPI</button>':''}<button class="btn" id="pyQ">Quy chế</button>${d.rows.length?'<button class="btn" id="pyX">Tải Excel</button>':''}</div>`,
   {wide:true,onMount:(mm)=>{
     $('#pyM',mm).onchange=e=>{if(e.target.value)payroll(e.target.value)};
+    $('#pyQ',mm).onclick=()=>payDoc();
     const s=$('#pyS',mm);if(d.admin)s.onchange=async()=>{const v=Number(s.value);if(!(v>=1&&v<=31)){toast('Số ngày công chuẩn từ 1 đến 31');return}
       try{await api('posPayConfig',{month,std:v});toast('Đã lưu ngày công chuẩn tháng '+m+'/'+y);payroll(month)}catch(e){oldServerToast(e)}};
     const x=$('#pyX',mm);x&&(x.onclick=()=>payXlsx(d));
@@ -3114,7 +3141,7 @@ async function kpiTargets(month){
       ok.disabled=true;try{await api('posPayTargetSet',{month,items});toast('Đã lưu KPI mục tiêu');kpiTargets(month)}catch(e){ok.disabled=false;oldServerToast(e)}});
   }});
 }
-const NEED_SERVER='2026-12-14a';let SRV_VER=null;
+const NEED_SERVER='2026-12-14b';let SRV_VER=null;
 async function serverVersion(){if(SRV_VER)return SRV_VER;try{const r=await fetch(window.POS_API||window.CTV_API);const j=await r.json();SRV_VER=j.pos||'cũ'}catch(e){SRV_VER=''}return SRV_VER}
 async function oldServerToast(e){
   if(!/không hợp lệ/i.test(e.message)){toast(e.message);return}
@@ -3815,6 +3842,7 @@ function viewMore(el){
       ['chart','Báo cáo doanh thu',()=>goTo('bao-cao'),can('bao_cao')],
       ['cash','Sổ quỹ',()=>goTo('so-quy'),can('so_quy')],
       ['cash',can('quan_tri')?'Bảng lương nhân viên':'Lương của tôi',()=>payroll(),SERVER&&ME],
+      ['doc','Quy chế lương thưởng',()=>payDoc(),SERVER&&ME],
       ['chart','KPI doanh thu mục tiêu',()=>kpiTargets(),SERVER&&ME&&(can('quan_tri')||ME.role==='quan_ly')],
       ['chart','Thống kê truy cập web',()=>webStats(),!SERVER||can('bao_cao')]]],
     ['Hệ thống',[
