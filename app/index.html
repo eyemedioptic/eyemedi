@@ -3658,28 +3658,49 @@ function viewMore(el){
 }
 /* Thống kê truy cập web eyemedi.vn: số nhanh từ bộ đếm (/tk/dem.js) + báo cáo chi tiết (Artifact đọc Sheet "Khách truy cập") */
 const WEB_STATS_API='https://script.google.com/macros/s/AKfycbzTE8l007v5XfusO_8hSE1r1J83AA2-mK9CbuE9xdfChZkwBGRMEqYTlKuPgPThX6NtBw/exec';
-const WEB_STATS_REPORT='https://claude.ai/artifact/NZ2ocMsbp64NJBd9dAedba';
 const WEB_STATS_SHEET='https://docs.google.com/spreadsheets/d/1XDX_WZl9ZLeNHF-VHzdvKf4cGizXmqGzOrTDpuWq2HA/edit';
 function webStats(){
-  modal(`<h2>Thống kê truy cập web</h2>
-    <div class="small muted">Số liệu của website eyemedi.vn (không tính phần mềm bán hàng), tự cập nhật mỗi 10 giây khi cửa sổ này mở.</div>
-    <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">
-      <div class="card stat"><div class="lb">Đang xem web</div><div class="v num" id="ws_on">…</div><div class="d muted">Thiết bị đang mở</div></div>
-      <div class="card stat"><div class="lb">Lượt xem hôm nay</div><div class="v num" id="ws_today">…</div><div class="d muted">Từ 0 giờ</div></div>
-      <div class="card stat"><div class="lb">Tổng lượt xem</div><div class="v num" id="ws_total">…</div><div class="d muted">Từ 08/12/2026</div></div>
-    </div>
-    <div class="small" id="ws_err" style="color:var(--bad)" hidden>Chưa đọc được bộ đếm. Kiểm tra mạng rồi mở lại.</div>
-    <div class="small muted">Báo cáo chi tiết có thời gian xem, lượt bấm mua, sản phẩm được bấm, nguồn khách và thiết bị. Cần đăng nhập tài khoản có quyền xem Sheet "Khách truy cập".</div>
-    <div class="acts"><a class="btn" href="${WEB_STATS_SHEET}" target="_blank" rel="noopener">Mở Google Sheet</a><a class="btn pri" href="${WEB_STATS_REPORT}" target="_blank" rel="noopener">Báo cáo chi tiết</a><button class="btn" data-close>Đóng</button></div>`,
-  {onMount:(m)=>{
-    const fmt=n=>Number(String(n==null?'':n).replace(/\D/g,'')||0).toLocaleString('vi-VN');
-    const load=()=>fetch(WEB_STATS_API,{credentials:'omit'}).then(r=>r.json()).then(d=>{
-      if(!document.body.contains(m)){clearInterval(t);return}
-      $('#ws_err',m).hidden=true;
-      $('#ws_on',m).textContent=fmt(d.dangXem);$('#ws_today',m).textContent=fmt(d.homNay);$('#ws_total',m).textContent=fmt(d.tong);
-    }).catch(()=>{if(document.body.contains(m))$('#ws_err',m).hidden=false});
-    const t=setInterval(()=>{if(!document.body.contains(m))clearInterval(t);else if(!document.hidden)load()},10000);
-    load();
+  let ngay=1;
+  const fmt=n=>Math.round(Number(String(n==null?'':n).replace(/[^\d.\-]/g,''))||0).toLocaleString('vi-VN');
+  const thoiGian=g=>{g=Math.round(g||0);return g>=60?Math.floor(g/60)+' phút '+(g%60)+' giây':g+' giây'};
+  const R=[[1,'Hôm nay'],[7,'7 ngày'],[30,'30 ngày'],[0,'Tất cả']];
+  modal(`<h2>Thống kê truy cập web <span class="pill good" id="ws_on" style="vertical-align:middle">… đang xem</span></h2>
+    <div class="small muted">Website eyemedi.vn (không tính phần mềm bán hàng). Số liệu lấy từ Google Sheet "Khách truy cập", chậm tối đa 1 phút.</div>
+    <div class="chips" id="ws_rg">${R.map(([v,l])=>`<button type="button" class="chip${v===ngay?' on':''}" data-n="${v}">${l}</button>`).join('')}</div>
+    <div id="ws_body"><div class="small muted" style="padding:20px 0">Đang tải…</div></div>
+    <div class="acts"><a class="btn" href="${WEB_STATS_SHEET}" target="_blank" rel="noopener">Mở Google Sheet</a><button class="btn pri" data-close>Đóng</button></div>`,
+  {wide:true,onMount:(m)=>{
+    const body=$('#ws_body',m);
+    const tbl=(cols,rows,empty)=>rows.length?`<div class="tbl-wrap"><table class="num"><thead><tr>${cols.map(([l,,r])=>`<th${r?' class="r"':''}>${l}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr>${cols.map(([,f,r])=>`<td${r?' class="r"':''}>${f(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<div class="small muted">${empty}</div>`;
+    const bars=(items,lab,val,tip)=>{const mx=Math.max(1,...items.map(val));return `<div style="display:flex;align-items:flex-end;gap:3px;height:130px;padding-top:16px">${items.map(x=>`<div title="${esc(tip(x))}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><span style="font-size:10px;color:var(--muted)">${val(x)||''}</span><div style="width:100%;max-width:34px;background:var(--accent);border-radius:3px 3px 0 0;height:${Math.max(val(x)?2:0,Math.round(val(x)/mx*90))}px"></div><span style="font-size:10px;color:var(--muted);white-space:nowrap">${esc(lab(x))}</span></div>`).join('')}</div>`};
+    const card=(t,v,d)=>`<div class="card stat"><div class="lb">${t}</div><div class="v num">${v}</div>${d?`<div class="d muted">${d}</div>`:''}</div>`;
+    const sec=(t,h)=>`<div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px;font-size:14px">${t}</h3>${h}</div>`;
+    const draw=d=>{
+      const T=d.tong||{},ng=d.theoNgay||[];
+      body.innerHTML=`<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(105px,1fr));margin-top:12px">
+        ${card('Lượt xem trang',fmt(T.luotXem),fmt(T.phien)+' phiên truy cập')}
+        ${card('Khách',fmt(T.khach),fmt(T.khachMoi)+' khách mới')}
+        ${card('TB thời gian xem',thoiGian(T.tbGiay),'Mỗi lượt xem trang')}
+        ${card('Tổng thời gian xem',fmt(T.tongPhut)+' phút','')}
+        ${card('Lượt bấm mua',fmt(T.bamMua),(T.tyLe||0).toLocaleString('vi-VN')+' lượt / 100 khách')}
+        ${card('Đơn hàng gửi',fmt(T.donGui),'Từ giỏ hàng trên web')}</div>
+        ${ngay!==1&&ng.length?sec('Theo ngày',bars(ng.slice(-31),x=>x.ngay.slice(8,10)+'/'+x.ngay.slice(5,7),x=>x.xem,x=>`${x.ngay.split('-').reverse().join('/')}: ${x.xem} lượt xem, ${x.khach} khách, TB ${x.tbGiay} giây, ${x.bamMua} bấm mua`)
+          +tbl([['Ngày',x=>x.ngay.split('-').reverse().join('/')],['Lượt xem',x=>fmt(x.xem),1],['Khách',x=>fmt(x.khach),1],['TB giây',x=>fmt(x.tbGiay),1],['Bấm mua',x=>fmt(x.bamMua),1],['Đơn',x=>fmt(x.don),1]],ng.slice().reverse(),'')):''}
+        ${sec('Lượt xem theo giờ trong ngày',bars((d.gio||[]).map((v,h)=>({h,v})),x=>x.h%3?'':x.h+'h',x=>x.v,x=>`${x.h}h–${x.h+1}h: ${x.v} lượt xem`))}
+        ${sec('Sản phẩm được bấm mua',tbl([['Sản phẩm',x=>esc(x.ten)],['Lượt bấm',x=>fmt(x.bam),1],['Giá',x=>money(x.gia),1]],d.sanPham||[],'Chưa có lượt bấm mua trong khoảng này.'))}
+        ${sec('Trang xem nhiều nhất',tbl([['Trang',x=>`<a href="https://eyemedi.vn${esc(x.trang)}" target="_blank" rel="noopener">${esc(x.tieuDe||x.trang)}</a><div class="small muted">${esc(x.trang)}</div>`],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1],['Cuộn TB',x=>fmt(x.cuon)+'%',1]],d.trang||[],'Chưa có lượt xem.'))}
+        <div class="grid2" style="gap:12px">
+        ${sec('Khách đến từ đâu',tbl([['Nguồn',x=>esc(x.nguon)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['Bấm mua',x=>fmt(x.bamMua),1]],d.nguon||[],'Chưa có dữ liệu.'))}
+        ${sec('Thiết bị',tbl([['Thiết bị',x=>esc(x.thietBi)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1]],d.thietBi||[],'Chưa có dữ liệu.'))}</div>`;
+    };
+    let lan=0;
+    const load=()=>{const my=++lan;body.style.opacity='.5';
+      fetch(WEB_STATS_API+'?bc=1&ngay='+ngay,{credentials:'omit'}).then(r=>r.json()).then(d=>{if(my!==lan||!document.body.contains(m))return;body.style.opacity='';if(!d||!d.ok)throw 0;draw(d)})
+        .catch(()=>{if(my!==lan)return;body.style.opacity='';body.innerHTML='<div class="small" style="color:var(--bad);padding:12px 0">Chưa đọc được số liệu từ bộ đếm. Kiểm tra mạng rồi bấm lại khoảng thời gian.</div>'})};
+    const live=()=>fetch(WEB_STATS_API,{credentials:'omit'}).then(r=>r.json()).then(d=>{const x=$('#ws_on',m);if(x)x.textContent=fmt(d.dangXem)+' đang xem'}).catch(()=>{});
+    $$('#ws_rg .chip',m).forEach(b=>b.onclick=()=>{ngay=+b.dataset.n;$$('#ws_rg .chip',m).forEach(x=>x.classList.toggle('on',x===b));load()});
+    const t=setInterval(()=>{if(!document.body.contains(m)){clearInterval(t);return}if(!document.hidden){live();load()}},60000);
+    live();load();
   }});
 }
 /* Cài đặt kết nối SPX: mã lưu ở máy chủ Apps Script (Script Properties), app chỉ hiện 4 ký tự cuối */
