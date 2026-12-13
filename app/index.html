@@ -3882,7 +3882,7 @@ function viewMore(el){
     ['Hệ thống',[
       ['staff','Nhân viên và chi nhánh',()=>goTo('nhan-vien'),can('quan_tri')],
       ['doc','Hợp đồng mua bán, ký gửi',()=>goTo('hop-dong'),can('quan_tri')],
-      ['clock','Chấm công (ảnh check-in, check-out)',()=>attHistory(),SERVER&&ME],
+      ['clock','Chấm công',()=>attHistory(),SERVER&&ME],
       ['cal','Lịch làm việc',()=>shMgr()?shiftTeam():shiftView(),SERVER&&ME&&can('lich_lam')],
       ['doc','Hợp đồng khoán việc',workContract,1],
       ['cash','Tài khoản ngân hàng (mã QR)',()=>bankForm(),!SERVER||can('quan_tri')],
