@@ -518,7 +518,7 @@ function viewDashboard(el){
   const pend=ords().filter(o=>['pending','pushed','shipping'].includes(o.status));
   const recent=[...ords()].sort((a,b)=>b.date-a.date).slice(0,8);
   el.innerHTML=`
-  <div class="head"><h1>Tổng quan hôm nay${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><a class="btn pri" href="#ban-hang">+ Tạo đơn bán</a></div>
+  <div class="head"><h1>Tổng quan hôm nay${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><button class="btn" data-scango title="Quét mã vạch sản phẩm để bán">${SCAN_IC} Quét mã</button><a class="btn pri" href="#ban-hang">+ Tạo đơn bán</a></div>
   <div class="stats">
     <div class="card stat"><div class="lb">Doanh thu hôm nay</div><div class="v num">${money(tRev)}</div><div class="d ${delta==null?'muted':delta>=0?'':'muted'}" style="color:${delta==null?'':delta>=0?'var(--good)':'var(--bad)'}">${delta==null?'Hôm qua chưa có đơn':(delta>=0?'▲ ':'▼ ')+Math.abs(delta)+'% so với hôm qua'}</div></div>
     <div class="card stat"><div class="lb">Số đơn hôm nay</div><div class="v num">${tOrders.length}</div><div class="d muted">Hôm qua: ${yOrders.length} đơn</div></div>
@@ -1166,7 +1166,7 @@ function ordersTable(list){
 }
 function bindOrderRows(el){$$('[data-oid]',el).forEach(r=>r.onclick=()=>showReceipt(S.orders.find(o=>o.id===r.dataset.oid)))}
 function viewOrders(el){
-  el.innerHTML=`<div class="head"><h1>Đơn hàng</h1><span class="grow"></span>${SERVER&&can('don_tat_ca')?'<button class="btn" id="ctvSite">Đơn trên trang CTV</button>':''}${can('ban_hang')?'<button class="btn" id="impSheet">Nhập đơn từ Sheet / Excel</button>':''}<a class="btn pri" href="#ban-hang">+ Tạo đơn</a></div>
+  el.innerHTML=`<div class="head"><h1>Đơn hàng</h1><span class="grow"></span>${SERVER&&can('don_tat_ca')?'<button class="btn" id="ctvSite">Đơn trên trang CTV</button>':''}${can('ban_hang')?'<button class="btn" id="impSheet">Nhập đơn từ Sheet / Excel</button>':''}${can('ban_hang')?`<button class="btn" data-scango title="Quét mã vạch sản phẩm để bán">${SCAN_IC} Quét mã</button>`:''}<a class="btn pri" href="#ban-hang">+ Tạo đơn</a></div>
   <div class="card">
     <div class="grid4" style="margin-bottom:12px">
       <input id="oq" placeholder="Tìm mã đơn, khách, SĐT hoặc nhân viên" value="${esc(ordFilter.q)}">
@@ -3836,6 +3836,10 @@ function scannerPanel(){
     $('#sp_cam',m).onclick=()=>{close();camScan(posScan,{title:'Quét bằng webcam',multi:true})};
   }});
 }
+/* nút Quét mã cạnh Tạo đơn (Tổng quan, Đơn hàng): sang Bán hàng rồi mở quét */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-scango]');if(!b)return;e.preventDefault();
+  const go=()=>{const s=$('#posScanB');if(s)s.click();else if(!isTouchDev())scannerPanel()};
+  if(location.hash==='#ban-hang')go();else goTo('ban-hang',go)});
 /* nhận máy quét toàn cục: chuỗi ký tự gõ rất nhanh (<35ms/ký tự) kết thúc bằng Enter */
 (()=>{let buf='',lastT=0,startT=0,tgt=null,before='';
   const editable=el=>el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
