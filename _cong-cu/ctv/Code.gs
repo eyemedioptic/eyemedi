@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-13c';
+var POS_CODE_VERSION = '2026-12-14a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2553,9 +2553,11 @@ function posPayRevM_(months) {
 function posPrevMonth_(m, k) { var y = +m.slice(0, 4), mo = +m.slice(5, 7) - k; while (mo < 1) { mo += 12; y--; } return y + '-' + ('0' + mo).slice(-2); }
 // Quy chế theo doanh thu mục tiêu (PAY_RULE): các mốc % mục tiêu → % hoa hồng (áp mức cao nhất đạt được, không cộng dồn, trên toàn doanh thu),
 // over = true nghĩa là phải VƯỢT mốc; thưởng KPI kpi% doanh thu khi đạt từ 100% mục tiêu, không đạt thì 0.
-var PAY_RULE_DEFAULT = { kpi: 1, cc: 100000, steps: [{ ratio: 33.33, pct: 3 }, { ratio: 50, pct: 4 }, { ratio: 50, over: true, pct: 5 }, { ratio: 100, pct: 7 }] };
+var PAY_RULE_DEFAULT = { kpi: 1, cc: 100000, steps: [{ ratio: 0, pct: 2 }, { ratio: 33.33, pct: 3 }, { ratio: 50, pct: 4 }, { ratio: 50, over: true, pct: 5 }, { ratio: 100, pct: 7 }] };
 function posPayRule_() {
   var r = posPayProp_('PAY_RULE') || PAY_RULE_DEFAULT;
+  // 2026-12-14: thêm mức dưới 1/3 mục tiêu = 2% cho quy chế đã lưu trước đó (v<2)
+  if (!(r.v >= 2) && r.steps && !r.steps.some(function (x) { return !num_(x.ratio); })) r.steps = [{ ratio: 0, pct: 2 }].concat(r.steps);
   return { kpi: posPct_(r.kpi), cc: r.cc === undefined ? PAY_RULE_DEFAULT.cc : Math.max(0, Math.round(num_(r.cc))), steps: (r.steps || []).map(function (x) { return { ratio: Math.max(0, Math.min(1000, num_(x.ratio))), over: !!x.over, pct: posPct_(x.pct) }; })
     .sort(function (a, b) { return a.ratio - b.ratio || (a.over ? 1 : 0) - (b.over ? 1 : 0); }) };
 }
@@ -2667,7 +2669,7 @@ API.posPayConfig = function (r) {
     if (steps.length > 10) throw new Error('Tối đa 10 mốc hoa hồng');
     var clean = steps.map(function (x) { return { ratio: Math.max(0, Math.min(1000, num_(x.ratio))), over: !!x.over, pct: posPct_(x.pct) }; }).filter(function (x) { return x.ratio > 0 || x.pct > 0; });
     var cc0 = Math.round(num_(ru.cc)); if (cc0 < 0 || cc0 > 1e9) throw new Error('Thưởng chuyên cần không hợp lệ');
-    p.setProperty('PAY_RULE', JSON.stringify({ kpi: posPct_(ru.kpi), cc: cc0, steps: clean }));
+    p.setProperty('PAY_RULE', JSON.stringify({ v: 2, kpi: posPct_(ru.kpi), cc: cc0, steps: clean }));
   }
   return { std: posPayStd_(String(r.month || '').slice(0, 7)), tiers: posPayTiers_(), rule: posPayRule_() };
 };
