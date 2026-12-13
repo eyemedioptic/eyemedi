@@ -2458,12 +2458,13 @@ API.posAttList = function (r) {
    Lương cơ bản (tab LuongNV, mỗi nhân viên 1 dòng): kiểu 'gio' (theo giờ) hoặc 'thang' (cố định theo tháng) và mức lương.
    - Theo giờ:  mức lương/giờ × tổng giờ làm trong tháng (cộng các cặp check-in → check-out trong cùng ngày).
    - Cố định:   lương tháng ÷ số ngày công chuẩn của tháng × số ngày công thực tế (ngày có check-in).
-   Thu nhập thêm từng tháng (tab LuongThang): hoa hồng (tự tính theo 10 mức doanh thu hoặc nhập tay), thưởng, phạt.
+   Thu nhập thêm từng tháng (tab LuongThang): hoa hồng (tự tính theo 10 mức doanh thu hoặc nhập tay), thưởng, phạt, ứng lương.
+   Thực nhận = lương cơ bản + hoa hồng + thưởng − phạt − ứng lương.
    Doanh thu lấy như Báo cáo doanh thu: tổng tiền các đơn hoàn thành do nhân viên tạo, theo ngày tạo đơn.
    Số ngày công chuẩn từng tháng và 10 mức hoa hồng lưu ở Script Properties (PAY_STD_DAYS, PAY_TIERS).
    Chỉ Admin (quyền quản trị) đặt lương và xem bảng lương cả công ty; nhân viên chỉ xem lương của mình. */
 SHEETS.LuongNV = ['staff_id', 'type', 'rate', 'updated_at', 'updated_by'];
-SHEETS.LuongThang = ['id', 'month', 'staff_id', 'com_mode', 'com_amount', 'bonus', 'bonus_note', 'penalty', 'penalty_note', 'updated_at', 'updated_by'];
+SHEETS.LuongThang = ['id', 'month', 'staff_id', 'com_mode', 'com_amount', 'bonus', 'bonus_note', 'penalty', 'penalty_note', 'advance', 'advance_note', 'updated_at', 'updated_by'];
 var PAY_STD_DEFAULT = 26;
 function posPayProp_(k) { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(k) || 'null'); } catch (e) { return null; } }
 function posPayStd_(month) { var m = posPayProp_('PAY_STD_DAYS') || {}, v = Number(m[month]); return v > 0 ? v : PAY_STD_DEFAULT; }
@@ -2514,16 +2515,16 @@ API.posPayroll = function (r) {
     else if (type === 'thang') base = Math.round(rate / std * days);
     var tier = posPayTierOf_(tiers, rv.rev), manual = a.com_mode === 'tay';
     var com = manual ? Math.round(num_(a.com_amount)) : tier ? Math.round(rv.rev * tier.pct / 100) : 0;
-    var bonus = Math.round(num_(a.bonus)), pen = Math.round(num_(a.penalty));
+    var bonus = Math.round(num_(a.bonus)), pen = Math.round(num_(a.penalty)), adv = Math.round(num_(a.advance));
     return { staffId: x.id, name: x.full_name, role: x.role, type: type, rate: rate, hours: Math.round(s.ms / 36e3) / 100, days: days, open: s.open, base: base,
-             rev: rv.rev, orders: rv.n, tier: tier, comMode: manual ? 'tay' : 'auto', com: com, bonus: bonus, bonusNote: a.bonus_note || '', penalty: pen, penaltyNote: a.penalty_note || '',
-             pay: base + com + bonus - pen };
+             rev: rv.rev, orders: rv.n, tier: tier, comMode: manual ? 'tay' : 'auto', com: com, bonus: bonus, bonusNote: a.bonus_note || '', penalty: pen, penaltyNote: a.penalty_note || '', advance: adv, advanceNote: a.advance_note || '',
+             pay: base + com + bonus - pen - adv };
   }).sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); });
   var tot = function (k) { return list.reduce(function (t, x) { return t + x[k]; }, 0); };
   return { month: month, std: std, tiers: tiers, rows: list, admin: admin,
-           total: { base: tot('base'), com: tot('com'), bonus: tot('bonus'), penalty: tot('penalty'), pay: tot('pay') } };
+           total: { base: tot('base'), com: tot('com'), bonus: tot('bonus'), penalty: tot('penalty'), advance: tot('advance'), pay: tot('pay') } };
 };
-// Admin đặt lương cơ bản (kiểu + mức) và thu nhập tháng (hoa hồng tay/tự động, thưởng, phạt) cho 1 nhân viên
+// Admin đặt lương cơ bản (kiểu + mức) và thu nhập tháng (hoa hồng tay/tự động, thưởng, phạt, ứng lương) cho 1 nhân viên
 API.posPaySet = function (r) {
   var me = posAuth_(r, 'quan_tri');
   var nv = posTable_('NhanVien').find('id', String(r.staffId || ''));
@@ -2543,6 +2544,7 @@ API.posPaySet = function (r) {
     var t2 = posTable_('LuongThang'), id = nv.id + '_' + month, row2 = t2.find('id', id);
     var ch2 = { com_mode: r.comMode === 'tay' ? 'tay' : 'auto', com_amount: r.comMode === 'tay' ? money(r.comAmount, 'Hoa hồng') : '',
                 bonus: money(r.bonus, 'Thưởng'), bonus_note: clean_(r.bonusNote, 200), penalty: money(r.penalty, 'Phạt'), penalty_note: clean_(r.penaltyNote, 200),
+                advance: money(r.advance, 'Ứng lương'), advance_note: clean_(r.advanceNote, 200),
                 updated_at: now_(), updated_by: me.full_name };
     if (row2) t2.update(row2, ch2); else { ch2.id = id; ch2.month = month; ch2.staff_id = nv.id; t2.insert(ch2); }
   }
