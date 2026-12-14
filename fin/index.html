@@ -188,7 +188,7 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 <b>Quy trình 4 bước</b>
 <ol><li>Điền thông tin cá nhân, chụp 2 mặt CCCD.</li><li>Đăng ký tài khoản giao dịch và các dịch vụ.</li><li>Nhận số tài khoản và mật khẩu lần đầu qua email.</li><li>Đăng nhập KB Buddy để xác thực, nhập mã giới thiệu và ký hợp đồng.</li></ol></div>
 </div>
-<div class="box" style="margin-bottom:28px"><h3>Thị trường hôm nay <a href="#thi-truong" class="note" style="font-weight:400;margin-left:8px">Xem bảng giá</a></h3><div class="mini" id="ovMkt"></div></div>
+
 <div class="kpis adm" id="kpis"></div>
 <div class="grid2 adm">
 <div class="box"><h3>Hoa hồng 12 tháng gần nhất</h3><div class="chart" id="chart"></div></div>
@@ -453,7 +453,7 @@ function rKb(){const c=S.cfg;
   const t=$('#kbTel');t.textContent=fmtTel(c.hotline)||'—';t.href='tel:'+String(c.hotline||'').replace(/\s/g,'');
 }
 function rGuide(){const t=$('#hdTel');t.textContent=fmtTel(S.cfg.hotline)||'—'}
-function rOvMkt(){const syms=watchSyms().sort();const el=$('#ovMkt');
+function rOvMkt(){const syms=watchSyms().sort();const el=$('#ovMkt');if(!el)return;
   if(!syms.length){el.innerHTML='<p class="note">Chưa có mã nào trên bảng giá.</p>';return}
   el.innerHTML=syms.slice(0,12).map(s=>{const m=mp(s),p=lastPx(s),d=m&&m.ref?(m.p-m.ref)/m.ref*100:null,c=d==null?'':d>0?'up':d<0?'dn':'';return`<a href="#thi-truong"><b class="${c}">${esc(s)}</b><span class="${c}">${p?num(p):'—'}${d==null?'':' · '+(d>0?'+':'')+d.toFixed(2).replace('.',',')+'%'}</span></a>`}).join('')}
 let USERS=[];
