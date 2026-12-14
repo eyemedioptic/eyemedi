@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-14e';
+var POS_CODE_VERSION = '2026-12-14f';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1672,6 +1672,20 @@ API.posOrderPay = function (r) {
 // Cài đặt kết nối SPX: lưu ở Script Properties, không trả lại khóa đầy đủ
 var POS_SPX_KEYS = ['SPX_APP_ID', 'SPX_APP_SECRET', 'SPX_USER_ID', 'SPX_SHOP_ID', 'SPX_ENV'];
 function posMask_(v) { v = String(v || ''); return !v ? '' : v.length <= 4 ? '••••' : '••••' + v.slice(-4); }
+/* Kênh truy cập web (Fanpage, Instagram, TikTok, Threads…): Admin thêm/sửa, nhân viên có quyền báo cáo xem. Lưu ở PosData kind 'webkenh' */
+API.posWebKenhGet = function (r) {
+  posAuth_(r, 'bao_cao');
+  return { list: ((posData_('webkenh')[0] || {}).list) || [] };
+};
+API.posWebKenhSave = function (r) {
+  var nv = posAuth_(r, 'quan_tri');
+  var seen = {}, list = (Array.isArray(r.list) ? r.list : []).slice(0, 60).map(function (k) {
+    var ma = String((k || {}).ma || '').toLowerCase().replace(/[^a-z0-9\-_]/g, '').slice(0, 40);
+    return { ma: ma, ten: clean_((k || {}).ten, 80), nenTang: clean_((k || {}).nenTang, 30), link: clean_((k || {}).link, 300) };
+  }).filter(function (k) { if (!k.ma || !k.ten || seen[k.ma]) return false; seen[k.ma] = 1; return true; });
+  posPut_('webkenh', { id: 'list', list: list }, nv);
+  return { list: list };
+};
 API.posSpxGet = function (r) {
   posAuth_(r, 'quan_tri');
   var p = PropertiesService.getScriptProperties(), out = {};
