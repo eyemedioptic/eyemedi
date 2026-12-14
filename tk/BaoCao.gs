@@ -25,6 +25,10 @@ function baoCao_(ngay) {
   function nhom_(m, k, f) { if (!m[k]) m[k] = f(); return m[k]; }
   var xem = bang_(LOG).filter(function (r) { return /^KH-/.test(r['Mã khách']); });
   var mua = bang_(BUY);
+  var KENH = ['Facebook', 'Instagram', 'TikTok', 'Threads', 'Zalo', 'YouTube', 'Google', 'Tìm kiếm khác', 'Trực tiếp'];
+  function kenhOf_(ng) { var k = nguon_(ng || ''); return KENH.indexOf(k) >= 0 ? k : 'Website khác'; }
+  var kenh = {};
+  function kn_(k) { if (!kenh[k]) kenh[k] = { kenh: k, xem: 0, kh: {}, ph: {}, giay: 0, bamMua: 0, don: 0 }; return kenh[k]; }
   var theoNgay = {}, trang = {}, nguon = {}, tb = {}, sp = {}, gio = [];
   for (var i = 0; i < 24; i++) gio.push(0);
   var khach = {}, phien = {}, moi = {}, tong = { luotXem: 0, khachMoi: 0, giay: 0, bamMua: 0, donGui: 0 };
@@ -42,6 +46,7 @@ function baoCao_(ngay) {
     var ng = r['Nguồn vào'] || 'Khác';
     var a = nhom_(nguon, ng, function () { return { nguon: ng, xem: 0, kh: {}, bamMua: 0 }; });
     a.xem++; a.kh[k] = 1;
+    var kk = kn_(kenhOf_(ng)); kk.xem++; kk.kh[k] = 1; kk.ph[r['Phiên'] || k] = 1; kk.giay += g;
     var tbi = r['Thiết bị'] || 'Khác';
     var b = nhom_(tb, tbi, function () { return { thietBi: tbi, xem: 0, kh: {}, giay: 0 }; });
     b.xem++; b.kh[k] = 1; b.giay += g;
@@ -53,7 +58,9 @@ function baoCao_(ngay) {
     if (!d || (tu && d < tu)) return;
     var don = /đơn/i.test(r['Hành động'] || '');
     var n = nhom_(theoNgay, d, function () { return { ngay: d, xem: 0, kh: {}, giay: 0, bamMua: 0, don: 0 }; });
-    if (don) { tong.donGui++; n.don++; return; }
+    var kb = kn_(kenhOf_(r['Nguồn vào']));
+    if (don) { tong.donGui++; n.don++; kb.don++; return; }
+    kb.bamMua++;
     tong.bamMua++; n.bamMua++;
     var ng = r['Nguồn vào'] || 'Khác';
     nhom_(nguon, ng, function () { return { nguon: ng, xem: 0, kh: {}, bamMua: 0 }; }).bamMua++;
@@ -79,6 +86,8 @@ function baoCao_(ngay) {
     thietBi: vals(tb).map(function (b) { return { thietBi: b.thietBi, xem: b.xem, khach: dem(b.kh), tbGiay: tbg(b.giay, b.xem) }; })
       .sort(function (a, b) { return b.khach - a.khach; }),
     sanPham: vals(sp).sort(function (a, b) { return b.bam - a.bam; }).slice(0, 30),
+    kenh: vals(kenh).map(function (a) { return { kenh: a.kenh, xem: a.xem, khach: dem(a.kh), phien: dem(a.ph), tbGiay: tbg(a.giay, a.xem), bamMua: a.bamMua, don: a.don }; })
+      .sort(function (a, b) { return b.khach - a.khach || b.xem - a.xem; }),
     gio: gio
   };
   try { cache.put(ck, JSON.stringify(res), 60); } catch (e) {}
