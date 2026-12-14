@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-14f';
+var POS_CODE_VERSION = '2026-12-14g';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1230,6 +1230,13 @@ function posStock_(nv, lines, sign, type, note, br) {
   posPutMany_(out, nv); posLogMany_(nv, logs);
   return out;
 }
+/* Toa kính gắn vào đơn (chọn từ lịch sử toa của khách): giữ nguyên dạng để khớp lịch sử, chặn dữ liệu lạ hoặc quá dài */
+function posCleanRx_(x) {
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
+  var j = JSON.stringify(x);
+  if (j.length > 4000) throw new Error('Toa kính không hợp lệ');
+  return JSON.parse(j);
+}
 /* Thêm toa vào lịch sử đơn kính của khách (c.rxHistory, mới nhất trước), c.rx = toa mới nhất */
 function posRxPush_(c, rx, date, by) {
   var h = (c.rxHistory || []).slice();
@@ -1716,6 +1723,7 @@ API.posOrderUpdate = function (r) {
   if (o.status === 'cancelled' || o.status === 'draft') throw new Error('Đơn đã hủy hoặc là đơn nháp');
   ['note', 'address'].forEach(function (k) { if (n[k] !== undefined) o[k] = clean_(n[k], 500); });
   if (n.customerId !== undefined) o.customerId = n.customerId || null;
+  if (n.rx !== undefined) o.rx = posCleanRx_(n.rx);   // toa kính chọn cho đơn (đặt tròng)
   // Đơn đã thanh toán/hoàn thành: chỉ Admin đổi nhân viên tạo đơn, nhân viên chốt sale
   if (posCan_(nv, 'quan_tri') || !(posCashed_(o) || o.status === 'done')) posOrderStaff_(o, { sellerId: n.sellerId, careId: n.careId });
   posShipInfo_(o, { carrier: n.carrier !== undefined ? n.carrier : o.carrier, trackingCode: n.trackingCode !== undefined ? n.trackingCode : o.trackingCode });

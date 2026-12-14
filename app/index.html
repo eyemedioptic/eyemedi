@@ -655,7 +655,7 @@ function renderCart(){
     ${cart.channel==='ctv'?`<label class="f">Cộng tác viên<select id="ctvSel"><option value="">— Chọn cộng tác viên —</option>${S.ctvs.map(x=>`<option value="${x.id}"${x.id===cart.ctvId?' selected':''}>${esc(x.name)} · hoa hồng ${x.rate}%</option>`).join('')}</select></label>${S.ctvs.length?'':'<div class="small muted">Chưa có cộng tác viên. Thêm ở mục Khách hàng, thẻ Cộng tác viên.</div>'}`:''}
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Khách hàng</h2>${cu?'<button class="btn sm" id="rmCust">Bỏ chọn</button>':''}</div>
-      ${cu?`<div style="margin-top:8px"><b>${esc(cu.name)}</b> <span class="muted num">${esc(cu.phone)}</span><div class="small muted">${cu.rx?'Có đơn kính · <a href="#" id="viewRx">Xem / sửa đơn kính</a>':'Chưa có đơn kính · <a href="#" id="viewRx">Thêm đơn kính</a>'}</div></div>`
+      ${cu?`<div style="margin-top:8px"><b>${esc(cu.name)}</b> <span class="muted num">${esc(cu.phone)}</span><div class="small muted">${cu.rx?'Có đơn kính · <a href="#" id="viewRx">Xem / sửa đơn kính</a>':'Chưa có đơn kính · <a href="#" id="viewRx">Thêm đơn kính</a>'}</div>${cartRxSel(cu)}</div>`
       :`<div style="margin-top:8px;position:relative"><input id="custQ" placeholder="Tìm SĐT hoặc tên khách (để trống = khách không cung cấp thông tin)" autocomplete="off"><div id="custSugg"></div></div>`}
     </div>
     <div>
@@ -706,6 +706,7 @@ function renderCart(){
   $('#ostat',c).onchange=e=>{cart.status=e.target.value;renderCart()};
   const pn=$('#paidNow',c);pn&&(pn.onchange=()=>{cart.paidNow=pn.checked;renderCart()});
   const rc=$('#rmCust',c);rc&&(rc.onclick=()=>{cart.customerId=null;renderCart()});
+  const rxs=$('#rxSel',c);rxs&&(rxs.onchange=()=>{cart.rxId=rxs.value});
   const vr=$('#viewRx',c);vr&&(vr.onclick=e=>{e.preventDefault();editCustomer(cu,()=>renderCart())});
   const cq=$('#custQ',c);
   if(cq){cq.oninput=()=>{
@@ -718,6 +719,14 @@ function renderCart(){
   }}
 }
 function resetCart(){cart=EMPTY_CART()}
+/* Khách có nhiều toa kính: chọn toa dùng cho đơn (đặt tròng). cart.rxId = id toa trong lịch sử, 'keep' = giữ toa đã lưu trong đơn đang sửa */
+function cartRxInit(o){cart.rxCust=o.customerId||null;cart.keepRx=null;cart.rxId=undefined;const cu=cust(o.customerId);if(!cu||!o.rx)return;
+  const H=rxHist(cu),k=rxPickIdx(H,o.rx);if(k>=0)cart.rxId=H[k].id;else{cart.rxId='keep';cart.keepRx=o.rx}}
+function cartRxSync(){if(cart.rxCust!==cart.customerId){cart.rxCust=cart.customerId;cart.rxId=undefined;cart.keepRx=null}}
+function cartRx(cu){cartRxSync();if(!cu)return null;if(cart.rxId==='keep'&&cart.keepRx)return cart.keepRx;const H=rxHist(cu);const h=H.find(x=>x.id===cart.rxId)||H[0];return h?h.rx:null}
+function cartRxSel(cu){cartRxSync();if(!cu)return '';const H=rxHist(cu),keep=cart.rxId==='keep'&&cart.keepRx;if(H.length<2&&!keep)return '';
+  const cur=H.some(h=>h.id===cart.rxId)?cart.rxId:(keep?'keep':H[0].id);
+  return `<label class="f" style="margin:8px 0 0">Toa kính cho đơn này (in trên phiếu đặt tròng)<select id="rxSel">${keep?`<option value="keep"${cur==='keep'?' selected':''}>Toa đã lưu trong đơn · ${esc(rxOptLabel({rx:cart.keepRx},-1).split(' · ').slice(1).join(' · '))}</option>`:''}${H.map((h,k)=>`<option value="${esc(h.id)}"${h.id===cur?' selected':''}>${esc(rxOptLabel(h,k))}</option>`).join('')}</select></label>`}
 const STN=()=>(S.staffNames||[]);
 function staffOpts(cur,br){const l=STN().filter(x=>x.id===cur||!br||br==='all'||!(x.branches||[]).length||(x.branches||[]).includes(br));
   if(cur&&!l.some(x=>x.id===cur))l.unshift({id:cur,name:cur===(ME&&ME.id)?ME.full_name:'(nhân viên khác)'});
@@ -728,14 +737,14 @@ function shipNeeded(){return cart.editId?cart.channel!=='pos'||!!cart.carrier||!
 function curStat(){return NEW_STATUS[cart.status]?cart.status:(cart.channel==='pos'?'done':'pending')}
 function loadDraft(o){
   resetCart();
-  Object.assign(cart,{items:o.items.map(i=>({...i})),customerId:o.customerId||null,discount:o.discount||0,discType:'vnd',method:PAY_METHODS[o.method]?o.method:'cash',note:o.note||'',channel:o.channel||'pos',address:o.address||'',shipFee:o.shipFee||0,ctvId:o.ctvId||'',carrier:o.carrier||'',draftId:o.id,draftCode:o.code});
+  Object.assign(cart,{items:o.items.map(i=>({...i})),customerId:o.customerId||null,discount:o.discount||0,discType:'vnd',method:PAY_METHODS[o.method]?o.method:'cash',note:o.note||'',channel:o.channel||'pos',address:o.address||'',shipFee:o.shipFee||0,ctvId:o.ctvId||'',carrier:o.carrier||'',draftId:o.id,draftCode:o.code});cartRxInit(o);
   cart.sellerId=o.staffId||'';cart.careId=o.careId===undefined?null:o.careId;goTo('ban-hang');toast('Đã mở đơn nháp '+o.code);
 }
 const canEditItems=o=>(['pending','pushed','shipping'].includes(o.status)&&!isPaid(o))||(SERVER&&can('quan_tri')&&!['draft','cancelled'].includes(o.status));
 function editOrder(o){
   if(!canEditItems(o)){editShipInfo(o);return}
   resetCart();
-  Object.assign(cart,{items:o.items.map(i=>({...i})),customerId:o.customerId||null,discount:o.discount||0,discType:'vnd',method:PAY_METHODS[o.method]?o.method:'cash',note:o.note||'',channel:o.channel||'pos',address:o.address||'',shipFee:o.shipFee||0,ctvId:o.ctvId||'',carrier:o.carrier||'',status:o.status,editId:o.id,editCode:o.code});
+  Object.assign(cart,{items:o.items.map(i=>({...i})),customerId:o.customerId||null,discount:o.discount||0,discType:'vnd',method:PAY_METHODS[o.method]?o.method:'cash',note:o.note||'',channel:o.channel||'pos',address:o.address||'',shipFee:o.shipFee||0,ctvId:o.ctvId||'',carrier:o.carrier||'',status:o.status,editId:o.id,editCode:o.code});cartRxInit(o);
   if(o.branchId&&o.branchId!==CUR_BR&&BR().some(b=>b.id===o.branchId))setBranch(o.branchId);
   cart.sellerId=o.staffId||'';cart.careId=o.careId===undefined?'':o.careId;goTo('ban-hang');toast('Đang sửa đơn '+o.code);
 }
@@ -745,6 +754,7 @@ async function saveEdit(){
   const t=cartTotals();
   if(cart.channel!=='pos'&&!cart.customerId){toast('Đơn online cần chọn khách hàng');return}
   const n={items:cart.items.map(i=>({...i})),discount:t.disc,shipFee:t.ship,method:cart.method,channel:cart.channel,customerId:cart.customerId,address:cart.address,note:cart.note,carrier:cart.carrier};
+  {const cu=cust(cart.customerId),r=cartRx(cu);if(r)n.rx=JSON.parse(JSON.stringify(r))}
   if(SERVER&&STN().length){n.sellerId=cartSeller();n.careId=cartCare()}
   if(SERVER){const b=$('#checkout');b&&(b.disabled=true,b.textContent='Đang lưu…');
     try{const d=await api('posOrderUpdate',{id:o.id,order:n});upsert(S.orders,d.order);mergeProducts(d.products)}catch(e){oldServerToast(e);renderCart();return}}
@@ -783,7 +793,7 @@ async function checkout(asDraft){
   if(!asDraft&&st==='pushed'&&!cart.carrier){toast('Chọn đơn vị vận chuyển (SPX hoặc Giao Hàng Nhanh)');return}
   if(!asDraft&&['pushed','shipping'].includes(st)&&!cart.address.trim()){toast('Nhập địa chỉ giao hàng');return}
   const cu=cust(cart.customerId);const ctv=S.ctvs.find(x=>x.id===cart.ctvId);
-  const o={id:uid(),branchId:CUR_BR,branchName:brName(CUR_BR),code:cart.draftCode||'DH'+(++S.seq),date:Date.now(),customerId:cart.customerId,items:cart.items.map(i=>({...i})),subtotal:t.sub,discount:t.disc,shipFee:t.ship,total:t.total,method:cart.method,paid:paidNow?(cart.method==='cash'&&cart.given?Math.max(t.total,parseNum(cart.given)):t.total):0,status:st,paidNow,cashed:paidNow,draftId:cart.draftId||undefined,carrier:cart.carrier||'',channel:cart.channel,address:online||shipNeeded()?cart.address:'',note:cart.note,rx:cu&&cu.rx?JSON.parse(JSON.stringify(cu.rx)):null};
+  const o={id:uid(),branchId:CUR_BR,branchName:brName(CUR_BR),code:cart.draftCode||'DH'+(++S.seq),date:Date.now(),customerId:cart.customerId,items:cart.items.map(i=>({...i})),subtotal:t.sub,discount:t.disc,shipFee:t.ship,total:t.total,method:cart.method,paid:paidNow?(cart.method==='cash'&&cart.given?Math.max(t.total,parseNum(cart.given)):t.total):0,status:st,paidNow,cashed:paidNow,draftId:cart.draftId||undefined,carrier:cart.carrier||'',channel:cart.channel,address:online||shipNeeded()?cart.address:'',note:cart.note,rx:cu&&cartRx(cu)?JSON.parse(JSON.stringify(cartRx(cu))):null};
   if(SERVER&&STN().length){o.sellerId=cartSeller();o.careId=cartCare()}
   if(ctv&&cart.channel==='ctv'){o.ctvId=ctv.id;o.commission=Math.round((t.sub-t.disc)*ctv.rate/100)}
   let fin=o;
@@ -1148,17 +1158,24 @@ function showReceipt(o,justPaid){
 /* Phiếu đặt tròng: gửi lab / nhà cung cấp tròng. Chỉ tên khách (không SĐT, địa chỉ), toa kính, gọng và tròng không có giá */
 const FRAME_CATS=['Gọng kính','Kính thời trang','Kính râm','Kính viễn'];
 function lensOrder(o,back){
-  const cu=cust(o.customerId),rx=o.rx||(cu&&cu.rx);
+  const cu=cust(o.customerId);let rx=o.rx||(cu&&cu.rx)||null;
+  // Khách có nhiều toa: chọn toa để đặt tròng, toa chọn được lưu vào đơn
+  const H=cu?rxHist(cu):[],hx=rxPickIdx(H,rx),opts=[];
+  if(rx&&hx<0)opts.push({v:'keep',l:'Toa đã lưu trong đơn',rx});
+  H.forEach((h,k)=>opts.push({v:String(k),l:rxOptLabel(h,k),rx:h.rx,date:h.date}));
+  const selV=hx>=0?String(hx):(rx?'keep':'0');
+  const rxBox=(r,d)=>r?(d?`<div class="small muted" style="margin-bottom:4px">Toa đo ngày ${fmtDate(d)}</div>`:'')+rxTable(r):'<div class="small muted">Chưa có toa kính, cập nhật ở thông tin khách hàng.</div>';
   const cat=i=>i.cat||(prod(i.pid)||{}).cat||'';
   const line=i=>{const p=prod(i.pid)||{};return `<tr><td style="padding:4px 6px">${esc(i.name)}${i.sku?`<div class="small muted">Mã: ${esc(i.sku)}${p.brand?' · '+esc(p.brand):''}</div>`:''}</td><td class="r num" style="padding:4px 6px">${i.qty}</td></tr>`};
   const block=(title,list,empty)=>`<div style="margin-top:10px"><div class="small" style="font-weight:600;margin-bottom:4px">${title}</div>${list.length?`<table class="rx"><thead><tr><th style="text-align:left">Sản phẩm</th><th class="r">SL</th></tr></thead><tbody>${list.map(line).join('')}</tbody></table>`:`<div class="small muted">${empty}</div>`}</div>`;
   const frames=o.items.filter(i=>FRAME_CATS.includes(cat(i))),lenses=o.items.filter(i=>cat(i)==='Tròng kính');
   const br=BR().find(b=>b.id===o.branchId)||{};
   modal(`<h2>Phiếu đặt tròng · ${esc(o.code)}</h2>
+    ${opts.length>1?`<label class="f">Chọn toa kính để đặt tròng (khách có ${H.length} toa)<select id="ln_rxsel">${opts.map(x=>`<option value="${x.v}"${x.v===selV?' selected':''}>${esc(x.l)}</option>`).join('')}</select></label>`:''}
     <div class="receipt" id="rcpt">
       <div class="c"><b style="font-size:15px">EYEMEDI</b><div class="small">PHIẾU ĐẶT TRÒNG · ${esc(o.code)}</div>${br.name?`<div class="small">${esc(br.name)}</div>`:''}<div class="small">Ngày đặt: ${fmtDate(o.date)}</div></div>
       <div style="margin:10px 0" class="small">Khách hàng: <b>${cu?esc(cu.name):o.customerName?esc(o.customerName):NO_CUST}</b></div>
-      <div><div class="small" style="font-weight:600;margin-bottom:4px">Toa kính</div>${rx?rxTable(rx):'<div class="small muted">Chưa có toa kính, cập nhật ở thông tin khách hàng.</div>'}</div>
+      <div><div class="small" style="font-weight:600;margin-bottom:4px">Toa kính</div><div id="ln_rx">${rxBox(rx,hx>=0?H[hx].date:0)}</div></div>
       ${block('Tròng đặt',lenses,'Đơn chưa có tròng kính.')}
       ${block('Gọng',frames,'Không có gọng trong đơn (khách mang gọng hoặc gọng gửi kèm).')}
       <div class="small" id="ln_show" style="margin-top:8px"></div>
@@ -1176,6 +1193,14 @@ function lensOrder(o,back){
       if(!img){b.disabled=true;b.textContent='Đang tạo ảnh…';await (job||shot());b.disabled=false;b.textContent='Gửi ảnh qua Zalo';if(!img){toast('Không tạo được ảnh phiếu, kiểm tra mạng');return}}
       shareImage(img,fname,'Phiếu đặt tròng '+o.code)};
     const b=$('#ln_back',m);b&&(b.onclick=()=>{close();back()});
+    const rs=$('#ln_rxsel',m);rs&&(rs.onchange=async()=>{const x=opts.find(y=>y.v===rs.value);if(!x)return;
+      $('#ln_rx',m).innerHTML=rxBox(x.rx,x.date);clearTimeout(tm);shot();
+      if(JSON.stringify(x.rx)===JSON.stringify(o.rx)||['draft','cancelled'].includes(o.status))return;
+      const nr=JSON.parse(JSON.stringify(x.rx));
+      if(!SERVER){o.rx=nr;save();toast('Đã lưu toa này vào đơn '+o.code);return}
+      try{const d=await api('posOrderUpdate',{id:o.id,order:{rx:nr},infoOnly:true});upsert(S.orders,d.order);
+        if(JSON.stringify(d.order.rx)===JSON.stringify(nr)){o.rx=nr;toast('Đã lưu toa này vào đơn '+o.code)}else toast('Máy chủ chưa cập nhật, toa chỉ đổi trên phiếu này')}
+      catch(e){toast('Phiếu đã đổi toa nhưng chưa lưu vào đơn: '+e.message)}});
   }});
 }
 
@@ -2102,6 +2127,9 @@ function rxCompare(h,acts){
 function rxPush(c,rx,date,by){const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:uid(),date:c.createdAt||0,by:'',rx:c.rx});
   const j=JSON.stringify(rx);if(!h.some(x=>JSON.stringify(x.rx)===j))h.push({id:uid(),date:date||Date.now(),by:by||'',rx});
   h.sort((a,b)=>(b.date||0)-(a.date||0));c.rxHistory=h.slice(0,30);c.rx=c.rxHistory[0].rx}
+const rxSum=e=>{e=e||{};return (fmtDio(e.sph)||'—')+(e.cyl?' '+fmtDio(e.cyl)+(e.ax?' x'+e.ax:''):'')};
+function rxOptLabel(h,k){const r=h.rx||{},ad=(r.od||{}).add||(r.os||{}).add;return `${h.date?fmtDate(h.date):'Không rõ ngày'}${k===0?' (mới nhất)':''} · MP ${rxSum(r.od)} / MT ${rxSum(r.os)}${ad?' · ADD '+fmtDio(ad):''}${r.pd?' · PD '+r.pd:''}${r.note?' · '+String(r.note).slice(0,30):''}`}
+function rxPickIdx(H,rx){if(!rx)return -1;const j=JSON.stringify(rx);return H.findIndex(h=>JSON.stringify(h.rx)===j)}
 function rxHist(c){const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:'cur',date:0,by:'',rx:c.rx});return h}
 function newRxForm(c,after,ed){
   const er=ed&&ed.rx||{},ev=(e,k)=>{const v=((er[e]||{})[k])||'';return k==='ax'?v:fmtDio(v)};
