@@ -1,5 +1,5 @@
 // Fininvest service worker: cho phép cài lên điện thoại và mở khi mạng yếu.
-const CACHE = 'fin-v8';
+const CACHE = 'fin-v9';
 const SHELL = ['./', './index.html', './fin-config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const CDN = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|cdn\.jsdelivr\.net\/npm\/qrcode-generator|fonts\.googleapis\.com|fonts\.gstatic\.com)/;
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
