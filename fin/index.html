@@ -138,6 +138,7 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 .idxt th:first-child,.idxt td:first-child{text-align:left}
 .idxt th{color:var(--mute);font-weight:600;background:var(--soft)}
 .idxt{overflow-x:auto}
+.midx{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 4px;font-variant-numeric:tabular-nums;font-size:15px}.midx b{font-weight:700;margin-right:4px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -226,7 +227,7 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 <input id="pQ" type="search" placeholder="Lọc mã" aria-label="Lọc mã" style="max-width:160px">
 <button class="pri adm" data-act="add-tickers">+ Theo dõi mã</button></div>
 <div class="idxw"><div class="idxc" id="idxC"></div><div class="idxt" id="idxT"></div></div><p class="note" id="idxN"></p>
-<div class="mkt" id="mkt"><span class="sp"><span class="dot" id="mDot"></span> <b id="mSess"></b> · <span id="mAt"></span><br><span class="note" id="mMsg"></span></span>
+<div class="mkt" id="mkt"><span class="sp"><span class="dot" id="mDot"></span> <b id="mSess"></b> · <span id="mAt"></span><br><span class="midx" id="mIdx"></span><span class="note" id="mMsg"></span></span>
 <button class="sm" data-act="mkt-now" id="mNow" hidden>Cập nhật ngay</button>
 <button class="sm" data-act="mkt-perm" id="mPerm" hidden>Bật cập nhật tự động</button>
 <button class="sm" data-act="mkt-install" id="mInst" hidden>Cài ứng dụng máy tính</button>
@@ -526,11 +527,13 @@ async function pollOnce(force){
 function loop(){clearTimeout(pollT);const[,live]=session();pollOnce();pollT=setTimeout(loop,live?20000:5*60e3)}
 async function initDesktop(){DK={web:1};fullAccess=true;loop();rMkt()}
 function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#0b4ea2';g.fillRect(0,0,256,256);g.strokeStyle='#fff';g.lineWidth=18;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(48,180);g.lineTo(104,124);g.lineTo(144,156);g.lineTo(208,84);g.stroke();g.fillStyle='#ff5a5f';g.beginPath();g.arc(208,84,16,0,7);g.fill();return c.toDataURL('image/png')}
+function rMIdx(){const el=$('#mIdx');if(!el)return;const L=((S.idx&&S.idx.list)||[]).filter(o=>o.p!=null);
+  el.innerHTML=L.length?L.map(o=>`<span class="${cI(o)}"><b>${esc(o.n)}</b>${fP(o.p)} ${arI(o)} ${o.ch==null?'':fP(Math.abs(o.ch))} ${o.pct==null?'':'('+fP(o.pct)+'%)'}</span>`).join(''):`<span class="note">${S.idx&&S.idx.err?'Lỗi chỉ số: '+esc(S.idx.err):'Đang tải chỉ số từ VNDirect…'}</span>`}
 function rMkt(){
-  if(!$('#mSess'))return;const[s,live]=session();
+  if(!$('#mSess'))return;rMIdx();const[s,live]=session();
   $('#mSess').textContent=s;$('#mDot').classList.toggle('live',!!(live&&DK&&fullAccess));
   const at=S.mkt.at?new Date(S.mkt.at):null;
-  $('#mAt').textContent=at?`Giá cập nhật lúc ${at.toLocaleTimeString('vi-VN')} ${at.toLocaleDateString('vi-VN')}${S.mkt.src?' · nguồn '+S.mkt.src:''}`:'Chưa có giá thị trường';
+  $('#mAt').textContent=at?`Giá cập nhật lúc ${at.toLocaleTimeString('vi-VN')} ${at.toLocaleDateString('vi-VN')}${S.mkt.src?' · nguồn '+S.mkt.src:''}`:(S.idx&&S.idx.at?'Chỉ số cập nhật lúc '+new Date(S.idx.at).toLocaleTimeString('vi-VN')+' · nguồn VNDirect':'Chưa có giá cổ phiếu');
   $('#mNow').hidden=!(DK&&fullAccess);$('#mPerm').hidden=!(DK&&!fullAccess);
   $('#mMsg').textContent=lastErr?'Lỗi: '+lastErr:DK?(fullAccess?(live?'Tự cập nhật 20 giây một lần trong phiên.':'Ngoài phiên: giữ giá đóng cửa gần nhất.'):'Bấm "Bật cập nhật tự động" để ứng dụng lấy giá từ TCBS.'):'Giá tự cập nhật khi ứng dụng máy tính đang mở. Trên trình duyệt và điện thoại sẽ thấy giá mới nhất ứng dụng đã lấy.';
 }
