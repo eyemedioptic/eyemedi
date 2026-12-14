@@ -124,6 +124,20 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 .dlg h3{font-size:18px;margin:20px 0 8px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tfoot td:empty{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.hb{grid-template-columns:7em minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:no-preference){.chart i,.hb i{transition:height .3s,width .3s}}
+.idxw{display:grid;grid-template-columns:1fr;gap:14px;margin:4px 0 6px}
+@media(min-width:900px){.idxc{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}.idxt table{max-width:720px}}
+.idxc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px 10px;scroll-snap-align:start;font-variant-numeric:tabular-nums}
+.ic svg{display:block;width:100%;height:auto}
+.ic .h{font-weight:700;text-align:center;margin-top:4px;font-size:15px}
+.ic .s{text-align:center;font-size:13px;color:var(--mute);margin-top:2px}
+.iu{color:light-dark(#0a8f3c,#3fd07a)}.id{color:var(--red)}.ie{color:light-dark(#b8860b,#f2c94c)}.ice{color:light-dark(#a020a0,#e07be0)}.ifl{color:light-dark(#0a7fa8,#5fd3f3)}
+.nochart{height:124px;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.idxt table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.idxt th,.idxt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.idxt th:first-child,.idxt td:first-child{text-align:left}
+.idxt th{color:var(--mute);font-weight:600;background:var(--soft)}
+.idxt{overflow-x:auto}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -211,6 +225,7 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 <div class="bar"><h2>Thị trường</h2>
 <input id="pQ" type="search" placeholder="Lọc mã" aria-label="Lọc mã" style="max-width:160px">
 <button class="pri adm" data-act="add-tickers">+ Theo dõi mã</button></div>
+<div class="idxw"><div class="idxc" id="idxC"></div><div class="idxt" id="idxT"></div></div><p class="note" id="idxN"></p>
 <div class="mkt" id="mkt"><span class="sp"><span class="dot" id="mDot"></span> <b id="mSess"></b> · <span id="mAt"></span><br><span class="note" id="mMsg"></span></span>
 <button class="sm" data-act="mkt-now" id="mNow" hidden>Cập nhật ngay</button>
 <button class="sm" data-act="mkt-perm" id="mPerm" hidden>Bật cập nhật tự động</button>
@@ -505,7 +520,7 @@ let DK=null,polling=false,pollT=null,lastErr='',fullAccess=false;
 const watchSyms=()=>[...new Set([...S.tickers.map(t=>t.sym),...holdings().map(x=>x.sym)])].filter(s=>/^[A-Z0-9]{3,10}$/.test(s));
 async function pollOnce(force){
   if(polling)return;polling=true;$('#mMsg')&&($('#mMsg').textContent='Đang lấy giá từ VNDirect…');
-  try{const j=await api('market',null,force?'&force=1':'');if(j.market){S.mkt=j.market;lastErr=j.market.err||''}}catch(e){lastErr=e.message}
+  try{const j=await api('market',null,force?'&force=1':'');if(j.market){S.mkt=j.market;lastErr=j.market.err||''}if(j.idx)S.idx=j.idx}catch(e){lastErr=e.message}
   polling=false;render();
 }
 function loop(){clearTimeout(pollT);const[,live]=session();pollOnce();pollT=setTimeout(loop,live?20000:5*60e3)}
@@ -526,8 +541,32 @@ function openManual(){
   $('#ov').classList.add('on');
 }
 function rBoardX(){}
+const fP=v=>v==null?'—':Number(v).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fI=v=>v==null?'—':Math.round(v).toLocaleString('vi-VN');
+const fT=v=>v==null?'—':Number(v).toLocaleString('vi-VN',{minimumFractionDigits:3,maximumFractionDigits:3});
+const cI=o=>o.ch==null?'ie':o.ch>0?'iu':o.ch<0?'id':'ie';
+const arI=o=>o.ch==null||o.ch===0?'■':o.ch>0?'▲':'▼';
+function spark(o,i){
+  const pts=o.pts||[];if(!pts.length)return'<div class="nochart">Chưa có biểu đồ trong ngày</div>';
+  const W=300,CH=84,VB=108,H=124,x=m=>((Math.min(Math.max(m,540),900)-540)/360*W);
+  let lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));
+  if(o.ref!=null){lo=Math.min(lo,o.ref);hi=Math.max(hi,o.ref)}if(hi-lo<1e-6){hi+=1;lo-=1}const pd=(hi-lo)*.08;lo-=pd;hi+=pd;
+  const y=v=>4+(hi-v)/(hi-lo)*(CH-4),vmax=Math.max(1,...pts.map(p=>p[2]));
+  const line=pts.map((p,k)=>(k&&p[0]-pts[k-1][0]<=20?'L':'M')+x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join('');
+  const ry=o.ref!=null?y(o.ref):CH,id='ic'+i;
+  let g='';for(let h=9;h<=15;h++){const gx=x(h*60);g+=`<line x1="${gx}" x2="${gx}" y1="0" y2="${VB}" stroke="currentColor" stroke-opacity=".12"/><text x="${Math.min(Math.max(gx,8),W-12)}" y="${H-2}" font-size="10" text-anchor="middle" fill="currentColor" fill-opacity=".6">${h}h</text>`}
+  const bars=pts.map(p=>{const bh=Math.max(.5,p[2]/vmax*20);return`<rect x="${x(p[0]).toFixed(1)}" y="${(VB-bh).toFixed(1)}" width="1" height="${bh.toFixed(1)}"/>`}).join('');
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ ${esc(o.n)} trong ngày"><defs><clipPath id="${id}u"><rect x="0" y="0" width="${W}" height="${ry}"/></clipPath><clipPath id="${id}d"><rect x="0" y="${ry}" width="${W}" height="${H}"/></clipPath></defs>${g}<rect x="0" y="0" width="${W}" height="${VB}" fill="none" stroke="currentColor" stroke-opacity=".25"/><g fill="#3d7be0" fill-opacity=".85">${bars}</g>${o.ref!=null?`<line x1="0" x2="${W}" y1="${ry}" y2="${ry}" stroke="#e0a800" stroke-dasharray="4 3"/>`:''}<path d="${line}" fill="none" stroke="#16b04a" stroke-width="1.4" clip-path="url(#${id}u)"/><path d="${line}" fill="none" stroke="#e5383b" stroke-width="1.4" clip-path="url(#${id}d)"/></svg>`}
+function rIdx(){
+  const box=$('#idxC');if(!box)return;const L=(S.idx&&S.idx.list)||[];
+  if(!L.length){box.innerHTML='<div class="ic"><div class="nochart">Đang tải chỉ số từ VNDirect…</div></div>';$('#idxT').innerHTML='';$('#idxN').textContent=S.idx&&S.idx.err?'Lỗi: '+S.idx.err:'';return}
+  const st=session()[0];
+  box.innerHTML=L.slice(0,4).map((o,i)=>`<div class="ic">${spark(o,i)}<div class="h ${cI(o)}">${esc(o.n)} ${arI(o)} ${fP(o.p)} <span>(${o.ch==null?'—':fP(o.ch)} ${o.pct==null?'':fP(o.pct)+'%'})</span></div><div class="s">${fI(o.vol)} CP${o.val!=null?' · '+fT(o.val)+' Tỷ':''}</div><div class="s">${o.up!=null?`<span class="iu">▲ ${o.up}</span>${o.ce!=null?` <span class="ice">(${o.ce})</span>`:''} <span class="ie">■ ${o.eq??'—'}</span> <span class="id">▼ ${o.dn??'—'}</span>${o.fl!=null?` <span class="ifl">(${o.fl})</span>`:''} · `:''}${esc(st)}</div></div>`).join('');
+  $('#idxT').innerHTML=`<table><thead><tr><th>Tên chỉ số</th><th>Điểm</th><th>+/-</th><th>%</th><th>KLGD</th><th>GTGD (tỷ)</th></tr></thead><tbody>${L.slice(4).map(o=>`<tr><td class="ie" style="font-weight:600">${esc(o.n)}</td><td class="${cI(o)}">${fP(o.p)}</td><td class="${cI(o)}">${o.ch==null?'—':fP(o.ch)}</td><td class="${cI(o)}">${o.pct==null?'—':fP(o.pct)+'%'}</td><td>${fI(o.vol)}</td><td>${o.val==null?'—':fT(o.val)}</td></tr>`).join('')}</tbody></table>`;
+  const at=S.idx.at?new Date(S.idx.at):null;$('#idxN').textContent=(at?'Chỉ số cập nhật lúc '+at.toLocaleTimeString('vi-VN')+' · nguồn VNDirect':'')+(session()[1]?' · tự cập nhật 20 giây một lần trong phiên':'')+(S.idx.err?' · Lỗi: '+S.idx.err:'');
+}
 function rBoard(){
-  rMkt();const q=$('#pQ').value.trim().toUpperCase(),syms=watchSyms().filter(s=>!q||s.includes(q)).sort();
+  rMkt();rIdx();const q=$('#pQ').value.trim().toUpperCase(),syms=watchSyms().filter(s=>!q||s.includes(q)).sort();
   if(!syms.length){$('#pT').innerHTML=emptyBox('Chưa có mã nào để theo dõi. Thêm mã để xem giá thị trường.','add-tickers','+ Theo dõi mã');return}
   const h=holdings();
   $('#pT').innerHTML=`<table class="stack"><thead><tr><th>Mã</th><th>Tên công ty</th><th class="n">Giá</th><th class="n">+/-</th><th class="n">%</th><th class="n">Khối lượng</th><th class="n">KH đang nắm</th><th>Ngày giá</th></tr></thead><tbody>${syms.map(s=>{const m=mp(s),t=S.tickers.find(x=>x.sym===s)||{},p=lastPx(s),d=m&&m.ref?m.p-m.ref:null,c=d==null?'':d>0?'up':d<0?'dn':'',hs=h.filter(x=>x.sym===s);
