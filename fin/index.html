@@ -78,7 +78,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
 .hb .tr{background:var(--soft);border-radius:4px;height:14px}.hb .tr i{display:block;height:100%;background:var(--blue);border-radius:4px}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
 .note{font-size:14px;color:var(--mute)}
-body[data-role=member] .adm,body[data-role=admin] .mem,body:not([data-role]) nav,body:not([data-role]) main{display:none!important}
+body[data-role=member] .adm,body[data-role=admin] .mem,body:not([data-role]) nav,body:not([data-role]) main,body.authing nav,body.authing main{display:none!important}
 body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-child(7){display:none}
 #who{display:flex;gap:10px;align-items:center;font-size:14px}#who button{min-height:36px;padding:0 12px;font-size:14px;background:transparent;color:#fff;border-color:rgb(255 255 255/.5)}
 #auth{max-width:440px;margin:28px auto 60px;padding:0 16px}
@@ -129,7 +129,7 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 </head>
 <body>
 <header><div class="wrap">
-<div class="top"><h1>Fininvest · Hướng dẫn đầu tư</h1><span id="who"><span id="sync">Đang kết nối máy chủ…</span><button id="instB" hidden>Cài ứng dụng</button><button id="logoutB" hidden>Đăng xuất</button></span></div>
+<div class="top"><h1>Fininvest · Hướng dẫn đầu tư</h1><span id="who"><span id="sync">Đang kết nối máy chủ…</span><button id="loginB" hidden>Đăng nhập</button><button id="instB" hidden>Cài ứng dụng</button><button id="logoutB" hidden>Đăng xuất</button></span></div>
 </div></header>
 <nav id="nav" aria-label="Menu chính">
 <a href="#tong-quan" data-n="tong-quan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Tổng quan</a>
@@ -151,6 +151,7 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 <details id="admBox"><summary class="note">Tôi là quản trị viên</summary><label style="margin-top:8px">Mã quản trị (ADMIN_CODE trong Apps Script)<input name="adminCode" autocomplete="off"></label></details>
 <button class="pri" type="submit">Tạo tài khoản</button></form>
 <p class="warn" id="authErr"></p>
+<button type="button" id="authBack" style="margin-top:14px;width:100%">← Quay lại xem thị trường</button>
 <p class="note" id="authNote">Đăng nhập bằng email hoặc số điện thoại. Mật khẩu được băm trước khi lưu vào Google Sheet.</p>
 </div>
 <main class="wrap">
@@ -345,17 +346,21 @@ async function del(col,id){
 async function saveCfg(c){try{await api('cfg',{cfg:c})}catch(e){toast('Không lưu được: '+e.message);return}S.cfg={...DEF,...c};render();toast('Đã lưu cài đặt')}
 function showErr(e){toast('Lỗi: '+(e&&e.message||'kết nối'))}
 async function loadState(){const j=await api('state');for(const c of COLS)S[c]=j[c]||[];S.cfg={...DEF,...(j.cfg||{})};if(j.market)S.mkt=j.market;mode='api';render()}
-function setMe(u){ME=u;document.body.dataset.role=u.role==='admin'?'admin':'member';$('#sync').textContent=u.name+(u.role==='admin'?' · Quản trị':'');$('#logoutB').hidden=false;$('#auth').hidden=true;route()}
-function showAuth(hasAdmin){ME=null;delete document.body.dataset.role;$('#auth').hidden=false;$('#logoutB').hidden=true;$('#sync').textContent='Chưa đăng nhập';
-  if(hasAdmin===false){$('#authNote').textContent='Chưa có quản trị viên. Hãy đăng ký và nhập mã quản trị (ADMIN_CODE trong Apps Script) để tạo tài khoản quản trị đầu tiên.';$('#admBox').open=true;authTab('R')}}
+let HAS_ADMIN=true;
+function setMe(u){ME=u;document.body.classList.remove('authing');document.body.dataset.role=u.role==='admin'?'admin':'member';$('#sync').textContent=u.name+(u.role==='admin'?' · Quản trị':'');$('#logoutB').hidden=false;$('#loginB').hidden=true;$('#auth').hidden=true;route()}
+function asGuest(){ME=null;document.body.classList.remove('authing');document.body.dataset.role='member';$('#auth').hidden=true;$('#logoutB').hidden=true;$('#loginB').hidden=false;$('#sync').textContent=''}
+async function guest(){asGuest();for(const c of COLS)S[c]=[];route();try{await loadState()}catch(e){$('#sync').textContent=e.message}initDesktop()}
+function showAuth(hasAdmin){if(hasAdmin!==undefined)HAS_ADMIN=hasAdmin;asGuest();document.body.classList.add('authing');$('#auth').hidden=false;$('#loginB').hidden=true;scrollTo(0,0);
+  if(HAS_ADMIN===false){$('#authNote').textContent='Chưa có quản trị viên. Hãy đăng ký và nhập mã quản trị (ADMIN_CODE trong Apps Script) để tạo tài khoản quản trị đầu tiên.';$('#admBox').open=true;authTab('R')}}
 function authTab(t){$('#tabL').classList.toggle('on',t==='L');$('#tabR').classList.toggle('on',t==='R');$('#loginF').hidden=t!=='L';$('#regF').hidden=t!=='R';$('#authErr').textContent=''}
 async function afterLogin(u){setMe(u);try{await loadState()}catch(e){toast(e.message)}initDesktop()}
 async function boot(){
   $('#tabL').onclick=()=>authTab('L');$('#tabR').onclick=()=>authTab('R');
   $('#loginF').onsubmit=async e=>{e.preventDefault();const f=e.target.elements;$('#authErr').textContent='';try{const j=await api('login',{id:f.id.value.trim(),pass:f.pass.value});f.pass.value='';afterLogin(j.user)}catch(x){$('#authErr').textContent=x.message}};
   $('#regF').onsubmit=async e=>{e.preventDefault();const f=e.target.elements;$('#authErr').textContent='';try{const j=await api('register',{name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),pass:f.pass.value,adminCode:f.adminCode.value.trim()});f.pass.value='';f.adminCode.value='';afterLogin(j.user)}catch(x){$('#authErr').textContent=x.message}};
-  $('#logoutB').onclick=async()=>{try{await api('logout',{})}catch(e){}clearTimeout(pollT);for(const c of COLS)S[c]=[];location.hash='';showAuth()};
-  try{const j=await api('me');if(j.user)afterLogin(j.user);else showAuth(j.hasAdmin)}catch(e){$('#sync').textContent='Chưa sẵn sàng';showAuth();$('#authErr').textContent=e.message}
+  $('#logoutB').onclick=async()=>{try{await api('logout',{})}catch(e){}clearTimeout(pollT);location.hash='';guest()};
+  $('#loginB').onclick=()=>{authTab('L');showAuth()};$('#authBack').onclick=()=>{asGuest();route()};
+  try{const j=await api('me');HAS_ADMIN=j.hasAdmin;if(j.user)afterLogin(j.user);else guest()}catch(e){asGuest();route();$('#sync').textContent=e.message}
 }
 /* ---------- derived ---------- */
 const cById=id=>S.clients.find(c=>c.id===id);
@@ -499,11 +504,11 @@ async function saveMkt(prices,src){try{const j=await api('market_set',{prices});
 let DK=null,polling=false,pollT=null,lastErr='',fullAccess=false;
 const watchSyms=()=>[...new Set([...S.tickers.map(t=>t.sym),...holdings().map(x=>x.sym)])].filter(s=>/^[A-Z0-9]{3,10}$/.test(s));
 async function pollOnce(force){
-  if(polling||!ME)return;polling=true;$('#mMsg')&&($('#mMsg').textContent='Đang lấy giá từ TCBS…');
+  if(polling)return;polling=true;$('#mMsg')&&($('#mMsg').textContent='Đang lấy giá từ TCBS…');
   try{const j=await api('market',null,force?'&force=1':'');if(j.market){S.mkt=j.market;lastErr=j.market.err||''}}catch(e){lastErr=e.message}
   polling=false;render();
 }
-function loop(){clearTimeout(pollT);if(!ME)return;const[,live]=session();pollOnce();pollT=setTimeout(loop,live?20000:5*60e3)}
+function loop(){clearTimeout(pollT);const[,live]=session();pollOnce();pollT=setTimeout(loop,live?20000:5*60e3)}
 async function initDesktop(){DK={web:1};fullAccess=true;loop();rMkt()}
 function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#0b4ea2';g.fillRect(0,0,256,256);g.strokeStyle='#fff';g.lineWidth=18;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(48,180);g.lineTo(104,124);g.lineTo(144,156);g.lineTo(208,84);g.stroke();g.fillStyle='#ff5a5f';g.beginPath();g.arc(208,84,16,0,7);g.fill();return c.toDataURL('image/png')}
 function rMkt(){
