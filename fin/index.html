@@ -217,7 +217,7 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 <button class="sm" data-act="mkt-install" id="mInst" hidden>Cài ứng dụng máy tính</button>
 <button class="sm adm" data-act="mkt-manual">Nhập giá tay</button></div>
 <div id="pT"></div>
-<p class="note">Bảng giá gồm các mã trong danh mục và các mã khách đang nắm. Nguồn TCBS, giá đơn vị đồng.</p>
+<p class="note">Bảng giá gồm các mã trong danh mục và các mã khách đang nắm. Nguồn bảng giá VNDirect (dự phòng TCBS), giá đơn vị đồng. <a href="https://banggia.vndirect.com.vn/chung-khoan/danh-muc" target="_blank" rel="noopener">Mở bảng giá đầy đủ VNDirect ↗</a></p>
 </section>
 
 <section data-v="huong-dan">
@@ -504,7 +504,7 @@ async function saveMkt(prices,src){try{const j=await api('market_set',{prices});
 let DK=null,polling=false,pollT=null,lastErr='',fullAccess=false;
 const watchSyms=()=>[...new Set([...S.tickers.map(t=>t.sym),...holdings().map(x=>x.sym)])].filter(s=>/^[A-Z0-9]{3,10}$/.test(s));
 async function pollOnce(force){
-  if(polling)return;polling=true;$('#mMsg')&&($('#mMsg').textContent='Đang lấy giá từ TCBS…');
+  if(polling)return;polling=true;$('#mMsg')&&($('#mMsg').textContent='Đang lấy giá từ VNDirect…');
   try{const j=await api('market',null,force?'&force=1':'');if(j.market){S.mkt=j.market;lastErr=j.market.err||''}}catch(e){lastErr=e.message}
   polling=false;render();
 }
