@@ -140,17 +140,17 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 </nav>
 <div id="auth" hidden>
 <div class="tabs"><button type="button" id="tabL" class="on">Đăng nhập</button><button type="button" id="tabR">Đăng ký</button></div>
-<form id="loginF"><label>Email<input name="id" type="email" autocomplete="username" required></label>
+<form id="loginF"><label>Email hoặc số điện thoại<input name="id" autocomplete="username" required></label>
 <label>Mật khẩu<input name="pass" type="password" autocomplete="current-password" required></label>
 <button class="pri" type="submit">Đăng nhập</button></form>
 <form id="regF" hidden><label>Họ và tên<input name="name" autocomplete="name" required maxlength="80"></label>
 <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel"></label>
-<label>Email (dùng để đăng nhập)<input name="email" type="email" autocomplete="email" required></label>
+<label>Email<input name="email" type="email" autocomplete="email"></label>
 <label>Mật khẩu (ít nhất 8 ký tự)<input name="pass" type="password" autocomplete="new-password" minlength="8" required></label>
-<details id="admBox"><summary class="note">Tôi là quản trị viên</summary><label style="margin-top:8px;display:flex;gap:8px;align-items:center;color:var(--ink)"><input name="mkAdmin" type="checkbox" style="width:auto;min-height:auto"> Tạo tài khoản quản trị đầu tiên (chỉ được khi web chưa có quản trị viên)</label></details>
+<details id="admBox"><summary class="note">Tôi là quản trị viên</summary><label style="margin-top:8px">Mã quản trị (ADMIN_CODE trong Apps Script)<input name="adminCode" autocomplete="off"></label></details>
 <button class="pri" type="submit">Tạo tài khoản</button></form>
 <p class="warn" id="authErr"></p>
-<p class="note" id="authNote">Đăng nhập bằng email. Mật khẩu do Google Firebase bảo vệ, không lưu trên trang.</p>
+<p class="note" id="authNote">Đăng nhập bằng email hoặc số điện thoại. Mật khẩu được băm trước khi lưu vào Google Sheet.</p>
 </div>
 <main class="wrap">
 
@@ -253,7 +253,7 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 <a class="back" href="#tien-ich">← Tiện ích</a>
 <div class="bar"><h2>Người dùng</h2><input id="uQ" type="search" placeholder="Tìm tên, email, SĐT" aria-label="Tìm người dùng"></div>
 <div id="uT"><p class="note">Đang tải…</p></div>
-<p class="note">Xoá chỉ gỡ quyền truy cập; tài khoản đăng nhập vẫn còn trong Firebase Console. Người đăng ký mới có quyền Thành viên: chỉ xem Tổng quan, Thị trường và Hướng dẫn. Quản trị viên xem và sửa toàn bộ.</p>
+<p class="note">Người đăng ký mới có quyền Thành viên: chỉ xem Tổng quan, Thị trường và Hướng dẫn. Quản trị viên xem và sửa toàn bộ.</p>
 </section>
 
 <section data-v="tien-ich">
@@ -295,10 +295,7 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 <div id="toast"><span id="toastT"></span><button id="toastU" class="sm">Hoàn tác</button></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
+<script src="fin-config.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -324,61 +321,17 @@ let db=null,mode='wait';
 const ls={get(k){try{return JSON.parse(localStorage.getItem('fi_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('fi_'+k,JSON.stringify(v))}catch(e){}}};
 function setSync(t){$('#sync').textContent=t}
 let ME=null;
-let fauth=null,fdb=null;
-const fbReady=new Promise(res=>{try{const c=window.FIREBASE_CONFIG;if(!window.firebase||!c||!c.apiKey||/DIEN_/.test(c.apiKey))return res(false);
-  firebase.initializeApp(c);fauth=firebase.auth();fdb=firebase.firestore();if(window.FIREBASE_EMULATOR){fauth.useEmulator('http://127.0.0.1:9099');fdb.useEmulator('127.0.0.1',8080)}
-  const un=fauth.onAuthStateChanged(()=>{un();res(true)})}catch(e){console.error(e);res(false)}});
-const E=(m,st)=>{const e=new Error(m);e.status=st||400;return e};
-const fbMsg=e=>({'auth/email-already-in-use':'Email này đã được đăng ký','auth/invalid-email':'Email không hợp lệ','auth/weak-password':'Mật khẩu quá yếu','auth/invalid-credential':'Sai email hoặc mật khẩu','auth/invalid-login-credentials':'Sai email hoặc mật khẩu','auth/wrong-password':'Sai email hoặc mật khẩu','auth/user-not-found':'Sai email hoặc mật khẩu','auth/too-many-requests':'Thử quá nhiều lần, vui lòng đợi ít phút','auth/network-request-failed':'Lỗi mạng, kiểm tra kết nối','auth/unauthorized-domain':'Tên miền này chưa được thêm vào Firebase (Authentication > Settings > Authorized domains)','auth/operation-not-allowed':'Chưa bật đăng nhập Email/Password trong Firebase','permission-denied':'Không có quyền thực hiện việc này'}[e&&e.code])||(e&&e.message)||'Lỗi';
-const nowIso=()=>new Date().toISOString();
-const PUBK=['brand','refCode','refLink','hotline','site'];
-async function profile(){const u=fauth.currentUser;if(!u)return null;const s=await fdb.doc('users/'+u.uid).get();if(!s.exists)return null;const d=s.data();
-  if(d.locked){await fauth.signOut();throw E('Tài khoản đã bị khoá. Liên hệ quản trị viên.',403)}return{...d,id:u.uid}}
-async function fetchTcbs(sym){const q=`ticker=${sym}&type=stock&resolution=D&countBack=3&to=${Math.floor(Date.now()/1000)}`;const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
-  try{const r=await fetch('https://apipubaws.tcbs.com.vn/stock-insight/v2/stock/bars-long-term?'+q,{signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
-  const a=(j.data||[]).filter(x=>x&&x.close!=null).sort((x,y)=>String(x.tradingDate).localeCompare(String(y.tradingDate)));if(!a.length)throw new Error('không có dữ liệu');
-  const k=v=>v<1000?v*1000:v,l=a[a.length-1],pv=a.length>1?a[a.length-2]:null;return{p:k(+l.close),ref:pv?k(+pv.close):null,d:String(l.tradingDate).slice(0,10),v:+l.volume||0}}finally{clearTimeout(t)}}
-let mktBusy=0,mktLast=0;
-async function sharedMkt(){try{const d=await fdb.doc('market/prices').get();if(d.exists)return d.data()}catch(e){}return S.mkt}
+const GS_URL=(window.FIN_CONFIG&&FIN_CONFIG.scriptUrl||'').trim();
+let TOK=ls.get('tok')||'';
 async function api(a,body,q=''){
-  if(!await fbReady)throw E('Chưa cấu hình Firebase: hãy điền file firebase-config.js.',500);
-  const u=fauth.currentUser;const needUser=()=>{if(!u){showAuth();throw E('Cần đăng nhập',401)}};
-  try{switch(a){
-  case 'me':{let has=false;try{has=(await fdb.doc('meta/admin').get()).exists}catch(e){}
-    if(!u)return{user:null,hasAdmin:has};const p=await profile();if(!p){await fauth.signOut();return{user:null,hasAdmin:has}}
-    fdb.doc('users/'+u.uid).update({last_login:nowIso()}).catch(()=>{});return{user:p,hasAdmin:has}}
-  case 'register':{const b=body;if(!b.name)throw E('Vui lòng nhập họ tên');if(!b.email)throw E('Cần email để đăng ký');if((b.pass||'').length<8)throw E('Mật khẩu cần ít nhất 8 ký tự');
-    const cr=await fauth.createUserWithEmailAndPassword(b.email.trim(),b.pass);const uid=cr.user.uid;
-    const prof={name:b.name.slice(0,80),email:b.email.trim().toLowerCase(),phone:b.phone||null,role:'member',locked:false,created_at:nowIso(),last_login:nowIso()};
-    if(b.adminCode){try{const bt=fdb.batch();bt.set(fdb.doc('meta/admin'),{uid});bt.set(fdb.doc('users/'+uid),{...prof,role:'admin'});await bt.commit();return{user:{...prof,role:'admin',id:uid}}}
-      catch(e){toast('Web đã có quản trị viên, tài khoản được tạo với quyền Thành viên')}}
-    await fdb.doc('users/'+uid).set(prof);return{user:{...prof,id:uid}}}
-  case 'login':{await fauth.signInWithEmailAndPassword(String(body.id).trim(),body.pass);const p=await profile();
-    if(!p){await fauth.signOut();throw E('Tài khoản không còn quyền truy cập. Liên hệ quản trị viên.',403)}return{user:p}}
-  case 'logout':await fauth.signOut();return{ok:true};
-  case 'state':{needUser();const adm=isAdmin(),res={};
-    await Promise.all((adm?COLS:['tickers']).map(async c=>{const s=await fdb.collection(c).get();res[c]=s.docs.map(d=>({...d.data(),id:d.id}))}));
-    const m=await fdb.doc('market/prices').get();if(m.exists)res.market=m.data();
-    const c=await fdb.doc(adm?'config/main':'config/public').get();res.cfg=c.exists?c.data():{};return res}
-  case 'save':needUser();await fdb.doc(body.col+'/'+body.id).set(body.data);return{ok:true,id:body.id};
-  case 'delete':needUser();await fdb.doc(body.col+'/'+body.id).delete();return{ok:true};
-  case 'cfg':{needUser();const pub={};for(const k of PUBK)pub[k]=body.cfg[k]??'';const bt=fdb.batch();bt.set(fdb.doc('config/main'),body.cfg);bt.set(fdb.doc('config/public'),pub);await bt.commit();return{ok:true}}
-  case 'market':{needUser();const force=q.includes('force'),live=session()[1],syms=watchSyms();
-    if(mktBusy||Date.now()-mktLast<(force?10e3:18e3))return{market:S.mkt};
-    if(!force&&!live&&S.mkt.at&&Date.now()-Date.parse(S.mkt.at)<30*60e3)return{market:await sharedMkt()};
-    mktBusy=1;mktLast=Date.now();const prices={...(S.mkt.prices||{})};let ok=0,err='';
-    await Promise.all(syms.map(async s=>{try{prices[s]=await fetchTcbs(s);ok++}catch(e){err=s+': '+(e.name==='TypeError'?'trình duyệt bị chặn (CORS)':e.message)}}));
-    mktBusy=0;
-    if(!ok){const m=await sharedMkt();return{market:{...m,err:syms.length?'Không lấy được giá trực tiếp từ TCBS ('+err+').':''}}}
-    const m={prices,at:nowIso(),src:'TCBS',err:ok<syms.length?'Một số mã lỗi: '+err:''};if(isAdmin())fdb.doc('market/prices').set(m).catch(()=>{});return{market:m}}
-  case 'market_set':{needUser();const m={prices:{...(S.mkt.prices||{}),...body.prices},at:nowIso(),src:'nhập tay',err:''};await fdb.doc('market/prices').set(m);return{market:m}}
-  case 'users':{needUser();const s=await fdb.collection('users').get();return{users:s.docs.map(d=>({...d.data(),id:d.id})).sort((x,y)=>String(y.created_at).localeCompare(String(x.created_at)))}}
-  case 'user_update':{needUser();if(body.id===u.uid)throw E('Không thể tự đổi quyền hoặc khoá chính mình');const up={};if('role' in body)up.role=body.role;if('locked' in body)up.locked=!!body.locked;await fdb.doc('users/'+body.id).update(up);return{ok:true}}
-  case 'user_delete':{needUser();if(body.id===u.uid)throw E('Không thể xoá chính mình');await fdb.doc('users/'+body.id).delete();return{ok:true}}
-  case 'password':throw E('Đổi mật khẩu qua chức năng quên mật khẩu');
-  default:throw E('Không rõ yêu cầu',404)}
-  }catch(e){if(e.status)throw e;throw E(fbMsg(e),e.code==='permission-denied'?403:400)}
-}
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(GS_URL)&&!window.FIN_TEST)throw new Error('Chưa cấu hình địa chỉ Apps Script (file fin-config.js).');
+  const payload={...(body||{}),a,token:TOK};if(q.includes('force'))payload.force=true;
+  let r;try{r=await fetch(GS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow'})}catch(e){throw new Error('Không kết nối được Google Apps Script')}
+  let j;try{j=await r.json()}catch(e){throw new Error('Apps Script trả về lỗi. Kiểm tra đã Deploy Web app với quyền "Anyone".')}
+  if(j.token){TOK=j.token;ls.set('tok',TOK)}
+  if(a==='logout'){TOK='';ls.set('tok','')}
+  if(j.error){if(j.status===401&&a!=='login'&&a!=='register'){TOK='';ls.set('tok','');showAuth()}throw new Error(j.error)}
+  return j}
 const isAdmin=()=>ME&&ME.role==='admin';
 async function save(col,obj){
   const o={...obj};const id=o.id||uid();delete o.id;o.updatedAt=new Date().toISOString();
@@ -393,13 +346,13 @@ function showErr(e){toast('Lỗi: '+(e&&e.message||'kết nối'))}
 async function loadState(){const j=await api('state');for(const c of COLS)S[c]=j[c]||[];S.cfg={...DEF,...(j.cfg||{})};if(j.market)S.mkt=j.market;mode='api';render()}
 function setMe(u){ME=u;document.body.dataset.role=u.role==='admin'?'admin':'member';$('#sync').textContent=u.name+(u.role==='admin'?' · Quản trị':'');$('#logoutB').hidden=false;$('#auth').hidden=true;route()}
 function showAuth(hasAdmin){ME=null;delete document.body.dataset.role;$('#auth').hidden=false;$('#logoutB').hidden=true;$('#sync').textContent='Chưa đăng nhập';
-  if(hasAdmin===false){$('#authNote').textContent='Chưa có quản trị viên. Hãy đăng ký và đánh dấu "Tạo tài khoản quản trị đầu tiên".';$('#admBox').open=true;authTab('R')}}
+  if(hasAdmin===false){$('#authNote').textContent='Chưa có quản trị viên. Hãy đăng ký và nhập mã quản trị (ADMIN_CODE trong Apps Script) để tạo tài khoản quản trị đầu tiên.';$('#admBox').open=true;authTab('R')}}
 function authTab(t){$('#tabL').classList.toggle('on',t==='L');$('#tabR').classList.toggle('on',t==='R');$('#loginF').hidden=t!=='L';$('#regF').hidden=t!=='R';$('#authErr').textContent=''}
 async function afterLogin(u){setMe(u);try{await loadState()}catch(e){toast(e.message)}initDesktop()}
 async function boot(){
   $('#tabL').onclick=()=>authTab('L');$('#tabR').onclick=()=>authTab('R');
   $('#loginF').onsubmit=async e=>{e.preventDefault();const f=e.target.elements;$('#authErr').textContent='';try{const j=await api('login',{id:f.id.value.trim(),pass:f.pass.value});f.pass.value='';afterLogin(j.user)}catch(x){$('#authErr').textContent=x.message}};
-  $('#regF').onsubmit=async e=>{e.preventDefault();const f=e.target.elements;$('#authErr').textContent='';try{const j=await api('register',{name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),pass:f.pass.value,adminCode:f.mkAdmin.checked?'1':''});f.pass.value='';f.mkAdmin.checked=false;afterLogin(j.user)}catch(x){$('#authErr').textContent=x.message}};
+  $('#regF').onsubmit=async e=>{e.preventDefault();const f=e.target.elements;$('#authErr').textContent='';try{const j=await api('register',{name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),pass:f.pass.value,adminCode:f.adminCode.value.trim()});f.pass.value='';f.adminCode.value='';afterLogin(j.user)}catch(x){$('#authErr').textContent=x.message}};
   $('#logoutB').onclick=async()=>{try{await api('logout',{})}catch(e){}clearTimeout(pollT);for(const c of COLS)S[c]=[];location.hash='';showAuth()};
   try{const j=await api('me');if(j.user)afterLogin(j.user);else showAuth(j.hasAdmin)}catch(e){$('#sync').textContent='Chưa sẵn sàng';showAuth();$('#authErr').textContent=e.message}
 }
@@ -584,7 +537,7 @@ function rTickers(){
 function rCfg(){
   const f=$('#cfgF');if(f.contains(document.activeElement))return;
   for(const k of ['feeRate','share','tax','mode','brand','refCode','hotline','refLink','site'])f.elements[k].value=S.cfg[k]??'';
-  $('#storeNote').textContent=mode==='api'?'Dữ liệu được lưu trên Google Firebase (Firestore) của bạn. Nên tải bản sao lưu định kỳ.':mode==='db'?'Dữ liệu được lưu trên Claude, chỉ bạn và người bạn cấp quyền Chỉnh sửa mới xem được. Mở trên máy hoặc điện thoại khác vẫn thấy cùng dữ liệu.':'Dữ liệu đang lưu trên trình duyệt này. Hãy tải bản sao lưu thường xuyên.';
+  $('#storeNote').textContent=mode==='api'?'Dữ liệu được lưu trong Google Sheet của bạn (các trang KhachHang, DongTien, MaCoPhieu, GiaoDich). Nên tải bản sao lưu định kỳ.':mode==='db'?'Dữ liệu được lưu trên Claude, chỉ bạn và người bạn cấp quyền Chỉnh sửa mới xem được. Mở trên máy hoặc điện thoại khác vẫn thấy cùng dữ liệu.':'Dữ liệu đang lưu trên trình duyệt này. Hãy tải bản sao lưu thường xuyên.';
 }
 
 /* ---------- forms ---------- */
