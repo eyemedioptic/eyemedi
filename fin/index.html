@@ -40,7 +40,7 @@ nav a.on{color:var(--blue);font-weight:600}nav a.on svg{stroke-width:2.3}
 .tile b{display:block;font-size:17px}.tile span{font-size:14px;color:var(--mute)}
 a.back{color:var(--blue);text-decoration:none;font-size:15px;display:inline-block;margin-bottom:8px}
 nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-main{padding:24px 0 110px}
+main.wrap{padding-top:24px;padding-bottom:calc(110px + env(safe-area-inset-bottom))}html{scroll-padding-top:16px;scroll-padding-bottom:100px}
 section[data-v]{display:none}section[data-v].on{display:block}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
 .bar h2{font-size:28px;margin-right:auto}
@@ -438,7 +438,7 @@ function fillSel(el,opts,keep){const v=el.value;el.innerHTML=opts.map(([k,l])=>`
 /* ---------- render ---------- */
 let view='tong-quan';
 const PARENT={'nguoi-dung':'tien-ich','khach-hang':'tien-ich','co-phieu':'tien-ich','cai-dat':'tien-ich','sao-luu':'tien-ich','mo-tk':'tong-quan'};
-function route(){const h=location.hash.slice(1),alias={'sao-luu':'cai-dat','mo-tk':'tong-quan'};view=alias[h]||h;if(!['tong-quan','thi-truong','huong-dan','nguoi-dung','khach-hang','dong-tien','giao-dich','tien-ich','co-phieu','cai-dat'].includes(view))view='tong-quan';if(!isAdmin()&&!['tong-quan','thi-truong','huong-dan'].includes(view))view='tong-quan';if(isAdmin()&&view==='huong-dan')PARENT['huong-dan']='tien-ich';
+function route(to){const h=typeof to==='string'?to:location.hash.slice(1),alias={'sao-luu':'cai-dat','mo-tk':'tong-quan'};view=alias[h]||h;if(!['tong-quan','thi-truong','huong-dan','nguoi-dung','khach-hang','dong-tien','giao-dich','tien-ich','co-phieu','cai-dat'].includes(view))view='tong-quan';if(!isAdmin()&&!['tong-quan','thi-truong','huong-dan'].includes(view))view='tong-quan';if(isAdmin()&&view==='huong-dan')PARENT['huong-dan']='tien-ich';
   document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===view));
   const navOn=PARENT[view]||view;document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.n===navOn;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});render();
   if(alias[h])requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView());else scrollTo(0,0)}
@@ -749,7 +749,9 @@ $('#restoreF').addEventListener('change',async e=>{const f=e.target.files[0];e.t
   else if(mode==='db'||mode==='api'){toast('Đang khôi phục…');for(const c of COLS)if(Array.isArray(j[c]))for(const x of j[c])if(x&&x.id){if(await save(c,x))n++}if(j.cfg)await saveCfg({...DEF,...j.cfg})}
   else{toast('Dữ liệu chưa tải xong');return}
   toast('Đã khôi phục '+n+' bản ghi')});
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>route());window.addEventListener('popstate',()=>route());
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;const to=a.getAttribute('href').slice(1);e.preventDefault();
+  if($('#ov').classList.contains('on'))closeDlg();route(to);try{history.pushState(null,'','#'+to)}catch(_){}},true);
 boot();setInterval(()=>{if(view==='thi-truong')rMkt()},30000);
 let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instB').hidden=false});
 $('#instB').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instB').hidden=true});
