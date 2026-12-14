@@ -45,7 +45,22 @@
     send({ t: 'end', pv: pv, vid: vid, dur: Math.round(seen / 1000), scroll: Math.min(100, maxScroll) });
     sentEnd = 1;
   }
-  send({ t: 'pv', pv: pv, vid: vid, phien: sid, khmoi: moi, page: location.pathname + location.search, title: document.title, ref: document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : '', dev: dev });
+  /* Nguồn của phiên (giữ cho mọi trang trong phiên): link có utm_source > trang giới thiệu bên ngoài > trình duyệt trong ứng dụng (Facebook, Instagram, TikTok, Threads, Zalo) */
+  var src = get(sessionStorage, 'em-ref');
+  if (src === null) {
+    var q = new URLSearchParams(location.search), ua = navigator.userAgent || '', rf = document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : '';
+    var app = /Instagram/i.test(ua) ? 'instagram' : /Barcelona|Threads/i.test(ua) ? 'threads' : /musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua) ? 'tiktok'
+      : /FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(ua) ? 'facebook' : /Zalo/i.test(ua) ? 'zalo' : '';
+    if (q.get('utm_source')) src = 'utm:' + q.get('utm_source').slice(0, 40) + (q.get('utm_campaign') ? '|' + q.get('utm_campaign').slice(0, 60) : '');
+    else if (rf) src = rf;
+    else if (app) src = 'app:' + app;
+    else if (q.get('fbclid')) src = 'utm:facebook';
+    else if (q.get('ttclid')) src = 'utm:tiktok';
+    else if (q.get('gclid') || q.get('gad_source')) src = 'utm:google';
+    else src = '';
+    set(sessionStorage, 'em-ref', src);
+  }
+  send({ t: 'pv', pv: pv, vid: vid, phien: sid, khmoi: moi, page: location.pathname + location.search, title: document.title, ref: src, dev: dev });
   window.addEventListener('scroll', scrollPct, { passive: true }); scrollPct();
   document.addEventListener('visibilitychange', function () {
     tick(); vis = !document.hidden;
@@ -57,8 +72,6 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) send({ t: 'hb', vid: vid }); });
 
   /* Lượt bấm mua: bọc addToCart (Thêm vào giỏ / Mua) và submitOrder (Gửi đơn hàng) */
-  var src = get(sessionStorage, 'em-ref');
-  if (src === null) { src = document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : ''; set(sessionStorage, 'em-ref', src); }
   function base(t) { return { t: t, vid: vid, phien: sid, page: location.pathname, ref: src, dev: dev }; }
   function sp(id) { try { return (typeof PRODUCTS !== 'undefined' && PRODUCTS.find(function (x) { return x.id === id; })) || {}; } catch (e) { return {}; } }
   function cartQty() { try { var n = 0; for (var k in cart) n += Number(cart[k]) || 0; return n; } catch (e) { return 0; } }

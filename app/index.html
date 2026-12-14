@@ -3925,8 +3925,8 @@ function webStats(){
     const bars=(items,lab,val,tip)=>{const mx=Math.max(1,...items.map(val));return `<div style="display:flex;align-items:flex-end;gap:3px;height:130px;padding-top:16px">${items.map(x=>`<div title="${esc(tip(x))}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><span style="font-size:10px;color:var(--muted)">${val(x)||''}</span><div style="width:100%;max-width:34px;background:var(--accent);border-radius:3px 3px 0 0;height:${Math.max(val(x)?2:0,Math.round(val(x)/mx*90))}px"></div><span style="font-size:10px;color:var(--muted);white-space:nowrap">${esc(lab(x))}</span></div>`).join('')}</div>`};
     const card=(t,v,d)=>`<div class="card stat"><div class="lb">${t}</div><div class="v num">${v}</div>${d?`<div class="d muted">${d}</div>`:''}</div>`;
     const sec=(t,h)=>`<div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px;font-size:14px">${t}</h3>${h}</div>`;
-    const draw=d=>{
-      const T=d.tong||{},ng=d.theoNgay||[];
+    let draw=d=>{
+      lastD=d;const T=d.tong||{},ng=d.theoNgay||[];
       body.innerHTML=`<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(105px,1fr));margin-top:12px">
         ${card('Lượt xem trang',fmt(T.luotXem),fmt(T.phien)+' phiên truy cập')}
         ${card('Khách',fmt(T.khach),fmt(T.khachMoi)+' khách mới')}
@@ -3936,6 +3936,8 @@ function webStats(){
         ${card('Đơn hàng gửi',fmt(T.donGui),'Từ giỏ hàng trên web')}</div>
         ${ngay!==1&&ng.length?sec('Theo ngày',bars(ng.slice(-31),x=>x.ngay.slice(8,10)+'/'+x.ngay.slice(5,7),x=>x.xem,x=>`${x.ngay.split('-').reverse().join('/')}: ${x.xem} lượt xem, ${x.khach} khách, TB ${x.tbGiay} giây, ${x.bamMua} bấm mua`)
           +tbl([['Ngày',x=>x.ngay.split('-').reverse().join('/')],['Lượt xem',x=>fmt(x.xem),1],['Khách',x=>fmt(x.khach),1],['TB giây',x=>fmt(x.tbGiay),1],['Bấm mua',x=>fmt(x.bamMua),1],['Đơn',x=>fmt(x.don),1]],ng.slice().reverse(),'')):''}
+        ${sec('Kênh của Eyemedi',kenhHtml(d))}
+        ${sec('Theo nền tảng (Facebook, Instagram, TikTok, Threads…)',tbl([['Nền tảng',x=>esc(x.kenh)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1],['Bấm mua',x=>fmt(x.bamMua),1],['Đơn',x=>fmt(x.don),1]],d.kenh||[],'Chưa có dữ liệu.')+'<div class="small muted" style="margin-top:6px">Khách mở web từ ứng dụng Facebook, Instagram, TikTok, Threads, Zalo được nhận ra tự động. Dùng link riêng của từng kênh ở trên để biết chính xác khách đến từ trang nào.</div>')}
         ${sec('Lượt xem theo giờ trong ngày',bars((d.gio||[]).map((v,h)=>({h,v})),x=>x.h%3?'':x.h+'h',x=>x.v,x=>`${x.h}h–${x.h+1}h: ${x.v} lượt xem`))}
         ${sec('Sản phẩm được bấm mua',tbl([['Sản phẩm',x=>esc(x.ten)],['Lượt bấm',x=>fmt(x.bam),1],['Giá',x=>money(x.gia),1]],d.sanPham||[],'Chưa có lượt bấm mua trong khoảng này.'))}
         ${sec('Trang xem nhiều nhất',tbl([['Trang',x=>`<a href="https://eyemedi.vn${esc(x.trang)}" target="_blank" rel="noopener">${esc(x.tieuDe||x.trang)}</a><div class="small muted">${esc(x.trang)}</div>`],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1],['Cuộn TB',x=>fmt(x.cuon)+'%',1]],d.trang||[],'Chưa có lượt xem.'))}
@@ -3943,6 +3945,45 @@ function webStats(){
         ${sec('Khách đến từ đâu',tbl([['Nguồn',x=>esc(x.nguon)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['Bấm mua',x=>fmt(x.bamMua),1]],d.nguon||[],'Chưa có dữ liệu.'))}
         ${sec('Thiết bị',tbl([['Thiết bị',x=>esc(x.thietBi)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1]],d.thietBi||[],'Chưa có dữ liệu.'))}</div>`;
     };
+    let KENH=[],lastD=null;
+    const isAdmin=!SERVER||can('quan_tri');
+    const NT=[['Facebook','facebook'],['Instagram','instagram'],['TikTok','tiktok'],['Threads','threads'],['Zalo','zalo'],['YouTube','youtube'],['Khác','khac']];
+    const utm=k=>`https://eyemedi.vn/?utm_source=${(NT.find(x=>x[0]===k.nenTang)||NT[6])[1]}&utm_medium=social&utm_campaign=${encodeURIComponent(k.ma)}`;
+    const kenhHtml=d=>{
+      const cd={};(d.chienDich||[]).forEach(x=>cd[x.ma]=x);
+      const rows=KENH.map((k,i)=>{const x=cd[k.ma]||{};const u=utm(k);
+        return `<div style="border-top:1px solid var(--line);padding:10px 0">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap"><div><b>${esc(k.ten)}</b> <span class="pill">${esc(k.nenTang)}</span>${/^https?:\/\//.test(k.link||'')?` <a class="small" href="${esc(k.link)}" target="_blank" rel="noopener">Mở trang kênh</a>`:''}</div>
+          <div class="small num">${fmt(x.khach)} khách · ${fmt(x.xem)} lượt xem · TB ${fmt(x.tbGiay)} giây · ${fmt(x.bamMua)} bấm mua · ${fmt(x.don)} đơn</div></div>
+          <div style="display:flex;gap:6px;margin-top:6px"><input readonly value="${esc(u)}" style="flex:1;min-width:0;font-size:12px" onclick="this.select()"><button class="btn" data-kcp="${i}">Sao chép</button>${isAdmin?`<button class="btn" data-ked="${i}">Sửa</button>`:''}</div></div>`}).join('');
+      const kh=new Set(KENH.map(k=>k.ma)),la=(d.chienDich||[]).filter(x=>!kh.has(x.ma));
+      return (KENH.length?rows:'<div class="small muted">Chưa có kênh nào. '+(isAdmin?'Bấm "Thêm kênh" để tạo link riêng cho Fanpage, Instagram, TikTok, Threads…':'Admin sẽ thêm kênh.')+'</div>')
+        +(la.length?`<div class="small muted" style="margin-top:6px">Mã kênh khác có lượt truy cập: ${la.map(x=>esc(x.ma)+' ('+fmt(x.xem)+')').join(', ')}</div>`:'')
+        +(isAdmin?'<div style="margin-top:10px"><button class="btn pri" data-ked="-1">+ Thêm kênh</button></div>':'')
+        +'<div class="small muted" style="margin-top:6px">Dán link riêng của mỗi kênh vào tiểu sử, bài đăng, tin nhắn của kênh đó. Khách bấm link nào thì được tính cho kênh đó.</div>';
+    };
+    const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+    const saveKenh=async list=>{if(SERVER){const r=await api('posWebKenhSave',{list});KENH=r.list||[]}else{KENH=list;try{localStorage.setItem('em-webkenh',JSON.stringify(list))}catch(e){}}if(lastD)draw(lastD)};
+    const editKenh=i=>{const k=i>=0?KENH[i]:{ten:'',nenTang:'Facebook',link:'',ma:''};
+      modal(`<h2>${i>=0?'Sửa kênh':'Thêm kênh'}</h2>
+        <label class="f">Tên kênh<input id="kn_ten" value="${esc(k.ten)}" placeholder="VD: Fanpage Eyemedi"></label>
+        <label class="f">Nền tảng<select id="kn_nt">${NT.map(([n])=>`<option${n===k.nenTang?' selected':''}>${n}</option>`).join('')}</select></label>
+        <label class="f">Link trang kênh (để tham khảo)<input id="kn_link" value="${esc(k.link||'')}" placeholder="https://facebook.com/..."></label>
+        <div class="small muted">${i>=0?'Mã kênh <b>'+esc(k.ma)+'</b> giữ nguyên để không mất số liệu cũ.':'App sẽ tạo link web riêng cho kênh này.'}</div>
+        <div class="acts">${i>=0?'<button class="btn" id="kn_del" style="color:var(--bad)">Xóa kênh</button>':''}<button class="btn" data-close>Thôi</button><button class="btn pri" id="kn_ok">Lưu</button></div>`,
+      {onMount:(mm,close)=>{
+        $('#kn_ok',mm).onclick=async()=>{const ten=$('#kn_ten',mm).value.trim();if(!ten){toast('Nhập tên kênh');return}
+          let ma=k.ma;if(!ma){const b=slug(ten)||'kenh';ma=b;let n=2;while(KENH.some(x=>x.ma===ma))ma=b+'-'+n++}
+          const it={ma,ten,nenTang:$('#kn_nt',mm).value,link:$('#kn_link',mm).value.trim()};
+          const list=KENH.slice();if(i>=0)list[i]=it;else list.push(it);
+          try{await saveKenh(list);close();toast('Đã lưu kênh')}catch(e){oldServerToast(e)}};
+        const del=$('#kn_del',mm);del&&(del.onclick=async()=>{if(!confirm('Xóa kênh '+k.ten+'? Số liệu cũ vẫn giữ trong Sheet.'))return;try{await saveKenh(KENH.filter((_,j)=>j!==i));close()}catch(e){oldServerToast(e)}});
+      }});
+    };
+    body.addEventListener('click',e=>{const c=e.target.closest('[data-kcp]'),ed=e.target.closest('[data-ked]');
+      if(c){const u=utm(KENH[+c.dataset.kcp]);const ok=()=>toast('Đã sao chép link kênh');try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok,()=>{fallbackCopy(u)&&ok()});else if(fallbackCopy(u))ok()}catch(_){}}
+      if(ed)editKenh(+ed.dataset.ked)});
+    const loadKenh=()=>(SERVER?api('posWebKenhGet').then(r=>{KENH=r.list||[]}).catch(()=>{}):Promise.resolve().then(()=>{try{KENH=JSON.parse(localStorage.getItem('em-webkenh')||'[]')}catch(e){}})).then(()=>{if(lastD)draw(lastD)});
     let lan=0;
     const load=()=>{const my=++lan;body.style.opacity='.5';
       fetch(WEB_STATS_API+'?bc=1&ngay='+ngay,{credentials:'omit'}).then(r=>r.json()).then(d=>{if(my!==lan||!document.body.contains(m))return;body.style.opacity='';if(!d||!d.ok)throw 0;draw(d)})
@@ -3950,7 +3991,7 @@ function webStats(){
     const live=()=>fetch(WEB_STATS_API,{credentials:'omit'}).then(r=>r.json()).then(d=>{const x=$('#ws_on',m);if(x)x.textContent=fmt(d.dangXem)+' đang xem'}).catch(()=>{});
     $$('#ws_rg .chip',m).forEach(b=>b.onclick=()=>{ngay=+b.dataset.n;$$('#ws_rg .chip',m).forEach(x=>x.classList.toggle('on',x===b));load()});
     const t=setInterval(()=>{if(!document.body.contains(m)){clearInterval(t);return}if(!document.hidden){live();load()}},60000);
-    live();load();
+    live();load();loadKenh();
   }});
 }
 /* Cài đặt kết nối SPX: mã lưu ở máy chủ Apps Script (Script Properties), app chỉ hiện 4 ký tự cuối */
