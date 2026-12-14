@@ -145,7 +145,7 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 </head>
 <body>
 <header><div class="wrap">
-<div class="top"><h1>Fininvest · Hướng dẫn đầu tư</h1><span id="who"><span id="sync">Đang kết nối máy chủ…</span><button id="loginB" hidden>Đăng nhập</button><button id="instB" hidden>Cài ứng dụng</button><button id="logoutB" hidden>Đăng xuất</button></span></div>
+<div class="top"><h1>Fininvest · Hướng dẫn đầu tư</h1><span id="who"><span id="sync">Đang kết nối máy chủ…</span><button id="loginB" hidden>Đăng nhập</button><button id="instB" hidden>Cài ứng dụng</button><button id="pwB" hidden>Đổi mật khẩu</button><button id="logoutB" hidden>Đăng xuất</button></span></div>
 </div></header>
 <nav id="nav" aria-label="Menu chính">
 <a href="#tong-quan" data-n="tong-quan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Tổng quan</a>
@@ -364,8 +364,8 @@ async function saveCfg(c){try{await api('cfg',{cfg:c})}catch(e){toast('Không l�
 function showErr(e){toast('Lỗi: '+(e&&e.message||'kết nối'))}
 async function loadState(){const j=await api('state');for(const c of COLS)S[c]=j[c]||[];S.cfg={...DEF,...(j.cfg||{})};if(j.market)S.mkt=j.market;mode='api';render()}
 let HAS_ADMIN=true;
-function setMe(u){ME=u;document.body.classList.remove('authing');document.body.dataset.role=u.role==='admin'?'admin':'member';$('#sync').textContent=u.name+(u.role==='admin'?' · Quản trị':'');$('#logoutB').hidden=false;$('#loginB').hidden=true;$('#auth').hidden=true;route()}
-function asGuest(){ME=null;document.body.classList.remove('authing');document.body.dataset.role='member';$('#auth').hidden=true;$('#logoutB').hidden=true;$('#loginB').hidden=false;$('#sync').textContent=''}
+function setMe(u){ME=u;$('#pwB').hidden=false;document.body.classList.remove('authing');document.body.dataset.role=u.role==='admin'?'admin':'member';$('#sync').textContent=u.name+(u.role==='admin'?' · Quản trị':'');$('#logoutB').hidden=false;$('#loginB').hidden=true;$('#auth').hidden=true;route()}
+function asGuest(){ME=null;$('#pwB').hidden=true;document.body.classList.remove('authing');document.body.dataset.role='member';$('#auth').hidden=true;$('#logoutB').hidden=true;$('#loginB').hidden=false;$('#sync').textContent=''}
 async function guest(){asGuest();for(const c of COLS)S[c]=[];route();try{await loadState()}catch(e){$('#sync').textContent=e.message}initDesktop()}
 function showAuth(hasAdmin){if(hasAdmin!==undefined)HAS_ADMIN=hasAdmin;asGuest();document.body.classList.add('authing');$('#auth').hidden=false;$('#loginB').hidden=true;scrollTo(0,0);
   if(HAS_ADMIN===false){$('#authNote').textContent='Chưa có quản trị viên. Hãy đăng ký và nhập mã quản trị (ADMIN_CODE trong Apps Script) để tạo tài khoản quản trị đầu tiên.';$('#admBox').open=true;authTab('R')}}
@@ -375,6 +375,12 @@ async function boot(){
   $('#tabL').onclick=()=>authTab('L');$('#tabR').onclick=()=>authTab('R');
   $('#loginF').onsubmit=async e=>{e.preventDefault();const f=e.target.elements;$('#authErr').textContent='';try{const j=await api('login',{id:f.id.value.trim(),pass:f.pass.value});f.pass.value='';afterLogin(j.user)}catch(x){$('#authErr').textContent=x.message}};
   $('#regF').onsubmit=async e=>{e.preventDefault();const f=e.target.elements;$('#authErr').textContent='';try{const j=await api('register',{name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),pass:f.pass.value,adminCode:f.adminCode.value.trim()});f.pass.value='';f.adminCode.value='';afterLogin(j.user)}catch(x){$('#authErr').textContent=x.message}};
+  $('#pwB').onclick=()=>{cur=null;$('#dlg').className='dlg';
+    $('#dlg').innerHTML=`<h2>Đổi mật khẩu</h2><form id="pwF" class="fg" autocomplete="on"><label>Mật khẩu hiện tại<input type="password" name="old" autocomplete="current-password" required></label><label>Mật khẩu mới (ít nhất 8 ký tự)<input type="password" name="pass" autocomplete="new-password" minlength="8" required></label><label>Nhập lại mật khẩu mới<input type="password" name="pass2" autocomplete="new-password" minlength="8" required></label><p class="warn" id="pwErr"></p><div class="acts"><button type="button" data-act="close">Huỷ</button><button class="pri" type="submit">Lưu mật khẩu</button></div></form>`;
+    $('#ov').classList.add('on');
+    $('#pwF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),o=f.get('old'),n=f.get('pass');
+      if(n!==f.get('pass2')){$('#pwErr').textContent='Hai lần nhập mật khẩu mới không khớp';return}
+      try{await api('change_pass',{old:o,pass:n});$('#ov').classList.remove('on');toast('Đã đổi mật khẩu')}catch(x){$('#pwErr').textContent=x.message}}};
   $('#logoutB').onclick=async()=>{try{await api('logout',{})}catch(e){}clearTimeout(pollT);location.hash='';guest()};
   $('#loginB').onclick=()=>{authTab('L');showAuth()};$('#authBack').onclick=()=>{asGuest();route()};
   try{const j=await api('me');HAS_ADMIN=j.hasAdmin;if(j.user)afterLogin(j.user);else guest()}catch(e){asGuest();route();$('#sync').textContent=e.message}
