@@ -1,0 +1,38 @@
+TIEU_DE: BS Bùi Mai Anh – Phẫu thuật sọ mặt, vi phẫu và tạo hình thẩm mỹ tại BV Việt Đức
+TITLE: BS Bùi Mai Anh – sọ mặt, vi phẫu BV Việt Đức | EYEMEDI
+SLUG: bac-si-bui-mai-anh-tao-hinh-viet-duc
+TU_KHOA_CHINH: bác sĩ Bùi Mai Anh Việt Đức
+TU_KHOA_PHU: phẫu thuật sọ mặt, khe hở môi, vi phẫu, nâng ngực nội soi, bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS Bùi Mai Anh, Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ BV Việt Đức: quá trình đào tạo, thế mạnh sọ mặt, vi phẫu, tạo hình và địa chỉ 40 Tràng Thi.
+NGAY_DANG: 2026-12-14
+DOAN_MO_DAU: Không phải mọi ca tạo hình đều vì mục đích làm đẹp: dị tật sọ mặt, khe hở môi hay di chứng chấn thương cũng cần phẫu thuật viên tạo hình. BS Bùi Mai Anh công tác tại Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức. Bài viết tóm tắt hồ sơ bệnh viện công bố.
+ANH_RIENG:
+anh-rieng/bac-si-bui-mai-anh-tao-hinh-viet-duc-1.jpg | BS Bùi Mai Anh – Bệnh viện Hữu nghị Việt Đức
+anh-rieng/bac-si-bui-mai-anh-tao-hinh-viet-duc-2.jpg | Khách hàng nhận kính tại cửa hàng EYEMEDI
+anh-rieng/bac-si-bui-mai-anh-tao-hinh-viet-duc-3.jpg | Chuyên viên EYEMEDI chỉnh gọng thử khi đo mắt
+H2_1: Quá trình đào tạo
+NOI_DUNG_1: <p>Theo trang tiếng Anh của Bệnh viện Việt Đức, <b>BS Bùi Mai Anh</b> tốt nghiệp Đại học Y Hà Nội năm 2002 và hoàn thành nội trú phẫu thuật thẩm mỹ tại trường năm 2006. Bác sĩ tiếp tục học tại Đài Loan (2009, 2017 – Trung tâm sọ mặt, Bệnh viện Đại học Chang Gung), Úc (2015), Anh (2016) và Hàn Quốc (2018 – Trung tâm Y khoa Asan). Trang cũng ghi bác sĩ bảo vệ tiến sĩ tại Học viện Quân y năm 2019.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://eng.benhvienvietduc.org/bac-si/bui-mai-anh-m.d.-m.a" target="_blank" rel="noopener">trang chính thức của Bệnh viện Hữu nghị Việt Đức</a>.</p>
+H2_2: Thế mạnh chuyên môn và địa chỉ
+NOI_DUNG_2: <ul><li>Phẫu thuật sọ mặt: biến dạng sọ, khe hở môi, tạo hình tai.</li><li>Phẫu thuật hàm mặt: chấn thương, khối u vùng hàm mặt.</li><li>Vi phẫu: nối lại phần chi thể đứt rời, phù bạch huyết, thần kinh ngoại biên.</li><li>Phẫu thuật điều trị liệt mặt.</li><li>Tạo hình thẩm mỹ: cắt xương hàm mặt, nâng ngực và tạo hình bụng nội soi.</li></ul>
+<p><b>Địa chỉ:</b> Bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội. <b>Hotline:</b> 1900 1902; cấp cứu 24/7: (024) 3825 3531.</p>
+H2_3: Khi nào nên khám ở bệnh viện đa khoa?
+NOI_DUNG_3: <p>Những trường hợp có bệnh nền, dị tật bẩm sinh hoặc cần xử lý biến chứng thường được khuyên khám tại bệnh viện có đủ chuyên khoa phối hợp như gây mê, hồi sức. Đọc thêm hồ sơ <a href="/bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc.html">TS.BS Đỗ Thị Ngọc Linh cùng khoa</a> và <a href="/bac-si-pham-thi-viet-dung-benh-vien-bach-mai.html">PGS.TS Phạm Thị Việt Dung – BV Bạch Mai</a>.</p>
+<p>Thông tin chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật vùng mặt, gọng kính nhẹ giúp hạn chế áp lực lên sống mũi. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn gọng phù hợp và đo thị lực miễn phí.
+HOI_1: BS Bùi Mai Anh từng đào tạo ở những nước nào?
+DAP_1: Theo trang Việt Đức, bác sĩ từng học tại Đài Loan, Úc, Anh và Hàn Quốc.
+HOI_2: Khoa có điều trị khe hở môi không?
+DAP_2: Có; trang hồ sơ liệt kê phẫu thuật khe hở môi trong nhóm phẫu thuật sọ mặt.
+HOI_3: Liên hệ Bệnh viện Việt Đức qua số nào?
+DAP_3: Hotline 1900 1902; bệnh viện ở 40 Tràng Thi, Hà Nội.
+SAN_PHAM: p-sufiar-2804, razza-sports, da-trong-156-photo-gray, trong-156-uv420-blue-cut, mayblass-s11890, da-trong-156-hsmc-asx, kingbraver-6413, kinh-mat-nam-oxfrd
+LIEN_QUAN: bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc | TS.BS Đỗ Thị Ngọc Linh – BV Việt Đức; bac-si-pham-thi-viet-dung-benh-vien-bach-mai | PGS.TS Phạm Thị Việt Dung – BV Bạch Mai; bac-si-tham-my | Bác sĩ thẩm mỹ
+LINK_TRONG_BAI: TS.BS Đỗ Thị Ngọc Linh cùng khoa → bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc; PGS.TS Phạm Thị Việt Dung – BV Bạch Mai → bac-si-pham-thi-viet-dung-benh-vien-bach-mai
+LINK_VAO_TU: bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc, bac-si-pham-thi-viet-dung-benh-vien-bach-mai
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9089, IMG_9106)
+NGUON_THAM_KHAO: Bệnh viện Hữu nghị Việt Đức – hồ sơ Bui Mai Anh (https://eng.benhvienvietduc.org/bac-si/bui-mai-anh-m.d.-m.a); BV Việt Đức – Đội ngũ bác sĩ Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ (https://benhvienvietduc.org/khoa/khoa-phau-thuat-ham-mat-tao-hinh-va-tham-my/doi-ngu-bac-si)

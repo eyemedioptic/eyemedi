@@ -1,0 +1,38 @@
+TIEU_DE: TS.BS Vũ Trung Trực – Phó Trưởng khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, BV Việt Đức
+TITLE: Bác sĩ Vũ Trung Trực – Phó khoa tạo hình Việt Đức | EYEMEDI
+SLUG: bac-si-vu-trung-truc-benh-vien-viet-duc
+TU_KHOA_CHINH: bác sĩ Vũ Trung Trực
+TU_KHOA_PHU: tạo hình ngực sau ung thư, dị dạng mạch máu, vi phẫu, hàm mặt, bệnh viện Hữu nghị Việt Đức Tràng Thi
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: TS.BS Vũ Trung Trực, Phó Trưởng khoa PT Hàm mặt, Tạo hình và Thẩm mỹ BV Việt Đức: đào tạo, lĩnh vực tạo hình ngực, vi phẫu và địa chỉ 40 Tràng Thi.
+NGAY_DANG: 2026-12-14
+DOAN_MO_DAU: Tái tạo ngực sau điều trị ung thư, xử lý dị dạng mạch máu hay chỉnh xương hàm là những kỹ thuật đòi hỏi kết hợp giữa tạo hình và vi phẫu. TS.BS Vũ Trung Trực là Phó Trưởng khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ của Bệnh viện Hữu nghị Việt Đức. Thông tin dưới đây lấy từ trang chính thức của bệnh viện.
+ANH_RIENG:
+anh-rieng/bac-si-vu-trung-truc-benh-vien-viet-duc-1.jpg | TS.BS Vũ Trung Trực – Bệnh viện Hữu nghị Việt Đức
+anh-rieng/bac-si-vu-trung-truc-benh-vien-viet-duc-2.jpg | Khách hàng tại khu gọng kính EYEMEDI
+anh-rieng/bac-si-vu-trung-truc-benh-vien-viet-duc-3.jpg | Đo khúc xạ tự động tại EYEMEDI
+H2_1: Những lĩnh vực bác sĩ đảm nhận
+NOI_DUNG_1: <p>Hồ sơ bệnh viện liệt kê các thế mạnh của <b>TS.BS Vũ Trung Trực</b>:</p>
+<ul><li>Phẫu thuật bẩm sinh và tạo hình ngực sau điều trị ung thư.</li><li>Điều trị các dị dạng mạch máu.</li><li>Phẫu thuật sọ mặt, khe hở môi, tạo hình tai; chấn thương và u vùng hàm mặt.</li><li>Vi phẫu: nối phần đứt rời, phù bạch huyết, thần kinh ngoại biên; phẫu thuật liệt mặt.</li><li>Tạo hình vùng sinh dục ngoài; nâng ngực, tạo hình bụng nội soi; cắt xương hàm mặt.</li></ul>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://eng.benhvienvietduc.org/bac-si/vu-trung-truc-m.d.-phd" target="_blank" rel="noopener">trang chính thức của Bệnh viện Hữu nghị Việt Đức</a>.</p>
+H2_2: Con đường đào tạo
+NOI_DUNG_2: <p>Bác sĩ tốt nghiệp Đại học Y Hà Nội năm 2002, hoàn thành nội trú phẫu thuật thẩm mỹ năm 2006. Sau đó, bác sĩ học thêm tại Đại học Chang Gung (2011) và Bệnh viện E-Da, Cao Hùng (2014) ở Đài Loan; Royal North Shore, Sydney (2015); Chelsea and Westminster, London (2016); Tokyo (2017) và Trung tâm Y khoa Asan, Seoul (2018).</p>
+H2_3: Địa chỉ khám và lưu ý
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội. <b>Hotline:</b> 1900 1902. Người bệnh sau điều trị ung thư vú muốn tái tạo nên mang theo hồ sơ điều trị để bác sĩ đánh giá thời điểm phù hợp. Xem thêm <a href="/bac-si-dao-van-giang-benh-vien-viet-duc.html">TS.BS Đào Văn Giang cùng khoa</a> và <a href="/bac-si-hoang-thi-phuong-lan-vinmec-smart-city.html">TS.BS Hoàng Thị Phương Lan – tái tạo ngực</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Thời gian nằm viện, đọc sách và dùng điện thoại nhiều dễ làm mắt mỏi. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có tròng lọc ánh sáng xanh, gọng nhẹ và đo thị lực miễn phí.
+HOI_1: TS.BS Vũ Trung Trực giữ chức vụ gì?
+DAP_1: Phó Trưởng khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức.
+HOI_2: Bác sĩ có thực hiện tạo hình ngực sau ung thư không?
+DAP_2: Trang hồ sơ bệnh viện liệt kê tạo hình ngực sau điều trị ung thư trong các lĩnh vực thế mạnh.
+HOI_3: Cần chuẩn bị gì khi đi khám tái tạo ngực?
+DAP_3: Mang theo hồ sơ phẫu thuật, hóa trị, xạ trị để bác sĩ đánh giá thời điểm và phương pháp.
+SAN_PHAM: mayblass-s11890, kinh-xuyen-dem-night-view, p-sufiar-fc7721, p-sufiar-2804, da-trong-dat-theo-yeu-cau, kinh-mat-nam-oxfrd, vidic-8840, baby-2212
+LIEN_QUAN: bac-si-dao-van-giang-benh-vien-viet-duc | TS.BS Đào Văn Giang – BV Việt Đức; bac-si-hoang-thi-phuong-lan-vinmec-smart-city | TS.BS Hoàng Thị Phương Lan – Vinmec; bac-si-to-tuan-linh-benh-vien-viet-duc | ThS.BS Tô Tuấn Linh – BV Việt Đức
+LINK_TRONG_BAI: TS.BS Đào Văn Giang cùng khoa → bac-si-dao-van-giang-benh-vien-viet-duc; TS.BS Hoàng Thị Phương Lan – tái tạo ngực → bac-si-hoang-thi-phuong-lan-vinmec-smart-city
+LINK_VAO_TU: bac-si-to-tuan-linh-benh-vien-viet-duc, bac-si-hoang-thi-phuong-lan-vinmec-smart-city
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9090, IMG_9095)
+NGUON_THAM_KHAO: Bệnh viện Hữu nghị Việt Đức – hồ sơ Vu Trung Truc (https://eng.benhvienvietduc.org/bac-si/vu-trung-truc-m.d.-phd); BV Việt Đức – Đội ngũ bác sĩ Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ (https://benhvienvietduc.org/khoa/khoa-phau-thuat-ham-mat-tao-hinh-va-tham-my/doi-ngu-bac-si)
