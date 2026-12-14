@@ -821,72 +821,75 @@ const KX=[
 <li>Lau tựa cằm, chỉnh bàn đo ngang tầm mắt, khách nhìn vào hình trong máy, mở to mắt, không chớp.</li>
 <li>Lấy nét đúng giữa đồng tử, đo mỗi mắt ít nhất 3 lần. Bỏ kết quả lệch nhiều hoặc độ tin cậy thấp.</li>
 <li>Đọc kết quả: S (SPH), C (CYL), A (AXIS), PD. Đa số máy in CYL âm.</li></ul>
-<p><b>Thử tròng kính điều chỉnh</b></p><ul style="margin:0 0 6px 18px;padding:0">
-<li>Thử tròng kính từng mắt theo kết quả của máy đo. Thử theo trình tự Mắt phải -&gt; Mắt trái, kiểm tra độ Sph (cầu) trước. Sau khi tăng giảm 0.25 nhiều lần mà thị lực không tăng thì kiểm tra đến độ Cyl (trụ)</li>
-<li>Khi đã dùng đủ tròng thử Sph và Cyl mà thị lực không đạt 9/10 ~ 10/10 thì ta dùng kính lưỡng sắc xanh đỏ</li></ul>
-<p><b>KÍNH LƯỠNG SẮC (XANH – ĐỎ)</b></p>
-<div class="tbl-wrap"><table class="rx" style="margin:4px 0 8px"><thead><tr><th>XANH</th><th>ĐỎ</th><th>KẾT LUẬN</th><th>CẬN THỊ</th><th>VIỄN THỊ</th></tr></thead><tbody>
-<tr><td>Rõ</td><td>Rõ</td><td>Đủ độ</td><td>Giữ nguyên</td><td>Giữ nguyên</td></tr>
-<tr><td>Rõ</td><td>Mờ</td><td>Dư độ</td><td>Giảm độ cận<br><b>+0.25</b></td><td>Tăng độ viễn<br><b>+0.25</b></td></tr>
-<tr><td>Mờ</td><td>Rõ</td><td>Thiếu độ</td><td>Tăng độ cận<br><b>-0.25</b></td><td>Giảm độ viễn<br><b>-0.25</b></td></tr>
-</tbody></table></div>
+<p><b>Tiếp theo:</b> lấy số máy làm độ khởi đầu, làm tiếp các bước ở mục <b>Khúc xạ chủ quan</b>.</p>
 <p><b>Lưu ý:</b></p><ul style="margin:0 0 0 18px;padding:0">
 <li>Trẻ em và người trẻ điều tiết mạnh nên máy hay ra <b>cận nhiều hơn thật</b>. Không cắt kính theo số máy, phải làm chủ quan. Trẻ em cần kiểm tra kỹ đủ các bước: Thị lực không kính, khúc xạ khách quan, khúc xạ chủ quan, soi bóng đồng tử, rồi mới quyết định toa kính từ kết quả của nhiều phương pháp.</li>
 <li>Đồng tử nhỏ, đục thể thủy tinh, khô mắt, giác mạc không đều làm kết quả kém tin cậy.</li>
 <li>Kết quả máy chênh nhiều so với kính cũ thì kiểm tra lại bằng soi bóng đồng tử.</li></ul>`],
-['Khúc xạ chủ quan',`<p class="small muted" style="margin-bottom:8px">Quy trình chuẩn của cửa hàng không phụ thuộc 100% vào kết quả của máy đo. Đo từng mắt, che mắt còn lại. Khi từng mắt đạt 9/10 ~ 10/10 thì bỏ 1 mắt che để kiểm tra thị lực toàn phần 2 mắt</p>
-<div style="font-weight:700;margin:6px 0 4px;color:var(--accent)">CẬN THỊ</div>
-<ol style="margin:0 0 8px 18px;padding:0">
-<li>Thị lực <b>10/10</b> → cho kính <b>+0.50D</b>. Nếu mờ đi → <b>chính thị</b>.</li>
-<li>Thị lực <b>&lt; 1/10</b> → cho kính <b>+2.00</b>. Nếu mờ đi → <b>cận thị</b>.<div><i>Cho +2.00 làm mờ sương (fogging) để mắt bớt điều tiết. Nhờ vậy độ viễn không bị che và người cận không bị cho dư độ (-)</i></div></li>
-<li>Tiếp tục cho kính <b>-1.75D</b>, giảm dần độ kính cho đến khi đạt thị lực <b>10/10</b>:
-<table class="rx num" style="margin:4px 0"><thead><tr><th>Thị lực</th><th>Bước</th></tr></thead><tbody><tr><td>&lt; 1/10</td><td>-2.50</td></tr><tr><td>&lt; 3/10</td><td>-1.00</td></tr><tr><td>&lt; 7/10</td><td>-0.50</td></tr><tr><td>= 8/10</td><td>-0.25</td></tr></tbody></table></li></ol>
-<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">VIỄN THỊ</div>
-<ol style="margin:0 0 8px 18px;padding:0">
-<li>Thị lực <b>10/10</b> → cho kính <b>+0.50D</b>. Nếu mờ đi → <b>chính thị</b>.</li>
-<li>Thị lực <b>&lt; 1/10</b> → cho kính <b>+2.00</b>. Nếu mờ đi → <b>cận thị</b>.<div><i>Cho +2.00 làm mờ sương (fogging) để mắt bớt điều tiết. Nhờ vậy độ viễn không bị che và người cận không bị cho dư độ (-)</i></div></li>
-<li>Nếu rõ → tiếp tục cho kính <b>+5.50D</b>. Thị lực tăng thì cho kính <b>+10.00D, +15.00D…</b></li>
-<li>Khi thị lực bị mờ, giảm dần độ kính cho đến khi đạt thị lực <b>10/10</b>:
-<table class="rx num" style="margin:4px 0"><thead><tr><th>Thị lực</th><th>Độ kính</th></tr></thead><tbody><tr><td>&lt; 1/10</td><td>Giảm 2.50</td></tr><tr><td>&lt; 3/10</td><td>Giảm 1.00</td></tr><tr><td>&lt; 7/10</td><td>Giảm 0.50</td></tr><tr><td>= 8/10</td><td>Giảm 0.25</td></tr></tbody></table>
-Kết quả ban đầu là <b>viễn thị biểu hiện</b></li>
-<li><b>Viễn thị tuyệt đối:</b> Lấy kết quả viễn thị biểu hiện trừ 50% biên độ điều tiết (<b>+0.75</b>)</li>
-<li><b>Điều chỉnh PD cho kính đọc sách:</b> PD gần nhỏ hơn PD xa vì hai mắt quy tụ khi nhìn gần.
-<ul style="margin:4px 0 0 16px;padding:0">
-<li><b>Đo trực tiếp (chính xác nhất):</b> người đo ngồi đối diện, đặt thước PD ở khoảng cách đọc của khách (thường 33 đến 40 cm), khách nhìn vào mắt trái của người đo. Đo từ tâm đồng tử mắt này sang mắt kia. Nên đo PD từng mắt, nhất là khi độ cao hoặc mặt lệch.</li>
-<li><b>Tính nhanh từ PD xa:</b> PD gần = PD xa − 3 mm (đọc 40 cm); − 3.5 đến 4 mm nếu đọc gần hơn (33 cm). PD từng mắt: trừ đều mỗi bên khoảng 1.5 mm.</li>
-<li><b>Theo công thức:</b> PD gần = PD xa × d ÷ (d + 27), d là khoảng cách đọc (mm), 27 mm là khoảng từ tròng đến tâm xoay mắt. Ví dụ PD xa 64, đọc 400 mm: 64 × 400 ÷ 427 ≈ <b>60 mm</b>.</li>
-<li>Hỏi khách đọc ở khoảng cách nào: sách, điện thoại thì trừ như trên; máy tính 50 đến 60 cm chỉ trừ khoảng 2 mm.</li>
-<li>Kính đa tròng vẫn lấy <b>PD xa từng mắt</b>, tròng tự lo phần nhìn gần.</li>
-<li>Sai PD gây lăng kính (Prentice: P = c × D, c tính bằng cm). Độ càng cao càng phải chính xác. Ví dụ +3.00 lệch 2 mm mỗi bên là 0.6Δ mỗi mắt.</li></ul></li>
-<li><b>ADD theo tuổi</b> (đọc ở 40 cm, khách đã chỉnh đúng độ xa):
-<table class="rx num" style="margin:4px 0"><thead><tr><th>Tuổi</th><th>ADD</th></tr></thead><tbody>
-<tr><td>40 – 42</td><td>+0.75 đến +1.00</td></tr><tr><td>43 – 45</td><td>+1.00 đến +1.25</td></tr><tr><td>46 – 48</td><td>+1.25 đến +1.50</td></tr><tr><td>49 – 51</td><td>+1.50 đến +1.75</td></tr><tr><td>52 – 55</td><td>+2.00</td></tr><tr><td>56 – 60</td><td>+2.25 đến +2.50</td></tr><tr><td>trên 60</td><td>+2.50 (tối đa, ít khi cần hơn)</td></tr></tbody></table>
-Tuổi chỉ là điểm bắt đầu. Để chính xác:
-<ul style="margin:4px 0 0 16px;padding:0">
-<li><b>Theo khoảng cách đọc:</b> độ cần = 1 ÷ khoảng cách (m), giữ lại một nửa biên độ điều tiết. Ví dụ đọc 40 cm cần 2.50D, khách còn 2.00D điều tiết thì ADD = 2.50 − 1.00 = <b>+1.50</b>.</li>
-<li><b>Thử thực tế:</b> cho khách cầm sách ở khoảng cách quen dùng, tăng giảm 0.25 đến khi đọc rõ, thoải mái và vùng đọc đủ rộng (đưa xa gần vẫn rõ).</li>
-<li><b>Ưu tiên ADD thấp nhất đọc được:</b> ADD dư làm vùng rõ hẹp, phải nhìn thật gần mới rõ.</li>
-<li><b>Điều chỉnh:</b> người viễn thường cần ADD cao hơn một chút, người cận nhẹ thì thấp hơn. Dùng máy tính 60 cm thì giảm khoảng 0.50 đến 0.75.</li></ul></li></ol>
-<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">LOẠN THỊ · ĐỒNG HỒ LOẠN THỊ</div>
-<ul style="margin:0 0 8px 18px;padding:0">
-<li>Nhiều trường hợp tăng giảm độ cầu mà thị lực không tăng hoặc đọc sai → dùng <b>đồng hồ loạn thị</b> để xác định <b>trục loạn thị</b>.</li>
-<li>Với loạn thị: <b>1/10 = 0.50D</b>.</li></ul>
-<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">KÍNH TRỤ CHÉO</div>
-<ul style="margin:0 0 8px 18px;padding:0">
-<li>Đặt trụ chéo <b>cùng hướng trục loạn</b>, lật qua lật lại: hai mặt <b>rõ như nhau → TỐT</b>.</li>
-<li>Một bên rõ, một bên mờ → <b>tăng giảm -0.25</b> hoặc <b>xoay trục 5°</b>.</li>
-<li>Vẫn còn mờ → dùng <b>kính lỗ</b>.</li></ul>
-<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">KÍNH LỖ</div>
-<p>Đã tăng giảm tròng cầu và trụ mà thị lực không cải thiện → cho nhìn qua kính lỗ:</p>
-<ul style="margin:0 0 8px 18px;padding:0"><li>Rõ hơn → <b>tật khúc xạ</b> (tiếp tục chỉnh kính).</li><li>Vẫn mờ → <b>bệnh lý mắt</b>, khuyên khách đi khám chuyên khoa.</li></ul>
-<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">KÍNH LƯỠNG SẮC (XANH – ĐỎ)</div>
+['Khúc xạ chủ quan',`<p class="small muted" style="margin-bottom:8px">Làm từng mắt (che mắt kia), mắt phải trước, mắt trái sau. Bắt đầu từ số máy hoặc soi bóng, chỉnh mỗi bước 0.25D. Mục tiêu: <b>độ cầu cho thị lực tốt nhất mà mắt không phải điều tiết</b> (MPMVA).</p>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">1. CHUẨN BỊ</div><ul style="margin:0 0 8px 18px;padding:0">
+<li>Đo thị lực không kính và với kính cũ.</li>
+<li>Thị lực dưới 10/10 → cho nhìn qua <b>kính lỗ</b>: rõ hơn → <b>tật khúc xạ</b>; không rõ hơn → nghi <b>bệnh lý mắt</b>, khuyên khám chuyên khoa.</li>
+<li>Đặt độ khởi đầu (số máy hoặc soi bóng) lên gọng thử.</li></ul>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">2. MỜ SƯƠNG VÀ TÌM ĐỘ CẦU</div><ol style="margin:0 0 8px 18px;padding:0">
+<li><b>Mờ sương:</b> thêm <b>+0.75 đến +1.00</b> vào độ khởi đầu, thị lực còn khoảng 3/10 đến 5/10. Mắt bị mờ sẽ thôi điều tiết.</li>
+<li>Bớt cộng (thêm trừ) từng <b>0.25</b>. Mỗi bước khách phải đọc thêm được chữ.
+<table class="rx num" style="margin:4px 0"><thead><tr><th>Thị lực hiện tại</th><th>Bước chỉnh gợi ý</th></tr></thead><tbody><tr><td>&lt; 1/10</td><td>2.50</td></tr><tr><td>&lt; 3/10</td><td>1.00</td></tr><tr><td>&lt; 7/10</td><td>0.50</td></tr><tr><td>8/10 trở lên</td><td>0.25</td></tr></tbody></table></li>
+<li><b>Dừng đúng điểm:</b> <b>cận</b> lấy độ trừ <b>thấp nhất</b> cho thị lực tốt nhất; <b>viễn</b> lấy độ cộng <b>cao nhất</b> cho thị lực tốt nhất.</li>
+<li>Thêm −0.25 mà khách chỉ thấy chữ <b>nhỏ hơn, đậm hơn</b>, không đọc thêm được hàng nào → <b>dư độ</b>, không cho.</li>
+<li>Kiểm tra: đã 10/10 mà thêm <b>+0.50</b> vẫn rõ → còn độ viễn, tiếp tục thêm cộng.</li></ol>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">3. VIỄN THỊ</div><ul style="margin:0 0 8px 18px;padding:0">
+<li>Kết quả ban đầu là <b>viễn thị biểu hiện</b>: độ cộng <b>cao nhất</b> mà khách vẫn nhìn xa rõ nhất.</li>
+<li><b>Viễn thị tuyệt đối:</b> độ cộng <b>nhỏ nhất</b> mà khách vẫn nhìn xa rõ nhất. Đây là phần mắt không tự điều tiết bù được.</li>
+<li><b>Viễn thị tiềm ẩn:</b> phần bị điều tiết che đi, chỉ lộ ra khi nhỏ thuốc liệt điều tiết (hay gặp ở trẻ em, người trẻ). Viễn thị toàn phần = biểu hiện + tiềm ẩn.</li>
+<li><b>Cho toa:</b> người lớn có triệu chứng thì cho gần đủ độ biểu hiện. Người trẻ không lác, mới đeo lần đầu có thể bớt <b>+0.50 đến +1.00</b> cho dễ quen (VD biểu hiện +1.50 → toa +0.75 đến +1.00). Trẻ em có lác trong: cho đủ độ theo chỉ định bác sĩ.</li></ul>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">4. LOẠN THỊ</div>
+<p style="margin:0 0 4px"><b>Đồng hồ loạn thị</b> (tìm trục nhanh):</p><ul style="margin:0 0 8px 18px;padding:0">
+<li>Giữ mắt ở trạng thái mờ sương (khoảng 5/10), hỏi vạch nào <b>đậm nhất</b>.</li>
+<li><b>Luật 30:</b> trục trụ âm = số giờ nhỏ hơn × 30. VD vạch 2 giờ – 8 giờ đậm nhất → trục <b>60</b>.</li>
+<li>Thêm trụ âm ở trục đó từng −0.25 đến khi các vạch đều nhau, rồi bớt cộng tìm lại độ cầu tốt nhất.</li></ul>
+<p style="margin:0 0 4px"><b>Kính trụ chéo (Jackson)</b>, làm sau khi đã có độ cầu tốt nhất, cho nhìn hàng chữ trên hàng tốt nhất 1 hàng:</p><ul style="margin:0 0 8px 18px;padding:0">
+<li><b>Chỉnh trục trước:</b> tay cầm trùng trục trụ, lật hai mặt. Xoay trục trụ âm <b>về phía chấm đỏ</b> của mặt rõ hơn: 5° nếu trụ từ 1.00 trở lên, 10° đến 15° nếu trụ nhỏ. Lặp đến khi hai mặt như nhau.</li>
+<li><b>Chỉnh độ sau:</b> chấm đỏ hoặc trắng trùng trục trụ. Chấm đỏ rõ hơn → thêm <b>−0.25</b> trụ; chấm trắng rõ hơn → bớt <b>−0.25</b> trụ.</li>
+<li><b>Giữ độ cầu tương đương:</b> trụ tăng −0.50 thì cầu thêm +0.25 (và ngược lại).</li></ul>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">5. TINH CHỈNH ĐỘ CẦU: XANH – ĐỎ</div>
 <table class="rx" style="margin:4px 0 8px"><thead><tr><th>Xanh</th><th>Đỏ</th><th>Kết luận</th><th>Cận thị</th><th>Viễn thị</th></tr></thead><tbody>
 <tr><td>Rõ</td><td>Rõ</td><td><b>Đủ độ</b></td><td>Giữ nguyên</td><td>Giữ nguyên</td></tr>
 <tr><td>Rõ</td><td>Mờ</td><td><b>Dư độ</b></td><td class="num">Giảm độ cận<br><b>+0.25</b></td><td class="num">Tăng độ viễn<br><b>+0.25</b></td></tr>
 <tr><td>Mờ</td><td>Rõ</td><td><b>Thiếu độ</b></td><td class="num">Tăng độ cận<br><b>-0.25</b></td><td class="num">Giảm độ viễn<br><b>-0.25</b></td></tr></tbody></table>
+<ul style="margin:0 0 8px 18px;padding:0"><li>Chỉ dùng khi thị lực đã từ khoảng <b>6/10</b> trở lên. Không dùng để cứu ca không lên thị lực.</li>
+<li>Không đều được thì để <b>đỏ rõ hơn một chút</b> (ít trừ hơn).</li>
+<li>Người mù màu vẫn làm được: hỏi chữ bên trái hay bên phải rõ hơn.</li></ul>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">6. CÂN BẰNG HAI MẮT</div><ol style="margin:0 0 8px 18px;padding:0">
+<li>Mở cả hai mắt, thêm <b>+0.75</b> mỗi mắt (mờ sương).</li>
+<li>Tách hình bằng lăng kính <b>3Δ đáy trên</b> mắt phải, <b>3Δ đáy dưới</b> mắt trái (hoặc che luân phiên). Hỏi hàng nào rõ hơn, thêm <b>+0.25</b> vào mắt rõ hơn đến khi hai mắt như nhau. Không cân được thì để mắt thuận rõ hơn.</li>
+<li>Bỏ lăng kính, bớt cộng cả hai mắt từng 0.25 đến thị lực hai mắt tốt nhất.</li>
+<li>Bỏ qua bước này nếu một mắt thị lực kém (dưới khoảng 6/10).</li></ol>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">7. THỬ KÍNH VÀ CHO TOA</div><ol style="margin:0 0 8px 18px;padding:0">
+<li>Đeo gọng thử, đi lại, nhìn xa gần vài phút. Chênh nhiều so với kính cũ (trên 0.75 hoặc đổi trục trụ nhiều) thì cân nhắc giảm bớt cho dễ quen.</li>
+</ol>
 <div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">LÃO THỊ</div>
-<table class="rx" style="margin:4px 0"><thead><tr><th>Nhìn xa</th><th>Nhìn gần</th><th>Kết luận</th></tr></thead><tbody>
+<table class="rx" style="margin:4px 0"><thead><tr><th>Chữ xa hơn khoảng đọc</th><th>Chữ ở khoảng đọc quen</th><th>Kết luận</th></tr></thead><tbody>
 <tr><td>Rõ</td><td>Mờ</td><td><b>Thiếu độ</b> → thêm +0.25</td></tr><tr><td>Mờ</td><td>Rõ</td><td><b>Dư độ</b> → giảm +0.25</td></tr><tr><td>Rõ</td><td>Rõ</td><td><b>Đủ độ</b></td></tr></tbody></table>`],
+['Tròng kính &amp; cách dùng',`<p>Các tròng trong <b>hộp kính thử</b> dùng cùng <b>gọng thử</b> để làm khúc xạ chủ quan và kiểm tra hai mắt. Luôn <b>đọc số khắc trên tròng</b>, màu viền mỗi hãng một khác (thường viền đen là cộng, viền đỏ là trừ).</p>
+<div class="tbl-wrap"><table class="rx" style="margin:4px 0 8px"><thead><tr><th>Tròng</th><th>Tác dụng và cách dùng</th></tr></thead><tbody>
+<tr><td><b>Cầu cộng (+)</b></td><td>Chỉnh viễn thị, lão thị; làm mờ sương (+0.75 đến +1.00) để mắt thôi điều tiết.</td></tr>
+<tr><td><b>Cầu trừ (−)</b></td><td>Chỉnh cận thị.</td></tr>
+<tr><td><b>Trụ (thường trụ âm)</b></td><td>Chỉnh loạn thị. Có vạch khắc trục: xoay vạch trùng số trục trên gọng thử.</td></tr>
+<tr><td><b>Lăng kính</b></td><td>Đo và bù lác, lệch; tách hình khi cân bằng hai mắt (3Δ đáy trên mắt phải, 3Δ đáy dưới mắt trái). Vạch khắc chỉ hướng đáy.</td></tr>
+<tr><td><b>Kính trụ chéo (±0.25, ±0.50)</b></td><td>Chỉnh trục và độ trụ (xem mục Khúc xạ chủ quan, bước 4).</td></tr>
+<tr><td><b>Kính che (đen)</b></td><td>Che mắt không đo.</td></tr>
+<tr><td><b>Kính mờ</b></td><td>Che mờ nhưng vẫn cho ánh sáng, giữ hai mắt ít lệch khi đo từng mắt.</td></tr>
+<tr><td><b>Kính lỗ</b></td><td>Thị lực dưới 10/10 mà nhìn qua lỗ rõ hơn → tật khúc xạ; không rõ hơn → nghi bệnh lý mắt.</td></tr>
+<tr><td><b>Khe hẹp</b></td><td>Tìm trục và độ loạn thị khi khó đo (giác mạc không đều, đục thể thủy tinh): xoay khe tìm hướng rõ nhất, chỉnh cầu theo hướng đó rồi hướng vuông góc.</td></tr>
+<tr><td><b>Kính Maddox (vạch đỏ)</b></td><td>Kiểm tra lác ẩn ngang, dọc: khách nhìn đèn, vạch đỏ lệch khỏi đèn là có lác ẩn, dùng lăng kính đo lượng lệch.</td></tr>
+<tr><td><b>Kính đỏ, kính xanh</b></td><td>Test 4 chấm Worth: kiểm tra hai mắt phối hợp hay một mắt bị ức chế.</td></tr>
+<tr><td><b>Kính chữ thập</b></td><td>Kiểm tra tâm gọng thử trùng tâm đồng tử (PD, chiều cao).</td></tr></tbody></table></div>
+<p><b>Cách dùng đúng:</b></p><ul style="margin:0 0 8px 18px;padding:0">
+<li>Chỉnh gọng thử trước: đúng PD từng mắt, cân, sát mắt khoảng 12 mm.</li>
+<li>Tròng cầu đặt ở khe <b>sát mắt nhất</b>, trụ ở khe ngoài để xoay trục. Dùng <b>ít tròng nhất</b> có thể.</li>
+<li>Độ từ ±4.00 trở lên: khoảng cách tròng đến mắt làm đổi độ, ghi rõ khoảng cách khi cho toa.</li>
+<li>Cầm tròng ở mép hoặc tay cầm, không chạm mặt kính; lau sạch và trả đúng ô sau khi dùng.</li></ul>`],
 ['Soi bóng đồng tử',`<p>Phương pháp khách quan bằng <b>máy soi bóng (retinoscope)</b> và hộp kính thử, rất hữu ích với trẻ em, người không trả lời được, hoặc để kiểm tra lại kết quả máy.</p>
 <p><b>Chuẩn bị:</b> phòng tối, người soi ngồi cách khách đúng <b>khoảng cách làm việc</b>: 50 cm (bù <b>-2.00D</b>) hoặc 67 cm (bù <b>-1.50D</b>). Khách mở cả hai mắt, nhìn vào điểm sáng ở xa, phía trên vai người soi để không điều tiết. Soi mắt phải bằng mắt phải, mắt trái bằng mắt trái.</p>
 <p><b>Đọc ánh phản xạ</b> khi lia vệt sáng qua đồng tử:</p><ul style="margin:0 0 6px 18px;padding:0">
@@ -911,6 +914,23 @@ Tuổi chỉ là điểm bắt đầu. Để chính xác:
 <li><b>Hai tròng:</b> mép đoạn đọc ngang bờ mi dưới.</li></ul>
 <p><b>Tính lệch tâm</b> mỗi mắt = (chiều ngang lòng kính A + cầu kính DBL − PD) ÷ 2. Kích thước phôi tối thiểu ≈ đường chéo lớn nhất ED + 2 × lệch tâm + 2 mm.</p>
 <p><b>Sai tâm gây lăng kính</b> (quy tắc Prentice): lăng kính (Δ) = độ (D) × lệch tâm (cm). Ví dụ tròng -5.00 lệch 4 mm gây 2Δ, đủ gây mỏi mắt, nhức đầu. Độ càng cao càng phải lấy tâm chính xác.</p>
+<ul style="margin:0 0 8px 18px;padding:0"><li><b>Điều chỉnh PD cho kính đọc sách:</b> PD gần nhỏ hơn PD xa vì hai mắt quy tụ khi nhìn gần.
+<ul style="margin:4px 0 0 16px;padding:0">
+<li><b>Đo trực tiếp (chính xác nhất):</b> người đo ngồi đối diện, đặt thước PD ở khoảng cách đọc của khách (thường 33 đến 40 cm), khách nhìn vào mắt trái của người đo. Đo từ tâm đồng tử mắt này sang mắt kia. Nên đo PD từng mắt, nhất là khi độ cao hoặc mặt lệch.</li>
+<li><b>Tính nhanh từ PD xa:</b> PD gần = PD xa − 3 mm (đọc 40 cm); − 3.5 đến 4 mm nếu đọc gần hơn (33 cm). PD từng mắt: trừ đều mỗi bên khoảng 1.5 mm.</li>
+<li><b>Theo công thức:</b> PD gần = PD xa × d ÷ (d + 27), d là khoảng cách đọc (mm), 27 mm là khoảng từ tròng đến tâm xoay mắt. Ví dụ PD xa 64, đọc 400 mm: 64 × 400 ÷ 427 ≈ <b>60 mm</b>.</li>
+<li>Hỏi khách đọc ở khoảng cách nào: sách, điện thoại thì trừ như trên; máy tính 50 đến 60 cm chỉ trừ khoảng 2 mm.</li>
+<li>Kính đa tròng vẫn lấy <b>PD xa từng mắt</b>, tròng tự lo phần nhìn gần.</li>
+<li>Sai PD gây lăng kính (Prentice: P = c × D, c tính bằng cm). Độ càng cao càng phải chính xác. Ví dụ +3.00 lệch 2 mm mỗi bên là 0.6Δ mỗi mắt.</li></ul></li>
+<li><b>ADD theo tuổi</b> (đọc ở 40 cm, khách đã chỉnh đúng độ xa):
+<table class="rx num" style="margin:4px 0"><thead><tr><th>Tuổi</th><th>ADD</th></tr></thead><tbody>
+<tr><td>40 – 42</td><td>+0.75 đến +1.00</td></tr><tr><td>43 – 45</td><td>+1.00 đến +1.25</td></tr><tr><td>46 – 48</td><td>+1.25 đến +1.50</td></tr><tr><td>49 – 51</td><td>+1.50 đến +1.75</td></tr><tr><td>52 – 55</td><td>+2.00</td></tr><tr><td>56 – 60</td><td>+2.25 đến +2.50</td></tr><tr><td>trên 60</td><td>+2.50 (tối đa, ít khi cần hơn)</td></tr></tbody></table>
+Tuổi chỉ là điểm bắt đầu. Để chính xác:
+<ul style="margin:4px 0 0 16px;padding:0">
+<li><b>Theo khoảng cách đọc:</b> độ cần = 1 ÷ khoảng cách (m), giữ lại một nửa biên độ điều tiết. Ví dụ đọc 40 cm cần 2.50D, khách còn 2.00D điều tiết thì ADD = 2.50 − 1.00 = <b>+1.50</b>.</li>
+<li><b>Thử thực tế:</b> cho khách cầm sách ở khoảng cách quen dùng, tăng giảm 0.25 đến khi đọc rõ, thoải mái và vùng đọc đủ rộng (đưa xa gần vẫn rõ).</li>
+<li><b>Ưu tiên ADD thấp nhất đọc được:</b> ADD dư làm vùng rõ hẹp, phải nhìn thật gần mới rõ.</li>
+<li><b>Điều chỉnh:</b> người viễn thường cần ADD cao hơn một chút, người cận nhẹ thì thấp hơn. Dùng máy tính 60 cm thì giảm khoảng 0.50 đến 0.75.</li></ul></li></ul>
 <p class="small muted" style="margin-top:6px">Tài liệu tham khảo nhanh cho nhân viên, không thay thế khám và chỉ định của bác sĩ nhãn khoa.</p>`]
 ];
 function refractionGuide(){if(SERVER&&!can('kien_thuc')){toast('Bạn chưa được cấp quyền xem Kiến thức khúc xạ');return}
