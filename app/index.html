@@ -652,7 +652,8 @@ function renderCart(){
       <label class="f" style="margin:0${cart.editId?';display:none':''}">Trạng thái đơn<select id="ostat">${Object.entries(NEW_STATUS).map(([k,v])=>`<option value="${k}"${k===curStat()?' selected':''}>${v}</option>`).join('')}</select></label></div>
       ${shipNeeded()?`<label class="f" style="margin:0">Đơn vị vận chuyển<select id="carrier"><option value="">— Chọn đơn vị vận chuyển —</option>${Object.entries(CARRIERS).map(([k,v])=>`<option value="${k}"${k===cart.carrier?' selected':''}>${v}</option>`).join('')}</select></label>`:''}
     ${SERVER&&STN().length?`<div class="grid2" style="gap:10px"><label class="f" style="margin:0">Nhân viên tạo đơn<select id="sellerSel">${staffOpts(cartSeller(),CUR_BR)}</select></label><label class="f" style="margin:0">Nhân viên chốt sale<select id="careSel"><option value="">— Không chọn —</option>${staffOpts(cartCare(),CUR_BR)}</select></label></div>`:''}
-    ${cart.channel==='ctv'?`<label class="f">Cộng tác viên<select id="ctvSel"><option value="">— Chọn cộng tác viên —</option>${S.ctvs.map(x=>`<option value="${x.id}"${x.id===cart.ctvId?' selected':''}>${esc(x.name)} · hoa hồng ${x.rate}%</option>`).join('')}</select></label>${S.ctvs.length?'':'<div class="small muted">Chưa có cộng tác viên. Thêm ở mục Khách hàng, thẻ Cộng tác viên.</div>'}`:''}
+    ${cart.channel==='ctv'?`<div><div style="display:flex;gap:8px;align-items:flex-end"><label class="f" style="margin:0;flex:1;min-width:0">Cộng tác viên<select id="ctvSel"><option value="">— Chọn cộng tác viên —</option>${S.ctvs.map(x=>`<option value="${x.id}"${x.id===cart.ctvId?' selected':''}>${esc(x.name)}${x.phone?' · '+esc(x.phone):''} · hoa hồng ${x.rate}%</option>`).join('')}</select></label><button type="button" class="btn" id="ctvNewBtn" style="flex:none">${cart.ctvNew?'Đóng':'+ Thêm CTV mới'}</button></div>
+      ${cart.ctvNew?`<div class="grid2" style="gap:8px;margin-top:8px"><label class="f" style="margin:0">Tên CTV *<input id="ctvNName" value="${esc(cart.ctvNew.name||'')}" placeholder="Họ tên cộng tác viên" autocomplete="off"></label><label class="f" style="margin:0">Số điện thoại *<input id="ctvNPhone" value="${esc(cart.ctvNew.phone||'')}" inputmode="tel" placeholder="VD: 0901234567" autocomplete="off"></label></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><span class="small muted">Hoa hồng mặc định 10%, sửa ở Khách hàng › Cộng tác viên.</span><button type="button" class="btn pri" id="ctvNSave">Lưu CTV</button></div>`:(S.ctvs.length?'':'<div class="small muted" style="margin-top:4px">Chưa có cộng tác viên. Bấm "+ Thêm CTV mới" để thêm.</div>')}</div>`:''}
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Khách hàng</h2>${cu?'<button class="btn sm" id="rmCust">Bỏ chọn</button>':''}</div>
       ${cu?`<div style="margin-top:8px"><b>${esc(cu.name)}</b> <span class="muted num">${esc(cu.phone)}</span><div class="small muted">${cu.rx?'Có đơn kính · <a href="#" id="viewRx">Xem / sửa đơn kính</a>':'Chưa có đơn kính · <a href="#" id="viewRx">Thêm đơn kính</a>'}</div>${cartRxSel(cu)}</div>`
@@ -694,6 +695,16 @@ function renderCart(){
   $$('#methods button',c).forEach(b=>b.onclick=()=>{cart.method=b.dataset.k;renderCart()});
   $('#chan',c).onchange=e=>{cart.channel=e.target.value;cart.status='';if(!PAY_METHODS[cart.method])cart.method='cash';renderCart()};
   const cs=$('#ctvSel',c);cs&&(cs.onchange=e=>cart.ctvId=e.target.value);
+  const cnb=$('#ctvNewBtn',c);cnb&&(cnb.onclick=()=>{cart.ctvNew=cart.ctvNew?null:{name:'',phone:''};renderCart();const n=$('#ctvNName');n&&n.focus()});
+  const cnn=$('#ctvNName',c),cnp=$('#ctvNPhone',c);cnn&&(cnn.oninput=()=>cart.ctvNew.name=cnn.value);cnp&&(cnp.oninput=()=>cart.ctvNew.phone=cnp.value);
+  const cns=$('#ctvNSave',c);cns&&(cns.onclick=()=>{const name=cnn.value.trim(),phone=normPhone(cnp.value);
+    if(!name){toast('Nhập tên cộng tác viên');cnn.focus();return}
+    if(phone.length<9){toast('Nhập số điện thoại cộng tác viên');cnp.focus();return}
+    const ex=S.ctvs.find(y=>y.phone===phone);
+    if(ex){cart.ctvId=ex.id;cart.ctvNew=null;renderCart();toast('Số này đã là CTV "'+ex.name+'", đã chọn cho đơn');return}
+    const x={id:uid(),name,phone,rate:10,ref:'',link:''};
+    if(SERVER)bgSave(S.ctvs,x,'ctv',{},null);else{S.ctvs.push(x);save()}
+    cart.ctvId=x.id;cart.ctvNew=null;renderCart();toast('Đã thêm cộng tác viên '+name)});
   const sl=$('#sellerSel',c);sl&&(sl.onchange=e=>cart.sellerId=e.target.value);const cr=$('#careSel',c);cr&&(cr.onchange=e=>cart.careId=e.target.value);
   const sf=$('#shipFee',c);sf&&(sf.onchange=()=>{cart.shipFee=parseNum(sf.value);renderCart()});
   const ad=$('#addr',c);ad&&(ad.oninput=e=>cart.address=e.target.value);
@@ -789,7 +800,7 @@ async function checkout(asDraft){
   const preSold=asDraft?0:cart.items.filter(i=>{const p=prod(i.pid);return p&&!p.service&&i.qty>p.stock}).length;
   const online=cart.channel!=='pos';
   if(!asDraft&&online&&!cart.customerId){toast('Đơn online cần chọn khách hàng');return}
-  if(!asDraft&&cart.channel==='ctv'&&!cart.ctvId){toast('Hãy chọn cộng tác viên');return}
+  if(!asDraft&&cart.channel==='ctv'&&!S.ctvs.some(x=>x.id===cart.ctvId)){toast('Hãy chọn cộng tác viên');return}
   if(!asDraft&&st==='pushed'&&!cart.carrier){toast('Chọn đơn vị vận chuyển (SPX hoặc Giao Hàng Nhanh)');return}
   if(!asDraft&&['pushed','shipping'].includes(st)&&!cart.address.trim()){toast('Nhập địa chỉ giao hàng');return}
   const cu=cust(cart.customerId);const ctv=S.ctvs.find(x=>x.id===cart.ctvId);
