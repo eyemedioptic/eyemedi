@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
-<meta name="app-build" content="20261215031925">
+<meta name="app-build" content="20261215032159">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2153,23 +2153,26 @@ $('ccBtn').addEventListener('click',async()=>{const st=$('ccBtn').dataset.st;
 setInterval(()=>renderCcBtn(),60000);
 async function saveAtt(s,date,patch){const id=s.id+'_'+date;const cur=S.attendance[id]||{staffId:s.id,staffName:s.name,date,branchId:s.branchId||'main',status:'di-lam'};const o={...cur,...patch,updatedAt:nowIso()};
   if(cur.shifts&&cur.shifts.length&&('in' in patch||'out' in patch)){const sh=attShifts(cur);if('in' in patch)sh[0].in=patch.in;if('out' in patch)sh[sh.length-1].out=patch.out;o.shifts=sh}delete o.id;await store.save('attendance',id,o)}
-function editAttDay(s,date){const id=s.id+'_'+date,a=S.attendance[id]||{};let sh=attShifts(a).map(x=>({...x}));
+function editAttDay(s,date){const id=s.id+'_'+date,a=S.attendance[id]||{};let sh=attShifts(a).map(x=>({...x}));const pl=planOf(a).map(p=>({...p}));
   const st=h('select',{},h('option',{value:'',selected:!a.status},'— chưa chấm —'),Object.entries(ATT_ST).map(([k,l])=>h('option',{value:k,selected:(a.status||'di-lam')===k},l)));
   const nt=h('input',{value:a.note||''});const box=h('div',{class:'stack',style:'gap:6px'});
   const draw=()=>fillBox(box,sh.length?sh.map((x,i)=>h('div',{style:'display:flex;gap:8px;align-items:end;flex-wrap:wrap'},h('b',{style:'min-width:44px'},'Ca '+(i+1)),
       h('label',{class:'f'},'Check-in',h('input',{type:'time',value:x.in||'',onchange:e=>x.in=e.target.value})),h('label',{class:'f'},'Check-out',h('input',{type:'time',value:x.out||'',onchange:e=>x.out=e.target.value})),
       (x.inPhoto||x.outPhoto)?h('span',{class:'small muted'},'có ảnh'):null,h('button',{type:'button',class:'btn sm ghost',onclick:()=>{sh.splice(i,1);draw()}},'Xoá ca'))):h('div',{class:'small muted'},'Chưa có ca nào.'),
-    h('div',{},h('button',{type:'button',class:'btn sm',onclick:()=>{sh.push({in:'',inAt:'',inPhoto:'',out:'',outAt:'',outPhoto:''});draw()}},'+ Thêm ca')));draw();
+    pl.length?h('div',{class:'small muted'},'Lịch: '+pl.map(slotLabel).join(', ')):null,
+    h('div',{},h('select',{'aria-label':'Thêm ca',onchange:e=>{const v=e.target.value;e.target.value='';if(!v)return;const c=shiftCfg().list.find(x=>x.k===v);
+      if(c){sh.push({in:c.start,inAt:'',inPhoto:'',out:c.end,outAt:'',outPhoto:''});if(!pl.some(p=>p.k===c.k))pl.push({k:c.k,name:c.name,start:c.start,end:c.end})}else sh.push({in:'',inAt:'',inPhoto:'',out:'',outAt:'',outPhoto:''});draw()}},
+      h('option',{value:''},'+ Thêm ca…'),shiftCfg().list.map(c=>h('option',{value:c.k},c.name+' ('+c.start+' – '+c.end+')')),h('option',{value:'tu-nhap'},'Theo giờ (tự nhập giờ)'))));draw();
   modal('Sửa chấm công · '+s.name+' · '+dShow(new Date(date+'T00:00')),h('div',{class:'stack'},h('label',{class:'f'},'Trạng thái',st),box,h('label',{class:'f'},'Ghi chú',nt)),async()=>{
     const list=sh.filter(x=>x.in);if(sh.some(x=>!x.in&&x.out))fail('Ca nào có giờ check-out thì cũng cần giờ check-in.');
-    for(let i=0;i<list.length;i++){const x=list[i];if(x.out&&x.out<x.in&&!planOf(a).some(overnight))fail('Ca '+(i+1)+': giờ check-out phải sau check-in.');if(!x.out&&i<list.length-1)fail('Ca '+(i+1)+' chưa có giờ check-out.')}
+    for(let i=0;i<list.length;i++){const x=list[i];if(x.out&&x.out<x.in&&!pl.some(overnight))fail('Ca '+(i+1)+': giờ check-out phải sau check-in.');if(!x.out&&i<list.length-1)fail('Ca '+(i+1)+' chưa có giờ check-out.')}
     const cur=S.attendance[id]||{staffId:s.id,staffName:s.name,date,branchId:s.branchId||'main'};
-    const o={...cur,status:st.value,note:nt.value.trim(),shifts:list,in:list[0]?.in||'',inAt:list[0]?.inAt||'',out:list.length?list[list.length-1].out||'':'',outAt:list.length?list[list.length-1].outAt||'':'',inPhoto:'',outPhoto:'',editedBy:me?.name||'',updatedAt:nowIso()};delete o.id;
+    const o={...cur,status:st.value,note:nt.value.trim(),plan:pl,shifts:list,in:list[0]?.in||'',inAt:list[0]?.inAt||'',out:list.length?list[list.length-1].out||'':'',outAt:list.length?list[list.length-1].outAt||'':'',inPhoto:'',outPhoto:'',editedBy:me?.name||'',updatedAt:nowIso()};delete o.id;
     await store.save('attendance',id,o)})}
 /* ---------- lịch làm việc theo ca (ca 1/2/3 hoặc theo giờ) ----------
    settings/shifts: {list:[{k,name,start,end}], perMin: đ trừ / phút, grace: phút cho phép lệch}
    attendance.plan: [{k:'1'|'2'|'3'|'gio', name, start, end}] — giờ ca chụp lại lúc xếp lịch để ngày đã qua không đổi */
-const SHIFT_DEF=[{k:'1',name:'Ca 1',start:'08:30',end:'15:30'},{k:'2',name:'Ca 2',start:'12:00',end:'18:00'},{k:'3',name:'Ca 3',start:'17:30',end:'21:30'}];
+const SHIFT_DEF=[{k:'1',name:'Ca 1',start:'08:30',end:'15:30'},{k:'2',name:'Ca 2',start:'12:00',end:'18:00'},{k:'3',name:'Ca 3',start:'17:30',end:'21:30'},{k:'ft',name:'Full-time',start:'08:30',end:'21:30'}];
 function shiftCfg(){const c=S.settings.shifts||{};return{list:[...SHIFT_DEF.map(d=>({...d,...((c.list||[]).find(x=>x&&x.k===d.k)||{})})),...(c.list||[]).filter(x=>x&&x.k&&!SHIFT_DEF.some(d=>d.k===x.k)&&x.start&&x.end).map(x=>({...x}))],perMin:Math.max(0,num(c.perMin)),grace:Math.max(0,num(c.grace))}}
 const hm2m=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?(+m[1])*60+(+m[2]):null};
 const minTxt=m=>{m=Math.round(m||0);if(m<60)return m+' phút';const hh=Math.floor(m/60),r=m%60;return hh+' giờ'+(r?' '+r+' phút':'')};
