@@ -140,6 +140,8 @@ body[data-role=member] #pT th:nth-child(7),body[data-role=member] #pT td:nth-chi
 .idxt{overflow-x:auto}
 .midx{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 4px;font-variant-numeric:tabular-nums;font-size:15px}.midx b{font-weight:700;margin-right:4px}
 #mkt{display:none!important}
+.plist{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.plist th,.plist td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.plist tbody tr:hover{background:var(--soft)}.plist .pnm{display:none}
+@media(max-width:600px){.plist{font-size:14px}.plist th:nth-child(n+6),.plist td:nth-child(n+6),.plist th:nth-child(2),.plist td:nth-child(2){display:none}.plist .pnm{display:block;font-size:11px;color:var(--mute);max-width:140px;overflow:hidden;text-overflow:ellipsis}.plist td:first-child{white-space:normal}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -585,8 +587,8 @@ function rBoard(){
   rMkt();rIdx();const q=$('#pQ').value.trim().toUpperCase(),syms=watchSyms().filter(s=>!q||s.includes(q)).sort();
   if(!syms.length){$('#pT').innerHTML=emptyBox('Chưa có mã nào để theo dõi. Thêm mã để xem giá thị trường.','add-tickers','+ Theo dõi mã');return}
   const h=holdings();
-  $('#pT').innerHTML=`<table class="stack"><thead><tr><th>Mã</th><th>Tên công ty</th><th class="n">Giá</th><th class="n">+/-</th><th class="n">%</th><th class="n">Khối lượng</th><th class="n">KH đang nắm</th><th>Ngày giá</th></tr></thead><tbody>${syms.map(s=>{const m=mp(s),t=S.tickers.find(x=>x.sym===s)||{},p=lastPx(s),d=m&&m.ref?m.p-m.ref:null,c=d==null?'':d>0?'up':d<0?'dn':'',hs=h.filter(x=>x.sym===s);
-    return`<tr><td><b class="${c}">${esc(s)}</b></td><td>${esc(t.name||'')}</td><td class="n ${c}"><b>${p?num(p):'—'}</b></td><td class="n ${c}">${d==null?'':(d>0?'+':'')+num(d)}</td><td class="n ${c}">${d==null?'':(d>0?'+':'')+(d/m.ref*100).toFixed(2).replace('.',',')+'%'}</td><td class="n">${m&&m.v?num(m.v):''}</td><td class="n">${hs.length||''}</td><td>${esc(m&&m.d?fd(m.d):'')}</td></tr>`}).join('')}</tbody></table>`;
+  $('#pT').innerHTML=`<table class="plist"><thead><tr><th>Mã</th><th>Tên công ty</th><th class="n">Giá</th><th class="n">+/-</th><th class="n">%</th><th class="n">Khối lượng</th><th class="n">KH đang nắm</th><th>Ngày giá</th></tr></thead><tbody>${syms.map(s=>{const m=mp(s),t=S.tickers.find(x=>x.sym===s)||{},p=lastPx(s),d=m&&m.ref?m.p-m.ref:null,c=d==null?'':d>0?'up':d<0?'dn':'',hs=h.filter(x=>x.sym===s);
+    return`<tr><td><b class="${c}">${esc(s)}</b>${t.name?`<small class="pnm">${esc(t.name)}</small>`:''}</td><td>${esc(t.name||'')}</td><td class="n ${c}"><b>${p?num(p):'—'}</b></td><td class="n ${c}">${d==null?'':(d>0?'+':'')+num(d)}</td><td class="n ${c}">${d==null?'':(d>0?'+':'')+(d/m.ref*100).toFixed(2).replace('.',',')+'%'}</td><td class="n">${m&&m.v?num(m.v):''}</td><td class="n">${hs.length||''}</td><td>${esc(m&&m.d?fd(m.d):'')}</td></tr>`}).join('')}</tbody></table>`;
 }
 function rTickers(){
   const q=$('#sQ').value.trim().toLowerCase();
