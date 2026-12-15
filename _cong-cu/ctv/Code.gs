@@ -459,12 +459,15 @@ var API = {
   },
 
   adminSetCtv: function (r) {
-    admin_(r);
+    var me = admin_(r);
     var t = table_('CTV');
     var u = t.find('id', r.id);
     if (!u) throw new Error('Không tìm thấy CTV');
     var ch = {};
     if (r.status) { if (STATUSES.indexOf(r.status) < 0) throw new Error('Trạng thái sai'); ch.status = r.status; }
+    // Không cho khóa / từ chối chính mình hoặc tài khoản Admin (tránh tự khóa mất quyền vào trang Quản trị)
+    if (ch.status && ch.status !== 'active' && (u.id === me.id || u.is_admin === 'TRUE' || u.is_admin === 'true'))
+      throw new Error('Không thể khóa hoặc đổi trạng thái tài khoản Admin');
     if (r.commission_rate !== undefined) ch.commission_rate = String(r.commission_rate).trim() === '' ? '' : num_(r.commission_rate);
     if (r.admin_note !== undefined) ch.admin_note = clean_(r.admin_note, 500);
     if (r.kind) { if (['CTV', 'KOL', 'KOC', DEALER].indexOf(r.kind) < 0) throw new Error('Loại tài khoản sai'); ch.kind = r.kind; }
