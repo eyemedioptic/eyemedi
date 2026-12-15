@@ -494,7 +494,7 @@ function rOv(){
   hbars($('#tops'),Object.entries(bs).sort((a,b)=>b[1]-a[1]).slice(0,8),vnd);
 }
 const tag=s=>`<span class="tag ${s==='Đã mở'?'t-ok':s==='Từ chối'?'t-bad':''}">${esc(s)}</span>`;
-const emptyBox=(t,act,lbl)=>`<div class="empty">${esc(t)}<br><br><button class="pri" data-act="${act}">${esc(lbl)}</button></div>`;
+const emptyBox=(t,act,lbl)=>isAdmin()?`<div class="empty">${esc(t)}<br><br><button class="pri" data-act="${act}">${esc(lbl)}</button></div>`:`<div class="empty">${act==='add-tickers'?'Chưa có mã nào trên bảng giá.':esc(t)}</div>`;
 function rClients(){
   const q=$('#cQ').value.trim().toLowerCase(),st=$('#cS').value;
   if(!S.clients.length){$('#cT').innerHTML=emptyBox('Chưa có khách hàng nào. Thêm khách để theo dõi hồ sơ mở tài khoản.','add-clients','+ Thêm khách hàng đầu tiên');return}
@@ -639,7 +639,7 @@ function openForm(col,id){
     if(f.t==='dec')return`<input ${a} inputmode="decimal" value="${esc(v)}">`;
     return`<input ${a} type="${f.t||'text'}" value="${esc(v)}"${f.list?' list="symList" autocomplete="off"':''}${f.up?' style="text-transform:uppercase"':''}>`};
   $('#dlg').className='dlg';
-  $('#dlg').innerHTML=`<h2>${o?'Sửa':'Thêm'} ${esc(F.t)}</h2><form id="frm" class="fg" novalidate>${F.f.map(f=>`<label class="${f.full?'full':''}">${esc(f.l)}${field(f)}</label>`).join('')}</form>
+  $('#dlg').innerHTML=`<h2>${o?'Sửa':'Thêm'} ${esc(F.t)}</h2><form id="frm" class="fg" novalidate>${F.f.filter(f=>!(col==='tickers'&&!o&&f.k!=='sym')).map(f=>`<label class="${f.full?'full':''}">${esc(f.l)}${field(f)}</label>`).join('')}</form>${col==='tickers'&&!o?'<p class="note">Chỉ cần nhập mã. Tên công ty, sàn, ngành và giá sẽ tự điền theo dữ liệu VNDirect/TCBS.</p>':''}
   <datalist id="symList">${S.tickers.map(t=>`<option value="${esc(t.sym)}">${esc(t.name)}</option>`).join('')}</datalist>
   ${col==='trades'?'<div class="calc" id="calc"></div><div id="tw"></div>':''}${col==='cash'?'<div id="tw"></div>':''}
   <p class="warn" id="ferr"></p>
@@ -654,7 +654,7 @@ function openForm(col,id){
 }
 function readForm(){
   const F=FORMS[cur.col],fr=$('#frm'),o={};
-  for(const f of F.f){let v=fr.elements[f.k].value.trim();
+  for(const f of F.f){if(!fr.elements[f.k]){o[f.k]='';continue}let v=fr.elements[f.k].value.trim();
     if(f.t==='money')v=v===''?'':pInt(v);else if(f.t==='dec')v=v===''?'':pDec(v);else if(f.up)v=v.toUpperCase();
     o[f.k]=v}
   return o;
@@ -671,6 +671,7 @@ function preview(){
   }
   if(cur.col==='cash'&&w){let msg='';if(o.type==='Rút'&&o.clientId&&!cur.id){const b=balance(o.clientId);if((+o.amount||0)>b)msg=`Lưu ý: số dư hiện tại ${vnd(b)} thấp hơn số tiền rút.`}w.innerHTML=msg?`<p class="warn">${msg}</p>`:''}
 }
+async function enrichT(t,strict){try{const j=await api('lookup',{sym:t.sym});const i=j.info||{};if(!t.name)t.name=i.name||'';if(!t.exchange||t.exchange==='HOSE'&&i.exchange)t.exchange=i.exchange||t.exchange||'';if(!t.sector)t.sector=i.sector||'';if(!t.price&&i.price)t.price=i.price;return true}catch(e){return strict?e.message:true}}
 async function submit(){
   const F=FORMS[cur.col],o=readForm();
   const miss=F.f.filter(f=>f.req&&(o[f.k]===''||o[f.k]===0&&f.t==='money'));
@@ -679,8 +680,9 @@ async function submit(){
   const rec={...(ex||{}),...o,id:cur.id||undefined};
   if(!ex)rec.createdAt=new Date().toISOString();
   if(cur.col==='trades'){Object.assign(rec,calc(rec));rec.cfgMode=S.cfg.mode;rec.cfgShare=S.cfg.share;
-    if(!S.tickers.some(t=>t.sym===rec.sym))await save('tickers',{sym:rec.sym,name:'',exchange:'',sector:'',price:rec.price,createdAt:new Date().toISOString()})}
+    if(!S.tickers.some(t=>t.sym===rec.sym)){const tk={sym:rec.sym,name:'',exchange:'',sector:'',price:rec.price,createdAt:new Date().toISOString()};await enrichT(tk);await save('tickers',tk)}}
   if(cur.col==='tickers'&&S.tickers.some(t=>t.sym===rec.sym&&t.id!==cur.id)){$('#ferr').textContent='Mã '+rec.sym+' đã có trong danh mục.';return}
+  if(cur.col==='tickers'&&!ex){$('#ferr').textContent='Đang tra cứu mã '+rec.sym+'…';const r=await enrichT(rec,true);if(r!==true&&!cur.force){cur.force=1;$('#ferr').textContent=r+'. Bấm Thêm lần nữa nếu vẫn muốn thêm mã này.';return}$('#ferr').textContent=''}
   if(cur.col==='clients'&&rec.account&&S.clients.some(c=>c.account===rec.account&&c.id!==cur.id)){$('#ferr').textContent='Số tài khoản này đã gán cho khách khác.';return}
   if(cur.col==='clients'&&rec.status==='Đã mở'&&!rec.openDate)rec.openDate=today();
   const col=cur.col,id=await save(col,rec);
