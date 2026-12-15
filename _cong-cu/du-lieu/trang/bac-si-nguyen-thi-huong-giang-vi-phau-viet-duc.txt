@@ -1,0 +1,38 @@
+TIEU_DE: ThS.BS Nguyễn Thị Hương Giang – vi phẫu và tạo hình, BV Hữu nghị Việt Đức
+TITLE: Bác sĩ Nguyễn Thị Hương Giang – vi phẫu tạo hình Việt Đức
+SLUG: bac-si-nguyen-thi-huong-giang-vi-phau-viet-duc
+TU_KHOA_CHINH: bác sĩ Nguyễn Thị Hương Giang vi phẫu
+TU_KHOA_PHU: vi phẫu nối chi đứt rời, mạch máu thần kinh ngoại biên, chấn thương hàm mặt, u vùng mặt, bệnh viện Việt Đức
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Nguyễn Thị Hương Giang, BV Việt Đức: vi phẫu nối phần đứt rời, mạch máu, thần kinh, chấn thương và u hàm mặt; đào tạo Anh, Đài Loan; 40 Tràng Thi.
+NGAY_DANG: 2026-12-15
+DOAN_MO_DAU: Khi một ngón tay bị đứt rời hay vùng mặt tổn thương sau tai nạn, thời gian và kỹ thuật vi phẫu ảnh hưởng lớn tới khả năng phục hồi. ThS.BS Nguyễn Thị Hương Giang là bác sĩ Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức. Bài viết tóm tắt hồ sơ được công bố trên website bệnh viện.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-thi-huong-giang-vi-phau-viet-duc-1.jpg | ThS.BS Nguyễn Thị Hương Giang – Bệnh viện Hữu nghị Việt Đức
+anh-rieng/bac-si-nguyen-thi-huong-giang-vi-phau-viet-duc-2.jpg | Đo khúc xạ tự động tại EYEMEDI
+anh-rieng/bac-si-nguyen-thi-huong-giang-vi-phau-viet-duc-3.jpg | Khách hàng tại quầy EYEMEDI
+H2_1: Lĩnh vực chuyên sâu
+NOI_DUNG_1: <p>Theo hồ sơ bệnh viện, <b>ThS.BS Nguyễn Thị Hương Giang</b> có các thế mạnh sau:</p>
+<ul><li>Vi phẫu nối phần cơ thể bị đứt rời.</li><li>Vi phẫu mạch máu và thần kinh ngoại biên.</li><li>Phẫu thuật hàm mặt do chấn thương và khối u.</li><li>Phẫu thuật tạo hình; chuyên ngành thẩm mỹ.</li></ul>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://eng.benhvienvietduc.org/bac-si/nguyen-thi-huong-giang-m.d.-m.a" target="_blank" rel="noopener">trang chính thức của Bệnh viện Hữu nghị Việt Đức</a>.</p>
+H2_2: Học tập trong và ngoài nước
+NOI_DUNG_2: <p>Bác sĩ tốt nghiệp Đại học Y Hà Nội năm 2009 và hoàn thành nội trú phẫu thuật thẩm mỹ năm 2012. Năm 2017, bác sĩ được đào tạo chuyên sâu về phẫu thuật thẩm mỹ, sọ mặt tại Vương quốc Anh và về thẩm mỹ, vi phẫu tại Đài Loan. Năm 2018, hồ sơ ghi thêm chương trình định hướng chuyên khoa mắt. Trang tiếng Anh của bệnh viện ghi học vị M.D., M.A (bác sĩ, thạc sĩ); hồ sơ chưa nêu số năm kinh nghiệm.</p>
+H2_3: Nơi khám và điều cần biết
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội. <b>Hotline:</b> 1900 1902. Với phần chi bị đứt rời, cần gọi cấp cứu ngay, bọc phần đứt trong gạc sạch, cho vào túi kín rồi đặt trong nước đá, không để đá chạm trực tiếp. Đọc thêm <a href="/bac-si-vu-trung-truc-benh-vien-viet-duc.html">TS.BS Vũ Trung Trực – vi phẫu Việt Đức</a> và <a href="/bac-si-than-van-hung-benh-vien-quan-y-175.html">BS.CKII Thân Văn Hùng – vi phẫu tạo hình</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Người làm việc với máy móc, mài cắt nên đeo kính bảo hộ để giảm nguy cơ chấn thương mắt. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có kính bảo hộ, tròng chống va đập và đo thị lực miễn phí.
+HOI_1: ThS.BS Nguyễn Thị Hương Giang chuyên về gì?
+DAP_1: Vi phẫu nối phần đứt rời, vi phẫu mạch máu – thần kinh ngoại biên, phẫu thuật hàm mặt do chấn thương, khối u và tạo hình.
+HOI_2: Bác sĩ được đào tạo ở đâu?
+DAP_2: Đại học Y Hà Nội (2009, nội trú 2012); đào tạo chuyên sâu tại Anh và Đài Loan năm 2017.
+HOI_3: Bảo quản phần chi bị đứt rời thế nào?
+DAP_3: Bọc gạc sạch, cho vào túi kín, đặt trong nước đá (không cho đá chạm trực tiếp) và đến cơ sở cấp cứu sớm nhất.
+SAN_PHAM: kinh-bao-ho-victor, razza-sports, trong-160-x-drive, p-sufiar-fc9885, vidic-ems, pk-boc-cang-silicon, kinh-mat-nam-rb-tam, da-trong-156-photo-gray
+LIEN_QUAN: bac-si-vu-trung-truc-benh-vien-viet-duc | TS.BS Vũ Trung Trực – BV Việt Đức; bac-si-than-van-hung-benh-vien-quan-y-175 | BS.CKII Thân Văn Hùng – BV Quân y 175; bac-si-vo-anh-dung-benh-vien-rang-ham-mat | TS.BS Võ Anh Dũng – BV Răng Hàm Mặt
+LINK_TRONG_BAI: TS.BS Vũ Trung Trực – vi phẫu Việt Đức → bac-si-vu-trung-truc-benh-vien-viet-duc; BS.CKII Thân Văn Hùng – vi phẫu tạo hình → bac-si-than-van-hung-benh-vien-quan-y-175
+LINK_VAO_TU: bac-si-vu-trung-truc-benh-vien-viet-duc, bac-si-than-van-hung-benh-vien-quan-y-175
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9099, IMG_6022)
+NGUON_THAM_KHAO: Bệnh viện Hữu nghị Việt Đức – hồ sơ Nguyen Thi Huong Giang (https://eng.benhvienvietduc.org/bac-si/nguyen-thi-huong-giang-m.d.-m.a); BV Việt Đức – Đội ngũ bác sĩ Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ (https://benhvienvietduc.org/khoa/khoa-phau-thuat-ham-mat-tao-hinh-va-tham-my/doi-ngu-bac-si)

@@ -1,0 +1,38 @@
+TIEU_DE: GS.TS Trần Thiết Sơn – chuyên gia cấp cao Phẫu thuật Tạo hình Thẩm mỹ, BV Bạch Mai
+TITLE: Giáo sư Trần Thiết Sơn – tạo hình thẩm mỹ BV Bạch Mai
+SLUG: bac-si-tran-thiet-son-tao-hinh-bach-mai
+TU_KHOA_CHINH: bác sĩ Trần Thiết Sơn Bạch Mai
+TU_KHOA_PHU: tạo hình vú, thu gọn ngực, treo ngực, tạo hình sinh dục ngoài, giãn da vùng đầu mặt cổ, Khoa PT Tạo hình Thẩm mỹ Bạch Mai
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: GS.TS Trần Thiết Sơn, chuyên gia cấp cao Khoa PT Tạo hình Thẩm mỹ BV Bạch Mai: tạo hình vú, sinh dục ngoài, giãn da đầu cổ; địa chỉ 78 Giải Phóng, Hà Nội.
+NGAY_DANG: 2026-12-15
+DOAN_MO_DAU: Có những ca tạo hình cần theo dõi nhiều năm, như dị tật ngực bẩm sinh hay tái tạo cơ quan sinh dục ngoài. GS.TS Trần Thiết Sơn hiện là chuyên gia cấp cao về Phẫu thuật Tạo hình Thẩm mỹ tại Bệnh viện Bạch Mai, Hà Nội. Bài viết điểm lại các thông tin bệnh viện đã công bố về quá trình công tác và lĩnh vực của giáo sư.
+ANH_RIENG:
+anh-rieng/bac-si-tran-thiet-son-tao-hinh-bach-mai-1.jpg | GS.TS Trần Thiết Sơn – Bệnh viện Bạch Mai
+anh-rieng/bac-si-tran-thiet-son-tao-hinh-bach-mai-2.jpg | Tư vấn khách hàng tại EYEMEDI
+anh-rieng/bac-si-tran-thiet-son-tao-hinh-bach-mai-3.jpg | Khu trưng bày gọng kính EYEMEDI
+H2_1: Các vị trí từng đảm nhận
+NOI_DUNG_1: <p>Theo hồ sơ Bệnh viện Bạch Mai, <b>GS.TS Trần Thiết Sơn</b> từng là Trưởng Bộ môn Phẫu thuật Tạo hình, Đại học Y Hà Nội; Trưởng khoa Phẫu thuật Tạo hình, Bệnh viện Đa khoa Xanh Pôn; Giám đốc Trung tâm Phẫu thuật Tạo hình, Thẩm mỹ và Bàn tay, Bệnh viện Vinmec Times City. Giáo sư học nội trú tại Bệnh viện Đại học Lille (1993–1994), làm fellow tại Bệnh viện Rothschild, Paris (2000–2001), bảo vệ tiến sĩ năm 2003 và được phong giáo sư năm 2014.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bachmai.gov.vn/en/doctors/22a1c36f-666d-cd46-d15d-fa700095d988" target="_blank" rel="noopener">trang chính thức của Bệnh viện Bạch Mai</a>.</p>
+H2_2: Dịch vụ và lĩnh vực chính
+NOI_DUNG_2: <p>Hồ sơ ghi giáo sư có hơn 30 năm kinh nghiệm, với các lĩnh vực:</p>
+<ul><li>Tạo hình và thẩm mỹ vú: thu gọn, treo ngực, dị tật ngực bẩm sinh.</li><li>Tạo hình cơ quan sinh dục ngoài, các rối loạn phát triển giới tính.</li><li>Phẫu thuật thẩm mỹ vùng đầu cổ bằng kỹ thuật giãn da.</li></ul>
+H2_3: Địa chỉ khám
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Khoa Phẫu thuật Tạo hình Thẩm mỹ, tầng 8 nhà Q, Bệnh viện Bạch Mai, 78 Giải Phóng, Phường Kim Liên, Hà Nội. <b>Hotline:</b> 1900 888 866. Người bệnh có dị tật bẩm sinh nên mang theo kết quả khám, xét nghiệm trước đó để buổi tư vấn đầy đủ hơn. Tham khảo <a href="/bac-si-hoang-thi-phuong-lan-vinmec-smart-city.html">TS.BS Hoàng Thị Phương Lan – tạo hình ngực</a> và <a href="/bac-si-pham-hong-thai-vinmec-times-city.html">BS Phạm Hồng Thái – Vinmec Times City</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Người phải nhập viện, nằm theo dõi dài ngày thường dùng điện thoại nhiều, dễ mỏi mắt. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có tròng lọc ánh sáng xanh, gọng nhẹ và đo thị lực miễn phí.
+HOI_1: GS.TS Trần Thiết Sơn hiện công tác ở đâu?
+DAP_1: Theo website bệnh viện, giáo sư là chuyên gia cấp cao Khoa Phẫu thuật Tạo hình Thẩm mỹ, Bệnh viện Bạch Mai.
+HOI_2: Giáo sư được đào tạo ở nước ngoài không?
+DAP_2: Có, nội trú tại Bệnh viện Đại học Lille (1993–1994) và fellow tại Bệnh viện Rothschild, Paris (2000–2001).
+HOI_3: Kỹ thuật giãn da dùng để làm gì?
+DAP_3: Giãn da giúp tạo thêm vùng da lành để che phủ khuyết hổng, thường dùng ở vùng đầu, mặt, cổ.
+SAN_PHAM: trong-174-blue-protect, p-sufiar-fc9909, gold-optic-2231, swallow-m2027, pk-combo-ve-sinh, lens-can-loan, kinh-mat-nam-rb-deo, kingbraver-6413
+LIEN_QUAN: bac-si-hoang-thi-phuong-lan-vinmec-smart-city | TS.BS Hoàng Thị Phương Lan – Vinmec Smart City; bac-si-pham-hong-thai-vinmec-times-city | BS Phạm Hồng Thái – Vinmec Times City; bac-si-pham-thi-viet-dung-benh-vien-bach-mai | PGS.TS Phạm Thị Việt Dung – BV Bạch Mai
+LINK_TRONG_BAI: TS.BS Hoàng Thị Phương Lan – tạo hình ngực → bac-si-hoang-thi-phuong-lan-vinmec-smart-city; BS Phạm Hồng Thái – Vinmec Times City → bac-si-pham-hong-thai-vinmec-times-city
+LINK_VAO_TU: bac-si-hoang-thi-phuong-lan-vinmec-smart-city, bac-si-pham-hong-thai-vinmec-times-city
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9077, IMG_9084)
+NGUON_THAM_KHAO: Bệnh viện Bạch Mai – hồ sơ Prof. Tran Thiet Son (https://bachmai.gov.vn/en/doctors/22a1c36f-666d-cd46-d15d-fa700095d988); BV Bạch Mai – Khoa Phẫu thuật Tạo hình Thẩm mỹ (https://bachmai.gov.vn/en/department/khoa-phau-thuat-tao-hinh-tham-my/f9c1fb0b-da7c-0dad-cfe9-1b09b28d514a)

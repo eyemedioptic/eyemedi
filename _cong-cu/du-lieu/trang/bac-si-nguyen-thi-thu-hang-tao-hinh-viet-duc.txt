@@ -1,0 +1,39 @@
+TIEU_DE: ThS.BS Nguyễn Thị Thu Hằng – phẫu thuật viên tạo hình thẩm mỹ, BV Việt Đức
+TITLE: Bác sĩ Nguyễn Thị Thu Hằng – tạo hình thẩm mỹ Việt Đức
+SLUG: bac-si-nguyen-thi-thu-hang-tao-hinh-viet-duc
+TU_KHOA_CHINH: bác sĩ Nguyễn Thị Thu Hằng Việt Đức
+TU_KHOA_PHU: phẫu thuật mũi, mí mắt, tạo hình ngực, thành bụng, chỉnh hình xương hàm, bệnh viện Hữu nghị Việt Đức
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Nguyễn Thị Thu Hằng, Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ BV Việt Đức: đào tạo tại Pháp, dịch vụ mũi, mắt, ngực, xương hàm, địa chỉ 40 Tràng Thi.
+NGAY_DANG: 2026-12-15
+DOAN_MO_DAU: Nhiều người tìm bác sĩ tạo hình ở bệnh viện công vì muốn được thăm khám trong môi trường có đủ chuyên khoa hỗ trợ như gây mê, chẩn đoán hình ảnh. ThS.BS Nguyễn Thị Thu Hằng là phẫu thuật viên của Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức, Hà Nội. Các thông tin sau được lấy từ hồ sơ bác sĩ trên website bệnh viện.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-thi-thu-hang-tao-hinh-viet-duc-1.jpg | ThS.BS Nguyễn Thị Thu Hằng – Bệnh viện Hữu nghị Việt Đức
+anh-rieng/bac-si-nguyen-thi-thu-hang-tao-hinh-viet-duc-2.jpg | Kiểm tra thị lực bằng gọng thử tại EYEMEDI
+anh-rieng/bac-si-nguyen-thi-thu-hang-tao-hinh-viet-duc-3.jpg | Khách hàng thử gọng kính tại EYEMEDI
+H2_1: Ba chặng đào tạo của bác sĩ
+NOI_DUNG_1: <p>Hồ sơ bệnh viện cho biết <b>ThS.BS Nguyễn Thị Thu Hằng</b> tốt nghiệp Đại học Y Hà Nội năm 2005. Năm 2009, bác sĩ hoàn thành chương trình nội trú phẫu thuật tạo hình – thẩm mỹ tại trường. Năm 2016, bác sĩ học nội trú tại Pháp, ở Bệnh viện Đại học Paris Diderot, Bệnh viện Strasbourg và Bệnh viện Toulouse.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://eng.benhvienvietduc.org/bac-si/nguyen-thi-thu-hang-m.d.-m.a" target="_blank" rel="noopener">trang chính thức của Bệnh viện Hữu nghị Việt Đức</a>.</p>
+H2_2: Dịch vụ thực hiện
+NOI_DUNG_2: <p>Các thế mạnh được bệnh viện công bố:</p>
+<ul><li>Phẫu thuật thẩm mỹ.</li><li>Tạo hình mũi, mắt.</li><li>Tạo hình ngực và thành bụng.</li><li>Phẫu thuật hàm mặt, chỉnh hình xương hàm.</li></ul>
+<p>Với phẫu thuật xương hàm, người bệnh thường được chụp phim và đánh giá khớp cắn trước khi lên kế hoạch. Thời gian hồi phục, chế độ ăn mềm và lịch tái khám nên được hỏi rõ ngay từ buổi tư vấn đầu tiên.</p>
+H2_3: Địa chỉ và cách chuẩn bị
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội. <b>Hotline:</b> 1900 1902. Khi đi khám, nên ghi sẵn tiền sử bệnh, thuốc đang dùng và các lần phẫu thuật trước. Có thể đọc thêm <a href="/bac-si-to-tuan-linh-benh-vien-viet-duc.html">ThS.BS Tô Tuấn Linh cùng khoa</a> hoặc <a href="/bac-si-nguyen-hong-ha-benh-vien-viet-duc.html">PGS.TS Nguyễn Hồng Hà – BV Việt Đức</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật vùng mũi, sống mũi cần được nghỉ khỏi gọng kính nặng. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có gọng titan siêu nhẹ, đệm mũi silicon và đo thị lực miễn phí.
+HOI_1: ThS.BS Nguyễn Thị Thu Hằng từng học ở nước ngoài không?
+DAP_1: Có. Năm 2016 bác sĩ học nội trú tại các bệnh viện Paris Diderot, Strasbourg và Toulouse, Pháp.
+HOI_2: Bác sĩ có thực hiện chỉnh hình xương hàm không?
+DAP_2: Hồ sơ bệnh viện liệt kê phẫu thuật hàm mặt, chỉnh hình xương hàm trong các thế mạnh.
+HOI_3: Đặt lịch khám ở Việt Đức qua số nào?
+DAP_3: Hotline bệnh viện 1900 1902; địa chỉ 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội.
+SAN_PHAM: tommy-gold-titanium-ip, pk-dem-mui-silicon, santino-one-0124, panda-tr90, trong-167-blue-protect, eyemedi-korea-metal-style, kinh-mat-nu-350, vidic-p9602
+LIEN_QUAN: bac-si-to-tuan-linh-benh-vien-viet-duc | ThS.BS Tô Tuấn Linh – BV Việt Đức; bac-si-nguyen-hong-ha-benh-vien-viet-duc | PGS.TS Nguyễn Hồng Hà – BV Việt Đức; bac-si-vo-duc-tuan-benh-vien-rang-ham-mat | BS.CKII Võ Đức Tuấn – BV Răng Hàm Mặt
+LINK_TRONG_BAI: ThS.BS Tô Tuấn Linh cùng khoa → bac-si-to-tuan-linh-benh-vien-viet-duc; PGS.TS Nguyễn Hồng Hà – BV Việt Đức → bac-si-nguyen-hong-ha-benh-vien-viet-duc
+LINK_VAO_TU: bac-si-to-tuan-linh-benh-vien-viet-duc, bac-si-nguyen-hong-ha-benh-vien-viet-duc
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9091, IMG_9082)
+NGUON_THAM_KHAO: Bệnh viện Hữu nghị Việt Đức – hồ sơ Nguyen Thi Thu Hang (https://eng.benhvienvietduc.org/bac-si/nguyen-thi-thu-hang-m.d.-m.a); BV Việt Đức – Đội ngũ bác sĩ Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ (https://benhvienvietduc.org/khoa/khoa-phau-thuat-ham-mat-tao-hinh-va-tham-my/doi-ngu-bac-si)

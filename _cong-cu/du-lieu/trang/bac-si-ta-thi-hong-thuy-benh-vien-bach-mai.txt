@@ -1,0 +1,38 @@
+TIEU_DE: ThS.BS Tạ Thị Hồng Thúy – Phó Trưởng khoa Phẫu thuật Tạo hình Thẩm mỹ, BV Bạch Mai
+TITLE: Bác sĩ Tạ Thị Hồng Thúy – Phó khoa tạo hình Bạch Mai
+SLUG: bac-si-ta-thi-hong-thuy-benh-vien-bach-mai
+TU_KHOA_CHINH: bác sĩ Tạ Thị Hồng Thúy Bạch Mai
+TU_KHOA_PHU: cắt mí, nâng cung mày, căng da mặt, ghép mỡ tự thân, thẩm mỹ ngực, vi phẫu tạo hình, 78 Giải Phóng
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Tạ Thị Hồng Thúy, Phó Trưởng khoa PT Tạo hình Thẩm mỹ BV Bạch Mai: mí mắt, căng da, ghép mỡ, thẩm mỹ ngực, vi phẫu; tầng 8 nhà Q, 78 Giải Phóng.
+NGAY_DANG: 2026-12-15
+DOAN_MO_DAU: Ghép mỡ tự thân là kỹ thuật lấy mỡ ở vùng bụng hoặc đùi để bù thể tích cho vùng mặt bị hõm, thường dùng cả trong tạo hình lẫn trẻ hóa. Đây là một trong các thế mạnh được Bệnh viện Bạch Mai giới thiệu ở ThS.BS Tạ Thị Hồng Thúy, Phó Trưởng khoa Phẫu thuật Tạo hình Thẩm mỹ. Dưới đây là phần tóm tắt từ hồ sơ trên trang của bệnh viện.
+ANH_RIENG:
+anh-rieng/bac-si-ta-thi-hong-thuy-benh-vien-bach-mai-1.jpg | ThS.BS Tạ Thị Hồng Thúy – Bệnh viện Bạch Mai
+anh-rieng/bac-si-ta-thi-hong-thuy-benh-vien-bach-mai-2.jpg | Khách hàng nhận kính tại EYEMEDI
+anh-rieng/bac-si-ta-thi-hong-thuy-benh-vien-bach-mai-3.jpg | Chuyên viên EYEMEDI tư vấn khách hàng
+H2_1: Bác sĩ thực hiện những gì?
+NOI_DUNG_1: <p>Hồ sơ của <b>ThS.BS Tạ Thị Hồng Thúy</b> nêu các nhóm việc chính:</p>
+<ul><li>Phẫu thuật tạo hình cho bệnh lý phức tạp và vi phẫu tái tạo.</li><li>Thẩm mỹ vùng mặt: cắt mí, nâng cung mày, căng da.</li><li>Ghép mỡ tự thân để tái tạo và trẻ hóa khuôn mặt.</li><li>Thẩm mỹ ngực.</li></ul>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bachmai.gov.vn/en/doctors/b545fa9a-0892-0eac-5380-b9b5254c73f3" target="_blank" rel="noopener">trang chính thức của Bệnh viện Bạch Mai</a>.</p>
+H2_2: Quá trình học
+NOI_DUNG_2: <p>Bác sĩ học bác sĩ đa khoa tại Đại học Y Hà Nội giai đoạn 2005–2011, sau đó học nội trú và thạc sĩ ngoại khoa chuyên ngành tạo hình (2011–2014). Tháng 6 đến tháng 8/2016, bác sĩ tham gia khóa ngắn hạn tại Bệnh viện Đại học Tsukuba, Nhật Bản. Hồ sơ chưa nêu số năm kinh nghiệm cụ thể, vì vậy EYEMEDI không ghi thêm thông tin này.</p>
+H2_3: Khoa và địa chỉ khám
+NOI_DUNG_3: <p>Khoa được thành lập ngày 21/10/2020, là cơ sở thực hành chính của Bộ môn Phẫu thuật Tạo hình, Đại học Y Hà Nội. <b>Địa chỉ:</b> Tầng 8, nhà Q, Bệnh viện Bạch Mai, 78 Giải Phóng, Phường Kim Liên, Hà Nội. <b>Hotline:</b> 1900 888 866 (bệnh viện), 0869 587 738 (khoa). Xem thêm <a href="/bac-si-pham-thi-viet-dung-benh-vien-bach-mai.html">PGS.TS Phạm Thị Việt Dung – Trưởng khoa</a> và <a href="/bac-si-le-ngoc-tuan-anh-tre-hoa-gangwhoo.html">BS.CKI Lê Ngọc Tuấn Anh – căng da, trẻ hóa</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau nâng cung mày hay cắt mí, vùng quanh mắt cần tránh nắng gắt. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có kính mát chống tia UV400, gọng nhẹ và đo thị lực miễn phí.
+HOI_1: ThS.BS Tạ Thị Hồng Thúy giữ chức vụ gì?
+DAP_1: Phó Trưởng khoa Phẫu thuật Tạo hình Thẩm mỹ, Bệnh viện Bạch Mai.
+HOI_2: Ghép mỡ tự thân là gì?
+DAP_2: Là lấy mỡ của chính người bệnh, xử lý rồi tiêm vào vùng cần bù thể tích; bác sĩ sẽ đánh giá có phù hợp hay không.
+HOI_3: Khoa nằm ở đâu trong Bệnh viện Bạch Mai?
+DAP_3: Tầng 8 nhà Q, 78 Giải Phóng, Phường Kim Liên, Hà Nội; số khoa 0869 587 738.
+SAN_PHAM: vidic-luxury-sun-p28220, kinh-mat-nu-g-style, p-rrolexr, king-braver-61006-9670, trong-156-uv420-blue-cut, pk-hop-kinh-eyemedi, tomy-9555, p-sufiar-lv28018
+LIEN_QUAN: bac-si-pham-thi-viet-dung-benh-vien-bach-mai | PGS.TS Phạm Thị Việt Dung – BV Bạch Mai; bac-si-le-ngoc-tuan-anh-tre-hoa-gangwhoo | BS.CKI Lê Ngọc Tuấn Anh – BV Gangwhoo; bac-si-nguyen-dang-dai-vinmec-times-city | ThS.BS Nguyễn Đăng Đại – Vinmec Times City
+LINK_TRONG_BAI: PGS.TS Phạm Thị Việt Dung – Trưởng khoa → bac-si-pham-thi-viet-dung-benh-vien-bach-mai; BS.CKI Lê Ngọc Tuấn Anh – căng da, trẻ hóa → bac-si-le-ngoc-tuan-anh-tre-hoa-gangwhoo
+LINK_VAO_TU: bac-si-pham-thi-viet-dung-benh-vien-bach-mai, bac-si-le-ngoc-tuan-anh-tre-hoa-gangwhoo
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9088, IMG_9090)
+NGUON_THAM_KHAO: Bệnh viện Bạch Mai – hồ sơ Ta Thi Hong Thuy (https://bachmai.gov.vn/en/doctors/b545fa9a-0892-0eac-5380-b9b5254c73f3); BV Bạch Mai – Khoa Phẫu thuật Tạo hình Thẩm mỹ (https://bachmai.gov.vn/en/department/khoa-phau-thuat-tao-hinh-tham-my/f9c1fb0b-da7c-0dad-cfe9-1b09b28d514a)
