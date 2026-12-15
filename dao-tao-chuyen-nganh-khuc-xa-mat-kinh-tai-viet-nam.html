@@ -588,7 +588,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
  d.append('Sản phẩm','Khóa đào tạo chuyên ngành khúc xạ – mắt kính');d.append('Ghi chú',gc);d.append('Trang',location.pathname);
  fetch(GAS,{method:'POST',mode:'no-cors',body:d}).then(function(){
   window.fbq&&fbq('track','Lead');
-  ok.innerHTML='<b style="display:block;font-size:19px;color:#1d5b4a;margin-bottom:6px">✅ Đăng ký thành công!</b>'+esc(ten)+' – '+esc(sdt)+'<br>EYEMEDI sẽ gọi tư vấn sớm nhất.<br>Hotline: 0869 222 638';
+  ok.innerHTML='<b style="display:block;font-size:19px;color:#1d5b4a;margin-bottom:6px">✅ Đăng ký thành công!</b>'+esc(ten)+' – '+esc(sdt)+'<br>Optometrist sẽ gọi tư vấn sớm nhất.<br>Liên hệ trực tiếp Hotline: 0869 222 638';
   f.style.display='none';ok.style.display='block';f.reset();
  }).catch(function(){bt.disabled=false;bt.textContent='GỬI ĐĂNG KÝ';alert('Gửi chưa được, vui lòng gọi 0869 222 638')});
 });})();</script>
