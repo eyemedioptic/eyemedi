@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-16a';
+var POS_CODE_VERSION = '2026-12-16b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2216,7 +2216,7 @@ API.posCashEdit = function (r) {
 function posSigOk_(d) { d = String(d || ''); if (d.length > 30000 || !/^[ML0-9 ]*$/.test(d)) throw new Error('Chữ ký không hợp lệ'); return d; }
 API.posWkCfgSave = function (r) {
   var nv = posAuth_(r, 'quan_tri'), c = r.cfg || {}, o = { id: 'cfg' };
-  ['hkd', 'daidien', 'diachi', 'dt', 'mst', 'stk', 'nganhang', 'luong', 'luongchu', 'songay'].forEach(function (k) { o[k] = clean_(c[k], 200); });
+  ['hkd', 'xung', 'daidien', 'diachi', 'dt', 'mst', 'stk', 'nganhang', 'luong', 'luongchu', 'songay'].forEach(function (k) { o[k] = clean_(c[k], 200); });
   o.sigA = posSigOk_(c.sigA);
   posPut_('wkcfg', o, nv);
   return o;
@@ -2228,13 +2228,18 @@ API.posWkSign = function (r) {
     if (fs) { var st = posTable_('NhanVien').find('id', fs); if (!st) throw new Error('Không tìm thấy nhân sự'); sid = st.id; sname = st.full_name; }
     else { sid = 'x-' + Utilities.getUuid().slice(0, 8); sname = ''; }
   }
-  if (posData_('wkc').some(function (c) { return c.staffId === sid; })) throw new Error(sid === nv.id ? 'Bạn đã ký hợp đồng khoán việc. Cần ký lại thì nhờ Admin xóa hợp đồng cũ.' : 'Nhân sự này đã có hợp đồng. Xóa hợp đồng cũ nếu cần ký lại.');
-  ['ten', 'ngaysinh', 'dt', 'diachi', 'cccd', 'noicap', 'ngaycap', 'stk', 'nganhang', 'noilam'].forEach(function (k) { f[k] = clean_(f0[k], 200); });
-  ['ten', 'ngaysinh', 'diachi', 'cccd', 'noicap', 'ngaycap'].forEach(function (k) { if (!f[k]) throw new Error('Điền đủ thông tin Bên B'); });
+  // Loại hợp đồng: kv = khoán việc (hợp đồng cũ không có type), htcm = hợp tác chuyên môn. Mỗi nhân sự ký mỗi loại 1 lần.
+  var type = r.type === 'htcm' ? 'htcm' : 'kv', tname = type === 'htcm' ? 'hợp đồng hợp tác chuyên môn' : 'hợp đồng khoán việc';
+  if (posData_('wkc').some(function (c) { return c.staffId === sid && (c.type || 'kv') === type; })) throw new Error(sid === nv.id ? 'Bạn đã ký ' + tname + '. Cần ký lại thì nhờ Admin xóa hợp đồng cũ.' : 'Nhân sự này đã có ' + tname + '. Xóa hợp đồng cũ nếu cần ký lại.');
+  var keys = type === 'htcm' ? ['xung', 'ten', 'ngaysinh', 'dt', 'diachi', 'cccd', 'noicap', 'ngaycap', 'trinhdo', 'cchn', 'cchn_noi', 'cchn_ngay', 'cchn_loai'] : ['ten', 'ngaysinh', 'dt', 'diachi', 'cccd', 'noicap', 'ngaycap', 'stk', 'nganhang', 'noilam'];
+  keys.forEach(function (k) { f[k] = clean_(f0[k], 200); });
+  if (type === 'htcm' && f.xung !== 'Bà') f.xung = 'Ông';
+  (type === 'htcm' ? ['ten', 'ngaysinh', 'diachi', 'cccd', 'noicap', 'ngaycap', 'trinhdo'] : ['ten', 'ngaysinh', 'diachi', 'cccd', 'noicap', 'ngaycap']).forEach(function (k) { if (!f[k]) throw new Error('Điền đủ thông tin Bên B'); });
   var sig = posSigOk_(r.sig); if (!sig) throw new Error('Chưa có chữ ký');
-  var p = PropertiesService.getScriptProperties(), n = Number(p.getProperty('POS_HDKV') || 0) + 1; p.setProperty('POS_HDKV', String(n));
+  var p = PropertiesService.getScriptProperties(), pk = type === 'htcm' ? 'POS_HDHTCM' : 'POS_HDKV', n = Number(p.getProperty(pk) || 0) + 1; p.setProperty(pk, String(n));
   var a = posData_('wkcfg')[0] || {};
-  var o = { id: Utilities.getUuid().slice(0, 12), so: ('000' + n).slice(-3) + '/HĐKV', date: Date.now(), staffId: sid, staffName: sname || f.ten, f: f, sig: sig, a: a };
+  var so = type === 'htcm' ? ('000' + n).slice(-3) + '/' + new Date().getFullYear() + '/HĐHTCM/EYEMEDI' : ('000' + n).slice(-3) + '/HĐKV';
+  var o = { id: Utilities.getUuid().slice(0, 12), type: type, so: so, date: Date.now(), staffId: sid, staffName: sname || f.ten, f: f, sig: sig, a: a };
   posPut_('wkc', o, nv);
   return o;
 };
