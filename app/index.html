@@ -2122,8 +2122,8 @@ function wkSignForm(forAdm,type){const br=BR().find(b=>ME&&(ME.branches||[]).inc
       upsert(S.wkc,c);if(!SERVER)save();close();toast('Đã lưu hợp đồng');wkView(c,forAdm?wkAdmin:wkMine)};
   }})}
 function wkAdmin(){const l=S.wkc.slice().sort((a,b)=>b.date-a.date);
-  modal(`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Hợp đồng khoán việc</h2><button class="btn" id="wk_cfg">Thông tin Bên A</button><button class="btn pri" id="wk_add">+ Thêm hợp đồng</button></div>
-    <div class="small muted" style="margin:6px 0 10px">Nhân sự mở Thêm tiện ích › Hợp đồng khoán việc trên tài khoản của mình để tự điền và ký. Hoặc bấm <b>+ Thêm hợp đồng</b>, chọn loại hợp đồng (khoán việc, hợp tác chuyên môn, thực tập) để ký ngay trên máy này.${S.wkcfg.daidien?'':' <b>Chưa có thông tin Bên A</b>, bấm "Thông tin Bên A" để điền trước khi nhân sự ký.'}</div>
+  modal(`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Hợp đồng nhân sự</h2><button class="btn" id="wk_cfg">Thông tin Bên A</button><button class="btn pri" id="wk_add">+ Thêm hợp đồng</button></div>
+    <div class="small muted" style="margin:6px 0 10px">Nhân sự mở Thêm tiện ích › Hợp đồng nhân sự trên tài khoản của mình để tự điền và ký. Hoặc bấm <b>+ Thêm hợp đồng</b>, chọn loại hợp đồng (khoán việc, hợp tác chuyên môn, thực tập) để ký ngay trên máy này.${S.wkcfg.daidien?'':' <b>Chưa có thông tin Bên A</b>, bấm "Thông tin Bên A" để điền trước khi nhân sự ký.'}</div>
     ${l.length?`<div class="tbl-wrap"><table><thead><tr><th>Số</th><th>Loại</th><th>Nhân sự</th><th>CCCD</th><th>Ngày ký</th><th></th></tr></thead><tbody>${l.map(c=>`<tr><td><b>${esc(c.so||'')}</b></td><td class="small">${esc(WK_T[wkT(c)].name.replace('Hợp đồng ','').replace(/^./,x=>x.toUpperCase()))}</td><td>${esc((c.f||{}).ten||c.staffName||'')}<div class="small muted">${esc((c.f||{}).dt||'')}</div></td><td class="num">${esc((c.f||{}).cccd||'')}</td><td class="num">${fmtDate(c.date)}</td><td style="white-space:nowrap"><button class="btn sm" data-wkv="${c.id}">Xem</button> <button class="btn sm danger" data-wkd="${c.id}">Xóa</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có hợp đồng nào.</div>'}
     <div class="acts"><button class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
     $('#wk_cfg',m).onclick=()=>{close();wkCfgForm()};
@@ -4069,7 +4069,7 @@ function viewMore(el){
       ['doc','Hợp đồng mua bán, ký gửi',()=>goTo('hop-dong'),can('quan_tri')],
       ['clock','Chấm công',()=>attHistory(),SERVER&&ME],
       ['cal','Lịch làm việc',()=>shMgr()?shiftTeam():shiftView(),SERVER&&ME&&can('lich_lam')],
-      ['doc','Hợp đồng khoán việc',workContract,1],
+      ['doc','Hợp đồng nhân sự',workContract,1],
       ['cash','Tài khoản ngân hàng (mã QR)',()=>bankForm(),!SERVER||can('quan_tri')],
       ['truck','Kết nối SPX (mã API)',()=>spxForm(),SERVER&&can('quan_tri')],
       ['ext','Trang cộng tác viên',ctvLink,1],
