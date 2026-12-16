@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-14g';
+var POS_CODE_VERSION = '2026-12-16a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1599,6 +1599,13 @@ API.posDelete = function (r) {
   return true;
 };
 
+/* Giảm giá từng sản phẩm: price = giá sau giảm; giữ op (giá gốc 1 sp), dt ('vnd'|'pct'), dv (mức giảm) để in hóa đơn và sửa đơn */
+function posItemDisc_(i, out) {
+  var op = Math.round(num_(i.op));
+  if (op > out.price) { out.op = op; out.dt = i.dt === 'pct' ? 'pct' : 'vnd'; out.dv = Math.max(0, num_(i.dv)); }
+  return out;
+}
+
 API.posCreateOrder = function (r) {
   var nv = posAuth_(r, 'ban_hang');
   var o = JSON.parse(JSON.stringify(r.order || {}));
@@ -1619,7 +1626,7 @@ API.posCreateOrder = function (r) {
     var q = Math.max(1, Math.round(num_(i.qty)));
     var have = p.service ? 0 : num_((p.stocks || {})[br]);
     if (!p.service && !isDraft && !r.allowNegative && have < q) throw new Error('"' + p.name + '" chỉ còn ' + have + ' tại chi nhánh ' + posBranchName_(br));
-    return { pid: p.id, name: p.name, sku: p.sku, cat: p.cat || '', price: Math.round(num_(i.price)), cost: Math.round(num_(p.cost)), qty: q };
+    return posItemDisc_(i, { pid: p.id, name: p.name, sku: p.sku, cat: p.cat || '', price: Math.round(num_(i.price)), cost: Math.round(num_(p.cost)), qty: q });
   });
   o.subtotal = o.items.reduce(function (a, i) { return a + i.price * i.qty; }, 0);
   o.discount = Math.max(0, Math.min(o.subtotal, Math.round(num_(o.discount))));
@@ -1737,7 +1744,7 @@ API.posOrderUpdate = function (r) {
     var prods = {}; posData_('product').forEach(function (p) { prods[p.id] = p; });
     var items = n.items.map(function (i) {
       var p = prods[i.pid]; if (!p) throw new Error('Sản phẩm "' + clean_(i.name, 80) + '" không còn trong danh mục');
-      return { pid: p.id, name: p.name, sku: p.sku, cat: p.cat || '', price: Math.round(num_(i.price)), cost: Math.round(num_(p.cost)), qty: Math.max(1, Math.round(num_(i.qty))) };
+      return posItemDisc_(i, { pid: p.id, name: p.name, sku: p.sku, cat: p.cat || '', price: Math.round(num_(i.price)), cost: Math.round(num_(p.cost)), qty: Math.max(1, Math.round(num_(i.qty))) });
     });
     var d = {};
     o.items.forEach(function (i) { d[i.pid] = (d[i.pid] || 0) + i.qty; });

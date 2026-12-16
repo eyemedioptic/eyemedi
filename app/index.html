@@ -156,6 +156,7 @@ main a:not(.btn){color:var(--accent)}
 .dtype button{border:0;background:var(--surface);padding:8px 12px;min-width:40px;cursor:pointer;font-weight:600;color:var(--muted)}
 .dtype button+button{border-left:1px solid var(--line)}
 .dtype button.on{background:var(--accent);color:var(--accent-fg)}
+.dtype.ldt button{padding:3px 9px;min-width:30px}
 #methods,#pm{grid-template-columns:repeat(3,1fr)}
 .seg button{border:1px solid var(--line);background:var(--surface);padding:8px 4px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500}
 .seg button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
@@ -540,11 +541,15 @@ const NO_CUST='Khách hàng không cung cấp thông tin';
 const EMPTY_CART=()=>({items:[],customerId:null,discount:0,discType:'vnd',method:'cash',given:'',note:'',rx:null,channel:'pos',address:'',shipFee:0,ctvId:'',sellerId:'',careId:null,status:'',paidNow:false,draftId:'',draftCode:'',carrier:'',editId:'',editCode:''});
 let cart=EMPTY_CART();
 let posCat='Tất cả',posQ='';
+/* Giảm giá từng sản phẩm: op = giá gốc 1 sp, dv = mức giảm, dt = 'vnd' (₫/sp) | 'pct' (%); price = giá sau giảm */
+function lineFix(i){if(i.op==null||i.op==='')i.op=i.price||0;const op=Number(i.op)||0,v=Math.max(0,Number(i.dv)||0);const ud=i.dt==='pct'?Math.round(op*Math.min(100,v)/100):Math.min(op,v);i.price=op-ud;if(!ud)i.dv=0;return ud}
 function cartTotals(){
+  cart.items.forEach(lineFix);
+  const gross=cart.items.reduce((a,i)=>a+(Number(i.op)||0)*i.qty,0),lineDisc=gross-cart.items.reduce((a,i)=>a+i.price*i.qty,0);
   const sub=cart.items.reduce((a,i)=>a+i.price*i.qty,0);
   let disc=cart.discType==='pct'?Math.round(sub*Math.min(100,cart.discount)/100):Math.min(sub,cart.discount);
   const ship=cart.channel!=='pos'||shipNeeded()?cart.shipFee||0:0;
-  return {sub,disc,ship,total:sub-disc+ship};
+  return {gross,lineDisc,sub,disc,ship,total:sub-disc+ship};
 }
 function viewPOS(el){
   if(!CUR_BR||CUR_BR==='all'){posBranchChooser(el);return}
@@ -661,11 +666,12 @@ function renderCart(){
     </div>
     <div>
       <h2 style="margin:0 0 4px">Giỏ hàng <span class="muted small">(${cart.items.reduce((a,i)=>a+i.qty,0)} món)</span></h2>
-      ${cart.items.length?cart.items.map((i,ix)=>{const pp=prod(i.pid),sh=pp&&!pp.service?i.qty-Math.max(0,pp.stock):0;return `<div class="cline"><div class="nm">${esc(i.name)}<div class="small muted num" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">Giá <input data-pr="${ix}" value="${(i.price||0).toLocaleString('vi-VN')}" inputmode="numeric" aria-label="Đơn giá" style="width:104px;padding:3px 6px;text-align:right">₫${sh>0?` <span class="pill warn">Bán trước ${sh}</span>`:''}</div></div><div style="text-align:right"><b class="num">${money(i.price*i.qty)}</b></div><div class="qty"><button data-m="${ix}" aria-label="Giảm">−</button><input data-q="${ix}" value="${i.qty}" inputmode="numeric" aria-label="Số lượng"><button data-p="${ix}" aria-label="Tăng">+</button></div><div style="text-align:right"><button class="btn sm danger" data-rm="${ix}">Xóa</button></div></div>`}).join(''):'<div class="empty">Chọn sản phẩm bên trái để thêm vào giỏ.</div>'}
+      ${cart.items.length?cart.items.map((i,ix)=>{const pp=prod(i.pid),sh=pp&&!pp.service?i.qty-Math.max(0,pp.stock):0;const ud=(Number(i.op)||0)-(i.price||0);return `<div class="cline"><div class="nm">${esc(i.name)}<div class="small muted num" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">Giá <input data-pr="${ix}" value="${(Number(i.op)||0).toLocaleString('vi-VN')}" inputmode="numeric" aria-label="Đơn giá" style="width:104px;padding:3px 6px;text-align:right">₫${sh>0?` <span class="pill warn">Bán trước ${sh}</span>`:''}</div><div class="small muted num" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px">Giảm <input data-ld="${ix}" value="${i.dv?(i.dt==='pct'?i.dv:Number(i.dv).toLocaleString('vi-VN')):''}" inputmode="decimal" placeholder="0" aria-label="Giảm giá sản phẩm" style="width:84px;padding:3px 6px;text-align:right"><span class="dtype ldt"><button type="button" data-ldt="${ix}" data-t="vnd" class="${i.dt!=='pct'?'on':''}">₫</button><button type="button" data-ldt="${ix}" data-t="pct" class="${i.dt==='pct'?'on':''}">%</button></span>${ud>0?`<span style="color:var(--good)">−${money(ud)}${i.qty>1?'/sp':''} · còn ${money(i.price)}</span>`:''}</div></div><div style="text-align:right">${ud>0?`<div class="small muted num" style="text-decoration:line-through">${money((Number(i.op)||0)*i.qty)}</div>`:''}<b class="num">${money(i.price*i.qty)}</b></div><div class="qty"><button data-m="${ix}" aria-label="Giảm">−</button><input data-q="${ix}" value="${i.qty}" inputmode="numeric" aria-label="Số lượng"><button data-p="${ix}" aria-label="Tăng">+</button></div><div style="text-align:right"><button class="btn sm danger" data-rm="${ix}">Xóa</button></div></div>`}).join(''):'<div class="empty">Chọn sản phẩm bên trái để thêm vào giỏ.</div>'}
     </div>
     <div>
+      ${t.lineDisc>0?`<div class="sumrow"><span>Tiền hàng (giá gốc)</span><span class="num">${money(t.gross)}</span></div><div class="sumrow"><span>Giảm giá sản phẩm</span><span class="num" style="color:var(--good)">−${money(t.lineDisc)}</span></div>`:''}
       <div class="sumrow"><span>Tạm tính</span><span class="num">${money(t.sub)}</span></div>
-      <div class="sumrow" style="align-items:center"><span>Giảm giá</span><span style="display:flex;gap:6px;align-items:center"><input id="disc" value="${cart.discount||''}" inputmode="numeric" placeholder="${cart.discType==='pct'?'Nhập %':'Nhập số tiền'}" style="width:120px;text-align:right"><span class="dtype" id="discType"><button data-t="vnd" class="${cart.discType!=='pct'?'on':''}">₫</button><button data-t="pct" class="${cart.discType==='pct'?'on':''}">%</button></span></span></div>
+      <div class="sumrow" style="align-items:center"><span>${t.lineDisc>0?'Giảm thêm trên đơn':'Giảm giá'}</span><span style="display:flex;gap:6px;align-items:center"><input id="disc" value="${cart.discount||''}" inputmode="numeric" placeholder="${cart.discType==='pct'?'Nhập %':'Nhập số tiền'}" style="width:120px;text-align:right"><span class="dtype" id="discType"><button data-t="vnd" class="${cart.discType!=='pct'?'on':''}">₫</button><button data-t="pct" class="${cart.discType==='pct'?'on':''}">%</button></span></span></div>
       ${t.disc?`<div class="sumrow small muted"><span></span><span class="num">−${money(t.disc)}</span></div>`:''}
       ${online||shipNeeded()?`<div class="sumrow" style="align-items:center"><span>Phí giao hàng</span><input id="shipFee" value="${cart.shipFee||''}" inputmode="numeric" placeholder="0" style="width:170px;text-align:right"></div>`:''}
       <div class="sumrow total"><span>Khách cần trả</span><span class="num">${money(t.total)}</span></div>
@@ -686,7 +692,9 @@ function renderCart(){
   // bindings
   $$('[data-m]',c).forEach(b=>b.onclick=()=>{const i=cart.items[b.dataset.m];i.qty--;if(i.qty<=0)cart.items.splice(b.dataset.m,1);renderCart()});
   $$('[data-p]',c).forEach(b=>b.onclick=()=>{addToCart(prod(cart.items[b.dataset.p].pid))});
-  $$('[data-pr]',c).forEach(inp=>{inp.onfocus=()=>inp.select();inp.onchange=()=>{cart.items[inp.dataset.pr].price=Math.max(0,parseNum(inp.value));renderCart()}});
+  $$('[data-pr]',c).forEach(inp=>{inp.onfocus=()=>inp.select();inp.onchange=()=>{const it=cart.items[inp.dataset.pr];it.op=Math.max(0,parseNum(inp.value));it.price=it.op;renderCart()}});
+  $$('[data-ld]',c).forEach(inp=>{inp.onfocus=()=>inp.select();inp.onchange=()=>{const it=cart.items[inp.dataset.ld];let v=it.dt==='pct'?Math.min(100,Math.max(0,parseFloat(String(inp.value).replace(',','.'))||0)):Math.max(0,parseNum(inp.value));if(it.dt!=='pct'&&v>(Number(it.op)||0)){v=Number(it.op)||0;toast('Giảm tối đa bằng giá sản phẩm')}it.dv=v;if(v&&!it.dt)it.dt='vnd';renderCart()}});
+  $$('[data-ldt]',c).forEach(b=>b.onmousedown=b.ontouchstart=e=>{e.preventDefault();const k=b.dataset.ldt,it=cart.items[k];if(it.dt!==b.dataset.t||(!it.dt&&b.dataset.t==='pct')){it.dt=b.dataset.t;it.dv=0;renderCart()}const n=$(`[data-ld="${k}"]`);n&&n.focus()});
   $$('[data-q]',c).forEach(inp=>inp.onchange=()=>{const i=cart.items[inp.dataset.q];const p=prod(i.pid);let v=Math.max(0,parseNum(inp.value));if(p&&!p.service&&v>p.stock)toast(`Tồn chỉ còn ${p.stock}: vẫn bán được, nhớ nhập kho bổ sung`);if(v===0)cart.items.splice(inp.dataset.q,1);else i.qty=v;renderCart()});
   $$('[data-rm]',c).forEach(b=>b.onclick=()=>{cart.items.splice(b.dataset.rm,1);renderCart()});
   const d=$('#disc',c);d.onchange=()=>{cart.discount=parseNum(d.value);renderCart()};
@@ -1135,10 +1143,11 @@ function showReceipt(o,justPaid){
     <div class="receipt" id="rcpt">
       <div class="c"><b style="font-size:15px">EYEMEDI</b><div class="small">Hóa đơn bán lẻ · ${esc(o.code)}</div>${o.branchId?`<div class="small">${esc(brName(o.branchId))}${(BR().find(b=>b.id===o.branchId)||{}).address?' · '+esc(BR().find(b=>b.id===o.branchId).address):''}</div>`:''}<div class="small">${fmtDT(o.date)}</div>${o.staffName?`<div class="small">Nhân viên: ${esc(o.staffName)}</div>`:''}</div>
       <div style="margin:10px 0" class="small">Khách: <b>${cu?esc(cu.name)+' · '+esc(cu.phone):o.customerName?esc(o.customerName):NO_CUST}</b>${o.address?`<div>Giao đến: ${esc(o.address)}</div>`:''}${o.carrier||o.trackingCode?`<div>Vận chuyển: ${esc(CARRIERS[o.carrier]||'')}${o.trackingCode?' · Mã vận đơn '+esc(o.trackingCode):''}</div>`:''}${o.ctvId?`<div>Cộng tác viên: ${esc(S.ctvs.find(x=>x.id===o.ctvId)?.name||'(đã xóa)')} · hoa hồng ${money(o.commission)}</div>`:''}</div>
-      <table class="num"><tbody>${o.items.map(i=>`<tr><td style="padding:4px 0;border:0">${esc(i.name)}<div class="small muted">${i.qty} × ${money(i.price)}</div></td><td class="r" style="padding:4px 0;border:0">${money(i.qty*i.price)}</td></tr>`).join('')}</tbody></table>
+      <table class="num"><tbody>${o.items.map(i=>`<tr><td style="padding:4px 0;border:0">${esc(i.name)}<div class="small muted">${i.qty} × ${i.op>i.price?`<s>${money(i.op)}</s> ${money(i.price)} (giảm ${i.dt==='pct'?esc(i.dv)+'%':money(i.op-i.price)})`:money(i.price)}</div></td><td class="r" style="padding:4px 0;border:0">${money(i.qty*i.price)}</td></tr>`).join('')}</tbody></table>
       <div style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px" class="num">
+        ${(()=>{const ld=(o.items||[]).reduce((a,i)=>a+(i.op>i.price?(i.op-i.price)*i.qty:0),0);return ld?`<div class="sumrow"><span>Tiền hàng (giá gốc)</span><span>${money(o.subtotal+ld)}</span></div><div class="sumrow"><span>Giảm giá sản phẩm</span><span>−${money(ld)}</span></div>`:''})()}
         <div class="sumrow"><span>Tạm tính</span><span>${money(o.subtotal)}</span></div>
-        ${o.discount?`<div class="sumrow"><span>Giảm giá</span><span>−${money(o.discount)}</span></div>`:''}
+        ${o.discount?`<div class="sumrow"><span>${(o.items||[]).some(i=>i.op>i.price)?'Giảm thêm trên đơn':'Giảm giá'}</span><span>−${money(o.discount)}</span></div>`:''}
         ${o.shipFee?`<div class="sumrow"><span>Phí giao hàng</span><span>${money(o.shipFee)}</span></div>`:''}
         <div class="sumrow" style="font-weight:700;font-size:16px"><span>Tổng cộng</span><span>${money(o.total)}</span></div>
         <div class="sumrow small"><span>${METHODS[o.method]||''} · ${isPaid(o)?'Đã thanh toán':'Chưa thanh toán'}</span><span>${isPaid(o)?money(o.paid||o.total):'Thu '+money(o.total)}</span></div>
@@ -2258,7 +2267,7 @@ function viewReports(el){
   const os=validOrders().filter(inR);
   const rev=os.reduce((a,o)=>a+o.total,0);
   const cost=os.reduce((a,o)=>a+o.items.reduce((b,i)=>b+(i.cost||0)*i.qty,0),0);
-  const disc=os.reduce((a,o)=>a+o.discount,0);
+  const disc=os.reduce((a,o)=>a+(o.discount||0)+(o.items||[]).reduce((b,i)=>b+(i.op>i.price?(i.op-i.price)*i.qty:0),0),0);
   const days=[];
   if(oneDay){for(let h=0;h<24;h++)days.push({t:from+h*3600000,lb:h+'h',tl:h+'h–'+(h+1)+'h',v:0,n:0});os.forEach(o=>{const d=days[Math.floor((o.date-from)/3600000)];if(d){d.v+=o.total;d.n++}})}
   else if(isY){const f=new Date(from),mk=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()},m0=mk(from),m1=isC?mk(to-1):m0+11;
@@ -2286,7 +2295,7 @@ function viewReports(el){
   <div class="stats s5">
     <div class="card stat"><div class="lb">Doanh thu thuần</div><div class="v num">${money(rev)}</div><div class="d muted">${os.length} đơn hoàn thành</div></div>
     <div class="card stat"><div class="lb">Lợi nhuận gộp</div><div class="v num" style="color:var(--good)">${money(rev-cost)}</div><div class="d muted">Biên ${rev?Math.round((rev-cost)/rev*100):0}%</div></div>
-    <div class="card stat"><div class="lb">Giảm giá đã áp</div><div class="v num">${money(disc)}</div><div class="d muted">Trên ${os.filter(o=>o.discount).length} đơn</div></div>
+    <div class="card stat"><div class="lb">Giảm giá đã áp</div><div class="v num">${money(disc)}</div><div class="d muted">Trên ${os.filter(o=>o.discount||(o.items||[]).some(i=>i.op>i.price)).length} đơn</div></div>
     <div class="card stat"><div class="lb">Giá trị TB / đơn</div><div class="v num">${money(os.length?rev/os.length:0)}</div><div class="d muted">${rangeLb}</div></div>
     <div class="card stat"><div class="lb">Tổng hoa hồng nhân viên</div><div class="v num" style="color:var(--accent)">${money(os.reduce((a,o)=>a+orderCom(o),0))}</div><div class="d muted">${os.length} đơn hoàn thành${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</div></div>
   </div>
