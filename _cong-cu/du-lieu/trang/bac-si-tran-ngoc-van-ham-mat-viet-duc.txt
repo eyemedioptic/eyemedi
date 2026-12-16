@@ -1,0 +1,39 @@
+TIEU_DE: BS Trần Ngọc Vân – phẫu thuật hàm mặt, Khoa Tạo hình và Thẩm mỹ BV Việt Đức
+TITLE: BS Trần Ngọc Vân: răng hàm mặt, phẫu thuật hàm mặt Việt Đức
+SLUG: bac-si-tran-ngoc-van-ham-mat-viet-duc
+TU_KHOA_CHINH: bác sĩ Trần Ngọc Vân Việt Đức
+TU_KHOA_PHU: phẫu thuật hàm mặt Hà Nội, răng hàm mặt, Khoa PT Hàm mặt Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS Trần Ngọc Vân, Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ BV Việt Đức: chuyên ngành răng hàm mặt, phẫu thuật hàm mặt; địa chỉ 40 Tràng Thi, Hà Nội.
+NGAY_DANG: 2026-12-16
+DOAN_MO_DAU: Vùng hàm mặt liên quan cùng lúc đến răng, xương hàm, khớp cắn và hình dáng khuôn mặt, nên nhiều ca tạo hình cần bác sĩ có nền tảng răng hàm mặt. BS Trần Ngọc Vân hiện là bác sĩ Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức. Bài viết tóm tắt hồ sơ do bệnh viện công bố, kèm địa chỉ và tổng đài liên hệ.
+ANH_RIENG:
+anh-rieng/bac-si-tran-ngoc-van-ham-mat-viet-duc-1.jpg | BS Trần Ngọc Vân – Bệnh viện Hữu nghị Việt Đức
+anh-rieng/bac-si-tran-ngoc-van-ham-mat-viet-duc-2.jpg | Thử tròng kính bằng gọng thử tại EYEMEDI
+anh-rieng/bac-si-tran-ngoc-van-ham-mat-viet-duc-3.jpg | Khách chọn gọng kính tại EYEMEDI
+H2_1: Đào tạo và chuyên ngành
+NOI_DUNG_1: <p>Theo hồ sơ trên website Bệnh viện Hữu nghị Việt Đức, <b>BS Trần Ngọc Vân</b> tốt nghiệp Đại học Y Moskva (Nga) năm 2010. Chuyên ngành được ghi là răng hàm mặt. Hiện bác sĩ làm việc tại Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ của bệnh viện. Số năm kinh nghiệm và các khóa học khác chưa được công bố, nên EYEMEDI không đưa thêm.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://eng.benhvienvietduc.org/bac-si/tran-ngoc-van-md" target="_blank" rel="noopener">trang chính thức của Bệnh viện Hữu nghị Việt Đức</a>.</p>
+H2_2: Lĩnh vực và dịch vụ thực hiện
+NOI_DUNG_2: <p>Hồ sơ bệnh viện ghi hai thế mạnh chuyên môn của bác sĩ:</p>
+<ul><li>Phẫu thuật hàm mặt.</li><li>Răng hàm mặt.</li></ul>
+<p>Nói chung, nhóm bệnh lý hàm mặt có thể gồm chấn thương xương vùng mặt, lệch khớp cắn, dị tật bẩm sinh hoặc khối u vùng miệng – hàm. Bác sĩ sẽ khám, chỉ định chụp phim khi cần rồi mới tư vấn hướng xử trí phù hợp.</p>
+H2_3: Nơi khám và liên hệ
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội. <b>Hotline:</b> 1900 1902. Khi đi khám, nên mang phim X-quang hoặc CT răng hàm mặt đã chụp để tránh chụp lặp lại. Tham khảo thêm <a href="/bac-si-vu-trung-truc-benh-vien-viet-duc.html">TS.BS Vũ Trung Trực – BV Việt Đức</a> và <a href="/bac-si-vo-duc-tuan-benh-vien-rang-ham-mat.html">BS.CKII Võ Đức Tuấn – tạo hình hàm mặt TP.HCM</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau chấn thương hay phẫu thuật vùng mặt, gọng kính cần vừa vặn, không đè lên vùng đang hồi phục. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có gọng nhẹ, nhiều cỡ và đo thị lực miễn phí.
+HOI_1: BS Trần Ngọc Vân làm việc ở đâu?
+DAP_1: Bác sĩ công tác tại Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi, Hà Nội.
+HOI_2: Bác sĩ tốt nghiệp trường nào?
+DAP_2: Theo hồ sơ bệnh viện, bác sĩ tốt nghiệp Đại học Y Moskva (Nga) năm 2010, chuyên ngành răng hàm mặt.
+HOI_3: Nên mang gì khi khám hàm mặt?
+DAP_3: Nên mang phim X-quang, CT đã chụp, đơn thuốc đang dùng và hồ sơ các lần điều trị răng, hàm trước đó.
+SAN_PHAM: da-trong-158-kts-can, kinh-mat-nam-g-style, kinh-mat-retro-y2k, mayblass-s11890, p-rrolexr, pk-dem-mui-silicon, razza-sports, santino-one-0124
+LIEN_QUAN: bac-si-vu-trung-truc-benh-vien-viet-duc | TS.BS Vũ Trung Trực – BV Việt Đức; bac-si-vo-duc-tuan-benh-vien-rang-ham-mat | BS.CKII Võ Đức Tuấn – tạo hình hàm mặt; bac-si-to-tuan-linh-benh-vien-viet-duc | ThS.BS Tô Tuấn Linh – BV Việt Đức
+LINK_TRONG_BAI: TS.BS Vũ Trung Trực – BV Việt Đức → bac-si-vu-trung-truc-benh-vien-viet-duc; BS.CKII Võ Đức Tuấn – tạo hình hàm mặt TP.HCM → bac-si-vo-duc-tuan-benh-vien-rang-ham-mat
+LINK_VAO_TU: bac-si-vu-trung-truc-benh-vien-viet-duc, bac-si-bui-mai-anh-tao-hinh-viet-duc
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9106, IMG_9082)
+NGUON_THAM_KHAO: Bệnh viện Hữu nghị Việt Đức – hồ sơ Tran Ngoc Van, MD (https://eng.benhvienvietduc.org/bac-si/tran-ngoc-van-md); BV Việt Đức – Đội ngũ bác sĩ Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ (https://benhvienvietduc.org/khoa/khoa-phau-thuat-ham-mat-tao-hinh-va-tham-my/doi-ngu-bac-si)

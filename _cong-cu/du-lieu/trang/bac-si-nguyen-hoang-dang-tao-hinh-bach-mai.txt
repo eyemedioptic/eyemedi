@@ -1,0 +1,39 @@
+TIEU_DE: ThS.BS Nguyễn Hoàng Đăng – phẫu thuật tạo hình và thẩm mỹ mặt, BV Bạch Mai
+TITLE: Nguyễn Hoàng Đăng – thạc sĩ tạo hình khuôn mặt, BV Bạch Mai
+SLUG: bac-si-nguyen-hoang-dang-tao-hinh-bach-mai
+TU_KHOA_CHINH: bác sĩ Nguyễn Hoàng Đăng Bạch Mai
+TU_KHOA_PHU: tạo hình thẩm mỹ khuôn mặt, phẫu thuật tạo hình Hà Nội, Khoa PT Tạo hình Thẩm mỹ Bạch Mai, tầng 8 nhà Q
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Nguyễn Hoàng Đăng, Khoa PT Tạo hình Thẩm mỹ BV Bạch Mai: đào tạo nội trú, chuyên môn tạo hình và thẩm mỹ khuôn mặt; tầng 8 nhà Q, 78 Giải Phóng, Hà Nội.
+NGAY_DANG: 2026-12-16
+DOAN_MO_DAU: Khuôn mặt là vùng vừa mang chức năng nhìn, thở, ăn nói, vừa quyết định nhiều đến diện mạo. ThS.BS Nguyễn Hoàng Đăng là bác sĩ phẫu thuật tạo hình thẩm mỹ thuộc Khoa Phẫu thuật Tạo hình Thẩm mỹ, Bệnh viện Bạch Mai, với lĩnh vực được công bố là phẫu thuật tạo hình và thẩm mỹ khuôn mặt. Dưới đây là phần tóm tắt từ hồ sơ của bệnh viện.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-hoang-dang-tao-hinh-bach-mai-1.jpg | ThS.BS Nguyễn Hoàng Đăng – Bệnh viện Bạch Mai
+anh-rieng/bac-si-nguyen-hoang-dang-tao-hinh-bach-mai-2.jpg | Đo khúc xạ cho khách tại EYEMEDI
+anh-rieng/bac-si-nguyen-hoang-dang-tao-hinh-bach-mai-3.jpg | Khách nhận kính tại EYEMEDI
+H2_1: Con đường đào tạo
+NOI_DUNG_1: <p>Theo website Bệnh viện Bạch Mai, <b>ThS.BS Nguyễn Hoàng Đăng</b> tốt nghiệp bác sĩ tại Đại học Y Hà Nội năm 2020. Đến năm 2023, bác sĩ hoàn thành chương trình bác sĩ nội trú ngoại khoa và thạc sĩ chuyên ngành phẫu thuật tạo hình cũng tại trường. Hồ sơ không nêu số năm kinh nghiệm, nên bài viết không suy đoán thêm.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bachmai.gov.vn/en/doctors/f984bc71-37b6-486c-99d9-662755be6f0d" target="_blank" rel="noopener">trang chính thức của Bệnh viện Bạch Mai</a>.</p>
+H2_2: Chuyên môn và dịch vụ
+NOI_DUNG_2: <p>Lĩnh vực được ghi trong hồ sơ:</p>
+<ul><li>Phẫu thuật tạo hình vùng mặt.</li><li>Phẫu thuật thẩm mỹ khuôn mặt.</li></ul>
+<p>Bác sĩ làm việc trong khoa được thành lập ngày 21/10/2020, cũng là cơ sở thực hành chính của Bộ môn Phẫu thuật Tạo hình, Đại học Y Hà Nội. Nhu cầu tạo hình sau chấn thương và nhu cầu làm đẹp có cách tiếp cận khác nhau, vì vậy cần trình bày rõ mong muốn và tiền sử khi khám.</p>
+H2_3: Địa chỉ và tổng đài
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Tầng 8, nhà Q, Bệnh viện Bạch Mai, 78 Giải Phóng, Phường Kim Liên, Hà Nội. <b>Hotline:</b> 1900 888 866. Người ở tỉnh xa nên đặt lịch qua tổng đài để giảm thời gian chờ. Có thể xem thêm <a href="/bac-si-pham-thi-viet-dung-benh-vien-bach-mai.html">PGS.TS Phạm Thị Việt Dung – Trưởng khoa</a> và <a href="/bac-si-henry-nguyen-tham-my-guong-mat-kangnam.html">BS Henry Nguyễn – thẩm mỹ gương mặt</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Người đeo kính cận lâu năm thường để lại vết hằn trên sống mũi nếu gọng nặng. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có gọng titan nhẹ, đệm mũi êm và đo thị lực miễn phí.
+HOI_1: ThS.BS Nguyễn Hoàng Đăng công tác ở đâu?
+DAP_1: Bác sĩ thuộc Khoa Phẫu thuật Tạo hình Thẩm mỹ, Bệnh viện Bạch Mai, tầng 8 nhà Q, 78 Giải Phóng, Hà Nội.
+HOI_2: Bác sĩ học nội trú chuyên ngành gì?
+DAP_2: Theo hồ sơ, năm 2023 bác sĩ hoàn thành nội trú ngoại khoa và thạc sĩ phẫu thuật tạo hình tại Đại học Y Hà Nội.
+HOI_3: Khoa Phẫu thuật Tạo hình Thẩm mỹ Bạch Mai thành lập khi nào?
+DAP_3: Khoa được thành lập ngày 21/10/2020 và là cơ sở thực hành chính của Bộ môn Phẫu thuật Tạo hình, Đại học Y Hà Nội.
+SAN_PHAM: gold-optic-2231, kingbraver-6413, kinh-mat-nam-g-style, kinh-mat-nam-oxfrd, pk-khan-lau-a03, pk-nuoc-xit-ao, shengdluo-62203, trong-160-as-blue-control
+LIEN_QUAN: bac-si-pham-thi-viet-dung-benh-vien-bach-mai | PGS.TS Phạm Thị Việt Dung – BV Bạch Mai; bac-si-henry-nguyen-tham-my-guong-mat-kangnam | BS Henry Nguyễn – thẩm mỹ gương mặt; bac-si-nguyen-thi-thu-hang-tao-hinh-viet-duc | ThS.BS Nguyễn Thị Thu Hằng – BV Việt Đức
+LINK_TRONG_BAI: PGS.TS Phạm Thị Việt Dung – Trưởng khoa → bac-si-pham-thi-viet-dung-benh-vien-bach-mai; BS Henry Nguyễn – thẩm mỹ gương mặt → bac-si-henry-nguyen-tham-my-guong-mat-kangnam
+LINK_VAO_TU: bac-si-tran-thiet-son-tao-hinh-bach-mai, bac-si-henry-nguyen-tham-my-guong-mat-kangnam
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9096, IMG_9091)
+NGUON_THAM_KHAO: Bệnh viện Bạch Mai – hồ sơ Nguyen Hoang Dang, MD, MSc (https://bachmai.gov.vn/en/doctors/f984bc71-37b6-486c-99d9-662755be6f0d); BV Bạch Mai – Khoa Phẫu thuật Tạo hình Thẩm mỹ (https://bachmai.gov.vn/en/department/khoa-phau-thuat-tao-hinh-tham-my/f9c1fb0b-da7c-0dad-cfe9-1b09b28d514a)

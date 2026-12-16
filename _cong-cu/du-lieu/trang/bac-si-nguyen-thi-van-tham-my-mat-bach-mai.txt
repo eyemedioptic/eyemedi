@@ -1,0 +1,39 @@
+TIEU_DE: ThS.BS Nguyễn Thị Vân – thẩm mỹ khuôn mặt, tạo hình đầu mặt cổ BV Bạch Mai
+TITLE: ThS.BS Nguyễn Thị Vân: thẩm mỹ mũi, mí, môi ở BV Bạch Mai
+SLUG: bac-si-nguyen-thi-van-tham-my-mat-bach-mai
+TU_KHOA_CHINH: bác sĩ Nguyễn Thị Vân Bạch Mai
+TU_KHOA_PHU: thẩm mỹ mũi mí môi, tạo hình đầu mặt cổ sau ung thư, Khoa PT Tạo hình Thẩm mỹ Bạch Mai, 78 Giải Phóng
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Nguyễn Thị Vân, Khoa PT Tạo hình Thẩm mỹ BV Bạch Mai: thẩm mỹ mũi, mí, môi; tạo hình đầu mặt cổ sau điều trị ung thư; địa chỉ 78 Giải Phóng, Hà Nội.
+NGAY_DANG: 2026-12-16
+DOAN_MO_DAU: Sau khi điều trị ung thư vùng đầu mặt cổ, nhiều người bệnh còn phải đối mặt với khuyết hổng làm thay đổi gương mặt và chức năng ăn nói. Tạo hình lại vùng này là một trong hai lĩnh vực chính của ThS.BS Nguyễn Thị Vân, bác sĩ phẫu thuật tạo hình thẩm mỹ tại Bệnh viện Bạch Mai, Hà Nội. Bài viết tổng hợp thông tin bệnh viện đã công bố về bác sĩ.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-thi-van-tham-my-mat-bach-mai-1.jpg | ThS.BS Nguyễn Thị Vân – Bệnh viện Bạch Mai
+anh-rieng/bac-si-nguyen-thi-van-tham-my-mat-bach-mai-2.jpg | Kỹ thuật viên đo mắt cho khách tại EYEMEDI
+anh-rieng/bac-si-nguyen-thi-van-tham-my-mat-bach-mai-3.jpg | Khu trưng bày gọng kính EYEMEDI
+H2_1: Học vấn của bác sĩ
+NOI_DUNG_1: <p>Hồ sơ trên website Bệnh viện Bạch Mai cho biết <b>ThS.BS Nguyễn Thị Vân</b> tốt nghiệp bác sĩ đa khoa tại Đại học Y Hà Nội năm 2017. Năm 2020, bác sĩ hoàn thành chương trình bác sĩ nội trú ngoại khoa và thạc sĩ y học cũng tại trường. Chức danh hiện tại được ghi là bác sĩ phẫu thuật tạo hình thẩm mỹ, Khoa Phẫu thuật Tạo hình Thẩm mỹ.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bachmai.gov.vn/en/doctors/9c07a059-a13a-4cd6-87d8-9f48edcaf168" target="_blank" rel="noopener">trang chính thức của Bệnh viện Bạch Mai</a>.</p>
+H2_2: Dịch vụ thực hiện
+NOI_DUNG_2: <p>Theo hồ sơ, bác sĩ tập trung vào hai nhóm việc:</p>
+<ul><li>Tạo hình đầu, mặt, cổ sau điều trị ung thư.</li><li>Thẩm mỹ khuôn mặt: mũi, mí mắt, môi và các vùng khác trên mặt.</li></ul>
+<p>Với người từng xạ trị hoặc phẫu thuật ung thư, nên mang đầy đủ hồ sơ điều trị để bác sĩ cân nhắc thời điểm can thiệp phù hợp. Thời gian hồi phục và kết quả ở mỗi người khác nhau.</p>
+H2_3: Địa chỉ khám tại Bạch Mai
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Khoa Phẫu thuật Tạo hình Thẩm mỹ, tầng 8 nhà Q, Bệnh viện Bạch Mai, 78 Giải Phóng, Phường Kim Liên, Hà Nội. <b>Hotline:</b> 1900 888 866. Có thể gọi tổng đài để hỏi lịch khám trước khi đến. Đọc thêm <a href="/bac-si-tran-thiet-son-tao-hinh-bach-mai.html">GS.TS Trần Thiết Sơn – chuyên gia cấp cao của khoa</a> và <a href="/bac-si-duong-tran-cat-tuong-mi-mat-trung-vuong.html">BS.CKII Dương Trân Cát Tường – tạo hình mí</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Thẩm mỹ mí mắt có thể ảnh hưởng tạm thời đến cách đeo kính hằng ngày. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn gọng phù hợp khuôn mặt, tròng mỏng nhẹ và đo thị lực miễn phí.
+HOI_1: ThS.BS Nguyễn Thị Vân làm ở khoa nào?
+DAP_1: Bác sĩ thuộc Khoa Phẫu thuật Tạo hình Thẩm mỹ, Bệnh viện Bạch Mai, tầng 8 nhà Q, 78 Giải Phóng, Hà Nội.
+HOI_2: Bác sĩ thực hiện những lĩnh vực nào?
+DAP_2: Hồ sơ ghi hai lĩnh vực: tạo hình đầu mặt cổ sau điều trị ung thư và thẩm mỹ khuôn mặt như mũi, mí, môi.
+HOI_3: Người từng xạ trị có cần lưu ý gì?
+DAP_3: Nên mang đầy đủ hồ sơ điều trị ung thư để bác sĩ đánh giá tình trạng mô và chọn thời điểm can thiệp.
+SAN_PHAM: eye-coffret-first-make, gala-21061, kingbraver-6413, kinh-mat-nu-oval, pk-dem-mui-silicon, trong-160-x-drive, vidic-8840, vidic-p9602
+LIEN_QUAN: bac-si-tran-thiet-son-tao-hinh-bach-mai | GS.TS Trần Thiết Sơn – BV Bạch Mai; bac-si-duong-tran-cat-tuong-mi-mat-trung-vuong | BS.CKII Dương Trân Cát Tường – tạo hình mí; bac-si-ta-thi-hong-thuy-benh-vien-bach-mai | ThS.BS Tạ Thị Hồng Thúy – BV Bạch Mai
+LINK_TRONG_BAI: GS.TS Trần Thiết Sơn – chuyên gia cấp cao của khoa → bac-si-tran-thiet-son-tao-hinh-bach-mai; BS.CKII Dương Trân Cát Tường – tạo hình mí → bac-si-duong-tran-cat-tuong-mi-mat-trung-vuong
+LINK_VAO_TU: bac-si-ta-thi-hong-thuy-benh-vien-bach-mai, bac-si-pham-thi-viet-dung-benh-vien-bach-mai
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_6015, IMG_9087)
+NGUON_THAM_KHAO: Bệnh viện Bạch Mai – hồ sơ Nguyen Thi Van, MD, MSc (https://bachmai.gov.vn/en/doctors/9c07a059-a13a-4cd6-87d8-9f48edcaf168); BV Bạch Mai – Khoa Phẫu thuật Tạo hình Thẩm mỹ (https://bachmai.gov.vn/en/department/khoa-phau-thuat-tao-hinh-tham-my/f9c1fb0b-da7c-0dad-cfe9-1b09b28d514a)

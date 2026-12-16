@@ -1,0 +1,39 @@
+TIEU_DE: ThS.BS Trần Xuân Thạch – vi phẫu, hàm mặt và tạo hình thẩm mỹ, BV Việt Đức
+TITLE: Trần Xuân Thạch – thạc sĩ vi phẫu, hàm mặt BV Việt Đức
+SLUG: bac-si-tran-xuan-thach-vi-phau-viet-duc
+TU_KHOA_CHINH: bác sĩ Trần Xuân Thạch Việt Đức
+TU_KHOA_PHU: vi phẫu tạo hình, phẫu thuật hàm mặt, Khoa PT Hàm mặt Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Trần Xuân Thạch, Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ BV Việt Đức: đào tạo, chuyên môn vi phẫu, hàm mặt, tạo hình; địa chỉ 40 Tràng Thi, Hà Nội.
+NGAY_DANG: 2026-12-16
+DOAN_MO_DAU: Vi phẫu là kỹ thuật khâu nối mạch máu, thần kinh rất nhỏ dưới kính hiển vi phẫu thuật, thường được dùng khi cần chuyển vạt mô để che phủ một vùng khuyết hổng. ThS.BS Trần Xuân Thạch là bác sĩ Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức, Hà Nội. Thông tin dưới đây được tóm tắt từ hồ sơ bệnh viện công bố.
+ANH_RIENG:
+anh-rieng/bac-si-tran-xuan-thach-vi-phau-viet-duc-1.jpg | ThS.BS Trần Xuân Thạch – Bệnh viện Hữu nghị Việt Đức
+anh-rieng/bac-si-tran-xuan-thach-vi-phau-viet-duc-2.jpg | Đo khúc xạ tự động tại EYEMEDI
+anh-rieng/bac-si-tran-xuan-thach-vi-phau-viet-duc-3.jpg | Đội ngũ EYEMEDI tại cửa hàng
+H2_1: Quá trình đào tạo
+NOI_DUNG_1: <p>Theo website Bệnh viện Hữu nghị Việt Đức, <b>ThS.BS Trần Xuân Thạch</b> tốt nghiệp Đại học Y Hà Nội năm 2008. Năm 2011, bác sĩ theo học chương trình bác sĩ nội trú tại trường. Chuyên ngành được ghi trong hồ sơ là phẫu thuật tạo hình và thẩm mỹ. Hồ sơ chưa liệt kê số năm kinh nghiệm hay các khóa đào tạo khác, vì vậy bài viết không nêu thêm.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://eng.benhvienvietduc.org/bac-si/tran-xuan-thach-m.d.-m.a" target="_blank" rel="noopener">trang chính thức của Bệnh viện Hữu nghị Việt Đức</a>.</p>
+H2_2: Dịch vụ, lĩnh vực chuyên môn
+NOI_DUNG_2: <p>Hồ sơ bệnh viện nêu ba nhóm chuyên môn của bác sĩ:</p>
+<ul><li>Vi phẫu.</li><li>Phẫu thuật hàm mặt.</li><li>Phẫu thuật tạo hình – thẩm mỹ.</li></ul>
+<p>Với các trường hợp khuyết hổng phức tạp, người bệnh nên mang theo phim chụp, giấy ra viện và kết quả điều trị trước đó để bác sĩ có đủ dữ liệu đánh giá. Phương án cụ thể chỉ được đưa ra sau khi thăm khám trực tiếp.</p>
+H2_3: Địa chỉ khám và tổng đài
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Hữu nghị Việt Đức, 40 Tràng Thi, Phường Hoàn Kiếm, Hà Nội (website bệnh viện ghi thêm lối 16 Phủ Doãn). <b>Hotline:</b> 1900 1902. Nên gọi tổng đài hỏi lịch khám chuyên khoa trước khi đến. Có thể đọc thêm <a href="/bac-si-dao-van-giang-benh-vien-viet-duc.html">TS.BS Đào Văn Giang – Phó trưởng khoa</a> và <a href="/bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc.html">TS.BS Đỗ Thị Ngọc Linh – vi phẫu, sọ mặt</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Người ở xa đến Hà Nội khám thường phải đi lại nhiều ngày, mắt dễ khô, mỏi. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có kính râm, tròng chống chói và đo thị lực miễn phí.
+HOI_1: ThS.BS Trần Xuân Thạch công tác ở khoa nào?
+DAP_1: Bác sĩ thuộc Khoa Phẫu thuật Hàm mặt, Tạo hình và Thẩm mỹ, Bệnh viện Hữu nghị Việt Đức, Hà Nội.
+HOI_2: Vi phẫu dùng trong những trường hợp nào?
+DAP_2: Vi phẫu thường dùng khi cần nối mạch máu, thần kinh nhỏ hoặc chuyển vạt mô để che phủ vùng khuyết hổng.
+HOI_3: Bác sĩ được đào tạo ở đâu?
+DAP_3: Theo hồ sơ bệnh viện, bác sĩ tốt nghiệp Đại học Y Hà Nội năm 2008 và học nội trú tại trường.
+SAN_PHAM: kinh-mat-nam-g-style, kinh-mat-nu-kmtt, p-sufiar-2804, p-sufiar-fc7721, p-sufiar-fc9909, panda-tr90, razza-sports, vidic-night-view-p8602
+LIEN_QUAN: bac-si-dao-van-giang-benh-vien-viet-duc | TS.BS Đào Văn Giang – BV Việt Đức; bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc | TS.BS Đỗ Thị Ngọc Linh – vi phẫu, sọ mặt; bac-si-nguyen-thi-huong-giang-vi-phau-viet-duc | ThS.BS Nguyễn Thị Hương Giang – vi phẫu
+LINK_TRONG_BAI: TS.BS Đào Văn Giang – Phó trưởng khoa → bac-si-dao-van-giang-benh-vien-viet-duc; TS.BS Đỗ Thị Ngọc Linh – vi phẫu, sọ mặt → bac-si-do-thi-ngoc-linh-tao-hinh-viet-duc
+LINK_VAO_TU: bac-si-dao-van-giang-benh-vien-viet-duc, bac-si-nguyen-thi-huong-giang-vi-phau-viet-duc
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9100, IMG_5982)
+NGUON_THAM_KHAO: Bệnh viện Hữu nghị Việt Đức – hồ sơ Tran Xuan Thach M.D., M.A (https://eng.benhvienvietduc.org/bac-si/tran-xuan-thach-m.d.-m.a); BV Việt Đức – Đội ngũ bác sĩ Khoa PT Hàm mặt, Tạo hình và Thẩm mỹ (https://benhvienvietduc.org/khoa/khoa-phau-thuat-ham-mat-tao-hinh-va-tham-my/doi-ngu-bac-si)
