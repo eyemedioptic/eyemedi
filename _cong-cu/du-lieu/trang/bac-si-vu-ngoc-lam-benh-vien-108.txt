@@ -1,0 +1,38 @@
+TIEU_DE: PGS.TS Vũ Ngọc Lâm – tạo hình sọ mặt và vi phẫu, Bệnh viện TWQĐ 108
+TITLE: Vũ Ngọc Lâm – tạo hình sọ mặt, vi phẫu Bệnh viện 108 Hà Nội
+SLUG: bac-si-vu-ngoc-lam-benh-vien-108
+TU_KHOA_CHINH: bác sĩ Vũ Ngọc Lâm Bệnh viện 108
+TU_KHOA_PHU: tạo hình sọ mặt Hà Nội, vi phẫu tạo hình, Trung tâm Phẫu thuật Sọ mặt và Tạo hình 108, 1 Trần Hưng Đạo
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: PGS.TS Vũ Ngọc Lâm, Phó Giám đốc BV TWQĐ 108: hơn 30 năm trong phẫu thuật tạo hình sọ mặt, vi phẫu, tạo hình thẩm mỹ; số 1 Trần Hưng Đạo, Hà Nội.
+NGAY_DANG: 2026-12-17
+DOAN_MO_DAU: Dị tật vùng mặt, sẹo co kéo sau bỏng hay khuyết hổng sau điều trị ung thư là những ca cần phẫu thuật tạo hình phục hồi chức năng trước rồi mới tính đến thẩm mỹ. Thiếu tướng, PGS.TS, Thầy thuốc Ưu tú Vũ Ngọc Lâm theo đuổi mảng này tại Bệnh viện Trung ương Quân đội 108. Bài viết tóm tắt thông tin từ báo Nhân Dân và bệnh viện.
+ANH_RIENG:
+anh-rieng/bac-si-vu-ngoc-lam-benh-vien-108-1.jpg | PGS.TS Vũ Ngọc Lâm – Bệnh viện TWQĐ 108
+anh-rieng/bac-si-vu-ngoc-lam-benh-vien-108-2.jpg | Thử tròng kính bằng gọng thử tại EYEMEDI
+anh-rieng/bac-si-vu-ngoc-lam-benh-vien-108-3.jpg | Góc tư vấn khách hàng tại EYEMEDI
+H2_1: Vị trí công tác hiện nay
+NOI_DUNG_1: <p>Theo bài viết của báo Nhân Dân ngày 14/6/2026, <b>PGS.TS Vũ Ngọc Lâm</b> là Phó Giám đốc Bệnh viện Trung ương Quân đội 108, phụ trách mảng đào tạo, và đã nhận quyết định thăng quân hàm Thiếu tướng. Bác sĩ có hơn 30 năm gắn bó với phẫu thuật tạo hình, từng học tập và làm việc tại Hàn Quốc, Australia. Quan điểm được bác sĩ chia sẻ: nền tảng là phẫu thuật tạo hình, thẩm mỹ là bước phát triển tiếp theo.</p>
+H2_2: Lĩnh vực và dịch vụ thực hiện
+NOI_DUNG_2: <p>Các lĩnh vực chuyên môn được công bố:</p>
+<ul><li>Phẫu thuật tạo hình sọ mặt, dị tật bẩm sinh vùng mặt.</li><li>Vi phẫu tạo hình, tái tạo khuyết hổng.</li><li>Tái tạo sau điều trị ung thư vú.</li><li>Điều trị sẹo co kéo sau bỏng vùng mặt, cổ.</li><li>Tạo hình thẩm mỹ.</li></ul>
+<p>Bệnh viện có Trung tâm Phẫu thuật Sọ mặt và Tạo hình, xem giới thiệu trên <a href="https://www.benhvien108.vn/gioi-thieu-trung-tam-phau-thuat-so-mat-va-tao-hinh.htm" target="_blank" rel="noopener">trang chính thức của Bệnh viện 108</a>, nơi có hồ sơ và hình ảnh bác sĩ.</p>
+H2_3: Địa chỉ và cách liên hệ
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Trung ương Quân đội 108, số 1 Trần Hưng Đạo, Hà Nội (quận Hai Bà Trưng cũ). Số tổng đài và lịch khám nên tra trên website chính thức benhvien108.vn trước khi đến. Có thể đọc thêm <a href="/bac-si-than-van-hung-benh-vien-quan-y-175.html">BS.CKII Thân Văn Hùng – Bệnh viện Quân y 175</a> và <a href="/bac-si-tran-xuan-thach-vi-phau-viet-duc.html">ThS.BS Trần Xuân Thạch – vi phẫu Việt Đức</a>.</p>
+<p>Nội dung tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Người từng phẫu thuật vùng mặt thường cần gọng kính nhẹ, đệm mũi mềm để không tì lên sẹo. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM tư vấn và chỉnh gọng miễn phí.
+HOI_1: PGS.TS Vũ Ngọc Lâm hiện giữ chức vụ gì?
+DAP_1: Theo báo Nhân Dân (6/2026), bác sĩ là Phó Giám đốc Bệnh viện Trung ương Quân đội 108, mang quân hàm Thiếu tướng.
+HOI_2: Bác sĩ chuyên về lĩnh vực nào?
+DAP_2: Phẫu thuật tạo hình sọ mặt, vi phẫu và tạo hình thẩm mỹ, với hơn 30 năm làm nghề.
+HOI_3: Bệnh viện 108 ở đâu?
+DAP_3: Số 1 Trần Hưng Đạo, Hà Nội; số tổng đài và lịch khám xem tại benhvien108.vn.
+SAN_PHAM: da-trong-156-photo-gray, da-trong-158-kts-vien, eye-coffret-sheer-make, king-braver-61006-9670, kinh-mat-nam-rb-tam, kinh-mat-nu-350, swallow-m2027, vision-one
+LIEN_QUAN: bac-si-than-van-hung-benh-vien-quan-y-175 | BS.CKII Thân Văn Hùng – BV Quân y 175; bac-si-tran-xuan-thach-vi-phau-viet-duc | ThS.BS Trần Xuân Thạch – vi phẫu Việt Đức; bac-si-vo-anh-dung-benh-vien-rang-ham-mat | TS.BS Võ Anh Dũng – hàm mặt
+LINK_TRONG_BAI: BS.CKII Thân Văn Hùng – Bệnh viện Quân y 175 → bac-si-than-van-hung-benh-vien-quan-y-175; ThS.BS Trần Xuân Thạch – vi phẫu Việt Đức → bac-si-tran-xuan-thach-vi-phau-viet-duc
+LINK_VAO_TU: bac-si-than-van-hung-benh-vien-quan-y-175, bac-si-tran-xuan-thach-vi-phau-viet-duc
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9106, IMG_9077)
+NGUON_THAM_KHAO: Báo Nhân Dân – Thiếu tướng Vũ Ngọc Lâm: Làm đẹp cho đời bằng trái tim người lính quân y, 14/6/2026 (https://nhandan.vn/thieu-tuong-vu-ngoc-lam-lam-dep-cho-doi-bang-trai-tim-nguoi-linh-quan-y-post968333.html); Bệnh viện TWQĐ 108 – Trung tâm Phẫu thuật Sọ mặt và Tạo hình (https://www.benhvien108.vn/gioi-thieu-trung-tam-phau-thuat-so-mat-va-tao-hinh.htm); Wikipedia – Central Military Hospital 108 (https://en.wikipedia.org/wiki/Central_Military_Hospital_108)

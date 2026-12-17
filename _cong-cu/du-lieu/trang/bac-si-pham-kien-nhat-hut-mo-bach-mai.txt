@@ -1,0 +1,39 @@
+TIEU_DE: ThS.BS Phạm Kiến Nhất – hút mỡ tạo dáng và liền thương, BV Bạch Mai
+TITLE: Phạm Kiến Nhất – bác sĩ hút mỡ tạo dáng, Bệnh viện Bạch Mai
+SLUG: bac-si-pham-kien-nhat-hut-mo-bach-mai
+TU_KHOA_CHINH: bác sĩ Phạm Kiến Nhất Bạch Mai
+TU_KHOA_PHU: hút mỡ tạo dáng Hà Nội, điều trị liền thương vết mổ, Khoa PT Tạo hình Thẩm mỹ Bạch Mai, đào tạo Tsukuba Nhật Bản
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Phạm Kiến Nhất, Khoa PT Tạo hình Thẩm mỹ BV Bạch Mai: thế mạnh hút mỡ tạo dáng, điều trị liền thương; tầng 8 nhà Q, 78 Giải Phóng, Hà Nội.
+NGAY_DANG: 2026-12-17
+DOAN_MO_DAU: Với người cân nhắc hút mỡ, điều đáng lo không chỉ là vóc dáng sau mổ mà còn là vết thương có lành tốt hay không. ThS.BS Phạm Kiến Nhất là bác sĩ phẫu thuật tạo hình thẩm mỹ tại Bệnh viện Bạch Mai, hồ sơ bệnh viện ghi hai thế mạnh đúng ở hai điểm này. Bài viết tóm tắt thông tin công khai để người đọc chủ động tìm hiểu.
+ANH_RIENG:
+anh-rieng/bac-si-pham-kien-nhat-hut-mo-bach-mai-1.jpg | ThS.BS Phạm Kiến Nhất – Bệnh viện Bạch Mai
+anh-rieng/bac-si-pham-kien-nhat-hut-mo-bach-mai-2.jpg | Đo khúc xạ tự động tại EYEMEDI
+anh-rieng/bac-si-pham-kien-nhat-hut-mo-bach-mai-3.jpg | Khu trưng bày gọng kính EYEMEDI
+H2_1: Học tập và cập nhật chuyên môn
+NOI_DUNG_1: <p>Theo trang hồ sơ của Bệnh viện Bạch Mai, <b>ThS.BS Phạm Kiến Nhất</b> tốt nghiệp bác sĩ tại Đại học Y Hà Nội năm 2019. Năm 2022, bác sĩ hoàn thành chương trình bác sĩ nội trú và thạc sĩ y học cũng tại trường này. Từ tháng 5 đến tháng 7/2025, bác sĩ tham gia khóa đào tạo ngắn hạn tại Khoa Phẫu thuật Tạo hình Thẩm mỹ, Bệnh viện Đại học Tsukuba (Nhật Bản). Danh sách lãnh đạo khoa ghi bác sĩ là Chủ tịch Công đoàn khoa.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bachmai.gov.vn/en/doctors/437930ea-3d17-d482-a75a-5ac5d9fd2c90" target="_blank" rel="noopener">trang chính thức của Bệnh viện Bạch Mai</a>.</p>
+H2_2: Dịch vụ thực hiện
+NOI_DUNG_2: <p>Hồ sơ nêu hai thế mạnh của bác sĩ:</p>
+<ul><li>Hút mỡ tạo dáng cơ thể.</li><li>Điều trị liền thương (chăm sóc, xử trí vết thương).</li></ul>
+<p>Khoa nơi bác sĩ công tác còn công bố các nhóm dịch vụ: che phủ khuyết hổng phần mềm, tái tạo sẹo sau bỏng, chấn thương hoặc phẫu thuật, xử trí vết loét do gút, đái tháo đường; thẩm mỹ thân thể như thu gọn hoặc nâng ngực. Người có bệnh nền nên mang theo hồ sơ điều trị khi đi khám để bác sĩ đánh giá khả năng liền vết mổ.</p>
+H2_3: Địa chỉ cơ sở và cách liên hệ
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Khoa Phẫu thuật Tạo hình Thẩm mỹ, tầng 8 nhà Q, Bệnh viện Bạch Mai, 78 Giải Phóng, Phường Kim Liên, Hà Nội. <b>Hotline bệnh viện:</b> 1900 888 866. Có thể đọc thêm về <a href="/bac-si-nguyen-hoang-dang-tao-hinh-bach-mai.html">ThS.BS Nguyễn Hoàng Đăng cùng khoa</a> hoặc <a href="/bac-si-phu-quoc-an-hut-mo-nang-nguc-gangwhoo.html">BS.CKI Phú Quốc An – hút mỡ, nâng ngực</a>.</p>
+<p>Nội dung chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Nhìn rõ giúp bạn đọc kỹ hướng dẫn chăm sóc vết mổ và đơn thuốc. EYEMEDI tại 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM đo thị lực miễn phí và tư vấn tròng kính phù hợp.
+HOI_1: ThS.BS Phạm Kiến Nhất có thế mạnh gì?
+DAP_1: Theo hồ sơ Bệnh viện Bạch Mai, bác sĩ có thế mạnh về hút mỡ tạo dáng cơ thể và điều trị liền thương.
+HOI_2: Bác sĩ từng đào tạo ở nước ngoài không?
+DAP_2: Có. Từ tháng 5 đến tháng 7/2025 bác sĩ học ngắn hạn tại Khoa Phẫu thuật Tạo hình Thẩm mỹ, Bệnh viện Đại học Tsukuba, Nhật Bản.
+HOI_3: Đặt lịch khám khoa này bằng cách nào?
+DAP_3: Gọi tổng đài Bệnh viện Bạch Mai 1900 888 866, khoa khám tại tầng 8 nhà Q, 78 Giải Phóng, Hà Nội.
+SAN_PHAM: eyemedi-korea-metal-style, gala-21061, kinh-mat-nam-rb-tam, kinh-mat-noi8, kinh-mat-retro-y2k, merriandy-29392, p-rrolexr, pk-dem-mui-silicon
+LIEN_QUAN: bac-si-nguyen-hoang-dang-tao-hinh-bach-mai | ThS.BS Nguyễn Hoàng Đăng – BV Bạch Mai; bac-si-phu-quoc-an-hut-mo-nang-nguc-gangwhoo | BS.CKI Phú Quốc An – hút mỡ, nâng ngực; bac-si-pham-thi-viet-dung-benh-vien-bach-mai | PGS.TS Phạm Thị Việt Dung – BV Bạch Mai
+LINK_TRONG_BAI: ThS.BS Nguyễn Hoàng Đăng cùng khoa → bac-si-nguyen-hoang-dang-tao-hinh-bach-mai; BS.CKI Phú Quốc An – hút mỡ, nâng ngực → bac-si-phu-quoc-an-hut-mo-nang-nguc-gangwhoo
+LINK_VAO_TU: bac-si-nguyen-hoang-dang-tao-hinh-bach-mai, bac-si-phu-quoc-an-hut-mo-nang-nguc-gangwhoo
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9100, IMG_9087)
+NGUON_THAM_KHAO: Bệnh viện Bạch Mai – hồ sơ Pham Kien Nhat, MD, MSc (https://bachmai.gov.vn/en/doctors/437930ea-3d17-d482-a75a-5ac5d9fd2c90); BV Bạch Mai – Khoa Phẫu thuật Tạo hình Thẩm mỹ (https://bachmai.gov.vn/en/department/khoa-phau-thuat-tao-hinh-tham-my/f9c1fb0b-da7c-0dad-cfe9-1b09b28d514a)

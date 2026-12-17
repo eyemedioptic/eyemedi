@@ -1,0 +1,38 @@
+TIEU_DE: ThS.BS Trương Thế Duy – phẫu thuật thẩm mỹ ngực, Bệnh viện Bạch Mai
+TITLE: Trương Thế Duy – bác sĩ phẫu thuật thẩm mỹ ngực, BV Bạch Mai
+SLUG: bac-si-truong-the-duy-tham-my-nguc-bach-mai
+TU_KHOA_CHINH: bác sĩ Trương Thế Duy Bạch Mai
+TU_KHOA_PHU: phẫu thuật thẩm mỹ ngực Hà Nội, nâng ngực Bạch Mai, đào tạo Saint Louis Paris, tạo hình thẩm mỹ 78 Giải Phóng
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Trương Thế Duy, Khoa PT Tạo hình Thẩm mỹ BV Bạch Mai: kinh nghiệm phẫu thuật thẩm mỹ ngực, học nâng cao tại Pháp; 78 Giải Phóng, Hà Nội.
+NGAY_DANG: 2026-12-17
+DOAN_MO_DAU: Phẫu thuật vùng ngực gồm nhiều kỹ thuật khác nhau, từ nâng, thu gọn đến treo sa trễ, nên người bệnh cần hiểu bác sĩ mình gặp có kinh nghiệm ở mảng nào. ThS.BS Trương Thế Duy thuộc Khoa Phẫu thuật Tạo hình Thẩm mỹ, Bệnh viện Bạch Mai, được bệnh viện giới thiệu với thế mạnh thẩm mỹ ngực. Dưới đây là thông tin tổng hợp từ trang chính thức.
+ANH_RIENG:
+anh-rieng/bac-si-truong-the-duy-tham-my-nguc-bach-mai-1.jpg | ThS.BS Trương Thế Duy – Bệnh viện Bạch Mai
+anh-rieng/bac-si-truong-the-duy-tham-my-nguc-bach-mai-2.jpg | Đo khúc xạ cho khách tại EYEMEDI
+anh-rieng/bac-si-truong-the-duy-tham-my-nguc-bach-mai-3.jpg | Đội ngũ EYEMEDI tại cửa hàng
+H2_1: Thế mạnh được bệnh viện công bố
+NOI_DUNG_1: <p>Hồ sơ Bệnh viện Bạch Mai ghi <b>ThS.BS Trương Thế Duy</b> có nhiều kinh nghiệm trong phẫu thuật thẩm mỹ ngực và đã được đào tạo nâng cao lĩnh vực này tại Pháp. Các dịch vụ vùng ngực mà khoa công bố gồm:</p>
+<ul><li>Nâng ngực.</li><li>Thu gọn ngực phì đại.</li><li>Treo ngực sa trễ.</li><li>Phẫu thuật quầng – núm vú.</li><li>Điều trị tuyến vú to ở nam giới.</li></ul>
+H2_2: Quá trình đào tạo
+NOI_DUNG_2: <p>Bác sĩ tốt nghiệp bác sĩ tại Đại học Y Hà Nội năm 2019, đến năm 2022 hoàn thành bác sĩ nội trú ngoại khoa và thạc sĩ phẫu thuật tạo hình tại cùng trường. Năm 2025, bác sĩ hoàn thành chương trình đào tạo tại Bệnh viện Saint Louis thuộc Đại học Paris Cité (Pháp). Hồ sơ không ghi số năm kinh nghiệm, nên bài viết không nêu con số.</p>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bachmai.gov.vn/en/doctors/a3e7bea1-37d8-42e4-9951-4da20efb6e08" target="_blank" rel="noopener">trang chính thức của Bệnh viện Bạch Mai</a>.</p>
+H2_3: Nơi khám và lưu ý trước khi tư vấn
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Tầng 8 nhà Q, Bệnh viện Bạch Mai, 78 Giải Phóng, Phường Kim Liên, Hà Nội. <b>Tổng đài:</b> 1900 888 866. Nên chuẩn bị kết quả siêu âm tuyến vú gần nhất và tiền sử phẫu thuật để buổi tư vấn đầy đủ hơn. Tham khảo thêm <a href="/bac-si-tran-thiet-son-tao-hinh-bach-mai.html">GS.TS Trần Thiết Sơn – phẫu thuật ngực</a> và <a href="/bac-si-ta-thi-hong-thuy-benh-vien-bach-mai.html">ThS.BS Tạ Thị Hồng Thúy</a> cùng khoa.</p>
+<p>Thông tin mang tính tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật, nhiều người phải nằm nghỉ và dùng điện thoại nhiều hơn. Tròng kính lọc ánh sáng xanh tại EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM giúp mắt dễ chịu hơn khi nhìn màn hình.
+HOI_1: ThS.BS Trương Thế Duy học nâng cao ở đâu?
+DAP_1: Năm 2025, bác sĩ hoàn thành chương trình đào tạo tại Bệnh viện Saint Louis – Đại học Paris Cité, Pháp.
+HOI_2: Khoa của bác sĩ làm những dịch vụ ngực nào?
+DAP_2: Khoa công bố nâng ngực, thu gọn ngực, treo ngực sa trễ, phẫu thuật quầng – núm vú và điều trị tuyến vú to ở nam giới.
+HOI_3: Khám ở tầng mấy của Bệnh viện Bạch Mai?
+DAP_3: Khoa Phẫu thuật Tạo hình Thẩm mỹ ở tầng 8 nhà Q, số 78 Giải Phóng, Hà Nội.
+SAN_PHAM: da-trong-156-photo-gray, gold-optic-2231, kinh-bao-ho-victor, kinh-mat-nam-rb-deo, mayblass-24030, trong-160-as-blue-control, vidic-p9602, vidic-sun-luxury-p29037
+LIEN_QUAN: bac-si-tran-thiet-son-tao-hinh-bach-mai | GS.TS Trần Thiết Sơn – BV Bạch Mai; bac-si-ta-thi-hong-thuy-benh-vien-bach-mai | ThS.BS Tạ Thị Hồng Thúy – BV Bạch Mai; bac-si-vi-van-cuong-tao-hinh-bung-nguc-gangwhoo | BS Vi Văn Cường – tạo hình bụng, ngực
+LINK_TRONG_BAI: GS.TS Trần Thiết Sơn – phẫu thuật ngực → bac-si-tran-thiet-son-tao-hinh-bach-mai; ThS.BS Tạ Thị Hồng Thúy → bac-si-ta-thi-hong-thuy-benh-vien-bach-mai
+LINK_VAO_TU: bac-si-tran-thiet-son-tao-hinh-bach-mai, bac-si-ta-thi-hong-thuy-benh-vien-bach-mai
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9096, IMG_5982)
+NGUON_THAM_KHAO: Bệnh viện Bạch Mai – hồ sơ Truong The Duy, MD, MSc (https://bachmai.gov.vn/en/doctors/a3e7bea1-37d8-42e4-9951-4da20efb6e08); BV Bạch Mai – Khoa Phẫu thuật Tạo hình Thẩm mỹ (https://bachmai.gov.vn/en/department/khoa-phau-thuat-tao-hinh-tham-my/f9c1fb0b-da7c-0dad-cfe9-1b09b28d514a)
