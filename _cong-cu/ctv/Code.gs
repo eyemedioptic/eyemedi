@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-18f';
+var POS_CODE_VERSION = '2026-12-18g';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2323,15 +2323,17 @@ API.posLeadSheetRead = function (r) {
     if (r.tab) sh = ss.getSheetByName(String(r.tab));
     if (!sh && gid) tabs.forEach(function (t) { if (String(t.getSheetId()) === gid) sh = t; });
     sh = sh || tabs[0];
-    var last = Math.min(sh.getLastRow(), 3001), lc = Math.min(sh.getLastColumn(), 40);
-    var rows = last && lc ? sh.getRange(1, 1, last, lc).getDisplayValues() : [];
-    return { name: ss.getName(), tab: sh.getName(), tabs: tabs.map(function (t) { return t.getName(); }), rows: rows, more: sh.getLastRow() > 3001 };
+    // Đọc theo trang 3.000 dòng: r.from = dòng bắt đầu (mặc định 2); luôn trả dòng tiêu đề ở rows[0]; next = dòng của trang sau
+    var lr = sh.getLastRow(), lc = Math.min(sh.getLastColumn(), 40), from = Math.max(2, Number(r.from) || 2), n = Math.max(0, Math.min(3000, lr - from + 1));
+    var head = lr && lc ? sh.getRange(1, 1, 1, lc).getDisplayValues() : [];
+    var rows = head.concat(n && lc ? sh.getRange(from, 1, n, lc).getDisplayValues() : []);
+    return { name: ss.getName(), tab: sh.getName(), tabs: tabs.map(function (t) { return t.getName(); }), rows: rows, total: Math.max(0, lr - 1), next: from + n <= lr ? from + n : 0, more: from + n <= lr };
   }
   var res = UrlFetchApp.fetch('https://docs.google.com/spreadsheets/d/' + m[1] + '/export?format=csv' + (gid ? '&gid=' + gid : ''), { muteHttpExceptions: true, followRedirects: true });
   var txt = res.getContentText('UTF-8');
   if (res.getResponseCode() !== 200 || /^\s*<(!doctype|html)/i.test(txt)) throw new Error('Không mở được Sheet. Chia sẻ Sheet cho tài khoản chạy phần mềm (quyền Người xem) hoặc đặt "Bất kỳ ai có đường liên kết" rồi thử lại.');
-  var rows2 = Utilities.parseCsv(txt);
-  return { name: 'Google Sheet', tab: '', tabs: [], rows: rows2.slice(0, 3001), more: rows2.length > 3001 };
+  var rows2 = Utilities.parseCsv(txt), f2 = Math.max(2, Number(r.from) || 2), end = Math.min(rows2.length, f2 - 1 + 3000);
+  return { name: 'Google Sheet', tab: '', tabs: [], rows: rows2.slice(0, 1).concat(rows2.slice(f2 - 1, end)), total: Math.max(0, rows2.length - 1), next: end < rows2.length ? end + 1 : 0, more: end < rows2.length };
 };
 // Chuyển thành khách hàng: trùng SĐT thì dùng khách cũ (điền thêm tên/ghi chú nếu khách cũ chưa có)
 API.posLeadConvert = function (r) {
