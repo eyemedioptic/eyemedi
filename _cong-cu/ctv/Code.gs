@@ -1948,6 +1948,12 @@ API.posNotices = function (r) {
   rows.slice(-8).reverse().forEach(function (o) {
     out.latest.push({ id: o.id, code: o.code, created_at: o.created_at, staff_name: o.staff_name, channel: o.channel, status: o.status, total: num_(o.total) });
   });
+  // Đơn vừa lưu gần nhất (tạo, lưu nháp, cập nhật, chuyển trạng thái, hoàn thành) theo updated_at: máy khác tự cập nhật trạng thái mới
+  rows.slice().sort(function (a, b) { return String(b.updated_at) < String(a.updated_at) ? -1 : String(b.updated_at) > String(a.updated_at) ? 1 : 0; })
+    .slice(0, 30).forEach(function (o) {
+      (out.recent = out.recent || []).push({ id: o.id, code: o.code, created_at: o.created_at, staff_name: o.staff_name, channel: o.channel, status: o.status, total: num_(o.total), upd: String(o.updated_at) + '|' + o.status + '|' + num_(o.total) });
+    });
+  if (!out.recent) out.recent = [];
   if (all) {
     try {
       posCtvRows_('DonHang').forEach(function (o) { if (o.status === 'new') out.ctvNew++; if (o.status === 'confirmed') out.ctvConfirmed++; });
