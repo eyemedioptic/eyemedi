@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-18a';
+var POS_CODE_VERSION = '2026-12-18b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2167,6 +2167,142 @@ API.posBookingSheetSave = function (r) {
   try { SpreadsheetApp.openById(m[1]).getName(); } catch (e) { throw new Error('Không mở được Sheet này. Chia sẻ Sheet cho tài khoản chạy phần mềm rồi thử lại.'); }
   p.setProperty('POS_BOOKING_SHEET', m[1]);
   return { sheet: 'https://docs.google.com/spreadsheets/d/' + m[1] + '/edit', rows: posBkRows_().length };
+};
+/* ---------- Khách hàng tiềm năng (PosData kind "lead") ----------
+   Danh sách người có thể thành khách: nhập tay, từ file Excel/CSV (cả file danh bạ Google Contacts xuất ra .csv)
+   hoặc từ link Google Sheet. Khớp trùng theo SĐT (không có SĐT thì theo email). Xem: quyền khach_hang;
+   nhập file/Sheet: kh_sua; xóa: kh_xoa. Chi nhánh như khách hàng: chỉ moi_chi_nhanh thấy mọi chi nhánh.
+   "Chuyển thành khách": tạo khách (trùng SĐT thì dùng khách cũ), lead chuyển trạng thái "chuyen". */
+var POS_LEAD_ST = { moi: 'Mới', dang: 'Đang chăm sóc', hen: 'Đã hẹn', chuyen: 'Đã thành khách', bo: 'Không tiềm năng' };
+function posLeadEmail_(s) { s = String(s || '').trim().toLowerCase(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s) ? s.slice(0, 120) : ''; }
+function posLeadDay_(s) { s = String(s || '').trim(); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : (posBkDate_(s) || ''); }
+function posLeadClean_(it, old) {
+  var o = old ? JSON.parse(JSON.stringify(old)) : { id: Utilities.getUuid().slice(0, 12), createdAt: Date.now(), status: 'moi', log: [] };
+  var set = function (k, v) { if (v !== undefined && v !== null && String(v).trim() !== '') o[k] = v; };
+  var phone = normPhone_(it.phone);
+  if (it.phone !== undefined && String(it.phone).trim() && !phone) throw new Error('Số điện thoại không hợp lệ: ' + it.phone);
+  set('phone', phone);
+  set('name', clean_(it.name, 80));
+  set('email', posLeadEmail_(it.email));
+  set('addr', clean_(it.addr, 200));
+  set('source', clean_(it.source, 60));
+  set('interest', clean_(it.interest, 200));
+  set('note', clean_(it.note, 500));
+  set('birth', clean_(it.birth, 20));
+  if (it.nextAt !== undefined) o.nextAt = posLeadDay_(it.nextAt);
+  if (it.status !== undefined && POS_LEAD_ST[it.status]) o.status = it.status;
+  if (!o.phone && !o.email) throw new Error('Cần số điện thoại hoặc email');
+  if (!o.name) o.name = o.phone || o.email;
+  return o;
+}
+function posLeadsFor_(nv) {
+  var all = posSeeAllCust_(nv), mine = posMyBranches_(nv);
+  return posData_('lead').filter(function (l) { return all || (l.branchId && mine.indexOf(l.branchId) >= 0); });
+}
+function posLeadPickBr_(nv, want) {
+  var mine = posMyBranches_(nv);
+  want = String(want || '');
+  if (want && want !== 'all' && (mine.indexOf(want) >= 0 || posSeeAllCust_(nv)) && posBranches_().some(function (b) { return b.id === want; })) return want;
+  return mine[0] || posFirstBranch_();
+}
+function posLeadFind_(nv, id) {
+  var l = posData_('lead').filter(function (x) { return x.id === String(id || ''); })[0];
+  if (!l) throw new Error('Không tìm thấy khách tiềm năng (có thể đã bị xóa)');
+  if (!posSeeAllCust_(nv) && posMyBranches_(nv).indexOf(l.branchId) < 0) throw new Error('Khách tiềm năng này thuộc chi nhánh khác');
+  return l;
+}
+API.posLeadList = function (r) {
+  var nv = posAuth_(r, 'khach_hang');
+  return { list: posLeadsFor_(nv), statuses: POS_LEAD_ST, today: posToday_() };
+};
+API.posLeadSave = function (r) {
+  var nv = posAuth_(r, 'khach_hang');
+  var it = r.item || {}, old = it.id ? posLeadFind_(nv, it.id) : null;
+  var o = posLeadClean_(it, old);
+  if (!old || (r.branch && posSeeAllCust_(nv))) o.branchId = posLeadPickBr_(nv, r.branch || (old && old.branchId));
+  if (o.phone) posData_('lead').forEach(function (x) { if (x.phone === o.phone && x.id !== o.id) throw new Error('Số ' + o.phone + ' đã có trong danh sách tiềm năng (' + x.name + ')'); });
+  if (it.logText) { o.log = (o.log || []).concat([{ at: Date.now(), by: nv.full_name, text: clean_(it.logText, 300) }]).slice(-30); o.lastAt = Date.now(); if (o.status === 'moi') o.status = 'dang'; }
+  o.updatedAt = Date.now(); o.by = nv.full_name;
+  if (!old) o.createdBy = nv.full_name;
+  posPut_('lead', o, nv);
+  return { lead: o };
+};
+API.posLeadDelete = function (r) {
+  var nv = posAuth_(r, 'kh_xoa');
+  var ids = [].concat(r.ids || r.id || []).map(String), n = 0;
+  ids.forEach(function (id) { var l; try { l = posLeadFind_(nv, id); } catch (e) { return; } if (posDel_('lead', l.id)) n++; });
+  return { deleted: n };
+};
+// Nhập hàng loạt (tối đa 1000 dòng / lần). Trùng SĐT/email: chỉ điền thêm ô còn trống, ghi chú mới nối vào ghi chú cũ.
+API.posLeadImport = function (r) {
+  var nv = posAuth_(r, 'kh_sua');
+  var items = r.items || [];
+  if (!items.length || items.length > 1000) throw new Error('Danh sách không hợp lệ (tối đa 1000 dòng mỗi lần)');
+  var list = posData_('lead'), byKey = {}, cust = {}, br = posLeadPickBr_(nv, r.branch), add = 0, upd = 0, same = 0, bad = 0, other = 0, isCust = 0, touched = {};
+  list.forEach(function (l) { if (l.phone) byKey[l.phone] = l; if (l.email) byKey[l.email] = byKey[l.email] || l; });
+  posData_('customer').forEach(function (c) { if (c.phone) cust[c.phone] = c; });
+  var src = clean_(r.source, 60);
+  items.forEach(function (it) {
+    if (src && !it.source) it.source = src;
+    var o; try { o = posLeadClean_(it, null); } catch (e) { bad++; return; }
+    var hit = (o.phone && byKey[o.phone]) || (!o.phone && o.email && byKey[o.email]);
+    if (hit) {
+      if (!posSeeAllCust_(nv) && posMyBranches_(nv).indexOf(hit.branchId) < 0) { other++; return; }
+      var before = JSON.stringify(hit);
+      ['name', 'email', 'addr', 'source', 'interest', 'birth'].forEach(function (k) { if (o[k] && !hit[k]) hit[k] = o[k]; });
+      if (hit.name === hit.phone && o.name !== o.phone) hit.name = o.name;
+      if (o.note && String(hit.note || '').indexOf(o.note) < 0) hit.note = (hit.note ? hit.note + ' | ' : '') + o.note;
+      if (JSON.stringify(hit) === before) { same++; return; }
+      hit.updatedAt = Date.now(); touched[hit.id] = hit; upd++;
+    } else {
+      o.branchId = br; o.createdBy = nv.full_name; o.updatedAt = Date.now();
+      if (o.phone && cust[o.phone]) { o.customerId = cust[o.phone].id; isCust++; }
+      touched[o.id] = o; add++;
+      if (o.phone) byKey[o.phone] = o; if (o.email) byKey[o.email] = byKey[o.email] || o;
+    }
+  });
+  posPutMany_(Object.keys(touched).map(function (k) { return touched[k]; }), nv, 'lead');
+  return { added: add, updated: upd, same: same, invalid: bad, otherBranch: other, alreadyCustomer: isCust, list: posLeadsFor_(nv) };
+};
+// Đọc 1 tab của Google Sheet theo link: Sheet chia sẻ cho tài khoản chạy phần mềm, hoặc Sheet "Bất kỳ ai có đường liên kết".
+API.posLeadSheetRead = function (r) {
+  posAuth_(r, 'kh_sua');
+  var url = String(r.url || '').trim(), m = url.match(/\/d\/([a-zA-Z0-9_-]{20,})/) || url.match(/^([a-zA-Z0-9_-]{20,})$/);
+  if (!m) throw new Error('Link Google Sheet không hợp lệ');
+  var gid = (url.match(/[#&?]gid=(\d+)/) || [])[1] || '', ss = null;
+  try { ss = SpreadsheetApp.openById(m[1]); } catch (e) {}
+  if (ss) {
+    var tabs = ss.getSheets(), sh = null;
+    if (r.tab) sh = ss.getSheetByName(String(r.tab));
+    if (!sh && gid) tabs.forEach(function (t) { if (String(t.getSheetId()) === gid) sh = t; });
+    sh = sh || tabs[0];
+    var last = Math.min(sh.getLastRow(), 3001), lc = Math.min(sh.getLastColumn(), 40);
+    var rows = last && lc ? sh.getRange(1, 1, last, lc).getDisplayValues() : [];
+    return { name: ss.getName(), tab: sh.getName(), tabs: tabs.map(function (t) { return t.getName(); }), rows: rows, more: sh.getLastRow() > 3001 };
+  }
+  var res = UrlFetchApp.fetch('https://docs.google.com/spreadsheets/d/' + m[1] + '/export?format=csv' + (gid ? '&gid=' + gid : ''), { muteHttpExceptions: true, followRedirects: true });
+  var txt = res.getContentText('UTF-8');
+  if (res.getResponseCode() !== 200 || /^\s*<(!doctype|html)/i.test(txt)) throw new Error('Không mở được Sheet. Chia sẻ Sheet cho tài khoản chạy phần mềm (quyền Người xem) hoặc đặt "Bất kỳ ai có đường liên kết" rồi thử lại.');
+  var rows2 = Utilities.parseCsv(txt);
+  return { name: 'Google Sheet', tab: '', tabs: [], rows: rows2.slice(0, 3001), more: rows2.length > 3001 };
+};
+// Chuyển thành khách hàng: trùng SĐT thì dùng khách cũ (điền thêm tên/ghi chú nếu khách cũ chưa có)
+API.posLeadConvert = function (r) {
+  var nv = posAuth_(r, 'khach_hang');
+  var l = posLeadFind_(nv, r.id);
+  if (!l.phone) throw new Error('Khách tiềm năng chưa có số điện thoại, thêm SĐT trước khi chuyển thành khách');
+  var c = null, created = false;
+  posData_('customer').forEach(function (x) { if (x.phone === l.phone) c = x; });
+  if (!c) {
+    c = { id: Utilities.getUuid().slice(0, 12), name: l.name || l.phone, phone: l.phone, note: [l.interest, l.note].filter(Boolean).join(' · ').slice(0, 500),
+          branchId: l.branchId || posLeadPickBr_(nv, r.branch), createdAt: Date.now(), source: 'Khách tiềm năng' + (l.source ? ' (' + l.source + ')' : '') };
+    created = true;
+    posPut_('customer', c, nv);
+  }
+  l.status = 'chuyen'; l.customerId = c.id; l.updatedAt = Date.now(); l.by = nv.full_name;
+  l.log = (l.log || []).concat([{ at: Date.now(), by: nv.full_name, text: created ? 'Chuyển thành khách hàng' : 'Gắn với khách hàng đã có ' + c.name }]).slice(-30);
+  posPut_('lead', l, nv);
+  return { lead: l, customer: posCustOk_(nv, c) ? c : null, created: created };
 };
 /* ---------- Quản lý nhân viên (quyền quan_tri) ---------- */
 API.posStaffList = function (r) {

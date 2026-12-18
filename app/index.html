@@ -2190,6 +2190,232 @@ function importCustomers(){
     };
   }});
 }
+/* ============ Khách hàng tiềm năng: nhập tay, từ file Excel/CSV (cả danh bạ Google Contacts), link Google Sheet ============
+   Máy chủ: PosData kind "lead" (Code.gs 2026-12-18b, posLead*). Chưa đăng nhập máy chủ: lưu S.leads trên trình duyệt. */
+const LD_ST={moi:['Mới','warn'],dang:['Đang chăm sóc','neu'],hen:['Đã hẹn','good'],chuyen:['Đã thành khách','good'],bo:['Không tiềm năng','bad']};
+const LD_COLS=['Họ tên','Số điện thoại','Email','Địa chỉ','Nguồn','Quan tâm','Ghi chú','Ngày sinh','Hẹn gọi lại','Trạng thái','Chi nhánh'];
+let LD=null,LD_T=0,ldQ='',ldSt='open',ldSrc='all',ldBrF='all';
+const ldPill=s=>{const x=LD_ST[s]||LD_ST.moi;return `<span class="pill ${x[1]}">${x[0]}</span>`};
+const ldPhone=p=>{let s=String(p||'').replace(/\D/g,'');if(s.startsWith('84')&&s.length===11)s='0'+s.slice(2);if(/^[1-9]\d{8}$/.test(s))s='0'+s;return /^0\d{9}$/.test(s)?s:''};
+const ldEmail=s=>{s=String(s||'').trim().toLowerCase();return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s)?s:''};
+const ldOld=e=>{if(/Yêu cầu không hợp lệ/.test(e.message))return new Error('Máy chủ chưa cập nhật bản Code.gs 2026-12-18b có mục Khách tiềm năng');return e};
+async function ldLoad(force){
+  if(!SERVER){if(!S.leads)S.leads=[];LD=S.leads;return LD}
+  if(LD&&!force&&Date.now()-LD_T<60000)return LD;
+  try{const d=await api('posLeadList',{});LD=d.list;LD_T=Date.now()}catch(e){throw ldOld(e)}
+  return LD;
+}
+const ldLocal=()=>{S.leads=LD;save()};
+/* Đọc bảng (dòng đầu là tiêu đề) → danh sách tiềm năng. Nhận cả file danh bạ Google (First/Middle/Last Name, Phone 1 - Value, E-mail 1 - Value…) */
+function rowsToLeads(rows){
+  if(!rows.length)return {items:[],bad:0,google:false};
+  const h=rows[0].map(v=>norm(String(v)).trim());
+  const hasHead=h.some(v=>/ten|name|dien thoai|sdt|phone|mobile|email|e-mail/.test(v));
+  const one=re=>h.findIndex(v=>re.test(v)),all=re=>h.map((v,i)=>re.test(v)?i:-1).filter(i=>i>=0);
+  let ix={};
+  if(hasHead){
+    ix={name:one(/^(ho (va )?ten|ho ten|ten khach( hang)?|khach hang|ten|name|full name|ten day du|display name)$/),
+      first:one(/^(first name|given name)$/),mid:one(/^(middle name|additional name)$/),last:one(/^(last name|family name)$/),
+      phones:all(/dien thoai|sdt|so dt|phone|mobile|di dong|zalo/).filter(i=>!/type|label|loai/.test(h[i])),
+      emails:all(/e-?mail|thu dien tu/).filter(i=>!/type|label|loai/.test(h[i])),
+      addr:one(/^dia chi|address.*(formatted|value)|^address$/),note:one(/ghi chu|^notes?$|loi nhan/),interest:one(/quan tam|nhu cau|san pham|dich vu|interest/),
+      source:one(/^nguon|^source|kenh/),birth:one(/ngay sinh|birthday|nam sinh/),next:one(/hen goi|goi lai|ngay hen|follow/),org:one(/organization.*name|^cong ty|^company/)};
+    if(ix.name<0&&ix.first<0&&ix.last<0)ix.name=one(/ten|name/);
+  }else ix={name:0,phones:[1],emails:[],note:2,addr:-1,interest:-1,source:-1,birth:-1,next:-1,first:-1,mid:-1,last:-1,org:-1};
+  const google=ix.first>=0||h.some(v=>/phone 1 - value|e-mail 1 - value/.test(v));
+  const g=(r,i)=>i>=0&&r[i]!=null?String(r[i]).trim():'';
+  let bad=0;const seen=new Set(),items=[];
+  (hasHead?rows.slice(1):rows).forEach(r=>{
+    let phone='';for(const i of ix.phones){for(const p of g(r,i).split(/:::|,|;|\/|\n/)){phone=ldPhone(p);if(phone)break}if(phone)break}
+    let email='';for(const i of ix.emails){for(const p of g(r,i).split(/:::|,|;|\s/)){email=ldEmail(p);if(email)break}if(email)break}
+    let name=g(r,ix.name);if(!name)name=[g(r,ix.last),g(r,ix.mid),g(r,ix.first)].filter(Boolean).join(' ');if(!name)name=g(r,ix.org);
+    if(!phone&&!email){if(r.some(v=>String(v).trim()))bad++;return}
+    const key=phone||email;if(seen.has(key))return;seen.add(key);
+    const nx=g(r,ix.next),nd=/^\d{4}-\d{2}-\d{2}/.test(nx)?nx.slice(0,10):(nx.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)?nx.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4}).*$/,(_,d,m,y)=>y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2)):'');
+    items.push({name:name||phone||email,phone,email,addr:g(r,ix.addr),note:g(r,ix.note),interest:g(r,ix.interest),source:g(r,ix.source),birth:g(r,ix.birth),...(nd?{nextAt:nd}:{})});
+  });
+  return {items,bad,google};
+}
+function ldVisible(){const allC=!SERVER||canAllBr();return (LD||[]).filter(l=>!allC||ldBrF==='all'||(ldBrF==='none'?!l.branchId:l.branchId===ldBrF))}
+function viewLeads(box,head){
+  const allC=!SERVER||canAllBr();
+  head.innerHTML=(can('kh_tai')?'<button class="btn" id="ldExp">Tải danh sách</button>':'')+(can('kh_sua')?'<button class="btn" id="ldImp">Nhập từ Excel / Google</button>':'')+'<button class="btn pri" id="ldAdd">+ Thêm khách tiềm năng</button>';
+  box.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input id="ldq" placeholder="Tìm tên, số điện thoại, email" value="${esc(ldQ)}" style="flex:1;min-width:200px">
+    <select id="ldst" style="width:auto"><option value="open">Đang theo dõi</option><option value="call">Cần gọi hôm nay</option>${Object.keys(LD_ST).map(k=>`<option value="${k}">${LD_ST[k][0]}</option>`).join('')}<option value="all">Tất cả</option></select>
+    <select id="ldsrc" style="width:auto"></select>
+    ${allC&&SERVER?`<select id="ldbr" style="width:auto"><option value="all">Tất cả chi nhánh</option>${BR().map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>`:''}</div>
+    <div id="ldSum" class="small muted" style="margin-bottom:8px"></div><div id="ldList"><div class="small muted" style="padding:20px 0">Đang tải danh sách khách tiềm năng…</div></div>
+    <div class="small muted" style="margin-top:8px">Khách tiềm năng là người chưa mua hàng: nhập từ file Excel, Google Sheet hoặc danh bạ Google. Bấm vào từng người để ghi lại lần gọi/nhắn, hẹn gọi lại, hoặc <b>Chuyển thành khách</b> khi khách đến mua.</div>`;
+  const st=$('#ldst',box),sr=$('#ldsrc',box),bf=$('#ldbr',box);st.value=ldSt;bf&&(bf.value=ldBrF);
+  const list=$('#ldList',box);
+  const draw=()=>{
+    if(!LD)return;const t=bkToday(),q=norm(ldQ),base=ldVisible();
+    const srcs=[...new Set(base.map(l=>l.source||'').filter(Boolean))].sort();
+    sr.innerHTML=`<option value="all">Mọi nguồn</option>${srcs.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}`;if(ldSrc!=='all'&&!srcs.includes(ldSrc))ldSrc='all';sr.value=ldSrc;
+    const due=l=>l.nextAt&&l.nextAt<=t&&l.status!=='chuyen'&&l.status!=='bo';
+    const ok=l=>ldSt==='all'||(ldSt==='open'?l.status!=='chuyen'&&l.status!=='bo':ldSt==='call'?due(l):(l.status||'moi')===ldSt);
+    const rows=base.filter(ok).filter(l=>ldSrc==='all'||l.source===ldSrc).filter(l=>!q||norm([l.name,l.phone,l.email].join(' ')).includes(q))
+      .sort((a,b)=>(due(b)-due(a))||((b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0)));
+    const n=k=>base.filter(l=>(l.status||'moi')===k).length;
+    $('#ldSum',box).innerHTML=`${base.length} khách tiềm năng · Mới ${n('moi')} · Đang chăm sóc ${n('dang')} · Đã hẹn ${n('hen')} · Đã thành khách ${n('chuyen')}${base.filter(due).length?` · <b style="color:var(--warn)">${base.filter(due).length} cần gọi hôm nay</b>`:''}`;
+    const shown=rows.slice(0,300);
+    list.innerHTML=rows.length?`<div class="tbl-wrap"><table class="stbl"><thead><tr><th>Họ tên</th><th>Liên hệ</th><th>Nguồn</th><th>Quan tâm / ghi chú</th><th>Trạng thái</th><th>Hẹn gọi lại</th>${allC&&SERVER?'<th>Chi nhánh</th>':''}</tr></thead><tbody>${shown.map(l=>`<tr class="click" data-ld="${esc(l.id)}">
+      <td data-l="Họ tên"><b>${esc(l.name)}</b>${l.customerId?' <span class="pill good">Khách</span>':''}</td>
+      <td class="num small" data-l="Liên hệ" style="white-space:nowrap">${esc(l.phone||'')}${l.phone?phoneLinks(l.phone):''}${l.email?`<div class="muted">${esc(l.email)}</div>`:''}</td>
+      <td class="small" data-l="Nguồn">${esc(l.source||'')}</td>
+      <td class="small" data-l="Quan tâm">${esc(l.interest||'')}${l.note?`<div class="muted">${esc(l.note.slice(0,120))}</div>`:''}${l.log&&l.log.length?`<div class="muted">Gần nhất: ${esc(l.log[l.log.length-1].text.slice(0,80))}</div>`:''}</td>
+      <td data-l="Trạng thái">${ldPill(l.status)}</td>
+      <td class="num small" data-l="Hẹn gọi lại">${l.nextAt?esc(bkDay(l.nextAt)):''}${due(l)?' <span class="pill bad">Cần gọi</span>':''}</td>
+      ${allC&&SERVER?`<td class="small" data-l="Chi nhánh">${esc(l.branchId?brName(l.branchId):'')}</td>`:''}</tr>`).join('')}</tbody></table></div>${rows.length>shown.length?`<div class="small muted" style="margin-top:6px">Đang hiện 300 / ${rows.length} người, gõ tìm để lọc thêm.</div>`:''}`
+      :`<div class="empty">${base.length?'Không có khách tiềm năng nào khớp bộ lọc.':'Chưa có khách tiềm năng. Bấm "Nhập từ Excel / Google" hoặc "+ Thêm khách tiềm năng".'}</div>`;
+    $$('[data-ld]',list).forEach(r=>r.onclick=()=>{const l=LD.find(x=>x.id===r.dataset.ld);l&&leadDetail(l,draw)});
+  };
+  $('#ldq',box).oninput=e=>{ldQ=e.target.value;draw()};
+  st.onchange=()=>{ldSt=st.value;draw()};sr.onchange=()=>{ldSrc=sr.value;draw()};bf&&(bf.onchange=()=>{ldBrF=bf.value;draw()});
+  $('#ldAdd',head).onclick=()=>leadEdit(null,draw);
+  const im=$('#ldImp',head);im&&(im.onclick=()=>leadImport(draw));
+  const ex=$('#ldExp',head);ex&&(ex.onclick=()=>leadExport());
+  ldLoad(false).then(draw).catch(e=>{list.innerHTML=`<div class="banner"><span class="grow">${esc(e.message)}</span></div>`});
+  if(LD)draw();
+}
+async function ldSave(item,extra){
+  if(SERVER){try{const r=await api('posLeadSave',Object.assign({item},extra||{}));upsert(LD,r.lead);return r.lead}catch(e){throw ldOld(e)}}
+  const ph=item.phone!==undefined?ldPhone(item.phone):undefined;
+  if(item.phone&&!ph)throw new Error('Số điện thoại không hợp lệ: '+item.phone);
+  const old=item.id?LD.find(x=>x.id===item.id):null,o=old?{...old}:{id:uid(),createdAt:Date.now(),status:'moi',log:[],branchId:custBr()};
+  ['name','email','addr','source','interest','note','birth','nextAt','status'].forEach(k=>{if(item[k]!==undefined)o[k]=String(item[k]).trim()});if(ph!==undefined)o.phone=ph;
+  if(!o.phone&&!o.email)throw new Error('Cần số điện thoại hoặc email');
+  if(o.phone&&LD.some(x=>x.phone===o.phone&&x.id!==o.id))throw new Error('Số '+o.phone+' đã có trong danh sách tiềm năng');
+  if(!o.name)o.name=o.phone||o.email;
+  if(item.logText){o.log=(o.log||[]).concat([{at:Date.now(),by:ME?ME.full_name:'',text:item.logText}]).slice(-30);o.lastAt=Date.now();if(o.status==='moi')o.status='dang'}
+  o.updatedAt=Date.now();upsert(LD,o);ldLocal();return o;
+}
+function leadEdit(l,after){
+  const brs=canAllBr()?activeBR():myBR(),def=l&&l.branchId?l.branchId:(brs.some(x=>x.id===CUR_BR)?CUR_BR:(brs[0]||{}).id);
+  const v=k=>esc(l&&l[k]||'');
+  modal(`<h2>${l?'Sửa khách tiềm năng':'Thêm khách tiềm năng'}</h2>
+    <div class="grid2"><label class="f">Họ tên<input id="le_n" value="${v('name')}"></label><label class="f">Số điện thoại<input id="le_p" inputmode="tel" value="${v('phone')}"></label>
+    <label class="f">Email<input id="le_e" type="email" value="${v('email')}"></label><label class="f">Ngày sinh<input id="le_b" placeholder="VD: 1990 hoặc 20/05/1990" value="${v('birth')}"></label>
+    <label class="f">Nguồn<input id="le_s" list="le_sl" placeholder="Facebook, Zalo, Google, giới thiệu…" value="${v('source')}"><datalist id="le_sl">${['Facebook','Zalo','TikTok','Google','Website','Giới thiệu','Khách vãng lai','Sự kiện'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
+    <label class="f">Hẹn gọi lại<input id="le_x" type="date" value="${v('nextAt')}"></label></div>
+    <label class="f" style="margin-top:8px">Địa chỉ<input id="le_a" value="${v('addr')}"></label>
+    <label class="f" style="margin-top:8px">Quan tâm<input id="le_i" placeholder="VD: kính cận trẻ em, tròng đổi màu, đo mắt…" value="${v('interest')}"></label>
+    <label class="f" style="margin-top:8px">Ghi chú<textarea id="le_t" rows="2">${v('note')}</textarea></label>
+    ${SERVER&&brs.length>1?`<label class="f" style="margin-top:8px">Chi nhánh phụ trách<select id="le_br">${brs.map(x=>`<option value="${x.id}"${x.id===def?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}
+    <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="le_ok">Lưu</button></div>`,
+  {onMount:(m,close)=>{$('#le_ok',m).onclick=async()=>{const b=$('#le_ok',m);b.disabled=true;
+    const it={id:l?l.id:undefined,name:$('#le_n',m).value,phone:$('#le_p',m).value,email:$('#le_e',m).value,birth:$('#le_b',m).value,source:$('#le_s',m).value,nextAt:$('#le_x',m).value,addr:$('#le_a',m).value,interest:$('#le_i',m).value,note:$('#le_t',m).value};
+    if(!l&&!it.source)it.source='Thêm tay';const s=$('#le_br',m);
+    try{await ldSave(it,s?{branch:s.value}:{branch:def});close();after&&after();toast('Đã lưu khách tiềm năng')}catch(e){toast(e.message);b.disabled=false}}}});
+}
+function leadDetail(l,after){
+  const isC=l.customerId&&cust(l.customerId);
+  modal(`<h2>${esc(l.name)} ${ldPill(l.status)}</h2>
+    <div class="small" style="margin-bottom:10px;line-height:1.7">${l.phone?`<span class="num"><b>${esc(l.phone)}</b></span>${phoneLinks(l.phone,true)}<br>`:''}${l.email?esc(l.email)+'<br>':''}${l.addr?esc(l.addr)+'<br>':''}
+      ${l.source?'Nguồn: <b>'+esc(l.source)+'</b><br>':''}${l.interest?'Quan tâm: '+esc(l.interest)+'<br>':''}${l.birth?'Ngày sinh: '+esc(l.birth)+'<br>':''}${l.note?'<span class="muted">'+esc(l.note)+'</span><br>':''}
+      <span class="muted">${l.branchId&&SERVER?esc(brName(l.branchId))+' · ':''}Thêm ${l.createdAt?fmtDate(l.createdAt):''}${l.createdBy?' bởi '+esc(l.createdBy):''}</span></div>
+    <div class="small" style="font-weight:600;margin-bottom:6px">Trạng thái</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${['moi','dang','hen','bo'].map(k=>`<button class="btn sm${l.status===k?' pri':''}" data-st="${k}">${LD_ST[k][0]}</button>`).join('')}</div>
+    <div class="small" style="font-weight:600;margin-bottom:6px">Ghi lại lần chăm sóc</div>
+    <div class="grid2"><label class="f">Nội dung<input id="ld_log" placeholder="VD: đã gọi, khách hẹn cuối tuần qua đo mắt"></label><label class="f">Hẹn gọi lại<input type="date" id="ld_nx" value="${esc(l.nextAt||'')}"></label></div>
+    <div style="margin:6px 0 12px"><button class="btn sm pri" id="ld_lg">Lưu ghi chú</button></div>
+    ${(l.log||[]).length?`<div class="tbl-wrap" style="max-height:200px;overflow:auto"><table><tbody>${l.log.slice().reverse().map(x=>`<tr><td class="small num" style="white-space:nowrap">${fmtDT(x.at)}</td><td class="small">${esc(x.text)}<div class="muted">${esc(x.by||'')}</div></td></tr>`).join('')}</tbody></table></div>`:''}
+    <div class="acts">${can('kh_xoa')?'<button class="btn" id="ld_del" style="color:var(--bad)">Xóa</button>':''}<span class="grow"></span><button class="btn" id="ld_ed">Sửa</button>${isC?'<button class="btn" id="ld_kh">Xem khách hàng</button>':l.phone?'<button class="btn pri" id="ld_cv">Chuyển thành khách</button>':''}</div>`,
+  {wide:true,onMount:(m,close)=>{
+    const re=()=>{close();after&&after();const n=LD.find(x=>x.id===l.id);n&&leadDetail(n,after)};
+    $$('[data-st]',m).forEach(b=>b.onclick=async()=>{try{await ldSave({id:l.id,status:b.dataset.st});re()}catch(e){toast(e.message)}});
+    $('#ld_lg',m).onclick=async()=>{const t=$('#ld_log',m).value.trim(),nx=$('#ld_nx',m).value;if(!t&&nx===(l.nextAt||'')){toast('Nhập nội dung chăm sóc hoặc ngày hẹn gọi lại');return}
+      try{await ldSave({id:l.id,nextAt:nx,...(t?{logText:t}:{})});re();toast('Đã lưu')}catch(e){toast(e.message)}};
+    $('#ld_ed',m).onclick=()=>{close();leadEdit(l,after)};
+    const kh=$('#ld_kh',m);kh&&(kh.onclick=()=>{close();customerDetail(cust(l.customerId))});
+    const cv=$('#ld_cv',m);cv&&(cv.onclick=()=>{const ex=S.customers.find(c=>c.phone===l.phone);
+      confirmBox(ex?`Số ${l.phone} đã là khách "${ex.name}". Gắn khách tiềm năng này với khách đó?`:`Thêm ${l.name} (${l.phone}) vào danh sách khách hàng?`,ex?'Gắn với khách':'Chuyển thành khách',()=>leadConvert(l,()=>{close();after&&after()}))});
+    const dl=$('#ld_del',m);dl&&(dl.onclick=()=>confirmBox(`Xóa khách tiềm năng ${l.name}?`,'Xóa',async()=>{
+      try{if(SERVER)await api('posLeadDelete',{id:l.id});LD.splice(LD.findIndex(x=>x.id===l.id),1);if(!SERVER)ldLocal();close();after&&after();toast('Đã xóa')}catch(e){toast(ldOld(e).message)}}));
+  }});
+}
+async function leadConvert(l,after){
+  try{let c,created;
+    if(SERVER){const r=await api('posLeadConvert',{id:l.id,branch:CUR_BR});upsert(LD,r.lead);c=r.customer;created=r.created;if(c)upsert(S.customers,c)}
+    else{c=S.customers.find(x=>x.phone===l.phone);created=!c;if(!c){c={id:uid(),createdAt:Date.now(),name:l.name,phone:l.phone,note:[l.interest,l.note].filter(Boolean).join(' · '),branchId:l.branchId||custBr(),source:'Khách tiềm năng'};S.customers.push(c)}
+      Object.assign(l,{status:'chuyen',customerId:c.id,updatedAt:Date.now()});ldLocal()}
+    after&&after();toast(created?'Đã thêm '+l.name+' vào Khách hàng':'Đã gắn với khách hàng có sẵn');
+  }catch(e){toast(ldOld(e).message)}
+}
+async function leadExport(){
+  if(!can('kh_tai')){toast('Bạn chưa được cấp quyền tải danh sách');return}
+  const list=ldVisible(),rows=[LD_COLS,...list.map(l=>[l.name||'',l.phone||'',l.email||'',l.addr||'',l.source||'',l.interest||'',l.note||'',l.birth||'',l.nextAt?bkDay(l.nextAt):'',(LD_ST[l.status]||LD_ST.moi)[0],l.branchId&&SERVER?brName(l.branchId):''])];
+  const name='khach-tiem-nang-eyemedi-'+new Date().toISOString().slice(0,10);
+  try{const X=await loadXlsx();const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=LD_COLS.map((c,i)=>({wch:[24,14,24,28,14,24,30,12,12,16,18][i]}));
+    rows.forEach((r,i)=>{if(i){const a=X.utils.encode_cell({r:i,c:1});if(ws[a]){ws[a].t='s';ws[a].z='@'}}});
+    const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'KhachTiemNang');X.writeFile(wb,name+'.xlsx');toast('Đã tải '+list.length+' khách tiềm năng')}
+  catch(e){toast(e.message)}
+}
+function leadImport(after){
+  let parsed=null,srcAuto='Excel';
+  const brs=canAllBr()?activeBR():myBR(),def=brs.some(x=>x.id===CUR_BR)?CUR_BR:(brs[0]||{}).id;
+  modal(`<h2>Nhập khách tiềm năng</h2>
+    <div class="tabs" id="li_tabs"><button data-t="f" class="on">File Excel / CSV</button><button data-t="g">Link Google Sheet</button><button data-t="c">Danh bạ Google</button><button data-t="p">Dán từ Sheet</button></div>
+    <div data-p="f" style="margin-top:10px"><label class="f">Chọn file Excel hoặc CSV (.xlsx, .xls, .csv)<input type="file" id="li_file" accept=".xlsx,.xls,.csv,.tsv,.txt"></label>
+      <div class="small muted">Dòng đầu là tiêu đề cột. Cần cột <b>Họ tên</b> và <b>Số điện thoại</b> (hoặc Email). Cột thêm nếu có: Email, Địa chỉ, Nguồn, Quan tâm, Ghi chú, Ngày sinh, Hẹn gọi lại. <a href="#" id="li_tpl">Tải file mẫu</a></div></div>
+    <div data-p="g" style="margin-top:10px" hidden>${SERVER?`<label class="f">Link Google Sheet<input id="li_url" placeholder="https://docs.google.com/spreadsheets/d/…/edit#gid=0"></label>
+      <div style="display:flex;gap:8px;align-items:end;margin-top:6px;flex-wrap:wrap"><button class="btn" id="li_read">Đọc Sheet</button><label class="f" id="li_tabw" hidden style="margin:0">Trang tính<select id="li_tab"></select></label></div>
+      <div class="small muted" style="margin-top:6px">Sheet cần chia sẻ cho tài khoản chạy phần mềm (quyền Người xem), hoặc đặt chia sẻ "Bất kỳ ai có đường liên kết". Mở đúng trang tính rồi chép link để đọc trang đó. Dùng được cả Sheet câu trả lời của Google Form.</div>`:'<div class="small muted">Cần đăng nhập máy chủ để đọc link Google Sheet. Bạn vẫn có thể tải Sheet về (Tệp › Tải xuống › .xlsx) rồi chọn ở thẻ File Excel / CSV.</div>'}</div>
+    <div data-p="c" style="margin-top:10px" hidden><div class="small" style="line-height:1.7">Lấy danh bạ từ tài khoản Google (điện thoại Android, Gmail):<br>1. Mở <a href="https://contacts.google.com" target="_blank" rel="noopener">contacts.google.com</a>, tích chọn liên hệ cần lấy (hoặc chọn nhãn).<br>2. Bấm <b>Xuất</b> › chọn <b>Google CSV</b> › Xuất.<br>3. Chọn file vừa tải ở dưới đây. Phần mềm tự nhận tên, số điện thoại, email, ghi chú.</div>
+      <label class="f" style="margin-top:6px">File danh bạ Google (.csv)<input type="file" id="li_gc" accept=".csv,.vcf,.txt"></label></div>
+    <div data-p="p" style="margin-top:10px" hidden><label class="f">Bôi đen các ô trong Google Sheet hoặc Excel (kể cả dòng tiêu đề), Ctrl+C rồi dán vào đây<textarea id="li_txt" rows="5" placeholder="Họ tên	Số điện thoại	Nguồn	Quan tâm …"></textarea></label></div>
+    <div class="grid2" style="margin-top:10px"><label class="f">Nguồn ghi cho người chưa có cột Nguồn<input id="li_src" list="le_sl2" value="Excel"><datalist id="le_sl2">${['Excel','Google Sheet','Danh bạ Google','Google Form','Facebook','Zalo','TikTok','Website','Sự kiện'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
+    ${SERVER&&brs.length>1?`<label class="f">Chi nhánh phụ trách<select id="li_br">${brs.map(x=>`<option value="${x.id}"${x.id===def?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}</div>
+    <div id="li_prev"></div>
+    <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="li_ok" disabled>Nhập</button></div>`,
+  {wide:true,onMount:(m,close)=>{
+    const srcIn=$('#li_src',m);
+    const setSrc=s=>{if(srcIn.value===srcAuto||!srcIn.value)srcIn.value=s;srcAuto=s};
+    $$('#li_tabs button',m).forEach(b=>b.onclick=()=>{$$('#li_tabs button',m).forEach(x=>x.classList.toggle('on',x===b));$$('[data-p]',m).forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);setSrc({f:'Excel',g:'Google Sheet',c:'Danh bạ Google',p:'Google Sheet'}[b.dataset.t])});
+    $('#li_tpl',m).onclick=async e=>{e.preventDefault();try{const X=await loadXlsx();const ws=X.utils.aoa_to_sheet([LD_COLS.slice(0,9),['Nguyễn Thị B','0912345678','b@gmail.com','Q.1, TP.HCM','Facebook','Kính cận cho con','Hỏi giá tròng đổi màu','2012','']]);const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'KhachTiemNang');X.writeFile(wb,'mau-khach-tiem-nang-eyemedi.xlsx')}catch(err){toast(err.message)}};
+    const show=(rows,note)=>{parsed=rowsToLeads(rows);if(parsed.google)setSrc('Danh bạ Google');
+      const byP=new Map((LD||[]).filter(l=>l.phone).map(l=>[l.phone,l])),byE=new Map((LD||[]).filter(l=>l.email).map(l=>[l.email,l])),isC=new Set(S.customers.map(c=>c.phone));
+      const nOld=parsed.items.filter(x=>x.phone?byP.has(x.phone):byE.has(x.email)).length,nC=parsed.items.filter(x=>x.phone&&isC.has(x.phone)).length;
+      $('#li_prev',m).innerHTML=parsed.items.length?`<div class="receipt small" style="margin:8px 0">${note?esc(note)+'<br>':''}<b>${parsed.items.length}</b> người hợp lệ: <b style="color:var(--good)">${parsed.items.length-nOld}</b> mới, <b>${nOld}</b> đã có trong danh sách (chỉ điền thêm ô còn trống)${nC?`, ${nC} số đã là khách hàng`:''}${parsed.bad?`, <span style="color:var(--warn)">${parsed.bad} dòng bỏ qua vì không có số điện thoại hoặc email hợp lệ</span>`:''}.
+        <div class="tbl-wrap" style="margin-top:6px;max-height:180px;overflow:auto"><table><tbody>${parsed.items.slice(0,8).map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${esc(x.phone||'')}</td><td>${esc(x.email||'')}</td><td class="muted">${esc([x.source,x.interest,x.note].filter(Boolean).join(' · ').slice(0,60))}</td></tr>`).join('')}</tbody></table></div>${parsed.items.length>8?'<div class="muted">…</div>':''}</div>`
+        :`<div class="empty">Không đọc được ai${parsed.bad?` (${parsed.bad} dòng thiếu số điện thoại/email)`:''}. Kiểm tra dòng đầu có tiêu đề Họ tên, Số điện thoại.</div>`;
+      $('#li_ok',m).disabled=!parsed.items.length};
+    const readFile=async f=>{if(!f)return;try{
+      if(/\.vcf$/i.test(f.name)){show(vcfRows(await f.text()));return}
+      if(/\.(xlsx|xls)$/i.test(f.name)){const X=await loadXlsx();const wb=X.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];show(X.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}).filter(r=>r.some(v=>String(v).trim())))}
+      else show(parseDelim(await f.text()))}catch(err){toast(err.message)}};
+    $('#li_file',m).onchange=e=>readFile(e.target.files[0]);
+    $('#li_gc',m).onchange=e=>{setSrc('Danh bạ Google');readFile(e.target.files[0])};
+    $('#li_txt',m).oninput=e=>show(parseDelim(e.target.value));
+    const rd=$('#li_read',m);
+    const readSheet=async tab=>{const u=$('#li_url',m).value.trim();if(!u){toast('Dán link Google Sheet');return}rd.disabled=true;rd.textContent='Đang đọc…';
+      try{const d=await api('posLeadSheetRead',{url:u,tab:tab||''});setSrc('Google Sheet');
+        const tw=$('#li_tabw',m),ts=$('#li_tab',m);if(d.tabs&&d.tabs.length>1){tw.hidden=false;ts.innerHTML=d.tabs.map(t=>`<option${t===d.tab?' selected':''}>${esc(t)}</option>`).join('');ts.onchange=()=>readSheet(ts.value)}
+        show(d.rows.filter(r=>r.some(v=>String(v).trim())),`Sheet "${d.name}"${d.tab?' › '+d.tab:''}${d.more?' (chỉ đọc 3.000 dòng đầu)':''}`)}
+      catch(e){toast(ldOld(e).message)}rd.disabled=false;rd.textContent='Đọc Sheet'};
+    rd&&(rd.onclick=()=>readSheet(''));
+    $('#li_ok',m).onclick=async()=>{if(!parsed||!parsed.items.length)return;const b=$('#li_ok',m);b.disabled=true;b.textContent='Đang nhập…';
+      const src=srcIn.value.trim(),bs=$('#li_br',m),br=bs?bs.value:def;let add=0,up=0,oth=0;
+      try{await ldLoad(false);
+        if(SERVER){for(let i=0;i<parsed.items.length;i+=500){const d=await api('posLeadImport',{items:parsed.items.slice(i,i+500),branch:br,source:src});add+=d.added;up+=d.updated;oth+=d.otherBranch||0;LD=d.list;LD_T=Date.now()}}
+        else{parsed.items.forEach(it=>{if(!it.source)it.source=src;const h=LD.find(x=>it.phone?x.phone===it.phone:x.email===it.email);
+          if(h){let ch=0;['name','email','addr','source','interest','birth'].forEach(k=>{if(it[k]&&!h[k]){h[k]=it[k];ch=1}});if(it.note&&!(h.note||'').includes(it.note)){h.note=(h.note?h.note+' | ':'')+it.note;ch=1}if(ch){h.updatedAt=Date.now();up++}}
+          else{LD.push({id:uid(),createdAt:Date.now(),updatedAt:Date.now(),status:'moi',log:[],branchId:custBr(),...it});add++}});ldLocal()}
+      }catch(e){toast(ldOld(e).message);b.disabled=false;b.textContent='Nhập';return}
+      close();after&&after();toast(`Đã nhập: thêm ${add} khách tiềm năng, cập nhật ${up}`+(oth?`, bỏ qua ${oth} người thuộc chi nhánh khác`:''));
+    };
+  }});
+}
+/* Danh bạ .vcf (vCard) → bảng Họ tên / Số điện thoại / Email / Ghi chú */
+function vcfRows(txt){
+  const out=[['Họ tên','Số điện thoại','Email','Ghi chú']];
+  String(txt).replace(/\r?\n[ \t]/g,'').split(/BEGIN:VCARD/i).slice(1).forEach(card=>{
+    const get=re=>{const m=card.match(re);return m?m[1].trim():''};
+    const tels=[...card.matchAll(/^TEL[^:]*:(.+)$/gim)].map(x=>x[1].trim());
+    out.push([get(/^FN[^:]*:(.+)$/im).replace(/\\,/g,','),tels.join(' ::: '),get(/^EMAIL[^:]*:(.+)$/im),get(/^NOTE[^:]*:(.+)$/im).replace(/\\n/g,' ')]);
+  });
+  return out;
+}
 let custQ='',custTab='kh';
 /* ============ Hợp đồng mua bán / ký gửi (lưu theo chi nhánh ký) ============ */
 let ctrBrF=null;
@@ -2460,10 +2686,11 @@ function fallbackCopy(t){try{const x=document.createElement('textarea');x.value=
 function phoneLinks(p,big,care){const t=telNum(p);if(!t)return '';
   return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" onclick="event.stopPropagation()" title="Gọi điện">📞${big?' Gọi':''}</a><a class="btn sm" href="https://zalo.me/${zaloNum(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"${care?' data-care-zalo title="Chép tin nhắn mời tái đo rồi mở Zalo"':' title="Mở Zalo"'}>Zalo</a></span>`}
 function viewCustomers(el){
-  el.innerHTML=`<div class="head"><h1>Khách hàng</h1><span class="grow"></span>${custTab==='kh'?(can('kh_sua')?'<button class="btn" id="tplC">Tải file mẫu</button>':'')+(can('kh_tai')?'<button class="btn" id="expC">Tải danh sách</button>':'')+(can('kh_sua')?'<button class="btn" id="impC">Nhập từ Sheet / Excel</button>':'')+'<button class="btn pri" id="addC">+ Thêm khách hàng</button>':''}</div>
-  <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng</button><button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên</button></div><div id="ctab"></div></div>`;
+  el.innerHTML=`<div class="head"><h1>Khách hàng</h1><span class="grow"></span><span id="chead" style="display:contents"></span>${custTab==='kh'?(can('kh_sua')?'<button class="btn" id="tplC">Tải file mẫu</button>':'')+(can('kh_tai')?'<button class="btn" id="expC">Tải danh sách</button>':'')+(can('kh_sua')?'<button class="btn" id="impC">Nhập từ Sheet / Excel</button>':'')+'<button class="btn pri" id="addC">+ Thêm khách hàng</button>':''}</div>
+  <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng</button><button data-t="tn" class="${custTab==='tn'?'on':''}">Khách tiềm năng</button><button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên</button></div><div id="ctab"></div></div>`;
   $$('.tabs button',el).forEach(b=>b.onclick=()=>{custTab=b.dataset.t;viewCustomers(el)});
   if(custTab==='ctv'){viewCtvs($('#ctab',el));return}
+  if(custTab==='tn'){viewLeads($('#ctab',el),$('#chead',el));return}
   const allC=!SERVER||canAllBr();if(custBrF==null)custBrF='all';
   $('#ctab',el).innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input id="cq" placeholder="Tìm tên hoặc số điện thoại" value="${esc(custQ)}" style="flex:1;min-width:200px">${allC?`<select id="cbr" style="width:auto"><option value="all">Tất cả chi nhánh</option>${BR().map(b=>`<option value="${b.id}"${custBrF===b.id?' selected':''}>${esc(b.name)}</option>`).join('')}<option value="none"${custBrF==='none'?' selected':''}>Chưa gắn chi nhánh</option></select>`:''}<button class="btn${custCare?' pri':''}" id="ccare">Cần tái đo kính <span id="ccareN"></span></button></div>${custCare?'<div class="small muted" style="margin-bottom:8px">Khách có đơn gần nhất đã quá 6 tháng. Gọi hoặc nhắn Zalo mời tái đo kính, xong bấm vào khách rồi chọn <b>Đã chăm sóc</b> để ẩn khỏi danh sách 6 tháng.</div>':''}<div id="clist"></div>`;
   $('#ccare',el).onclick=()=>{custCare=!custCare;viewCustomers(el)};
@@ -4422,7 +4649,8 @@ function viewMore(el){
       ['clock','Đơn chờ xác nhận',ordGo('pending'),1,pend],
       ['truck','Đã đẩy vận chuyển',ordGo('pushed'),1,ords().filter(o=>o.status==='pushed').length],
       ['truck','Đơn đang giao',ordGo('shipping'),1,ship],
-      ['users','Khách hàng',()=>goTo('khach-hang'),1],
+      ['users','Khách hàng',()=>{custTab='kh';goTo('khach-hang')},1],
+      ['users','Khách tiềm năng',()=>{custTab='tn';goTo('khach-hang')},can('khach_hang')],
       ['cal','Đặt lịch hẹn (từ web)',()=>goTo('dat-lich'),SERVER&&can('khach_hang'),bkPend()],
       ['list','Kiến thức khúc xạ',refractionGuide,!SERVER||can('kien_thuc')]]],
     ['Quản lý sản phẩm',[
