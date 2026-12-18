@@ -2317,7 +2317,7 @@ function viewLeads(box,head){
   const st=$('#ldst',box),sg=$('#ldsg',box),sr=$('#ldsrc',box),bf=$('#ldbr',box);st.value=ldSt;sg.value=ldSg;bf&&(bf.value=ldBrF);
   const list=$('#ldList',box);
   const draw=()=>{
-    if(!LD)return;const t=bkToday(),q=norm(ldQ),base=ldVisible().map(l=>({l,i:ldInfo(l)}));
+    if(!LD)return;const t=bkToday(),q=norm(ldQ),base=ldVisible().map(l=>({l,i:ldInfo(l)}));{const c=$('#ldCnt');c&&(c.textContent=LD.length.toLocaleString('vi-VN'))}
     const srcs=[...new Set(base.map(x=>x.l.source||'').filter(Boolean))].sort();
     sr.innerHTML=`<option value="all">Mọi nguồn</option>${srcs.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}`;if(ldSrc!=='all'&&!srcs.includes(ldSrc))ldSrc='all';sr.value=ldSrc;
     const call=l=>l.nextAt&&l.nextAt<=t&&l.status!=='chuyen'&&l.status!=='bo';
@@ -2783,8 +2783,9 @@ function phoneLinks(p,big,care){const t=telNum(p);if(!t)return '';
 function viewCustomers(el){
   if(custTab==='tn'&&!can('tiem_nang'))custTab='kh';
   el.innerHTML=`<div class="head"><h1>Khách hàng</h1><span class="grow"></span><span id="chead" style="display:contents"></span>${custTab==='kh'?(can('kh_sua')?'<button class="btn" id="tplC">Tải file mẫu</button>':'')+(can('kh_tai')?'<button class="btn" id="expC">Tải danh sách</button>':'')+(can('kh_sua')?'<button class="btn" id="impC">Nhập từ Sheet / Excel</button>':'')+'<button class="btn pri" id="addC">+ Thêm khách hàng</button>':''}</div>
-  <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng</button>${can('tiem_nang')?`<button data-t="tn" class="${custTab==='tn'?'on':''}">Khách tiềm năng</button>`:''}<button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên</button></div><div id="ctab"></div></div>`;
+  <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng (${S.customers.length.toLocaleString('vi-VN')})</button>${can('tiem_nang')?`<button data-t="tn" class="${custTab==='tn'?'on':''}">Khách tiềm năng (<span id="ldCnt">${LD?LD.length.toLocaleString('vi-VN'):'…'}</span>)</button>`:''}<button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên (${(S.ctvs||[]).length.toLocaleString('vi-VN')})</button></div><div id="ctab"></div></div>`;
   $$('.tabs button',el).forEach(b=>b.onclick=()=>{custTab=b.dataset.t;viewCustomers(el)});
+  const lcn=$('#ldCnt',el);lcn&&ldLoad(false).then(()=>{if(lcn.isConnected)lcn.textContent=LD.length.toLocaleString('vi-VN')}).catch(()=>{lcn.textContent='?'});
   if(custTab==='ctv'){viewCtvs($('#ctab',el));return}
   if(custTab==='tn'){viewLeads($('#ctab',el),$('#chead',el));return}
   const allC=!SERVER||canAllBr();if(custBrF==null)custBrF='all';
