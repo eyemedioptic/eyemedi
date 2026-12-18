@@ -2260,11 +2260,13 @@ const LD_CYC=[7,30,60,90];
    Đã nhập tay (l.product / l.odPow / l.osPow) thì dùng giá trị đã nhập. */
 function ldSplit(l){
   if(l.product||l.odPow||l.osPow)return {prod:l.product||'',od:l.odPow||'',os:l.osPow||'',rest:l.interest||'',auto:false};
-  const parts=String(l.interest||'').split('|').map(x=>x.trim()).filter(Boolean),names=[],pows=[],rest=[];
-  parts.forEach(x=>{const m=x.match(/^(.*?)\s*[-–:]\s*([+-]?\d{1,2}(?:[.,]\d{1,2})?)\s*(?:đ|độ|D)?$/i);
-    if(m){if(!names.includes(m[1]))names.push(m[1]);const v=m[2].replace(',','.');if(!pows.includes(v))pows.push(v)}else rest.push(x)});
-  if(!names.length)return {prod:'',od:'',os:'',rest:l.interest||'',auto:false};
-  return {prod:names.join(', '),od:pows[0]||'',os:pows.length>1?pows[1]:pows[0]||'',rest:rest.join(' | '),auto:true,many:pows.length>2};
+  const parts=String(l.interest||'').split('|').map(x=>x.trim()).filter(Boolean),names=[],pows=[];
+  const clean=x=>x.replace(/[\s\-–:\/]*(cận|viễn|loạn|độ)?[\s\-–:\/]*$/i,'').trim();
+  parts.forEach(x=>{const m=x.match(/^(.*?)\s*[-–:\/]\s*([+-]?\d{1,2}(?:[.,]\d{1,2})?)\s*(?:đ|độ|D)?$/i);
+    if(m){const v=m[2].replace(',','.');if(!pows.includes(v))pows.push(v)}
+    const n=clean(m?m[1]:x);if(n&&!names.includes(n))names.push(n)});
+  if(!pows.length)return {prod:'',od:'',os:'',rest:l.interest||'',auto:false};
+  return {prod:names.join(', '),od:pows[0]||'',os:pows.length>1?pows[1]:pows[0]||'',rest:'',auto:true,many:pows.length>2};
 }
 /* Ngày từ Excel/Sheet: 2026-12-18, 18/12/2026, 18-12-26, 18.12.2026 → "2026-12-18" (đọc ngày/tháng kiểu Việt Nam) */
 function ldParseDay(s){s=String(s||'').trim();if(!s)return '';let m;
