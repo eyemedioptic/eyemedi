@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-18b';
+var POS_CODE_VERSION = '2026-12-18c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2111,7 +2111,7 @@ API.posBookingList = function (r) {
   var all = posCan_(nv, 'moi_chi_nhanh'), mine = posMyBranches_(nv);
   var list = posBkRows_().map(function (b) {
     var s = st[b.id]; b.status = s ? s.status : 'cho';
-    if (s) { if (s.date) b.date = s.date; if (s.time) b.time = s.time; b.branchId = s.branchId || ''; b.customerId = s.customerId || ''; b.by = s.by || ''; b.at = s.at || 0; b.staffNote = s.staffNote || ''; }
+    if (s) { if (s.date) b.date = s.date; if (s.time) b.time = s.time; b.branchId = s.branchId || ''; b.customerId = s.customerId || ''; b.leadId = s.leadId || ''; b.by = s.by || ''; b.at = s.at || 0; b.staffNote = s.staffNote || ''; }
     return b;
   }).filter(function (b) { return all || !b.branchId || mine.indexOf(b.branchId) >= 0; });
   list.sort(function (a, b) { return ((b.date || '') + (b.time || '')).localeCompare((a.date || '') + (a.time || '')) || b.row - a.row; });
@@ -2135,10 +2135,20 @@ API.posBookingSet = function (r) {
     var mine = posMyBranches_(nv), want = String(r.branch || (old && old.branchId) || '');
     if (old && old.branchId && !posCan_(nv, 'moi_chi_nhanh') && mine.indexOf(old.branchId) < 0) throw new Error('Lịch hẹn này thuộc chi nhánh khác');
     var br = posBranches_().some(function (x) { return x.id === want; }) && (posCan_(nv, 'moi_chi_nhanh') || mine.indexOf(want) >= 0) ? want : (mine[0] || posFirstBranch_());
-    var phone = normPhone_(b.phone), cust = null, created = false, other = false;
-    if (status === 'xac_nhan' || status === 'den' || (old && old.customerId)) {
+    var phone = normPhone_(b.phone), cust = null, created = false, other = false, lead = null;
+    var exist = null; if (phone) posData_('customer').forEach(function (c) { if (c.phone === phone) exist = c; });
+    // Xác nhận lịch của người chưa là khách: đưa vào Khách tiềm năng (trạng thái Đã hẹn, hẹn gọi lại = ngày hẹn).
+    // Khách đã đến (hoặc SĐT đã là khách): ghi vào Khách hàng như cũ; khách tiềm năng cùng SĐT chuyển "Đã thành khách".
+    if (status === 'xac_nhan' && !exist && !(old && old.customerId)) {
       if (!phone) throw new Error('Số điện thoại trong lịch hẹn không hợp lệ (' + b.phone + '), sửa trong Sheet rồi xác nhận lại');
-      posData_('customer').forEach(function (c) { if (c.phone === phone) cust = c; });
+      posData_('lead').forEach(function (x) { if (x.phone === phone) lead = x; });
+      if (!lead) lead = { id: Utilities.getUuid().slice(0, 12), createdAt: Date.now(), createdBy: nv.full_name, name: b.name || phone, phone: phone, source: 'Đặt lịch web', interest: b.type || 'Đặt lịch đo mắt', note: b.note || '', branchId: br, log: [] };
+      lead.status = 'hen'; lead.nextAt = b.date || lead.nextAt || ''; lead.bookingId = b.id; lead.updatedAt = Date.now(); lead.by = nv.full_name;
+      lead.log = (lead.log || []).concat([{ at: Date.now(), by: nv.full_name, text: 'Xác nhận lịch hẹn ' + [b.date, b.time].filter(Boolean).join(' ') + (note ? ' · ' + note : '') }]).slice(-30);
+      posPut_('lead', lead, nv);
+    } else if (status === 'xac_nhan' || status === 'den' || (old && old.customerId)) {
+      if (!phone) throw new Error('Số điện thoại trong lịch hẹn không hợp lệ (' + b.phone + '), sửa trong Sheet rồi xác nhận lại');
+      cust = exist;
       if (!cust) {
         cust = { id: Utilities.getUuid().slice(0, 12), name: b.name || phone, phone: phone, note: '', branchId: br, createdAt: Date.now(), source: 'Đặt lịch web' };
         created = true;
@@ -2149,12 +2159,19 @@ API.posBookingSet = function (r) {
       h.sort(function (x, y) { return ((y.date || '') + (y.time || '')).localeCompare((x.date || '') + (x.time || '')); });
       cust.bookings = h.slice(0, 50);
       posPut_('customer', cust, nv);
+      posData_('lead').forEach(function (x) {
+        if (x.phone !== phone || x.status === 'chuyen') return;
+        x.status = 'chuyen'; x.customerId = cust.id; x.updatedAt = Date.now(); x.by = nv.full_name;
+        x.log = (x.log || []).concat([{ at: Date.now(), by: nv.full_name, text: status === 'den' ? 'Khách đã đến theo lịch hẹn' : 'Gắn với khách hàng ' + cust.name }]).slice(-30);
+        posPut_('lead', x, nv);
+      });
     }
-    var rec = { id: b.id, status: status, branchId: br, customerId: cust ? cust.id : '', by: nv.full_name, at: Date.now(),
+    var rec = { id: b.id, status: status, branchId: br, customerId: cust && !lead ? cust.id : '', leadId: lead ? lead.id : '', by: nv.full_name, at: Date.now(),
                 date: b.date, time: b.time, staffNote: note };
     posPut_('booking', rec, nv);
     b.status = status; b.branchId = br; b.customerId = rec.customerId; b.by = rec.by; b.at = rec.at; b.staffNote = rec.staffNote;
-    return { booking: b, customer: cust && !other ? cust : null, created: created, otherBranch: other };
+    if (lead) { b.leadId = lead.id; cust = null; }
+    return { booking: b, customer: cust && !other ? cust : null, created: created, otherBranch: other, lead: lead };
   } finally { lock.releaseLock(); }
 };
 // Admin dán link Sheet đặt lịch (để trống = dùng Sheet đơn hàng như cũ)
@@ -2195,6 +2212,11 @@ function posLeadClean_(it, old) {
   if (!o.name) o.name = o.phone || o.email;
   return o;
 }
+function posLeadAuth_(r, extra) {
+  var nv = posAuth_(r, 'tiem_nang');
+  if (extra && !posCan_(nv, extra)) throw new Error('Bạn chưa được cấp quyền cho việc này');
+  return nv;
+}
 function posLeadsFor_(nv) {
   var all = posSeeAllCust_(nv), mine = posMyBranches_(nv);
   return posData_('lead').filter(function (l) { return all || (l.branchId && mine.indexOf(l.branchId) >= 0); });
@@ -2212,11 +2234,11 @@ function posLeadFind_(nv, id) {
   return l;
 }
 API.posLeadList = function (r) {
-  var nv = posAuth_(r, 'khach_hang');
+  var nv = posLeadAuth_(r);
   return { list: posLeadsFor_(nv), statuses: POS_LEAD_ST, today: posToday_() };
 };
 API.posLeadSave = function (r) {
-  var nv = posAuth_(r, 'khach_hang');
+  var nv = posLeadAuth_(r);
   var it = r.item || {}, old = it.id ? posLeadFind_(nv, it.id) : null;
   var o = posLeadClean_(it, old);
   if (!old || (r.branch && posSeeAllCust_(nv))) o.branchId = posLeadPickBr_(nv, r.branch || (old && old.branchId));
@@ -2228,14 +2250,14 @@ API.posLeadSave = function (r) {
   return { lead: o };
 };
 API.posLeadDelete = function (r) {
-  var nv = posAuth_(r, 'kh_xoa');
+  var nv = posLeadAuth_(r, 'kh_xoa');
   var ids = [].concat(r.ids || r.id || []).map(String), n = 0;
   ids.forEach(function (id) { var l; try { l = posLeadFind_(nv, id); } catch (e) { return; } if (posDel_('lead', l.id)) n++; });
   return { deleted: n };
 };
 // Nhập hàng loạt (tối đa 1000 dòng / lần). Trùng SĐT/email: chỉ điền thêm ô còn trống, ghi chú mới nối vào ghi chú cũ.
 API.posLeadImport = function (r) {
-  var nv = posAuth_(r, 'kh_sua');
+  var nv = posLeadAuth_(r, 'kh_sua');
   var items = r.items || [];
   if (!items.length || items.length > 1000) throw new Error('Danh sách không hợp lệ (tối đa 1000 dòng mỗi lần)');
   var list = posData_('lead'), byKey = {}, cust = {}, br = posLeadPickBr_(nv, r.branch), add = 0, upd = 0, same = 0, bad = 0, other = 0, isCust = 0, touched = {};
@@ -2266,7 +2288,7 @@ API.posLeadImport = function (r) {
 };
 // Đọc 1 tab của Google Sheet theo link: Sheet chia sẻ cho tài khoản chạy phần mềm, hoặc Sheet "Bất kỳ ai có đường liên kết".
 API.posLeadSheetRead = function (r) {
-  posAuth_(r, 'kh_sua');
+  posLeadAuth_(r, 'kh_sua');
   var url = String(r.url || '').trim(), m = url.match(/\/d\/([a-zA-Z0-9_-]{20,})/) || url.match(/^([a-zA-Z0-9_-]{20,})$/);
   if (!m) throw new Error('Link Google Sheet không hợp lệ');
   var gid = (url.match(/[#&?]gid=(\d+)/) || [])[1] || '', ss = null;
@@ -2288,7 +2310,7 @@ API.posLeadSheetRead = function (r) {
 };
 // Chuyển thành khách hàng: trùng SĐT thì dùng khách cũ (điền thêm tên/ghi chú nếu khách cũ chưa có)
 API.posLeadConvert = function (r) {
-  var nv = posAuth_(r, 'khach_hang');
+  var nv = posLeadAuth_(r);
   var l = posLeadFind_(nv, r.id);
   if (!l.phone) throw new Error('Khách tiềm năng chưa có số điện thoại, thêm SĐT trước khi chuyển thành khách');
   var c = null, created = false;
@@ -2389,7 +2411,8 @@ SHEETS.PosQuy = ['id', 'code', 'created_at', 'date', 'type', 'fund', 'category',
                  'staff_id', 'staff_name', 'status', 'auto', 'branch'];
 POS_PERMS.push('so_quy');
 POS_PERMS.push('kh_sua', 'kh_xoa', 'kh_tai');
-POS_PERMS.push('kien_thuc', 'lich_lam');   // xem mục Kiến thức khúc xạ: Admin cấp riêng cho từng nhân viên   // sửa / xóa / tải danh sách khách hàng: Admin cấp riêng cho từng nhân viên
+POS_PERMS.push('kien_thuc', 'lich_lam', 'tiem_nang');   // tiem_nang: xem Khách tiềm năng, mặc định tắt, Admin cấp riêng
+   // xem mục Kiến thức khúc xạ: Admin cấp riêng cho từng nhân viên   // sửa / xóa / tải danh sách khách hàng: Admin cấp riêng cho từng nhân viên
 POS_ROLES.quan_ly.push('so_quy');
 var CASH_DEFAULT_FUNDS = [{ id: 'tien_mat', name: 'Tiền mặt', opening: 0 }, { id: 'ngan_hang', name: 'Ngân hàng', opening: 0 }];
 

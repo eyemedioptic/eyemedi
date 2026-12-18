@@ -2198,7 +2198,7 @@ let LD=null,LD_T=0,ldQ='',ldSt='open',ldSrc='all',ldBrF='all';
 const ldPill=s=>{const x=LD_ST[s]||LD_ST.moi;return `<span class="pill ${x[1]}">${x[0]}</span>`};
 const ldPhone=p=>{let s=String(p||'').replace(/\D/g,'');if(s.startsWith('84')&&s.length===11)s='0'+s.slice(2);if(/^[1-9]\d{8}$/.test(s))s='0'+s;return /^0\d{9}$/.test(s)?s:''};
 const ldEmail=s=>{s=String(s||'').trim().toLowerCase();return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s)?s:''};
-const ldOld=e=>{if(/Yêu cầu không hợp lệ/.test(e.message))return new Error('Máy chủ chưa cập nhật bản Code.gs 2026-12-18b có mục Khách tiềm năng');return e};
+const ldOld=e=>{if(/Yêu cầu không hợp lệ/.test(e.message))return new Error('Máy chủ chưa cập nhật bản Code.gs 2026-12-18c có mục Khách tiềm năng');return e};
 async function ldLoad(force){
   if(!SERVER){if(!S.leads)S.leads=[];LD=S.leads;return LD}
   if(LD&&!force&&Date.now()-LD_T<60000)return LD;
@@ -2686,8 +2686,9 @@ function fallbackCopy(t){try{const x=document.createElement('textarea');x.value=
 function phoneLinks(p,big,care){const t=telNum(p);if(!t)return '';
   return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" onclick="event.stopPropagation()" title="Gọi điện">📞${big?' Gọi':''}</a><a class="btn sm" href="https://zalo.me/${zaloNum(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"${care?' data-care-zalo title="Chép tin nhắn mời tái đo rồi mở Zalo"':' title="Mở Zalo"'}>Zalo</a></span>`}
 function viewCustomers(el){
+  if(custTab==='tn'&&!can('tiem_nang'))custTab='kh';
   el.innerHTML=`<div class="head"><h1>Khách hàng</h1><span class="grow"></span><span id="chead" style="display:contents"></span>${custTab==='kh'?(can('kh_sua')?'<button class="btn" id="tplC">Tải file mẫu</button>':'')+(can('kh_tai')?'<button class="btn" id="expC">Tải danh sách</button>':'')+(can('kh_sua')?'<button class="btn" id="impC">Nhập từ Sheet / Excel</button>':'')+'<button class="btn pri" id="addC">+ Thêm khách hàng</button>':''}</div>
-  <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng</button><button data-t="tn" class="${custTab==='tn'?'on':''}">Khách tiềm năng</button><button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên</button></div><div id="ctab"></div></div>`;
+  <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng</button>${can('tiem_nang')?`<button data-t="tn" class="${custTab==='tn'?'on':''}">Khách tiềm năng</button>`:''}<button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên</button></div><div id="ctab"></div></div>`;
   $$('.tabs button',el).forEach(b=>b.onclick=()=>{custTab=b.dataset.t;viewCustomers(el)});
   if(custTab==='ctv'){viewCtvs($('#ctab',el));return}
   if(custTab==='tn'){viewLeads($('#ctab',el),$('#chead',el));return}
@@ -3247,7 +3248,7 @@ function editCtv(x,after){
 /* ============ Máy chủ, đăng nhập, phân quyền nhân viên ============ */
 let SERVER=false,ME=null,NOTICE=null,SERVER_NOTE='',seenOrders=null,pollT=null;
 const TKEY='eyemedi_pos_token';
-const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng, cộng tác viên (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
+const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng, cộng tác viên (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',tiem_nang:'Xem, chăm sóc Khách tiềm năng',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
 const NV_STATUS={pending:['Chờ duyệt','warn'],active:['Đang hoạt động','good'],locked:['Đã khóa','bad']};
 const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
@@ -4575,7 +4576,7 @@ function viewBookings(el){
     <div class="card"><div class="tabs" id="bkTabs">${[['cho','Chờ xác nhận'],['sap','Sắp tới'],['nay','Hôm nay'],['all','Tất cả']].map(([k,l])=>`<button data-t="${k}" class="${bkTab===k?'on':''}">${l} <span data-n="${k}"></span></button>`).join('')}</div>
     <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><input id="bkq" placeholder="Tìm tên hoặc số điện thoại" value="${esc(bkQ)}" style="flex:1;min-width:200px"></div>
     <div id="bkList"><div class="small muted" style="padding:20px 0">Đang đọc Sheet đặt lịch…</div></div>
-    <div class="small muted" style="margin-top:8px">Lịch từ form "Đặt lịch đo mắt" trên eyemedi.vn và chatbot. Bấm Xác nhận: khách tự vào mục Khách hàng (trùng SĐT thì dùng khách cũ) và lịch hẹn được lưu vào lịch sử đặt lịch của khách.</div></div>`;
+    <div class="small muted" style="margin-top:8px">Lịch từ form "Đặt lịch đo mắt" trên eyemedi.vn và chatbot. Bấm Xác nhận: người mới tự vào Khách tiềm năng (trạng thái Đã hẹn); SĐT đã là khách thì lưu vào lịch sử đặt lịch của khách. Bấm Khách đã đến: chuyển thành khách hàng.</div></div>`;
   const box=$('#bkList',el);
   const draw=()=>{
     if(!BK)return;const t=bkToday(),q=norm(bkQ);
@@ -4589,10 +4590,11 @@ function viewBookings(el){
       <td data-l="Khách"><b>${esc(b.name)}</b><div class="num small">${esc(b.phone)}${phoneLinks(b.phone)}</div></td>
       <td class="small" data-l="Ghi chú">${esc(b.note||'')}${b.staffNote?`<div class="muted">NV: ${esc(b.staffNote)}</div>`:''}<div class="muted">${esc(b.type||'')}${b.page?' · '+esc(b.page):''}</div></td>
       <td data-l="Trạng thái">${bkPill(b.status)}${b.by?`<div class="small muted">${esc(b.by)}${b.branchId?' · '+esc(brName(b.branchId)):''}</div>`:''}</td>
-      <td class="r sact" data-l="">${b.status==='cho'?'<button class="btn sm pri" data-a="xac_nhan">Xác nhận</button> ':''}${b.status==='cho'||b.status==='xac_nhan'?'<button class="btn sm" data-a="den">Khách đã đến</button> <button class="btn sm" data-a="huy">Hủy</button>':''}${b.status==='huy'?'<button class="btn sm" data-a="cho">Mở lại</button>':''}${b.customerId&&cust(b.customerId)?' <button class="btn sm" data-a="kh">Xem khách</button>':''}</td></tr>`).join('')}</tbody></table></div>`
+      <td class="r sact" data-l="">${b.status==='cho'?'<button class="btn sm pri" data-a="xac_nhan">Xác nhận</button> ':''}${b.status==='cho'||b.status==='xac_nhan'?'<button class="btn sm" data-a="den">Khách đã đến</button> <button class="btn sm" data-a="huy">Hủy</button>':''}${b.status==='huy'?'<button class="btn sm" data-a="cho">Mở lại</button>':''}${b.customerId&&cust(b.customerId)?' <button class="btn sm" data-a="kh">Xem khách</button>':b.leadId&&can('tiem_nang')?' <button class="btn sm" data-a="tn">Xem tiềm năng</button>':''}</td></tr>`).join('')}</tbody></table></div>`
       :`<div class="empty small muted" style="padding:24px 0;text-align:center">${bkTab==='cho'?'Không có lịch hẹn nào chờ xác nhận.':'Không có lịch hẹn.'}</div>`;
     $$('[data-a]',box).forEach(bt=>bt.onclick=()=>{const b=BK.list.find(x=>x.id===bt.closest('tr').dataset.bk);if(!b)return;
       if(bt.dataset.a==='kh'){customerDetail(cust(b.customerId));return}
+      if(bt.dataset.a==='tn'){ldLoad(true).then(()=>{const l=LD.find(x=>x.id===b.leadId);l?leadDetail(l,()=>{}):toast('Không tìm thấy khách tiềm năng')}).catch(e=>toast(e.message));return}
       if(bt.dataset.a==='huy'){confirmBox(`Hủy lịch hẹn của ${b.name} (${bkDay(b.date)} ${b.time})?`,'Hủy lịch',()=>bkSet(b,'huy',{},draw));return}
       if(bt.dataset.a==='xac_nhan'){bkConfirm(b,draw);return}
       bkSet(b,bt.dataset.a,{},draw)});
@@ -4608,7 +4610,7 @@ function bkConfirm(b,after){
   const brs=canAllBr()?activeBR():myBR(),def=brs.some(x=>x.id===CUR_BR)?CUR_BR:(brs[0]||{}).id;
   const ex=S.customers.find(c=>c.phone===normPhone(b.phone));
   modal(`<h2>Xác nhận lịch hẹn</h2>
-    <div class="small" style="margin-bottom:10px"><b>${esc(b.name)}</b> · <span class="num">${esc(b.phone)}</span><br>${ex?`Đã có khách <b>${esc(ex.name)}</b> cùng SĐT: lịch hẹn sẽ lưu vào lịch sử của khách này.`:'Khách mới: sẽ tự thêm vào mục Khách hàng.'}</div>
+    <div class="small" style="margin-bottom:10px"><b>${esc(b.name)}</b> · <span class="num">${esc(b.phone)}</span><br>${ex?`Đã có khách <b>${esc(ex.name)}</b> cùng SĐT: lịch hẹn sẽ lưu vào lịch sử của khách này.`:'Người mới: sẽ tự vào <b>Khách tiềm năng</b> (trạng thái Đã hẹn). Khi khách đến, bấm "Khách đã đến" để chuyển thành khách hàng.'}</div>
     <div class="grid2"><label class="f">Ngày hẹn<input type="date" id="bk_d" value="${esc(b.date||'')}"></label><label class="f">Giờ hẹn<input type="time" id="bk_t" value="${esc(b.time||'')}" step="1800"></label></div>
     ${brs.length>1?`<label class="f" style="margin-top:8px">Chi nhánh tiếp khách<select id="bk_br">${brs.map(x=>`<option value="${x.id}"${x.id===def?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}
     <label class="f" style="margin-top:8px">Ghi chú của nhân viên<input id="bk_n" placeholder="Không bắt buộc, VD: đã gọi xác nhận" value="${esc(b.staffNote||'')}"></label>
@@ -4621,8 +4623,9 @@ async function bkSet(b,status,extra,after,btn,close){
     const r=await api('posBookingSet',Object.assign({id:b.id,status,branch:CUR_BR},extra||{}));
     Object.assign(b,r.booking);
     if(r.customer)upsert(S.customers,r.customer);
+    if(r.lead&&LD)upsert(LD,r.lead);if(status==='den'&&LD)LD_T=0;
     close&&close();after&&after();
-    toast(status==='huy'?'Đã hủy lịch hẹn':r.created?`Đã ${status==='den'?'ghi khách đến':'xác nhận'} · thêm khách mới ${r.booking.name}`:r.otherBranch?'Đã lưu lịch hẹn vào khách của chi nhánh khác':r.customer?`Đã lưu vào lịch sử đặt lịch của ${r.customer.name}`:'Đã cập nhật lịch hẹn');
+    toast(status==='huy'?'Đã hủy lịch hẹn':r.lead?`Đã xác nhận · ${r.lead.name} đã vào Khách tiềm năng`:r.created?`Đã ${status==='den'?'ghi khách đến':'xác nhận'} · thêm khách mới ${r.booking.name}`:r.otherBranch?'Đã lưu lịch hẹn vào khách của chi nhánh khác':r.customer?`Đã lưu vào lịch sử đặt lịch của ${r.customer.name}`:'Đã cập nhật lịch hẹn');
   }catch(e){toast(e.message);if(btn){btn.disabled=false;btn.textContent='Xác nhận lịch'}}
 }
 function bkSheetForm(after){
@@ -4650,7 +4653,7 @@ function viewMore(el){
       ['truck','Đã đẩy vận chuyển',ordGo('pushed'),1,ords().filter(o=>o.status==='pushed').length],
       ['truck','Đơn đang giao',ordGo('shipping'),1,ship],
       ['users','Khách hàng',()=>{custTab='kh';goTo('khach-hang')},1],
-      ['users','Khách tiềm năng',()=>{custTab='tn';goTo('khach-hang')},can('khach_hang')],
+      ['users','Khách tiềm năng',()=>{custTab='tn';goTo('khach-hang')},can('tiem_nang')],
       ['cal','Đặt lịch hẹn (từ web)',()=>goTo('dat-lich'),SERVER&&can('khach_hang'),bkPend()],
       ['list','Kiến thức khúc xạ',refractionGuide,!SERVER||can('kien_thuc')]]],
     ['Quản lý sản phẩm',[
