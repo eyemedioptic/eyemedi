@@ -187,6 +187,8 @@ main a:not(.btn){color:var(--accent)}
 .ov{position:fixed;inset:0;background:rgba(8,20,24,.5);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
 .modal{background:var(--surface);border-radius:10px;width:100%;max-width:560px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .modal.wide{max-width:760px}
+.modal .grid2>*{min-width:0}.modal input[type=date],.modal input[type=time]{min-width:0;max-width:100%;width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;min-height:40px;display:block}
+.mhead{display:flex;align-items:flex-start;gap:8px}.mhead h2{flex:1;margin:0}.mx{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:18px;line-height:1;cursor:pointer;color:var(--muted)}
 .modal .acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .rx{width:100%;border-collapse:collapse}
 .rx.rxcmp th,.rx.rxcmp td{padding:6px 8px;font-size:13px}.rx th,.rx td{border:1px solid var(--line);padding:4px;text-align:center}
@@ -2341,7 +2343,7 @@ async function ldSave(item,extra){
 function leadEdit(l,after){
   const brs=canAllBr()?activeBR():myBR(),def=l&&l.branchId?l.branchId:(brs.some(x=>x.id===CUR_BR)?CUR_BR:(brs[0]||{}).id);
   const v=k=>esc(l&&l[k]||'');
-  modal(`<h2>${l?'Sửa khách tiềm năng':'Thêm khách tiềm năng'}</h2>
+  modal(`<div class="mhead"><h2>${l?'Sửa khách tiềm năng':'Thêm khách tiềm năng'}</h2><button class="mx" data-close aria-label="Đóng">✕</button></div>
     <div class="grid2"><label class="f">Họ tên<input id="le_n" value="${v('name')}"></label><label class="f">Số điện thoại<input id="le_p" inputmode="tel" value="${v('phone')}"></label>
     <label class="f">Email<input id="le_e" type="email" value="${v('email')}"></label><label class="f">Ngày sinh<input id="le_b" placeholder="VD: 1990 hoặc 20/05/1990" value="${v('birth')}"></label>
     <label class="f">Nguồn<input id="le_s" list="le_sl" placeholder="Facebook, Zalo, Google, giới thiệu…" value="${v('source')}"><datalist id="le_sl">${['Facebook','Zalo','TikTok','Google','Website','Giới thiệu','Khách vãng lai','Sự kiện'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
@@ -2358,7 +2360,7 @@ function leadEdit(l,after){
 }
 function leadDetail(l,after){
   const isC=l.customerId&&cust(l.customerId),I=ldInfo(l);
-  modal(`<h2>${esc(l.name)} ${ldPill(l.status)}</h2>
+  modal(`<div class="mhead"><h2>${esc(l.name)} ${ldPill(l.status)}</h2><button class="mx" data-close aria-label="Đóng">✕</button></div>
     <div class="small" style="margin-bottom:10px;line-height:1.7">${l.phone?`<span class="num"><b>${esc(l.phone)}</b></span>${phoneLinks(l.phone,true)}<br>`:''}${l.email?esc(l.email)+'<br>':''}${l.addr?esc(l.addr)+'<br>':''}
       ${l.source?'Nguồn: <b>'+esc(l.source)+'</b><br>':''}${l.interest?'Quan tâm: '+esc(l.interest)+'<br>':''}${l.birth?'Ngày sinh: '+esc(l.birth)+'<br>':''}${l.note?'<span class="muted">'+esc(l.note)+'</span><br>':''}
       <span class="muted">${l.branchId&&SERVER?esc(brName(l.branchId))+' · ':''}Thêm ${l.createdAt?fmtDate(l.createdAt):''}${l.createdBy?' bởi '+esc(l.createdBy):''}</span></div>
@@ -2416,7 +2418,7 @@ async function leadExport(){
 function leadImport(after){
   let parsed=null,srcAuto='Excel';
   const brs=canAllBr()?activeBR():myBR(),def=brs.some(x=>x.id===CUR_BR)?CUR_BR:(brs[0]||{}).id;
-  modal(`<h2>Nhập khách tiềm năng</h2>
+  modal(`<div class="mhead"><h2>Nhập khách tiềm năng</h2><button class="mx" data-close aria-label="Đóng">✕</button></div>
     <div class="tabs" id="li_tabs"><button data-t="f" class="on">File Excel / CSV</button><button data-t="g">Link Google Sheet</button><button data-t="c">Danh bạ Google</button><button data-t="p">Dán từ Sheet</button></div>
     <div data-p="f" style="margin-top:10px"><label class="f">Chọn file Excel hoặc CSV (.xlsx, .xls, .csv)<input type="file" id="li_file" accept=".xlsx,.xls,.csv,.tsv,.txt"></label>
       <div class="small muted">Dòng đầu là tiêu đề cột. Cần cột <b>Họ tên</b> và <b>Số điện thoại</b> (hoặc Email). Cột thêm nếu có: Email, Địa chỉ, Nguồn, Quan tâm, Ghi chú, Ngày sinh, Hẹn gọi lại, <b>Ngày mua</b>, <b>Sản phẩm</b> (đã mua), Ghi chú sản phẩm. Ngày mua + sản phẩm vào Lịch sử mua hàng và làm mốc báo động chăm sóc; một người mua nhiều lần thì mỗi lần một dòng. <a href="#" id="li_tpl">Tải file mẫu</a></div></div>
