@@ -497,7 +497,7 @@ const parseNum=v=>{const n=Number(String(v).replace(/[^\d-]/g,''));return isNaN(
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 
 function save(){if(SERVER)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r)}}catch(e){}if(!S)S=seed();migrate()}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r)}}catch(e){}if(!S)S=seed();migrate();noteRxAll()}
 function migrate(){
   if(!S.branches)S.branches=DEFAULT_BRANCHES.map(b=>({...b}));
   if(S.sample&&!S._brDone){S._brDone=1;S.orders.forEach((o,i)=>{if(!o.branchId)o.branchId=['cn1','cn2','cn4'][i%3]});S.products.forEach(p=>{if(!p.service&&!p.stocks){const a=Math.ceil(p.stock*0.6);p.stocks={cn1:a,cn2:p.stock-a}}})}
@@ -2160,7 +2160,7 @@ function rowsToCustomers(rows){
     if(seen.has(phone))return;seen.add(phone);
     const rx={od:{},os:{},pd:get(r,'pd')};RX_KEYS.forEach(([e,k])=>rx[e][k]=get(r,e+k));
     const has=[...Object.values(rx.od),...Object.values(rx.os),rx.pd].some(Boolean);
-    items.push({name:name||'Khách '+phone,phone,note:get(r,'note'),rx:has?rx:null});
+    const nt=get(r,'note');items.push({name:name||'Khách '+phone,phone,note:nt,rx:has?rx:(nt&&rxFromNote(nt))||null});
   });
   return {items,bad};
 }
@@ -2184,7 +2184,7 @@ function importCustomers(){
         else show(parseDelim(await f.text()))}catch(err){toast(err.message)}};
     $('#im_ok',m).onclick=async()=>{if(!parsed||!parsed.items.length)return;const b=$('#im_ok',m);b.disabled=true;b.textContent='Đang nhập…';
       let add=0,up=0,oth=0;
-      if(SERVER){try{for(let i=0;i<parsed.items.length;i+=500){const d=await api('posImportCustomers',{items:parsed.items.slice(i,i+500),branch:custBr()});add+=d.added;up+=d.updated;oth+=d.otherBranch||0;S.customers=d.customers}}catch(e){oldServerToast(e);b.disabled=false;b.textContent='Nhập';return}}
+      if(SERVER){try{for(let i=0;i<parsed.items.length;i+=500){const d=await api('posImportCustomers',{items:parsed.items.slice(i,i+500),branch:custBr()});add+=d.added;up+=d.updated;oth+=d.otherBranch||0;S.customers=d.customers;noteRxAll()}}catch(e){oldServerToast(e);b.disabled=false;b.textContent='Nhập';return}}
       else{parsed.items.forEach(it=>{const c=S.customers.find(x=>x.phone===it.phone);if(c){Object.assign(c,{name:it.name,...(it.note?{note:it.note}:{}),...(it.rx?{rx:it.rx}:{})});up++}else{S.customers.push({id:uid(),createdAt:Date.now(),branchId:custBr(),...it});add++}});save()}
       close();route();toast(`Đã nhập: thêm ${add} khách mới, cập nhật ${up} khách`+(oth?`, bỏ qua ${oth} số đã là khách của chi nhánh khác`:''));
     };
@@ -2768,6 +2768,53 @@ function printCustomer(c,hi){
     $('#backC',m).onclick=()=>{close();customerDetail(c)};
   }});
 }
+/* Tự nhận độ kính từ ghi chú khách: "MP cận 2 độ, MT cận 1.5 độ", "mắt phải -2.00/-0.50x180", "OD -2.25 OS -1.75", "2 mắt cận 3 độ rưỡi", "phải 200 trái 150", "PD 62".
+   Trả {od,os,pd} hoặc null. Không dấu (cận/viễn) mà không có chữ viễn thì hiểu là độ cận (số âm). */
+function rxFromNote(txt){
+  let t=' '+norm(txt).replace(/(\d),(\d)/g,'$1.$2').replace(/[–—−]/g,'-')+' ';
+  if(!/\d/.test(t))return null;
+  t=t.replace(/\b(?:con|ban|be|em|anh)\s+trai\b/g,' ').replace(/\bphai\s+(?:lam|doi|lay|den|tra|mua|chon|deo|kham|do\b)/g,' ');
+  const pdM=t.match(/\b(?:pd|dong tu|kc dong tu)\s*[:=]?\s*(\d{2}(?:\.\d)?(?:\s*\/\s*\d{2}(?:\.\d)?)?)/);
+  if(pdM)t=t.replace(pdM[0],' ');
+  const MK=[[/\b(?:mat phai|mat p|m\.?p|od|phai|r(?=\s*[:=]))\b/g,'od'],[/\b(?:mat trai|mat t|m\.?t|os|trai|l(?=\s*[:=]))\b/g,'os'],[/\b(?:(?:ca\s*)?(?:2|hai)\s*(?:mat|ben)|ca\s*hai|ou)\b/g,'ou']];
+  const marks=[];MK.forEach(([re,e])=>{let m;re.lastIndex=0;while((m=re.exec(t)))marks.push({i:m.index,j:m.index+m[0].length,e})});
+  marks.sort((a,b)=>a.i-b.i);
+  const glob=/vien/.test(t)&&!/\bcan\b/.test(t)?1:-1;
+  const NUM=/(can thi|can|vien thi|vien|loan thi|loan|lao thi|lao|do cong|add|sph|cyl|axis|ax|truc|x|@|\*)?\s*[:=]?\s*([+-]?\d+(?:\.\d+)?|plano)(\s*(?:do|d)\b)?(\s*ruoi)?/g;
+  const seg=(s,ctx)=>{const r={};let kind=ctx,last='';let m;NUM.lastIndex=0;
+    while((m=NUM.exec(s))){const kw=m[1]||'';let raw=m[2];
+      if(/^(can|vien|loan|lao|do cong|add|sph|cyl)/.test(kw))kind=kw.split(' ')[0]==='do'?'add':kw.split(' ')[0];
+      const isAx=/^(axis|ax|truc|x|@|\*)$/.test(kw)||(!kw&&last==='cyl'&&/^\d{1,3}$/.test(raw)&&+raw<=180&&+raw>=0&&r.ax==null);
+      if(isAx){const a=+raw;if(/^\d{1,3}$/.test(raw)&&a>=0&&a<=180)r.ax=String(a);last='ax';continue}
+      let v=raw==='plano'?0:parseFloat(raw);const sg=/^[+-]/.test(raw);
+      if(/^[+-]?\d{3,4}$/.test(raw)&&Math.abs(v)%25===0)v=v/100;
+      if(m[4])v=(v<0?-1:1)*(Math.abs(v)+0.5);
+      let k;
+      if(kw&&/^(loan|cyl)/.test(kw)||(!kw&&kind==='loan'&&last!=='')||(!kw&&last==='sph'&&sg&&kind!=='loan'&&r.cyl==null))k='cyl';
+      else if(kind==='lao'||kind==='add')k='add';
+      else k=r.sph==null?'sph':r.cyl==null&&sg?'cyl':null;
+      if(!k)continue;
+      if(k==='sph'){if(!sg)v=Math.abs(v)*(kind==='vien'?1:kind==='can'?-1:glob);if(Math.abs(v)>30)continue}
+      if(k==='cyl'){if(!sg)v=-Math.abs(v);if(Math.abs(v)>10)continue}
+      if(k==='add'){v=Math.abs(v);if(v>4)continue}
+      if(r[k]!=null)continue;r[k]=dioStr(Math.round(v*4)/4);if(k==='add'&&r.add==='Plano')r.add='';last=k}
+    return r};
+  const out={od:{},os:{}};
+  const put=(e,r)=>Object.entries(r).forEach(([k,v])=>{if(v!==''&&out[e][k]==null)out[e][k]=v});
+  if(!marks.length){if(!/\b(can|vien|loan|lao|sph)\b/.test(t))return null;const r=seg(t,'');put('od',r);put('os',r)}
+  else{const pre=t.slice(0,marks[0].i),ctx=(pre.match(/\b(can|vien|loan|lao)\b(?!.*\b(can|vien|loan|lao)\b)/)||[])[1]||'';
+    marks.forEach((mk,n)=>{const s=t.slice(mk.j,n+1<marks.length?marks[n+1].i:t.length);const r=seg(s,ctx);if(mk.e==='ou'){put('od',r);put('os',r)}else put(mk.e,r)})}
+  const has=e=>Object.keys(out[e]).length;
+  if(!has('od')&&!has('os'))return null;
+  ['od','os'].forEach(e=>['sph','cyl','ax','add'].forEach(k=>{if(out[e][k]==null)out[e][k]=''}));
+  out.pd=pdM?pdM[1].replace(/\s+/g,''):'';
+  return out;
+}
+const rxBlank=rx=>!rx||![...Object.values(rx.od||{}),...Object.values(rx.os||{}),rx.pd,rx.note].some(v=>String(v??'').trim());
+/* Khách chưa có toa mà ghi chú có độ (MP/MT) thì tự chép vào toa gần nhất; đánh dấu _rxAuto (không lưu thành trường riêng) để nhắc kiểm tra lại */
+function noteRxOne(c){if(!c||!c.note||!rxBlank(c.rx)||(c.rxHistory||[]).length)return c;const r=rxFromNote(c.note);if(!r)return c;
+  c.rx=r;try{Object.defineProperty(c,'_rxAuto',{value:true,enumerable:false,configurable:true,writable:true})}catch(e){}return c}
+function noteRxAll(){(S&&S.customers||[]).forEach(noteRxOne)}
 /* Lịch sử đơn kính của khách: c.rxHistory [{id,date,by,rx}], mới nhất trước. Khách cũ chỉ có c.rx thì coi như 1 lần đo. */
 function rxCompare(h,acts){
   const d=(e,k)=>{const v=((e||{})[k])||'';return esc(k==='ax'?v:fmtDio(v))};
@@ -2780,7 +2827,7 @@ function rxPush(c,rx,date,by){const h=(c.rxHistory||[]).slice();if(!h.length&&c.
 const rxSum=e=>{e=e||{};return (fmtDio(e.sph)||'—')+(e.cyl?' '+fmtDio(e.cyl)+(e.ax?' x'+e.ax:''):'')};
 function rxOptLabel(h,k){const r=h.rx||{},ad=(r.od||{}).add||(r.os||{}).add;return `${h.date?fmtDate(h.date):'Không rõ ngày'}${k===0?' (mới nhất)':''} · MP ${rxSum(r.od)} / MT ${rxSum(r.os)}${ad?' · ADD '+fmtDio(ad):''}${r.pd?' · PD '+r.pd:''}${r.note?' · '+String(r.note).slice(0,30):''}`}
 function rxPickIdx(H,rx){if(!rx)return -1;const j=JSON.stringify(rx);return H.findIndex(h=>JSON.stringify(h.rx)===j)}
-function rxHist(c){const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:'cur',date:0,by:'',rx:c.rx});return h}
+function rxHist(c){noteRxOne(c);const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:'cur',date:0,by:'',rx:c.rx});return h}
 function newRxForm(c,after,ed){
   const er=ed&&ed.rx||{},ev=(e,k)=>{const v=((er[e]||{})[k])||'';return k==='ax'?v:fmtDio(v)};
   const cell=(e,k)=>`<td><input data-e="${e}" data-k="${k}" aria-label="${e} ${k}"${k==='ax'?' inputmode="numeric"':''} value="${esc(ev(e,k))}"></td>`;
@@ -2816,9 +2863,10 @@ function newRxForm(c,after,ed){
     }});
 }
 function customerDetail(c){
+  noteRxOne(c);
   const os=S.orders.filter(o=>o.customerId===c.id).sort((a,b)=>b.date-a.date);
   modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${phoneLinks(c.phone,true,careDue(c))}${c.note?' · '+esc(c.note):''}</div>${careDue(c)?`<div style="margin-top:6px"><span class="pill bad">Cần tái đo kính</span> <span class="small muted">mua gần nhất ${fmtDate(custLast(c.id))}</span> <button class="btn sm" id="careOk">Đã chăm sóc</button></div>`:c.careAt?`<div class="small muted" style="margin-top:4px">Chăm sóc lần cuối: ${fmtDate(c.careAt)}</div>`:''}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="prC">In thông tin & đơn kính</button><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div></div>
-    <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="small" style="font-weight:600;flex:1">Đơn kính gần nhất</div><button class="btn sm pri" id="newRx">+ Đơn kính mới</button></div>${c.rx?rxTable(c.rx,true):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
+    <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="small" style="font-weight:600;flex:1">Đơn kính gần nhất${c._rxAuto?' <span class="pill warn" title="Phần mềm tự đọc độ MP/MT trong ghi chú khách. Kiểm tra lại, bấm Sửa thông tin & đơn kính rồi Lưu để lưu hẳn.">Tự chép từ ghi chú khách</span>':''}</div><button class="btn sm pri" id="newRx">+ Đơn kính mới</button></div>${c.rx?rxTable(c.rx,true):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
     ${rxHist(c).length>1?`<div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử đơn kính (${rxHist(c).length} lần đo) · so sánh</div>${rxCompare(rxHist(c),1)}</div>`:''}
     ${bkHistory(c)}
     <div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử mua (${os.length})</div><div class="tbl-wrap">${ordersTable(os)}</div></div>
@@ -2842,7 +2890,7 @@ function customerDetail(c){
   }});
 }
 function editCustomer(c,after){
-  const isNew=!c||!c.id;c=c||{};const rx=c.rx||{od:{sph:'',cyl:'',ax:'',add:''},os:{sph:'',cyl:'',ax:'',add:''},pd:''};
+  const isNew=!c||!c.id;c=c||{};noteRxOne(c);const rx=c.rx||{od:{sph:'',cyl:'',ax:'',add:''},os:{sph:'',cyl:'',ax:'',add:''},pd:''};
   const cell=(e,k)=>`<td><input data-e="${e}" data-k="${k}" value="${esc(rx[e][k])}" aria-label="${e} ${k}"></td>`;
   const lock=!isNew&&!can('kh_sua'),ro=lock?' readonly style="background:var(--bg2,#f3f4f6)"':'';
   modal(`<h2>${isNew?'Thêm khách hàng':lock?'Đơn kính của khách':'Sửa khách hàng'}</h2>
@@ -2859,9 +2907,15 @@ function editCustomer(c,after){
       <label class="f" style="margin-top:8px;max-width:160px">Khoảng cách đồng tử PD (mm)<input id="c_pd" value="${esc(rx.pd)}" inputmode="decimal"></label>
       ${c.rx?'<div class="small muted" style="margin-top:6px">Sửa ở đây là sửa toa gần nhất. Khách đo lại thì dùng nút <b>+ Đơn kính mới</b> để giữ toa cũ trong lịch sử.</div>':''}
       <label class="f" style="margin-top:8px">Ghi chú đơn kính<textarea id="c_rxnote" rows="2" placeholder="VD: kính nhìn xa, đổi màu, người đo...">${esc(rx.note)}</textarea></label></div>
-      <label class="f">Ghi chú khách hàng<input id="c_note" value="${esc(c.note)}" placeholder="VD: dị ứng gọng kim loại"${ro}></label>
+      <label class="f">Ghi chú khách hàng<input id="c_note" value="${esc(c.note)}" placeholder="VD: MP cận 2 độ, MT cận 1.5 độ · dị ứng gọng kim loại"${ro}></label>
+      <div class="small" id="c_rxauto" style="color:var(--accent);margin-top:-6px"${c._rxAuto?'':' hidden'}>Đã tự chép độ mắt phải, mắt trái trong ghi chú vào toa kính ở trên. Kiểm tra lại trước khi lưu.</div>
       <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
     </form>`,{wide:true,onMount:(m,close)=>{
+      const cells=[...$$('[data-e]',m),$('#c_pd',m)];if(c._rxAuto)cells.forEach(i=>{if(i.value)i.dataset.auto='1'});
+      cells.forEach(i=>i.addEventListener('input',()=>{i.dataset.auto=''}));
+      const cn=$('#c_note',m);cn.addEventListener('input',()=>{const r=rxFromNote(cn.value);
+        cells.forEach(i=>{if(i.value&&i.dataset.auto!=='1')return;const v=i.id==='c_pd'?(r&&r.pd)||'':r?((r[i.dataset.e]||{})[i.dataset.k]||''):'';i.value=v;i.dataset.auto=v?'1':''});
+        $('#c_rxauto',m).hidden=!cells.some(i=>i.dataset.auto==='1')});
       $('#cf',m).onsubmit=async e=>{e.preventDefault();
         const phone=$('#c_phone',m).value.trim();
         if(S.customers.some(x=>x.id!==c.id&&x.phone===phone)){toast('Số điện thoại này đã có khách hàng');return}
@@ -3283,6 +3337,7 @@ function afterStock(d,type,note){
 async function refreshData(){
   const d=await api('posLoad');ME=d.me;
   S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],wkc:d.wkc||[],shifts:d.shifts||[],shiftCa:d.shiftCa||null,staffNames:d.staffNames||[],wkcfg:d.wkcfg||{},orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
+  noteRxAll();
   S.orders.forEach(o=>{if(o.staffName==='Admin EYEMEDI')o.staffName='EYEMEDI'});
   if(ME&&ME.role==='admin'&&ME.full_name==='Admin EYEMEDI'){ME.full_name='EYEMEDI';api('posStaffSet',{id:ME.id,full_name:'EYEMEDI'}).catch(()=>{})}
   seenOrders=new Set(S.orders.map(o=>o.id));
@@ -3926,7 +3981,7 @@ async function ctvSiteOrders(){
 async function importHistory(res,close,btn){
   const ok=res.list.filter(o=>!o.dup);btn.disabled=true;let add=0,skip=0,nc=0;
   if(SERVER){try{for(let i=0;i<ok.length;i+=100){btn.textContent=`Đang nhập ${i+1}/${ok.length}…`;
-      const d=await api('posImportHistory',{branch:CUR_BR,orders:ok.slice(i,i+100)});add+=d.added;skip+=d.skipped;nc+=d.newCustomers;S.orders=(d.orders||[]).sort((a,b)=>a.date-b.date);S.customers=d.customers||S.customers}}
+      const d=await api('posImportHistory',{branch:CUR_BR,orders:ok.slice(i,i+100)});add+=d.added;skip+=d.skipped;nc+=d.newCustomers;S.orders=(d.orders||[]).sort((a,b)=>a.date-b.date);S.customers=d.customers||S.customers;noteRxAll()}}
     catch(e){oldServerToast(e);btn.disabled=false;btn.textContent='Nhập lại';return}}
   else{ok.sort((a,b)=>a.date-b.date).forEach(g=>{let cu=null;if(g.phone){cu=S.customers.find(x=>x.phone===g.phone);if(!cu){cu={id:uid(),name:g.name||'Khách '+g.phone,phone:g.phone,note:'',rx:null,createdAt:g.date,branchId:CUR_BR};S.customers.push(cu);nc++}if(g.rx&&(g.rx.od.sph||g.rx.os.sph||!cu.rx))rxPush(cu,g.rx,g.date,'Nhập file')}
       const items=g.items.map(i=>{const p=S.products.find(x=>x.sku.toLowerCase()===String(i.sku).toLowerCase());return {pid:'',name:i.name,sku:i.sku,cat:p?p.cat:'',price:i.price,cost:p?p.cost:0,qty:i.qty}});
