@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-16c';
+var POS_CODE_VERSION = '2026-12-18a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1441,6 +1441,7 @@ API.posSave = function (r) {
       o.branchId = old.branchId || '';
     }
     if (!old) o.createdAt = Date.now(); else o.createdAt = old.createdAt;
+    if (old && old.bookings) o.bookings = old.bookings; else delete o.bookings;   // lịch sử đặt lịch chỉ đổi qua posBookingSet
     var mine = posMyBranches_(nv), want = String(o.branchId || r.branch || '');
     if (posSeeAllCust_(nv)) o.branchId = want && posBranches_().some(function (b) { return b.id === want; }) ? want : (old && old.branchId) || mine[0] || '';
     else o.branchId = old && old.branchId ? old.branchId : (mine.indexOf(want) >= 0 ? want : mine[0] || '');
@@ -2030,6 +2031,143 @@ API.posOrderSheet = function (r) {
   return { name: sh.getName(), rows: body.length, tsv: [head].concat(body).map(function (row) { return row.map(cell).join('\t'); }).join('\n') };
 };
 
+
+/* ---------- Đơn đặt lịch đo mắt (Sheet đặt lịch của trang web) ----------
+   Form đặt lịch trên eyemedi.vn và chatbot ghi vào Google Sheet (cột Họ và Tên, Số điện thoại, Loại = "Đặt lịch đo mắt",
+   Ngày hẹn, Khung giờ, Ghi chú, Trang). Phần mềm đọc Sheet đó, nhân viên xác nhận lịch:
+   khách tự thêm vào Khách hàng (khớp theo SĐT) và lịch hẹn lưu vào lịch sử đặt lịch của khách (c.bookings).
+   Sheet đọc theo thứ tự: link Admin lưu trong app (Script Property POS_BOOKING_SHEET) → biến POS_BOOKING_SHEET_ID
+   trong khối cấu hình → Sheet đơn hàng POS_ORDER_SHEET_ID. Trạng thái từng lịch lưu ở PosData kind "booking". */
+var POS_BK_ST = { cho: 'Chờ xác nhận', xac_nhan: 'Đã xác nhận', den: 'Khách đã đến', huy: 'Đã hủy' };
+function posBkNorm_(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim(); }
+function posBkSheetId_() {
+  var p = PropertiesService.getScriptProperties().getProperty('POS_BOOKING_SHEET') || '';
+  if (p) return { id: p, own: true };
+  var v = typeof POS_BOOKING_SHEET_ID === 'undefined' ? '' : POS_BOOKING_SHEET_ID;
+  if (v) return { id: v, own: true };
+  return { id: posCfg_('POS_ORDER_SHEET_ID'), own: false };
+}
+function posBkCol_(head, names) {
+  var h = head.map(posBkNorm_);
+  for (var k = 0; k < names.length; k++) { var i = h.indexOf(names[k]); if (i >= 0) return i; }
+  return -1;
+}
+function posBkDate_(s) {   // "18/12/2026" | "2026-12-18" | ngày giờ của Sheet → "2026-12-18"
+  s = String(s || '').trim(); var m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+  return '';
+}
+function posBkRows_() {
+  var src = posBkSheetId_();
+  if (!src.id) throw new Error('Chưa nối Sheet đặt lịch. Admin dán link Sheet đặt lịch ở nút "Nối Sheet đặt lịch".');
+  var ss;
+  try { ss = SpreadsheetApp.openById(src.id); } catch (e) { throw new Error('Không mở được Sheet đặt lịch. Chia sẻ Sheet cho tài khoản chạy phần mềm (quyền Người xem) rồi thử lại.'); }
+  var out = [];
+  ss.getSheets().forEach(function (sh) {
+    var tabBk = /dat lich/.test(posBkNorm_(sh.getName()));
+    var last = sh.getLastRow(), lc = sh.getLastColumn();
+    if (last < 2 || lc < 2) return;
+    var head = sh.getRange(1, 1, 1, lc).getDisplayValues()[0];
+    var c = {
+      name: posBkCol_(head, ['ho va ten', 'ho ten', 'ten khach', 'ten', 'khach hang', 'name', 'full name']),
+      phone: posBkCol_(head, ['so dien thoai', 'sdt', 'dien thoai', 'phone', 'so dt']),
+      type: posBkCol_(head, ['loai', 'loai don', 'type']),
+      prod: posBkCol_(head, ['san pham', 'dich vu', 'noi dung']),
+      date: posBkCol_(head, ['ngay hen', 'ngay dat lich', 'ngay kham', 'ngay']),
+      time: posBkCol_(head, ['khung gio', 'gio hen', 'gio']),
+      note: posBkCol_(head, ['ghi chu', 'note', 'loi nhan']),
+      page: posBkCol_(head, ['trang', 'nguon', 'page']),
+      ts: posBkCol_(head, ['timestamp', 'dau thoi gian', 'thoi gian', 'ngay tao', 'created_at', 'thoi gian gui'])
+    };
+    if (c.name < 0 || c.phone < 0) return;
+    if (!tabBk && c.type < 0 && c.prod < 0) return;
+    var from = Math.max(2, last - 799);
+    var vals = sh.getRange(from, 1, last - from + 1, lc).getDisplayValues();
+    vals.forEach(function (v, k) {
+      var g = function (i) { return i >= 0 ? String(v[i] || '').trim() : ''; };
+      var mark = posBkNorm_(g(c.type) + ' ' + g(c.prod));
+      if (!tabBk && mark.indexOf('dat lich') < 0) return;
+      var phoneRaw = g(c.phone), phone = normPhone_(phoneRaw) || phoneRaw.replace(/\s/g, '');
+      if (!g(c.name) && !phone) return;
+      var prodParts = g(c.prod).split('|').map(function (x) { return x.trim(); });
+      var date = posBkDate_(g(c.date)) || posBkDate_(prodParts[1]);
+      var time = (g(c.time) || prodParts[2] || '').match(/\d{1,2}:\d{2}/);
+      time = time ? ('0' + time[0]).slice(-5) : '';
+      var ts = g(c.ts);
+      var key = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5,
+        [sh.getSheetId(), ts || (from + k), phone, date, time].join('|'))).slice(0, 16);
+      out.push({ id: key, name: clean_(g(c.name), 80), phone: phone, date: date, time: time, note: clean_(g(c.note), 300),
+                 type: clean_(g(c.type) || prodParts[0] || 'Đặt lịch', 60), page: clean_(g(c.page), 120), sent: clean_(ts, 40),
+                 tab: sh.getName(), row: from + k });
+    });
+  });
+  return out;
+}
+function posBkCanSee_(nv) { if (!posCan_(nv, 'khach_hang') && !posCan_(nv, 'ban_hang')) throw new Error('Bạn chưa được cấp quyền cho việc này'); }
+API.posBookingList = function (r) {
+  var nv = posAuth_(r); posBkCanSee_(nv);
+  var st = {}; posData_('booking').forEach(function (b) { st[b.id] = b; });
+  var all = posCan_(nv, 'moi_chi_nhanh'), mine = posMyBranches_(nv);
+  var list = posBkRows_().map(function (b) {
+    var s = st[b.id]; b.status = s ? s.status : 'cho';
+    if (s) { if (s.date) b.date = s.date; if (s.time) b.time = s.time; b.branchId = s.branchId || ''; b.customerId = s.customerId || ''; b.by = s.by || ''; b.at = s.at || 0; b.staffNote = s.staffNote || ''; }
+    return b;
+  }).filter(function (b) { return all || !b.branchId || mine.indexOf(b.branchId) >= 0; });
+  list.sort(function (a, b) { return ((b.date || '') + (b.time || '')).localeCompare((a.date || '') + (a.time || '')) || b.row - a.row; });
+  var src = posBkSheetId_();
+  return { list: list.slice(0, 500), statuses: POS_BK_ST, sheet: src.id ? 'https://docs.google.com/spreadsheets/d/' + src.id + '/edit' : '', own: src.own, today: posToday_() };
+};
+// Đổi trạng thái lịch hẹn. Xác nhận / khách đã đến: tạo khách (nếu SĐT chưa có) và ghi vào lịch sử đặt lịch của khách.
+API.posBookingSet = function (r) {
+  var nv = posAuth_(r); posBkCanSee_(nv);
+  var status = String(r.status || '');
+  if (!POS_BK_ST[status]) throw new Error('Trạng thái không hợp lệ');
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var b = null; posBkRows_().forEach(function (x) { if (x.id === String(r.id || '')) b = x; });
+    if (!b) throw new Error('Không tìm thấy lịch hẹn trong Sheet đặt lịch (có thể dòng đã bị xóa)');
+    var old = null; posData_('booking').forEach(function (x) { if (x.id === b.id) old = x; });
+    if (old) { if (old.date) b.date = old.date; if (old.time) b.time = old.time; }
+    if (r.date !== undefined && posBkDate_(r.date)) b.date = posBkDate_(r.date);
+    if (r.time !== undefined && /^\d{1,2}:\d{2}$/.test(String(r.time))) b.time = ('0' + r.time).slice(-5);
+    var note = r.staffNote !== undefined ? clean_(r.staffNote, 300) : (old && old.staffNote) || '';
+    var mine = posMyBranches_(nv), want = String(r.branch || (old && old.branchId) || '');
+    if (old && old.branchId && !posCan_(nv, 'moi_chi_nhanh') && mine.indexOf(old.branchId) < 0) throw new Error('Lịch hẹn này thuộc chi nhánh khác');
+    var br = posBranches_().some(function (x) { return x.id === want; }) && (posCan_(nv, 'moi_chi_nhanh') || mine.indexOf(want) >= 0) ? want : (mine[0] || posFirstBranch_());
+    var phone = normPhone_(b.phone), cust = null, created = false, other = false;
+    if (status === 'xac_nhan' || status === 'den' || (old && old.customerId)) {
+      if (!phone) throw new Error('Số điện thoại trong lịch hẹn không hợp lệ (' + b.phone + '), sửa trong Sheet rồi xác nhận lại');
+      posData_('customer').forEach(function (c) { if (c.phone === phone) cust = c; });
+      if (!cust) {
+        cust = { id: Utilities.getUuid().slice(0, 12), name: b.name || phone, phone: phone, note: '', branchId: br, createdAt: Date.now(), source: 'Đặt lịch web' };
+        created = true;
+      } else other = !posCustOk_(nv, cust);
+      var h = (cust.bookings || []).filter(function (x) { return x.id !== b.id; });
+      h.push({ id: b.id, date: b.date, time: b.time, type: b.type, note: b.note, page: b.page, sent: b.sent, status: status,
+               branchId: br, by: nv.full_name, at: Date.now(), staffNote: note });
+      h.sort(function (x, y) { return ((y.date || '') + (y.time || '')).localeCompare((x.date || '') + (x.time || '')); });
+      cust.bookings = h.slice(0, 50);
+      posPut_('customer', cust, nv);
+    }
+    var rec = { id: b.id, status: status, branchId: br, customerId: cust ? cust.id : '', by: nv.full_name, at: Date.now(),
+                date: b.date, time: b.time, staffNote: note };
+    posPut_('booking', rec, nv);
+    b.status = status; b.branchId = br; b.customerId = rec.customerId; b.by = rec.by; b.at = rec.at; b.staffNote = rec.staffNote;
+    return { booking: b, customer: cust && !other ? cust : null, created: created, otherBranch: other };
+  } finally { lock.releaseLock(); }
+};
+// Admin dán link Sheet đặt lịch (để trống = dùng Sheet đơn hàng như cũ)
+API.posBookingSheetSave = function (r) {
+  posAuth_(r, 'quan_tri');
+  var url = String(r.url || '').trim(), m = url.match(/\/d\/([a-zA-Z0-9_-]{20,})/) || url.match(/^([a-zA-Z0-9_-]{20,})$/);
+  var p = PropertiesService.getScriptProperties();
+  if (!url) { p.deleteProperty('POS_BOOKING_SHEET'); return { sheet: '' }; }
+  if (!m) throw new Error('Link Google Sheet không hợp lệ');
+  try { SpreadsheetApp.openById(m[1]).getName(); } catch (e) { throw new Error('Không mở được Sheet này. Chia sẻ Sheet cho tài khoản chạy phần mềm rồi thử lại.'); }
+  p.setProperty('POS_BOOKING_SHEET', m[1]);
+  return { sheet: 'https://docs.google.com/spreadsheets/d/' + m[1] + '/edit', rows: posBkRows_().length };
+};
 /* ---------- Quản lý nhân viên (quyền quan_tri) ---------- */
 API.posStaffList = function (r) {
   posAuth_(r, 'quan_tri');
