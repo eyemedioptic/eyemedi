@@ -2200,7 +2200,7 @@ let LD=null,LD_T=0,ldQ='',ldSt='open',ldSrc='all',ldBrF='all',ldSg='all';
 const ldPill=s=>{const x=LD_ST[s]||LD_ST.moi;return `<span class="pill ${x[1]}">${x[0]}</span>`};
 const ldPhone=p=>{let s=String(p||'').replace(/\D/g,'');if(s.startsWith('84')&&s.length===11)s='0'+s.slice(2);if(/^[1-9]\d{8}$/.test(s))s='0'+s;return /^0\d{9}$/.test(s)?s:''};
 const ldEmail=s=>{s=String(s||'').trim().toLowerCase();return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s)?s:''};
-const ldOld=e=>{if(/Yêu cầu không hợp lệ/.test(e.message))return new Error('Máy chủ chưa cập nhật bản Code.gs 2026-12-18e có mục Khách tiềm năng');return e};
+const ldOld=e=>{if(/Yêu cầu không hợp lệ/.test(e.message))return new Error('Máy chủ chưa cập nhật bản Code.gs 2026-12-18f có mục Khách tiềm năng');return e};
 async function ldLoad(force){
   if(!SERVER){if(!S.leads)S.leads=[];LD=S.leads;return LD}
   if(LD&&!force&&Date.now()-LD_T<60000)return LD;
@@ -2220,13 +2220,14 @@ function rowsToLeads(rows){
       first:one(/^(first name|given name)$/),mid:one(/^(middle name|additional name)$/),last:one(/^(last name|family name)$/),
       phones:all(/dien thoai|sdt|so dt|phone|mobile|di dong|zalo/).filter(i=>!/type|label|loai/.test(h[i])),
       emails:all(/e-?mail|thu dien tu/).filter(i=>!/type|label|loai/.test(h[i])),
-      addr:one(/^dia chi|address.*(formatted|value)|^address$/),note:one(/^(?!.*san pham)(?!.*mua).*(ghi chu|^notes?$|loi nhan)/),interest:one(/quan tam|nhu cau|dich vu|interest/),
-      buyDate:one(/ngay mua|mua ngay|ngay giao dich|purchase date/),prod:one(/san pham|da mua|product|hang da mua/),prodNote:one(/ghi chu (san pham|mua hang|don hang)/),
+      addr:one(/^dia chi|address.*(formatted|value)|^address$/),note:one(/^(?!.*san pham)(?!.*mua).*(ghi chu|^notes?$|loi nhan)/),interest:one(/^(?!.*san pham)(quan tam|nhu cau|dich vu|interest)/),pint:one(/san pham quan tam|sp quan tam/),
+      od:one(/^(do )?(mp|mat phai|od)$|do mat phai|do mp/),os:one(/^(do )?(mt|mat trai|os)$|do mat trai|do mt/),
+      buyDate:one(/ngay mua|mua ngay|ngay giao dich|purchase date/),prod:one(/^(?!.*quan tam).*(san pham|da mua|product|hang da mua)/),prodNote:one(/ghi chu (san pham|mua hang|don hang)/),
       source:one(/^nguon|^source|kenh/),birth:one(/ngay sinh|birthday|nam sinh/),next:one(/hen goi|goi lai|ngay hen|follow/),org:one(/organization.*name|^cong ty|^company/)};
     if(ix.name<0&&ix.first<0&&ix.last<0)ix.name=one(/ten|name/);
     if(ix.prodNote===ix.prod)ix.prodNote=-1;
     if(ix.buyDate<0&&ix.prod>=0&&ix.interest<0){ix.interest=ix.prod;ix.prod=-1}
-  }else ix={name:0,phones:[1],emails:[],note:2,addr:-1,interest:-1,source:-1,birth:-1,next:-1,first:-1,mid:-1,last:-1,org:-1,buyDate:-1,prod:-1,prodNote:-1};
+  }else ix={name:0,phones:[1],emails:[],note:2,addr:-1,interest:-1,source:-1,birth:-1,next:-1,first:-1,mid:-1,last:-1,org:-1,buyDate:-1,prod:-1,prodNote:-1,pint:-1,od:-1,os:-1};
   const google=ix.first>=0||h.some(v=>/phone 1 - value|e-mail 1 - value/.test(v));
   const g=(r,i)=>i>=0&&r[i]!=null?String(r[i]).trim():'';
   let bad=0;const seen=new Set(),items=[];
@@ -2241,7 +2242,7 @@ function rowsToLeads(rows){
     const nx=g(r,ix.next),nd=/^\d{4}-\d{2}-\d{2}/.test(nx)?nx.slice(0,10):(nx.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)?nx.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4}).*$/,(_,d,m,y)=>y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2)):'');
     const bd=ldParseDay(g(r,ix.buyDate)),bp=g(r,ix.prod),bn=g(r,ix.prodNote);
     const buys=bd?[{date:bd,product:bp,note:bn}]:[];
-    items.push({name:name||phone||email,phone,email,addr:g(r,ix.addr),note:[g(r,ix.note),!bd&&bn?bn:''].filter(Boolean).join(' · '),interest:[g(r,ix.interest),!bd&&bp&&ix.prod>=0?bp:''].filter(Boolean).join(' · '),source:g(r,ix.source),birth:g(r,ix.birth),...(nd?{nextAt:nd}:{}),...(buys.length?{buys}:{})});
+    items.push({name:name||phone||email,phone,email,addr:g(r,ix.addr),note:[g(r,ix.note),!bd&&bn?bn:''].filter(Boolean).join(' · '),interest:[g(r,ix.interest),!bd&&bp&&ix.prod>=0?bp:''].filter(Boolean).join(' · '),source:g(r,ix.source),birth:g(r,ix.birth),...(nd?{nextAt:nd}:{}),...(buys.length?{buys}:{}),...(g(r,ix.pint)?{product:g(r,ix.pint)}:{}),...(g(r,ix.od)?{odPow:g(r,ix.od)}:{}),...(g(r,ix.os)?{osPow:g(r,ix.os)}:{})});
   });
   return {items,bad,google};
 }
@@ -2250,6 +2251,17 @@ function ldVisible(){const allC=!SERVER||canAllBr();return (LD||[]).filter(l=>!a
    Mốc tính từ ngày mua gần nhất; chưa mua thì từ ngày hẹn; chưa hẹn thì từ ngày thêm vào danh sách.
    Mỗi mốc "đến hạn" khi đủ số ngày mà chưa bấm Đã chăm sóc mốc đó (l.care['YYYY-MM-DD|k']). */
 const LD_CYC=[7,30,60,90];
+/* Tách "Quan tâm" kiểu "Black BT01 - 2.00 | Black BT01 - 1.50 | Ivory Sole - 2.00" (dòng đơn web: sản phẩm - độ)
+   thành Sản phẩm quan tâm + Độ MP + Độ MT. Có 2 độ khác nhau: độ thứ nhất là MP, độ thứ hai là MT; 1 độ: cả hai mắt.
+   Đã nhập tay (l.product / l.odPow / l.osPow) thì dùng giá trị đã nhập. */
+function ldSplit(l){
+  if(l.product||l.odPow||l.osPow)return {prod:l.product||'',od:l.odPow||'',os:l.osPow||'',rest:l.interest||'',auto:false};
+  const parts=String(l.interest||'').split('|').map(x=>x.trim()).filter(Boolean),names=[],pows=[],rest=[];
+  parts.forEach(x=>{const m=x.match(/^(.*?)\s*[-–:]\s*([+-]?\d{1,2}(?:[.,]\d{1,2})?)\s*(?:đ|độ|D)?$/i);
+    if(m){if(!names.includes(m[1]))names.push(m[1]);const v=m[2].replace(',','.');if(!pows.includes(v))pows.push(v)}else rest.push(x)});
+  if(!names.length)return {prod:'',od:'',os:'',rest:l.interest||'',auto:false};
+  return {prod:names.join(', '),od:pows[0]||'',os:pows.length>1?pows[1]:pows[0]||'',rest:rest.join(' | '),auto:true,many:pows.length>2};
+}
 /* Ngày từ Excel/Sheet: 2026-12-18, 18/12/2026, 18-12-26, 18.12.2026 → "2026-12-18" (đọc ngày/tháng kiểu Việt Nam) */
 function ldParseDay(s){s=String(s||'').trim();if(!s)return '';let m;
   if((m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/)))return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);
@@ -2308,7 +2320,7 @@ function viewLeads(box,head){
     list.innerHTML=rows.length?`<div class="tbl-wrap"><table class="stbl"><thead><tr><th>Họ tên</th><th>Liên hệ</th><th>Nguồn / quan tâm</th><th>Đặt lịch</th><th>Mua hàng</th><th>Trạng thái</th><th>Chăm sóc</th>${allC&&SERVER?'<th>Chi nhánh</th>':''}</tr></thead><tbody>${shown.map(({l,i})=>`<tr class="click" data-ld="${esc(l.id)}">
       <td data-l="Họ tên"><b>${esc(l.name)}</b><div>${ldStage(i.stage)}</div></td>
       <td class="num small" data-l="Liên hệ" style="white-space:nowrap">${esc(l.phone||'')}${l.phone?phoneLinks(l.phone):''}${l.email?`<div class="muted">${esc(l.email)}</div>`:''}</td>
-      <td class="small" data-l="Nguồn">${esc(l.source||'')}${l.interest?`<div class="muted">${esc(l.interest)}</div>`:''}${l.log&&l.log.length?`<div class="muted">Gần nhất: ${esc(l.log[l.log.length-1].text.slice(0,80))}</div>`:''}</td>
+      <td class="small" data-l="Nguồn">${esc(l.source||'')}${(x=>(x.prod?`<div><b>${esc(x.prod)}</b></div>`:'')+(x.od||x.os?`<div class="muted num">MP ${esc(x.od||'—')} · MT ${esc(x.os||'—')}</div>`:'')+(x.rest?`<div class="muted">${esc(x.rest)}</div>`:''))(ldSplit(l))}${l.log&&l.log.length?`<div class="muted">Gần nhất: ${esc(l.log[l.log.length-1].text.slice(0,80))}</div>`:''}</td>
       <td class="num small" data-l="Đặt lịch">${i.book?esc(bkDay(i.book)):'<span class="muted">Chưa</span>'}</td>
       <td class="num small" data-l="Mua hàng">${i.n?`<b>${fmtDate(i.buyLast)}</b><div class="muted">${i.n} lần mua${i.sum?' · '+money(i.sum):''}</div>`:'<span class="muted">Chưa</span>'}</td>
       <td data-l="Trạng thái">${ldPill(l.status)}${l.nextAt?`<div class="small muted">Hẹn gọi ${esc(bkDay(l.nextAt))}</div>`:''}${call(l)?' <span class="pill bad">Cần gọi</span>':''}</td>
@@ -2330,7 +2342,7 @@ async function ldSave(item,extra){
   const ph=item.phone!==undefined?ldPhone(item.phone):undefined;
   if(item.phone&&!ph)throw new Error('Số điện thoại không hợp lệ: '+item.phone);
   const old=item.id?LD.find(x=>x.id===item.id):null,o=old?{...old}:{id:uid(),createdAt:Date.now(),status:'moi',log:[],branchId:custBr()};
-  ['name','email','addr','source','interest','note','birth','nextAt','status'].forEach(k=>{if(item[k]!==undefined)o[k]=String(item[k]).trim()});if(ph!==undefined)o.phone=ph;
+  ['name','email','addr','source','interest','product','odPow','osPow','note','birth','nextAt','status'].forEach(k=>{if(item[k]!==undefined)o[k]=String(item[k]).trim()});if(ph!==undefined)o.phone=ph;
   if(!o.phone&&!o.email)throw new Error('Cần số điện thoại hoặc email');
   if(o.phone&&LD.some(x=>x.phone===o.phone&&x.id!==o.id))throw new Error('Số '+o.phone+' đã có trong danh sách tiềm năng');
   if(!o.name)o.name=o.phone||o.email;
@@ -2349,12 +2361,14 @@ function leadEdit(l,after){
     <label class="f">Nguồn<input id="le_s" list="le_sl" placeholder="Facebook, Zalo, Google, giới thiệu…" value="${v('source')}"><datalist id="le_sl">${['Facebook','Zalo','TikTok','Google','Website','Giới thiệu','Khách vãng lai','Sự kiện'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
     <label class="f">Hẹn gọi lại<input id="le_x" type="date" value="${v('nextAt')}"></label></div>
     <label class="f" style="margin-top:8px">Địa chỉ<input id="le_a" value="${v('addr')}"></label>
-    <label class="f" style="margin-top:8px">Quan tâm<input id="le_i" placeholder="VD: kính cận trẻ em, tròng đổi màu, đo mắt…" value="${v('interest')}"></label>
+    ${(()=>{const x=l?ldSplit(l):{prod:'',od:'',os:'',rest:''};return `<label class="f" style="margin-top:8px">Sản phẩm quan tâm<input id="le_pr" placeholder="VD: Black BT01, tròng đổi màu" value="${esc(x.prod)}"></label>
+    <div class="grid2" style="margin-top:8px"><label class="f">Độ MP (mắt phải)<input id="le_od" inputmode="decimal" placeholder="VD: -2.00" value="${esc(x.od)}"></label><label class="f">Độ MT (mắt trái)<input id="le_os" inputmode="decimal" placeholder="VD: -1.50" value="${esc(x.os)}"></label></div>
+    <label class="f" style="margin-top:8px">Quan tâm khác<input id="le_i" placeholder="VD: kính cận trẻ em, đo mắt…" value="${esc(x.rest)}"></label>`})()}
     <label class="f" style="margin-top:8px">Ghi chú<textarea id="le_t" rows="2">${v('note')}</textarea></label>
     ${SERVER&&brs.length>1?`<label class="f" style="margin-top:8px">Chi nhánh phụ trách<select id="le_br">${brs.map(x=>`<option value="${x.id}"${x.id===def?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="le_ok">Lưu</button></div>`,
   {onMount:(m,close)=>{$('#le_ok',m).onclick=async()=>{const b=$('#le_ok',m);b.disabled=true;
-    const it={id:l?l.id:undefined,name:$('#le_n',m).value,phone:$('#le_p',m).value,email:$('#le_e',m).value,birth:$('#le_b',m).value,source:$('#le_s',m).value,nextAt:$('#le_x',m).value,addr:$('#le_a',m).value,interest:$('#le_i',m).value,note:$('#le_t',m).value};
+    const it={id:l?l.id:undefined,name:$('#le_n',m).value,phone:$('#le_p',m).value,email:$('#le_e',m).value,birth:$('#le_b',m).value,source:$('#le_s',m).value,nextAt:$('#le_x',m).value,addr:$('#le_a',m).value,interest:$('#le_i',m).value,product:$('#le_pr',m).value,odPow:$('#le_od',m).value,osPow:$('#le_os',m).value,note:$('#le_t',m).value};
     if(!l&&!it.source)it.source='Thêm tay';const s=$('#le_br',m);
     try{await ldSave(it,s?{branch:s.value}:{branch:def});close();after&&after();toast('Đã lưu khách tiềm năng')}catch(e){toast(e.message);b.disabled=false}}}});
 }
@@ -2362,7 +2376,7 @@ function leadDetail(l,after){
   const isC=l.customerId&&cust(l.customerId),I=ldInfo(l);
   modal(`<div class="mhead"><h2>${esc(l.name)} ${ldPill(l.status)}</h2><button class="mx" data-close aria-label="Đóng">✕</button></div>
     <div class="small" style="margin-bottom:10px;line-height:1.7">${l.phone?`<span class="num"><b>${esc(l.phone)}</b></span>${phoneLinks(l.phone,true)}<br>`:''}${l.email?esc(l.email)+'<br>':''}${l.addr?esc(l.addr)+'<br>':''}
-      ${l.source?'Nguồn: <b>'+esc(l.source)+'</b><br>':''}${l.interest?'Quan tâm: '+esc(l.interest)+'<br>':''}${l.birth?'Ngày sinh: '+esc(l.birth)+'<br>':''}${l.note?'<span class="muted">'+esc(l.note)+'</span><br>':''}
+      ${l.source?'Nguồn: <b>'+esc(l.source)+'</b><br>':''}${(()=>{const x=ldSplit(l);return (x.prod?'Sản phẩm quan tâm: <b>'+esc(x.prod)+'</b><br>':'')+(x.od||x.os?'Độ MP: <b class="num">'+esc(x.od||'—')+'</b> · Độ MT: <b class="num">'+esc(x.os||'—')+'</b>'+(x.many?' <span class="muted">(nhiều độ, kiểm tra lại)</span>':'')+'<br>':'')+(x.rest?'Quan tâm: '+esc(x.rest)+'<br>':'')})()}${l.birth?'Ngày sinh: '+esc(l.birth)+'<br>':''}${l.note?'<span class="muted">'+esc(l.note)+'</span><br>':''}
       <span class="muted">${l.branchId&&SERVER?esc(brName(l.branchId))+' · ':''}Thêm ${l.createdAt?fmtDate(l.createdAt):''}${l.createdBy?' bởi '+esc(l.createdBy):''}</span></div>
     <div class="receipt small" style="margin-bottom:12px;line-height:1.8">${ldStage(I.stage)}<br>
       Đặt lịch: ${I.book?'<b>'+esc(bkDay(I.book))+'</b>':'<span class="muted">chưa đặt lịch</span>'}<br>
@@ -2463,7 +2477,7 @@ function leadImport(after){
       try{await ldLoad(false);
         if(SERVER){for(let i=0;i<parsed.items.length;i+=500){const d=await api('posLeadImport',{items:parsed.items.slice(i,i+500),branch:br,source:src});add+=d.added;up+=d.updated;oth+=d.otherBranch||0;LD=d.list;LD_T=Date.now()}}
         else{parsed.items.forEach(it=>{if(!it.source)it.source=src;const h=LD.find(x=>it.phone?x.phone===it.phone:x.email===it.email);
-          if(h){let ch=0;['name','email','addr','source','interest','birth'].forEach(k=>{if(it[k]&&!h[k]){h[k]=it[k];ch=1}});if(it.note&&!(h.note||'').includes(it.note)){h.note=(h.note?h.note+' | ':'')+it.note;ch=1}if(ch){h.updatedAt=Date.now();up++}}
+          if(h){let ch=0;['name','email','addr','source','interest','product','odPow','osPow','birth'].forEach(k=>{if(it[k]&&!h[k]){h[k]=it[k];ch=1}});if(it.note&&!(h.note||'').includes(it.note)){h.note=(h.note?h.note+' | ':'')+it.note;ch=1}if(ch){h.updatedAt=Date.now();up++}}
           else{LD.push({id:uid(),createdAt:Date.now(),updatedAt:Date.now(),status:'moi',log:[],branchId:custBr(),...it,buys:(it.buys||[]).map(b=>({id:uid(),...b}))});add++}
           if(h&&it.buys){const have=new Set((h.buys||[]).map(b=>b.date+'|'+b.product));it.buys.forEach(b=>{if(!have.has(b.date+'|'+b.product))(h.buys=h.buys||[]).push({id:uid(),...b})})}});ldLocal()}
       }catch(e){toast(ldOld(e).message);b.disabled=false;b.textContent='Nhập';return}

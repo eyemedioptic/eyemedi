@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-18e';
+var POS_CODE_VERSION = '2026-12-18f';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2216,6 +2216,7 @@ function posLeadClean_(it, old) {
   set('interest', clean_(it.interest, 200));
   set('note', clean_(it.note, 500));
   set('birth', clean_(it.birth, 20));
+  ['product', 'odPow', 'osPow'].forEach(function (k) { if (it[k] !== undefined) o[k] = clean_(it[k], k === 'product' ? 200 : 20); });   // sản phẩm quan tâm, độ MP, độ MT
   if (it.nextAt !== undefined) o.nextAt = posLeadDay_(it.nextAt);
   if (it.status !== undefined && POS_LEAD_ST[it.status]) o.status = it.status;
   if (it.buys) o.buys = posLeadBuys_((o.buys || []).concat(it.buys));
@@ -2288,7 +2289,7 @@ API.posLeadImport = function (r) {
     if (hit) {
       if (!posSeeAllCust_(nv) && posMyBranches_(nv).indexOf(hit.branchId) < 0) { other++; return; }
       var before = JSON.stringify(hit);
-      ['name', 'email', 'addr', 'source', 'interest', 'birth'].forEach(function (k) { if (o[k] && !hit[k]) hit[k] = o[k]; });
+      ['name', 'email', 'addr', 'source', 'interest', 'product', 'odPow', 'osPow', 'birth'].forEach(function (k) { if (o[k] && !hit[k]) hit[k] = o[k]; });
       if (hit.name === hit.phone && o.name !== o.phone) hit.name = o.name;
       if (o.buys && o.buys.length) hit.buys = posLeadBuys_((hit.buys || []).concat(o.buys));
       if (o.note && String(hit.note || '').indexOf(o.note) < 0) hit.note = (hit.note ? hit.note + ' | ' : '') + o.note;
