@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-18d';
+var POS_CODE_VERSION = '2026-12-18e';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2193,6 +2193,16 @@ API.posBookingSheetSave = function (r) {
 var POS_LEAD_ST = { moi: 'Mới', dang: 'Đang chăm sóc', hen: 'Đã hẹn', chuyen: 'Đã thành khách', bo: 'Không tiềm năng' };
 function posLeadEmail_(s) { s = String(s || '').trim().toLowerCase(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s) ? s.slice(0, 120) : ''; }
 function posLeadDay_(s) { s = String(s || '').trim(); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : (posBkDate_(s) || ''); }
+function posLeadBuys_(list) {   // lịch sử mua hàng nhập từ file / thêm tay: [{id, date, product, note, at}]
+  var seen = {}, out = [];
+  [].concat(list || []).forEach(function (b) {
+    var d = posLeadDay_(b && b.date); if (!d) return;
+    var o = { id: String(b.id || Utilities.getUuid().slice(0, 8)), date: d, product: clean_(b.product, 200), note: clean_(b.note, 200), at: Number(b.at) || Date.now() };
+    var k = d + '|' + o.product; if (seen[k]) return; seen[k] = 1; out.push(o);
+  });
+  out.sort(function (a, b) { return b.date.localeCompare(a.date); });
+  return out.slice(0, 60);
+}
 function posLeadClean_(it, old) {
   var o = old ? JSON.parse(JSON.stringify(old)) : { id: Utilities.getUuid().slice(0, 12), createdAt: Date.now(), status: 'moi', log: [] };
   var set = function (k, v) { if (v !== undefined && v !== null && String(v).trim() !== '') o[k] = v; };
@@ -2208,6 +2218,7 @@ function posLeadClean_(it, old) {
   set('birth', clean_(it.birth, 20));
   if (it.nextAt !== undefined) o.nextAt = posLeadDay_(it.nextAt);
   if (it.status !== undefined && POS_LEAD_ST[it.status]) o.status = it.status;
+  if (it.buys) o.buys = posLeadBuys_((o.buys || []).concat(it.buys));
   if (!o.phone && !o.email) throw new Error('Cần số điện thoại hoặc email');
   if (!o.name) o.name = o.phone || o.email;
   return o;
@@ -2243,6 +2254,8 @@ API.posLeadSave = function (r) {
   var o = posLeadClean_(it, old);
   if (!old || (r.branch && posSeeAllCust_(nv))) o.branchId = posLeadPickBr_(nv, r.branch || (old && old.branchId));
   if (o.phone) posData_('lead').forEach(function (x) { if (x.phone === o.phone && x.id !== o.id) throw new Error('Số ' + o.phone + ' đã có trong danh sách tiềm năng (' + x.name + ')'); });
+  if (it.addBuy) o.buys = posLeadBuys_((o.buys || []).concat([it.addBuy]));
+  if (it.delBuy) o.buys = (o.buys || []).filter(function (b) { return b.id !== String(it.delBuy); });
   if (it.careKeys && it.careKeys.length) {   // mốc chăm sóc 7/30/60/90 ngày đã làm: "YYYY-MM-DD|7"
     o.care = o.care || {};
     [].concat(it.careKeys).slice(0, 8).forEach(function (k) { k = String(k); if (/^\d{4}-\d{2}-\d{2}\|(7|30|60|90)$/.test(k) && !o.care[k]) o.care[k] = Date.now(); });
@@ -2277,6 +2290,7 @@ API.posLeadImport = function (r) {
       var before = JSON.stringify(hit);
       ['name', 'email', 'addr', 'source', 'interest', 'birth'].forEach(function (k) { if (o[k] && !hit[k]) hit[k] = o[k]; });
       if (hit.name === hit.phone && o.name !== o.phone) hit.name = o.name;
+      if (o.buys && o.buys.length) hit.buys = posLeadBuys_((hit.buys || []).concat(o.buys));
       if (o.note && String(hit.note || '').indexOf(o.note) < 0) hit.note = (hit.note ? hit.note + ' | ' : '') + o.note;
       if (JSON.stringify(hit) === before) { same++; return; }
       hit.updatedAt = Date.now(); touched[hit.id] = hit; upd++;
