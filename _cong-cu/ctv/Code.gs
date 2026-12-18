@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-18c';
+var POS_CODE_VERSION = '2026-12-18d';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2143,7 +2143,7 @@ API.posBookingSet = function (r) {
       if (!phone) throw new Error('Số điện thoại trong lịch hẹn không hợp lệ (' + b.phone + '), sửa trong Sheet rồi xác nhận lại');
       posData_('lead').forEach(function (x) { if (x.phone === phone) lead = x; });
       if (!lead) lead = { id: Utilities.getUuid().slice(0, 12), createdAt: Date.now(), createdBy: nv.full_name, name: b.name || phone, phone: phone, source: 'Đặt lịch web', interest: b.type || 'Đặt lịch đo mắt', note: b.note || '', branchId: br, log: [] };
-      lead.status = 'hen'; lead.nextAt = b.date || lead.nextAt || ''; lead.bookingId = b.id; lead.updatedAt = Date.now(); lead.by = nv.full_name;
+      lead.status = 'hen'; lead.nextAt = b.date || lead.nextAt || ''; lead.bookingId = b.id; lead.bookDate = b.date || ''; lead.bookTime = b.time || ''; lead.updatedAt = Date.now(); lead.by = nv.full_name;
       lead.log = (lead.log || []).concat([{ at: Date.now(), by: nv.full_name, text: 'Xác nhận lịch hẹn ' + [b.date, b.time].filter(Boolean).join(' ') + (note ? ' · ' + note : '') }]).slice(-30);
       posPut_('lead', lead, nv);
     } else if (status === 'xac_nhan' || status === 'den' || (old && old.customerId)) {
@@ -2243,6 +2243,10 @@ API.posLeadSave = function (r) {
   var o = posLeadClean_(it, old);
   if (!old || (r.branch && posSeeAllCust_(nv))) o.branchId = posLeadPickBr_(nv, r.branch || (old && old.branchId));
   if (o.phone) posData_('lead').forEach(function (x) { if (x.phone === o.phone && x.id !== o.id) throw new Error('Số ' + o.phone + ' đã có trong danh sách tiềm năng (' + x.name + ')'); });
+  if (it.careKeys && it.careKeys.length) {   // mốc chăm sóc 7/30/60/90 ngày đã làm: "YYYY-MM-DD|7"
+    o.care = o.care || {};
+    [].concat(it.careKeys).slice(0, 8).forEach(function (k) { k = String(k); if (/^\d{4}-\d{2}-\d{2}\|(7|30|60|90)$/.test(k) && !o.care[k]) o.care[k] = Date.now(); });
+  }
   if (it.logText) { o.log = (o.log || []).concat([{ at: Date.now(), by: nv.full_name, text: clean_(it.logText, 300) }]).slice(-30); o.lastAt = Date.now(); if (o.status === 'moi') o.status = 'dang'; }
   o.updatedAt = Date.now(); o.by = nv.full_name;
   if (!old) o.createdBy = nv.full_name;
