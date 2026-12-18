@@ -499,7 +499,7 @@ const parseNum=v=>{const n=Number(String(v).replace(/[^\d-]/g,''));return isNaN(
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 
 function save(){if(SERVER)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r)}}catch(e){}if(!S)S=seed();migrate()}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r)}}catch(e){}if(!S)S=seed();migrate();noteRxAll()}
 function migrate(){
   if(!S.branches)S.branches=DEFAULT_BRANCHES.map(b=>({...b}));
   if(S.sample&&!S._brDone){S._brDone=1;S.orders.forEach((o,i)=>{if(!o.branchId)o.branchId=['cn1','cn2','cn4'][i%3]});S.products.forEach(p=>{if(!p.service&&!p.stocks){const a=Math.ceil(p.stock*0.6);p.stocks={cn1:a,cn2:p.stock-a}}})}
@@ -582,6 +582,9 @@ function toast(msg,opt){opt=opt||{};$$('.toast').forEach(x=>x.remove());const t=
 /* Thông báo trạng thái đơn: hiện ngay khi chuyển, nổi rõ hơn toast thường */
 function statusToast(code,st,note){const s=STATUS[st]||[st,'neu'];return toast('',{cls:'st st-'+s[1],ms:note==='wait'?0:5000,html:note==='wait'?`<span class="spin"></span>Đang chuyển đơn <b>${esc(code)}</b> sang <b>${esc(s[0])}</b>…`:`<div class="st-h">${note?esc(note):'Đã chuyển trạng thái đơn'}</div><div>Đơn <b>${esc(code)}</b> → <span class="pill ${s[1]}">${esc(s[0])}</span></div>`})}
 const ST_SEEN=new Map();
+/* Đơn máy này vừa lưu (nháp, sửa, hoàn thành…): ghi nhớ để vòng kiểm tra không báo lại như thay đổi của máy khác */
+const UPD_SEEN=new Map(),MINE_T=new Map();
+function touched(o){if(!o||!o.id)return;ST_SEEN.set(o.id,o.status);MINE_T.set(o.id,Date.now());if(SERVER)setTimeout(pollNotices,1500)}
 function modal(html,{wide=false,onMount}={}){
   const ov=document.createElement('div');ov.className='ov';
   ov.innerHTML=`<div class="modal${wide?' wide':''}" role="dialog" aria-modal="true">${html}</div>`;
@@ -900,13 +903,13 @@ async function saveEdit(){
   {const cu=cust(cart.customerId),r=cartRx(cu);if(r)n.rx=JSON.parse(JSON.stringify(r))}
   if(SERVER&&STN().length){n.sellerId=cartSeller();n.careId=cartCare()}
   if(SERVER){const b=$('#checkout');b&&(b.disabled=true,b.textContent='Đang lưu…');
-    try{const d=await api('posOrderUpdate',{id:o.id,order:n});upsert(S.orders,d.order);mergeProducts(d.products)}catch(e){oldServerToast(e);renderCart();return}}
+    try{const d=await api('posOrderUpdate',{id:o.id,order:n});upsert(S.orders,d.order);mergeProducts(d.products);touched(d.order)}catch(e){oldServerToast(e);renderCart();return}}
   else{
     const d={};o.items.forEach(i=>d[i.pid]=(d[i.pid]||0)+i.qty);n.items.forEach(i=>d[i.pid]=(d[i.pid]||0)-i.qty);
     Object.entries(d).forEach(([pid,q])=>{const p=prod(pid);if(q&&p&&!p.service){adjStock(p,q,o.branchId);S.stockLog.push({id:uid(),date:Date.now(),pid,qty:q,type:q>0?'huy':'ban',note:'Sửa đơn '+o.code})}});
     Object.assign(o,n,{subtotal:t.sub,total:t.total});save()}
-  const code=o.code;resetCart();renderCart();renderGrid();renderNotice();toast('Đã lưu sửa đơn '+code);
-  showReceipt(S.orders.find(x=>x.id===o.id));
+  const code=o.code,fo=S.orders.find(x=>x.id===o.id)||o;resetCart();renderCart();renderGrid();renderNotice();
+  showReceipt(fo);statusToast(code,fo.status,'Đã cập nhật đơn');
 }
 function editShipInfo(o){
   modal(`<h2>Sửa đơn ${esc(o.code)}</h2>
@@ -920,9 +923,9 @@ function editShipInfo(o){
   {onMount:(m,close)=>{$('#ei_ok',m).onclick=async()=>{
     const n={carrier:$('#ei_car',m).value,trackingCode:$('#ei_trk',m).value.trim(),address:$('#ei_addr',m).value.trim(),note:$('#ei_note',m).value.trim()};
     const es=$('#ei_sel',m);if(es){n.sellerId=es.value;n.careId=$('#ei_care',m).value}
-    if(SERVER){try{const d=await api('posOrderUpdate',{id:o.id,order:n,infoOnly:true});upsert(S.orders,d.order)}catch(e){oldServerToast(e);return}}
+    if(SERVER){try{const d=await api('posOrderUpdate',{id:o.id,order:n,infoOnly:true});upsert(S.orders,d.order);touched(d.order)}catch(e){oldServerToast(e);return}}
     else{Object.assign(o,n);save()}
-    close();route();toast('Đã lưu đơn '+o.code);showReceipt(S.orders.find(x=>x.id===o.id))}}});
+    close();route();const fo=S.orders.find(x=>x.id===o.id)||o;showReceipt(fo);statusToast(o.code,fo.status,'Đã cập nhật đơn')}}});
 }
 async function checkout(asDraft){
   if(!cart.items.length)return;
@@ -939,10 +942,10 @@ async function checkout(asDraft){
   const o={id:uid(),branchId:CUR_BR,branchName:brName(CUR_BR),code:cart.draftCode||'DH'+(++S.seq),date:Date.now(),customerId:cart.customerId,items:cart.items.map(i=>({...i})),subtotal:t.sub,discount:t.disc,shipFee:t.ship,total:t.total,method:cart.method,paid:paidNow?(cart.method==='cash'&&cart.given?Math.max(t.total,parseNum(cart.given)):t.total):0,status:st,paidNow,cashed:paidNow,draftId:cart.draftId||undefined,carrier:cart.carrier||'',channel:cart.channel,address:online||shipNeeded()?cart.address:'',note:cart.note,rx:cu&&cartRx(cu)?JSON.parse(JSON.stringify(cartRx(cu))):null};
   if(SERVER&&STN().length){o.sellerId=cartSeller();o.careId=cartCare()}
   if(ctv&&cart.channel==='ctv'){o.ctvId=ctv.id;o.commission=Math.round((t.sub-t.disc)*ctv.rate/100)}
-  let fin=o;
+  let fin=o;const wasDraft=!!cart.draftId;
   if(SERVER){
     const b=$(asDraft?'#saveDraft':'#checkout');b&&(b.disabled=true,b.textContent='Đang lưu…');
-    try{const d=await api('posCreateOrder',{order:o,allowNegative:true});fin=d.order;if(fin.status!==st)throw new Error('Máy chủ chưa cập nhật bản Code.gs mới, đơn đã lưu ở trạng thái '+STATUS[fin.status][0]);upsert(S.orders,fin);seenOrders&&seenOrders.add(fin.id);mergeProducts(d.products)}
+    try{const d=await api('posCreateOrder',{order:o,allowNegative:true});fin=d.order;if(fin.status!==st)throw new Error('Máy chủ chưa cập nhật bản Code.gs mới, đơn đã lưu ở trạng thái '+STATUS[fin.status][0]);upsert(S.orders,fin);seenOrders&&seenOrders.add(fin.id);mergeProducts(d.products);touched(fin)}
     catch(e){toast(e.message);renderCart();return}
   }else{
     delete o.paidNow;const did=o.draftId;delete o.draftId;if(did){o.id=did;S.orders=S.orders.filter(x=>x.id!==did)}
@@ -950,8 +953,9 @@ async function checkout(asDraft){
     if(st==='done')o.doneAt=o.date;S.orders.push(o);if(o.cashed)cashForOrderLocal(o,'done');save();
   }
   resetCart();renderCart();renderGrid();renderNotice();
-  if(st==='draft'){toast('Đã lưu nháp '+fin.code+'. Mở lại ở Đơn hàng › Đơn nháp');return}
-  if(st!=='done'){toast('Đã tạo đơn '+fin.code+': '+STATUS[st][0].toLowerCase());showReceipt(fin)}else showReceipt(fin,true);
+  if(st==='draft'){statusToast(fin.code,'draft','Đã lưu nháp · mở lại ở Đơn hàng › Đơn nháp');return}
+  if(st!=='done')showReceipt(fin);else showReceipt(fin,true);
+  statusToast(fin.code,fin.status,st==='done'?'Đã hoàn thành đơn':(wasDraft?'Đã chốt đơn nháp':'Đã tạo đơn'));
   if(preSold)setTimeout(()=>toast(`Có ${preSold} mã bán trước khi có hàng, xem ở Kho hàng › Cần nhập bổ sung`),online?2600:300);
 }
 /* Độ kính nhập thiếu dấu chấm: -225 -> -2.25, 100 -> 1.00 */
@@ -1342,7 +1346,7 @@ function lensOrder(o,back){
       if(JSON.stringify(x.rx)===JSON.stringify(o.rx)||['draft','cancelled'].includes(o.status))return;
       const nr=JSON.parse(JSON.stringify(x.rx));
       if(!SERVER){o.rx=nr;save();toast('Đã lưu toa này vào đơn '+o.code);return}
-      try{const d=await api('posOrderUpdate',{id:o.id,order:{rx:nr},infoOnly:true});upsert(S.orders,d.order);
+      try{const d=await api('posOrderUpdate',{id:o.id,order:{rx:nr},infoOnly:true});upsert(S.orders,d.order);touched(d.order);
         if(JSON.stringify(d.order.rx)===JSON.stringify(nr)){o.rx=nr;toast('Đã lưu toa này vào đơn '+o.code)}else toast('Máy chủ chưa cập nhật, toa chỉ đổi trên phiếu này')}
       catch(e){toast('Phiếu đã đổi toa nhưng chưa lưu vào đơn: '+e.message)}});
   }});
@@ -2162,7 +2166,7 @@ function rowsToCustomers(rows){
     if(seen.has(phone))return;seen.add(phone);
     const rx={od:{},os:{},pd:get(r,'pd')};RX_KEYS.forEach(([e,k])=>rx[e][k]=get(r,e+k));
     const has=[...Object.values(rx.od),...Object.values(rx.os),rx.pd].some(Boolean);
-    items.push({name:name||'Khách '+phone,phone,note:get(r,'note'),rx:has?rx:null});
+    const nt=get(r,'note');items.push({name:name||'Khách '+phone,phone,note:nt,rx:has?rx:(nt&&rxFromNote(nt))||null});
   });
   return {items,bad};
 }
@@ -2186,7 +2190,7 @@ function importCustomers(){
         else show(parseDelim(await f.text()))}catch(err){toast(err.message)}};
     $('#im_ok',m).onclick=async()=>{if(!parsed||!parsed.items.length)return;const b=$('#im_ok',m);b.disabled=true;b.textContent='Đang nhập…';
       let add=0,up=0,oth=0;
-      if(SERVER){try{for(let i=0;i<parsed.items.length;i+=500){const d=await api('posImportCustomers',{items:parsed.items.slice(i,i+500),branch:custBr()});add+=d.added;up+=d.updated;oth+=d.otherBranch||0;S.customers=d.customers}}catch(e){oldServerToast(e);b.disabled=false;b.textContent='Nhập';return}}
+      if(SERVER){try{for(let i=0;i<parsed.items.length;i+=500){const d=await api('posImportCustomers',{items:parsed.items.slice(i,i+500),branch:custBr()});add+=d.added;up+=d.updated;oth+=d.otherBranch||0;S.customers=d.customers;noteRxAll()}}catch(e){oldServerToast(e);b.disabled=false;b.textContent='Nhập';return}}
       else{parsed.items.forEach(it=>{const c=S.customers.find(x=>x.phone===it.phone);if(c){Object.assign(c,{name:it.name,...(it.note?{note:it.note}:{}),...(it.rx?{rx:it.rx}:{})});up++}else{S.customers.push({id:uid(),createdAt:Date.now(),branchId:custBr(),...it});add++}});save()}
       close();route();toast(`Đã nhập: thêm ${add} khách mới, cập nhật ${up} khách`+(oth?`, bỏ qua ${oth} số đã là khách của chi nhánh khác`:''));
     };
@@ -2848,6 +2852,53 @@ function printCustomer(c,hi){
     $('#backC',m).onclick=()=>{close();customerDetail(c)};
   }});
 }
+/* Tự nhận độ kính từ ghi chú khách: "MP cận 2 độ, MT cận 1.5 độ", "mắt phải -2.00/-0.50x180", "OD -2.25 OS -1.75", "2 mắt cận 3 độ rưỡi", "phải 200 trái 150", "PD 62".
+   Trả {od,os,pd} hoặc null. Không dấu (cận/viễn) mà không có chữ viễn thì hiểu là độ cận (số âm). */
+function rxFromNote(txt){
+  let t=' '+norm(txt).replace(/(\d),(\d)/g,'$1.$2').replace(/[–—−]/g,'-')+' ';
+  if(!/\d/.test(t))return null;
+  t=t.replace(/\b(?:con|ban|be|em|anh)\s+trai\b/g,' ').replace(/\bphai\s+(?:lam|doi|lay|den|tra|mua|chon|deo|kham|do\b)/g,' ');
+  const pdM=t.match(/\b(?:pd|dong tu|kc dong tu)\s*[:=]?\s*(\d{2}(?:\.\d)?(?:\s*\/\s*\d{2}(?:\.\d)?)?)/);
+  if(pdM)t=t.replace(pdM[0],' ');
+  const MK=[[/\b(?:mat phai|mat p|m\.?p|od|phai|r(?=\s*[:=]))\b/g,'od'],[/\b(?:mat trai|mat t|m\.?t|os|trai|l(?=\s*[:=]))\b/g,'os'],[/\b(?:(?:ca\s*)?(?:2|hai)\s*(?:mat|ben)|ca\s*hai|ou)\b/g,'ou']];
+  const marks=[];MK.forEach(([re,e])=>{let m;re.lastIndex=0;while((m=re.exec(t)))marks.push({i:m.index,j:m.index+m[0].length,e})});
+  marks.sort((a,b)=>a.i-b.i);
+  const glob=/vien/.test(t)&&!/\bcan\b/.test(t)?1:-1;
+  const NUM=/(can thi|can|vien thi|vien|loan thi|loan|lao thi|lao|do cong|add|sph|cyl|axis|ax|truc|x|@|\*)?\s*[:=]?\s*([+-]?\d+(?:\.\d+)?|plano)(\s*(?:do|d)\b)?(\s*ruoi)?/g;
+  const seg=(s,ctx)=>{const r={};let kind=ctx,last='';let m;NUM.lastIndex=0;
+    while((m=NUM.exec(s))){const kw=m[1]||'';let raw=m[2];
+      if(/^(can|vien|loan|lao|do cong|add|sph|cyl)/.test(kw))kind=kw.split(' ')[0]==='do'?'add':kw.split(' ')[0];
+      const isAx=/^(axis|ax|truc|x|@|\*)$/.test(kw)||(!kw&&last==='cyl'&&/^\d{1,3}$/.test(raw)&&+raw<=180&&+raw>=0&&r.ax==null);
+      if(isAx){const a=+raw;if(/^\d{1,3}$/.test(raw)&&a>=0&&a<=180)r.ax=String(a);last='ax';continue}
+      let v=raw==='plano'?0:parseFloat(raw);const sg=/^[+-]/.test(raw);
+      if(/^[+-]?\d{3,4}$/.test(raw)&&Math.abs(v)%25===0)v=v/100;
+      if(m[4])v=(v<0?-1:1)*(Math.abs(v)+0.5);
+      let k;
+      if(kw&&/^(loan|cyl)/.test(kw)||(!kw&&kind==='loan'&&last!=='')||(!kw&&last==='sph'&&sg&&kind!=='loan'&&r.cyl==null))k='cyl';
+      else if(kind==='lao'||kind==='add')k='add';
+      else k=r.sph==null?'sph':r.cyl==null&&sg?'cyl':null;
+      if(!k)continue;
+      if(k==='sph'){if(!sg)v=Math.abs(v)*(kind==='vien'?1:kind==='can'?-1:glob);if(Math.abs(v)>30)continue}
+      if(k==='cyl'){if(!sg)v=-Math.abs(v);if(Math.abs(v)>10)continue}
+      if(k==='add'){v=Math.abs(v);if(v>4)continue}
+      if(r[k]!=null)continue;r[k]=dioStr(Math.round(v*4)/4);if(k==='add'&&r.add==='Plano')r.add='';last=k}
+    return r};
+  const out={od:{},os:{}};
+  const put=(e,r)=>Object.entries(r).forEach(([k,v])=>{if(v!==''&&out[e][k]==null)out[e][k]=v});
+  if(!marks.length){if(!/\b(can|vien|loan|lao|sph)\b/.test(t))return null;const r=seg(t,'');put('od',r);put('os',r)}
+  else{const pre=t.slice(0,marks[0].i),ctx=(pre.match(/\b(can|vien|loan|lao)\b(?!.*\b(can|vien|loan|lao)\b)/)||[])[1]||'';
+    marks.forEach((mk,n)=>{const s=t.slice(mk.j,n+1<marks.length?marks[n+1].i:t.length);const r=seg(s,ctx);if(mk.e==='ou'){put('od',r);put('os',r)}else put(mk.e,r)})}
+  const has=e=>Object.keys(out[e]).length;
+  if(!has('od')&&!has('os'))return null;
+  ['od','os'].forEach(e=>['sph','cyl','ax','add'].forEach(k=>{if(out[e][k]==null)out[e][k]=''}));
+  out.pd=pdM?pdM[1].replace(/\s+/g,''):'';
+  return out;
+}
+const rxBlank=rx=>!rx||![...Object.values(rx.od||{}),...Object.values(rx.os||{}),rx.pd,rx.note].some(v=>String(v??'').trim());
+/* Khách chưa có toa mà ghi chú có độ (MP/MT) thì tự chép vào toa gần nhất; đánh dấu _rxAuto (không lưu thành trường riêng) để nhắc kiểm tra lại */
+function noteRxOne(c){if(!c||!c.note||!rxBlank(c.rx)||(c.rxHistory||[]).length)return c;const r=rxFromNote(c.note);if(!r)return c;
+  c.rx=r;try{Object.defineProperty(c,'_rxAuto',{value:true,enumerable:false,configurable:true,writable:true})}catch(e){}return c}
+function noteRxAll(){(S&&S.customers||[]).forEach(noteRxOne)}
 /* Lịch sử đơn kính của khách: c.rxHistory [{id,date,by,rx}], mới nhất trước. Khách cũ chỉ có c.rx thì coi như 1 lần đo. */
 function rxCompare(h,acts){
   const d=(e,k)=>{const v=((e||{})[k])||'';return esc(k==='ax'?v:fmtDio(v))};
@@ -2860,7 +2911,7 @@ function rxPush(c,rx,date,by){const h=(c.rxHistory||[]).slice();if(!h.length&&c.
 const rxSum=e=>{e=e||{};return (fmtDio(e.sph)||'—')+(e.cyl?' '+fmtDio(e.cyl)+(e.ax?' x'+e.ax:''):'')};
 function rxOptLabel(h,k){const r=h.rx||{},ad=(r.od||{}).add||(r.os||{}).add;return `${h.date?fmtDate(h.date):'Không rõ ngày'}${k===0?' (mới nhất)':''} · MP ${rxSum(r.od)} / MT ${rxSum(r.os)}${ad?' · ADD '+fmtDio(ad):''}${r.pd?' · PD '+r.pd:''}${r.note?' · '+String(r.note).slice(0,30):''}`}
 function rxPickIdx(H,rx){if(!rx)return -1;const j=JSON.stringify(rx);return H.findIndex(h=>JSON.stringify(h.rx)===j)}
-function rxHist(c){const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:'cur',date:0,by:'',rx:c.rx});return h}
+function rxHist(c){noteRxOne(c);const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:'cur',date:0,by:'',rx:c.rx});return h}
 function newRxForm(c,after,ed){
   const er=ed&&ed.rx||{},ev=(e,k)=>{const v=((er[e]||{})[k])||'';return k==='ax'?v:fmtDio(v)};
   const cell=(e,k)=>`<td><input data-e="${e}" data-k="${k}" aria-label="${e} ${k}"${k==='ax'?' inputmode="numeric"':''} value="${esc(ev(e,k))}"></td>`;
@@ -2896,9 +2947,10 @@ function newRxForm(c,after,ed){
     }});
 }
 function customerDetail(c){
+  noteRxOne(c);
   const os=S.orders.filter(o=>o.customerId===c.id).sort((a,b)=>b.date-a.date);
   modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${phoneLinks(c.phone,true,careDue(c))}${c.note?' · '+esc(c.note):''}</div>${careDue(c)?`<div style="margin-top:6px"><span class="pill bad">Cần tái đo kính</span> <span class="small muted">mua gần nhất ${fmtDate(custLast(c.id))}</span> <button class="btn sm" id="careOk">Đã chăm sóc</button></div>`:c.careAt?`<div class="small muted" style="margin-top:4px">Chăm sóc lần cuối: ${fmtDate(c.careAt)}</div>`:''}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="prC">In thông tin & đơn kính</button><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div></div>
-    <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="small" style="font-weight:600;flex:1">Đơn kính gần nhất</div><button class="btn sm pri" id="newRx">+ Đơn kính mới</button></div>${c.rx?rxTable(c.rx,true):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
+    <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="small" style="font-weight:600;flex:1">Đơn kính gần nhất${c._rxAuto?' <span class="pill warn" title="Phần mềm tự đọc độ MP/MT trong ghi chú khách. Kiểm tra lại, bấm Sửa thông tin & đơn kính rồi Lưu để lưu hẳn.">Tự chép từ ghi chú khách</span>':''}</div><button class="btn sm pri" id="newRx">+ Đơn kính mới</button></div>${c.rx?rxTable(c.rx,true):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
     ${rxHist(c).length>1?`<div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử đơn kính (${rxHist(c).length} lần đo) · so sánh</div>${rxCompare(rxHist(c),1)}</div>`:''}
     ${bkHistory(c)}
     <div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử mua (${os.length})</div><div class="tbl-wrap">${ordersTable(os)}</div></div>
@@ -2922,7 +2974,7 @@ function customerDetail(c){
   }});
 }
 function editCustomer(c,after){
-  const isNew=!c||!c.id;c=c||{};const rx=c.rx||{od:{sph:'',cyl:'',ax:'',add:''},os:{sph:'',cyl:'',ax:'',add:''},pd:''};
+  const isNew=!c||!c.id;c=c||{};noteRxOne(c);const rx=c.rx||{od:{sph:'',cyl:'',ax:'',add:''},os:{sph:'',cyl:'',ax:'',add:''},pd:''};
   const cell=(e,k)=>`<td><input data-e="${e}" data-k="${k}" value="${esc(rx[e][k])}" aria-label="${e} ${k}"></td>`;
   const lock=!isNew&&!can('kh_sua'),ro=lock?' readonly style="background:var(--bg2,#f3f4f6)"':'';
   modal(`<h2>${isNew?'Thêm khách hàng':lock?'Đơn kính của khách':'Sửa khách hàng'}</h2>
@@ -2939,9 +2991,15 @@ function editCustomer(c,after){
       <label class="f" style="margin-top:8px;max-width:160px">Khoảng cách đồng tử PD (mm)<input id="c_pd" value="${esc(rx.pd)}" inputmode="decimal"></label>
       ${c.rx?'<div class="small muted" style="margin-top:6px">Sửa ở đây là sửa toa gần nhất. Khách đo lại thì dùng nút <b>+ Đơn kính mới</b> để giữ toa cũ trong lịch sử.</div>':''}
       <label class="f" style="margin-top:8px">Ghi chú đơn kính<textarea id="c_rxnote" rows="2" placeholder="VD: kính nhìn xa, đổi màu, người đo...">${esc(rx.note)}</textarea></label></div>
-      <label class="f">Ghi chú khách hàng<input id="c_note" value="${esc(c.note)}" placeholder="VD: dị ứng gọng kim loại"${ro}></label>
+      <label class="f">Ghi chú khách hàng<input id="c_note" value="${esc(c.note)}" placeholder="VD: MP cận 2 độ, MT cận 1.5 độ · dị ứng gọng kim loại"${ro}></label>
+      <div class="small" id="c_rxauto" style="color:var(--accent);margin-top:-6px"${c._rxAuto?'':' hidden'}>Đã tự chép độ mắt phải, mắt trái trong ghi chú vào toa kính ở trên. Kiểm tra lại trước khi lưu.</div>
       <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
     </form>`,{wide:true,onMount:(m,close)=>{
+      const cells=[...$$('[data-e]',m),$('#c_pd',m)];if(c._rxAuto)cells.forEach(i=>{if(i.value)i.dataset.auto='1'});
+      cells.forEach(i=>i.addEventListener('input',()=>{i.dataset.auto=''}));
+      const cn=$('#c_note',m);cn.addEventListener('input',()=>{const r=rxFromNote(cn.value);
+        cells.forEach(i=>{if(i.value&&i.dataset.auto!=='1')return;const v=i.id==='c_pd'?(r&&r.pd)||'':r?((r[i.dataset.e]||{})[i.dataset.k]||''):'';i.value=v;i.dataset.auto=v?'1':''});
+        $('#c_rxauto',m).hidden=!cells.some(i=>i.dataset.auto==='1')});
       $('#cf',m).onsubmit=async e=>{e.preventDefault();
         const phone=$('#c_phone',m).value.trim();
         if(S.customers.some(x=>x.id!==c.id&&x.phone===phone)){toast('Số điện thoại này đã có khách hàng');return}
@@ -3363,6 +3421,7 @@ function afterStock(d,type,note){
 async function refreshData(){
   const d=await api('posLoad');ME=d.me;
   S={products:d.products||[],customers:d.customers||[],ctvs:d.ctvs||[],contracts:d.contracts||[],wkc:d.wkc||[],shifts:d.shifts||[],shiftCa:d.shiftCa||null,staffNames:d.staffNames||[],wkcfg:d.wkcfg||{},orders:(d.orders||[]).sort((a,b)=>a.date-b.date),stockLog:d.stockLog||[],seq:0,sample:false};
+  noteRxAll();
   S.orders.forEach(o=>{if(o.staffName==='Admin EYEMEDI')o.staffName='EYEMEDI'});
   if(ME&&ME.role==='admin'&&ME.full_name==='Admin EYEMEDI'){ME.full_name='EYEMEDI';api('posStaffSet',{id:ME.id,full_name:'EYEMEDI'}).catch(()=>{})}
   seenOrders=new Set(S.orders.map(o=>o.id));
@@ -3441,18 +3500,29 @@ function changePw(){
 }
 
 /* ---- Khung thông báo đơn hàng ---- */
-function startPolling(){stopPolling();pollNotices();pollT=setInterval(pollNotices,45000)}
+/* Kiểm tra máy chủ: 15 giây/lần khi đang mở app, 45 giây/lần khi app chạy nền; mở lại app là kiểm tra ngay */
+let POLL_AT=0,POLL_BUSY=false,NEED_REF=false;
+function pollTick(){const gap=document.hidden?45000:15000;if(Date.now()-POLL_AT>=gap-500)pollNotices()}
+function startPolling(){stopPolling();pollNotices();pollT=setInterval(pollTick,15000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&pollT&&Date.now()-POLL_AT>4000)pollNotices()});
 function stopPolling(){if(pollT)clearInterval(pollT);pollT=null}
 let SHIFT_SEEN=false;
 async function pollNotices(){
-  if(!SERVER||!ME)return;
+  if(!SERVER||!ME||POLL_BUSY)return;
+  POLL_BUSY=true;POLL_AT=Date.now();
   try{
     const n=await api('posNotices',{branch:CUR_BR==='all'?'':CUR_BR});NOTICE=n;if(n.att)ATT=n.att;
     const permsChanged=n.me&&(n.me.role!==ME.role||n.me.perms.join()!==ME.perms.join());
-    const fresh=(n.latest||[]).filter(o=>seenOrders&&!seenOrders.has(o.id));
+    // n.recent (máy chủ mới): các đơn vừa sửa gần nhất theo updated_at, gồm cả đơn cũ vừa lưu nháp/cập nhật/hoàn thành; máy chủ cũ chỉ có n.latest (8 đơn tạo sau cùng)
+    const L=n.recent||n.latest||[],now=Date.now(),mine=l=>{const t=MINE_T.get(l.id);return t&&now-t<120000};
+    const fresh=L.filter(o=>seenOrders&&!seenOrders.has(o.id)&&!mine(o));
     // Đơn do người khác vừa chuyển trạng thái (so với lần thấy gần nhất trên máy này)
-    const moved=(n.latest||[]).filter(l=>{if(fresh.includes(l))return false;const loc=S.orders.find(x=>x.id===l.id);const prev=ST_SEEN.has(l.id)?ST_SEEN.get(l.id):loc&&loc.status;return prev&&prev!==l.status});
-    (n.latest||[]).forEach(l=>ST_SEEN.set(l.id,l.status));
+    const moved=L.filter(l=>{if(fresh.includes(l))return false;const loc=S.orders.find(x=>x.id===l.id);const prev=ST_SEEN.has(l.id)?ST_SEEN.get(l.id):loc&&loc.status;return prev&&prev!==l.status});
+    // Đơn được người khác sửa nội dung (hàng, tiền, ghi chú…) mà trạng thái giữ nguyên
+    const edited=L.filter(l=>l.upd&&!fresh.includes(l)&&!moved.includes(l)&&!mine(l)&&UPD_SEEN.has(l.id)&&UPD_SEEN.get(l.id)!==l.upd);
+    L.forEach(l=>{ST_SEEN.set(l.id,l.status);if(l.upd)UPD_SEEN.set(l.id,l.upd)});
+    // Đơn trên máy này còn trạng thái cũ so với máy chủ (ví dụ máy khác lưu khi máy này đang tắt)
+    const stale=L.some(l=>{const loc=S.orders.find(x=>x.id===l.id);return loc&&loc.status!==l.status&&!mine(l)});
     if(moved.length){const o=moved[0],s=STATUS[o.status]||[o.status];statusToast(o.code,o.status,moved.length>1?`${moved.length} đơn vừa chuyển trạng thái`:'Đơn vừa chuyển trạng thái');
       try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification('Đơn '+o.code+': '+s[0],{body:moved.length>1?moved.length+' đơn vừa chuyển trạng thái':'Trạng thái đơn vừa được cập nhật',icon:'/app/icon-192.png',tag:'st-'+o.id})}catch(_){}}
     if(n.shiftPend){const ids=new Set(n.shiftPend.map(x=>x.id));const neu=n.shiftPend.filter(x=>{const o=(S.shifts||[]).find(y=>y.id===x.id);return !o||o.status!=='pending'||o.in!==x.in||o.out!==x.out});
@@ -3460,14 +3530,17 @@ async function pollNotices(){
       if(neu.length&&SHIFT_SEEN){const who=[...new Set(neu.map(x=>x.staffName))];toast(`${who.join(', ')} vừa đăng ký lịch làm việc (${neu.length} ngày), chờ duyệt`);
         try{if('Notification' in window&&Notification.permission==='granted')new Notification('Lịch làm việc chờ duyệt',{body:`${who.join(', ')} vừa đăng ký ${neu.length} ngày`,icon:'/app/icon-192.png'})}catch(_){}}
       SHIFT_SEEN=true}
-    if((fresh.length||moved.length||permsChanged)&&!$('.ov')){
-      await refreshData();
+    if(edited.length&&!moved.length){const o=edited[0];statusToast(o.code,o.status,edited.length>1?`${edited.length} đơn vừa được cập nhật`:'Đơn vừa được cập nhật')}
+    const want=fresh.length||moved.length||edited.length||stale||permsChanged||NEED_REF;
+    if(want&&$('.ov'))NEED_REF=true;
+    if(want&&!$('.ov')){
+      NEED_REF=false;await refreshData();
       const onPos=(location.hash||'#ban-hang')==='#ban-hang';
       if(onPos&&!permsChanged){renderNotice();renderGrid()}else route();
       if(fresh.length){const o=fresh[0];toast(`Đơn mới ${o.code} · ${CHANNELS[o.channel]||''} · ${STATUS[o.status]?STATUS[o.status][0]:''} · ${o.staff_name}`)}
       if(permsChanged)toast('Quyền của bạn vừa được cập nhật');
     }else renderNotice();
-  }catch(e){}
+  }catch(e){}finally{POLL_BUSY=false}
 }
 function noticeBar(){return `<div class="notice" id="noticeBar">${noticeInner()}</div>`}
 function noticeInner(){
@@ -3654,7 +3727,7 @@ function renderNotice(){const el=$('#noticeBar');if(el){el.innerHTML=noticeInner
 function deleteOrder(o){
   const live=o.status!=='draft'&&o.status!=='cancelled';
   confirmBox(o.status==='draft'?`Xóa đơn nháp ${o.code}?`:`Xóa hẳn đơn ${o.code}? ${live?'Hàng được cộng lại vào kho. ':''}Phiếu thu/chi tự động của đơn này cũng bị xóa khỏi sổ quỹ. Không khôi phục được.`,'Xóa đơn',async()=>{
-    if(SERVER){try{const d=await api('posOrderDelete',{id:o.id});mergeProducts(d.products);CASH=null}catch(e){oldServerToast(e);return}}
+    if(SERVER){try{const d=await api('posOrderDelete',{id:o.id});mergeProducts(d.products);CASH=null;MINE_T.set(o.id,Date.now())}catch(e){oldServerToast(e);return}}
     else{if(live)o.items.forEach(i=>{const p=prod(i.pid);if(p&&!p.service){adjStock(p,i.qty,o.branchId);S.stockLog.push({id:uid(),date:Date.now(),pid:p.id,qty:i.qty,type:'huy',note:'Xóa đơn '+o.code})}});
       S.cash=(S.cash||[]).filter(e=>!(e.ref===o.code&&e.auto));save()}
     S.orders=S.orders.filter(x=>x.id!==o.id);seenOrders&&seenOrders.delete(o.id);route();renderNotice();toast('Đã xóa đơn '+o.code)});
@@ -3979,12 +4052,12 @@ function payOrder(o){
   {onMount:(m,close)=>{let k=PAY_METHODS[o.method]?o.method:'cash';
     $$('#pm button',m).forEach(b=>b.onclick=()=>{k=b.dataset.k;$$('#pm button',m).forEach(x=>x.classList.toggle('on',x===b))});
     $('#pmOk',m).onclick=async()=>{
-      if(SERVER){try{const d=await api('posOrderPay',{id:o.id,method:k});upsert(S.orders,d.order)}catch(e){toast(e.message);return}}
+      if(SERVER){try{const d=await api('posOrderPay',{id:o.id,method:k});upsert(S.orders,d.order);touched(d.order)}catch(e){toast(e.message);return}}
       else{o.method=k;o.paid=o.total;o.paidAt=Date.now();o.cashed=true;cashForOrderLocal(o,'done');save()}
       close();route();toast('Đơn '+o.code+': đã thanh toán '+PAY_METHODS[k].toLowerCase())}}});
 }
 async function setOrderStatus(o,st){
-  if(SERVER){statusToast(o.code,st,'wait');try{const d=await api('posOrderStatus',{id:o.id,status:st});upsert(S.orders,d.order);mergeProducts(d.products);ST_SEEN.set(o.id,d.order.status)}catch(e){toast(e.message,{ms:4000});return}}
+  if(SERVER){statusToast(o.code,st,'wait');try{const d=await api('posOrderStatus',{id:o.id,status:st});upsert(S.orders,d.order);mergeProducts(d.products);touched(d.order)}catch(e){toast(e.message,{ms:4000});return}}
   else{
     const prev=o.status,was=isPaid(o);
     if(st==='cancelled'&&prev!=='draft')o.items.forEach(i=>{const p=prod(i.pid);if(p&&!p.service){adjStock(p,i.qty,o.branchId);S.stockLog.push({id:uid(),date:Date.now(),pid:p.id,qty:i.qty,type:'huy',note:'Hủy '+o.code})}});
@@ -4006,7 +4079,7 @@ async function ctvSiteOrders(){
 async function importHistory(res,close,btn){
   const ok=res.list.filter(o=>!o.dup);btn.disabled=true;let add=0,skip=0,nc=0;
   if(SERVER){try{for(let i=0;i<ok.length;i+=100){btn.textContent=`Đang nhập ${i+1}/${ok.length}…`;
-      const d=await api('posImportHistory',{branch:CUR_BR,orders:ok.slice(i,i+100)});add+=d.added;skip+=d.skipped;nc+=d.newCustomers;S.orders=(d.orders||[]).sort((a,b)=>a.date-b.date);S.customers=d.customers||S.customers}}
+      const d=await api('posImportHistory',{branch:CUR_BR,orders:ok.slice(i,i+100)});add+=d.added;skip+=d.skipped;nc+=d.newCustomers;S.orders=(d.orders||[]).sort((a,b)=>a.date-b.date);S.customers=d.customers||S.customers;noteRxAll()}}
     catch(e){oldServerToast(e);btn.disabled=false;btn.textContent='Nhập lại';return}}
   else{ok.sort((a,b)=>a.date-b.date).forEach(g=>{let cu=null;if(g.phone){cu=S.customers.find(x=>x.phone===g.phone);if(!cu){cu={id:uid(),name:g.name||'Khách '+g.phone,phone:g.phone,note:'',rx:null,createdAt:g.date,branchId:CUR_BR};S.customers.push(cu);nc++}if(g.rx&&(g.rx.od.sph||g.rx.os.sph||!cu.rx))rxPush(cu,g.rx,g.date,'Nhập file')}
       const items=g.items.map(i=>{const p=S.products.find(x=>x.sku.toLowerCase()===String(i.sku).toLowerCase());return {pid:'',name:i.name,sku:i.sku,cat:p?p.cat:'',price:i.price,cost:p?p.cost:0,qty:i.qty}});
