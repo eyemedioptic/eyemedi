@@ -2491,13 +2491,13 @@ function leadImport(after){
     $('#li_ok',m).onclick=async()=>{if(!parsed||!parsed.items.length)return;const b=$('#li_ok',m);b.disabled=true;b.textContent='Đang nhập…';
       const src=srcIn.value.trim(),bs=$('#li_br',m),br=bs?bs.value:def;let add=0,up=0,oth=0;
       try{await ldLoad(false);
-        if(SERVER){for(let i=0;i<parsed.items.length;i+=500){const d=await api('posLeadImport',{items:parsed.items.slice(i,i+500),branch:br,source:src});add+=d.added;up+=d.updated;oth+=d.otherBranch||0;LD=d.list;LD_T=Date.now()}}
+        if(SERVER){for(let i=0;i<parsed.items.length;i+=500){b.textContent='Đang nhập '+Math.min(i+500,parsed.items.length).toLocaleString('vi-VN')+' / '+parsed.items.length.toLocaleString('vi-VN')+'…';const d=await api('posLeadImport',{items:parsed.items.slice(i,i+500),branch:br,source:src});add+=d.added;up+=d.updated;oth+=d.otherBranch||0;LD=d.list;LD_T=Date.now()}}
         else{parsed.items.forEach(it=>{if(!it.source)it.source=src;const h=LD.find(x=>it.phone?x.phone===it.phone:x.email===it.email);
           if(h){let ch=0;['name','email','addr','source','interest','product','odPow','osPow','birth'].forEach(k=>{if(it[k]&&!h[k]){h[k]=it[k];ch=1}});if(it.note&&!(h.note||'').includes(it.note)){h.note=(h.note?h.note+' | ':'')+it.note;ch=1}if(ch){h.updatedAt=Date.now();up++}}
           else{LD.push({id:uid(),createdAt:Date.now(),updatedAt:Date.now(),status:'moi',log:[],branchId:custBr(),...it,buys:(it.buys||[]).map(b=>({id:uid(),...b}))});add++}
           if(h&&it.buys){const have=new Set((h.buys||[]).map(b=>b.date+'|'+b.product));it.buys.forEach(b=>{if(!have.has(b.date+'|'+b.product))(h.buys=h.buys||[]).push({id:uid(),...b})})}});ldLocal()}
       }catch(e){toast(ldOld(e).message);b.disabled=false;b.textContent='Nhập';return}
-      close();after&&after();toast(`Đã nhập: thêm ${add} khách tiềm năng, cập nhật ${up}`+(oth?`, bỏ qua ${oth} người thuộc chi nhánh khác`:''));
+      close();after&&after();toast(`Đã nhập xong ${parsed.items.length.toLocaleString('vi-VN')} người: thêm ${add} khách tiềm năng, cập nhật ${up}`+(oth?`, bỏ qua ${oth} người thuộc chi nhánh khác`:''));
     };
   }});
 }
