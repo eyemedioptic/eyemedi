@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-20d';
+var POS_CODE_VERSION = '2026-12-20e';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2204,15 +2204,20 @@ API.posBookingSheetSave = function (r) {
 function posWebOrders_(force) {
   var cache = CacheService.getScriptCache(), hit = !force && cache.get('web_all');
   if (hit) { try { return JSON.parse(hit); } catch (e) {} }
-  var oid = posCfg_('POS_ORDER_SHEET_ID');
-  if (!oid) throw new Error('Chưa nối Sheet đơn hàng của trang web (POS_ORDER_SHEET_ID trong khối cấu hình).');
+  var src = posWebSheet_();
+  if (!src.id) throw new Error('Chưa nối Sheet đơn hàng web. Admin bấm "Nối Sheet đơn web" và dán link Google Sheet nhận đơn của trang web.');
   var items;
-  try { items = posIbxSheet_(oid, '', posCfg_('POS_ORDER_SHEET_GID')).filter(function (x) { return x.src === 'web'; }); }
-  catch (e) { throw new Error('Không mở được Sheet đơn hàng web. Chia sẻ Sheet cho tài khoản chạy phần mềm rồi thử lại.'); }
+  try { items = posIbxSheet_(src.id, '', src.gid).filter(function (x) { return x.src === 'web'; }); }
+  catch (e) { throw new Error('Không mở được Sheet đơn hàng web. Chia sẻ Sheet cho tài khoản chạy phần mềm (' + Session.getEffectiveUser().getEmail() + ', quyền Người xem) rồi bấm Tải lại.'); }
   items.sort(function (a, b) { return (b.t || 0) - (a.t || 0) || (b.row || 0) - (a.row || 0); });
   items = items.slice(0, 300);
   try { var s = JSON.stringify(items); if (s.length < 95000) cache.put('web_all', s, 60); } catch (e) {}
   return items;
+}
+function posWebSheet_() {   // link Admin dán (Script Property POS_WEBORDER_SHEET) → Sheet đơn hàng trong khối cấu hình
+  var p = PropertiesService.getScriptProperties().getProperty('POS_WEBORDER_SHEET') || '';
+  if (p) return { id: p, gid: '', own: true };
+  return { id: posCfg_('POS_ORDER_SHEET_ID'), gid: posCfg_('POS_ORDER_SHEET_GID'), own: false };
 }
 function posWebNew_() {   // số đơn web chưa xử lý cho khung thông báo
   var c = CacheService.getScriptCache(), n = c.get('web_new');
@@ -2230,8 +2235,20 @@ API.posWebOrderList = function (r) {
   var nv = posAuth_(r); posBkCanSee_(nv);
   var items = posIbxMerge_(posWebOrders_(!!r.force));
   if (r.force) CacheService.getScriptCache().remove('web_new');
-  var oid = posCfg_('POS_ORDER_SHEET_ID');
-  return { items: items, sheet: oid ? 'https://docs.google.com/spreadsheets/d/' + oid + '/edit' : '', at: Date.now() };
+  var src = posWebSheet_();
+  return { items: items, sheet: src.id ? 'https://docs.google.com/spreadsheets/d/' + src.id + '/edit' : '', own: src.own, at: Date.now() };
+};
+// Admin dán link Sheet nhận đơn hàng của trang web (để trống = dùng Sheet đơn hàng trong khối cấu hình)
+API.posWebOrderSheetSave = function (r) {
+  posAuth_(r, 'quan_tri');
+  var url = String(r.url || '').trim(), m = url.match(/\/d\/([a-zA-Z0-9_-]{20,})/) || url.match(/^([a-zA-Z0-9_-]{20,})$/);
+  var p = PropertiesService.getScriptProperties(), c = CacheService.getScriptCache();
+  c.removeAll(['web_all', 'web_new']);
+  if (!url) { p.deleteProperty('POS_WEBORDER_SHEET'); return { sheet: '' }; }
+  if (!m) throw new Error('Link Google Sheet không hợp lệ');
+  try { SpreadsheetApp.openById(m[1]).getName(); } catch (e) { throw new Error('Không mở được Sheet này. Chia sẻ Sheet cho ' + Session.getEffectiveUser().getEmail() + ' (quyền Người xem) rồi thử lại.'); }
+  p.setProperty('POS_WEBORDER_SHEET', m[1]);
+  return { sheet: 'https://docs.google.com/spreadsheets/d/' + m[1] + '/edit', rows: posWebOrders_(true).length };
 };
 API.posWebOrderSet = function (r) {
   var nv = posAuth_(r); posBkCanSee_(nv);
@@ -3220,7 +3237,7 @@ function posIbxSheet_(id, src, gid) {
       phone: col(['so dien thoai', 'sdt', 'dien thoai', 'phone', 'so dt']),
       type: col(['loai', 'loai don', 'type']),
       code: col(['ma don', 'ma don hang', 'order code']),
-      prod: col(['chi tiet don hang', 'san pham', 'dich vu', 'noi dung', 'tom tat don hang']),
+      prod: col(['chi tiet don hang', 'san pham', 'san pham / noi dung', 'san pham/noi dung', 'dich vu', 'noi dung', 'tom tat don hang']),
       total: col(['tong tien', 'tong cong', 'tam tinh', 'tong', 'total']),
       addr: col(['dia chi nhan hang', 'dia chi', 'address']),
       note: col(['ghi chu', 'note', 'loi nhan']),
@@ -3235,12 +3252,13 @@ function posIbxSheet_(id, src, gid) {
       var g = function (i) { return i >= 0 ? posIbxFmt_(v[i]) : ''; }, row = from + k;
       if (!g(c.name) && !g(c.phone)) return;
       var phone = normPhone_(g(c.phone)) || g(c.phone).replace(/\s/g, ''), type = g(c.type);
-      var s = src || (/don hang/.test(posBkNorm_(type)) || g(c.code) ? 'web' : 'form');
+      var codeM = !g(c.code) && g(c.prod).match(/M[aã] đơn:\s*([A-Z0-9-]{4,})/i), code = g(c.code) || (codeM ? codeM[1] : '');
+      var s = src || (/don hang/.test(posBkNorm_(type)) || code ? 'web' : 'form');
       var lines = [g(c.prod), g(c.date) ? 'Ngày hẹn: ' + g(c.date) + (g(c.time) ? ' ' + g(c.time) : '') : '', g(c.addr) ? 'Địa chỉ: ' + g(c.addr) : '', g(c.total) ? 'Tổng: ' + g(c.total) : '', g(c.note) ? 'Ghi chú: ' + g(c.note) : ''].filter(String);
-      out.push({ id: s + ':' + key + ':' + row, src: s, name: clean_(g(c.name), 80), phone: phone, title: clean_(type || POS_IBX_SRC[s], 60) + (g(c.code) ? ' ' + clean_(g(c.code), 30) : ''),
+      out.push({ id: s + ':' + key + ':' + row, src: s, name: clean_(g(c.name), 80), phone: phone, title: clean_(type || POS_IBX_SRC[s], 60) + (code ? ' ' + clean_(code, 30) : ''),
                  text: clean_(lines.join('\n'), 1500).replace(/ {2,}/g, ' '), t: posIbxTime_(c.ts >= 0 ? v[c.ts] : '') || 0, when: g(c.ts), page: clean_(g(c.page), 120),
                  old: row <= base, row: row, tab: sh.getName(),
-                 code: clean_(g(c.code), 30), addr: clean_(g(c.addr), 300), total: clean_(g(c.total), 40), prod: clean_(g(c.prod), 1000), note: clean_(g(c.note), 300) });
+                 code: clean_(code, 30), addr: clean_(g(c.addr), 300), total: clean_(g(c.total), 40), prod: clean_(g(c.prod), 1000), note: clean_(g(c.note), 300) });
     });
   });
   return out;

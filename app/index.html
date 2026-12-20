@@ -4951,7 +4951,7 @@ async function woLoad(force){
 }
 const woPend=()=>WO?WO.items.filter(x=>!x.done).length:(NOTICE&&NOTICE.webOrders&&NOTICE.webOrders.n)||0;
 function viewWebOrders(el,cnt){
-  el.innerHTML=`<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="woRe">Tải lại</button><a class="btn" id="woOpen" target="_blank" rel="noopener" hidden>Mở Google Sheet</a></div>
+  el.innerHTML=`<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="woRe">Tải lại</button>${can('quan_tri')?'<button class="btn" id="woSh">Nối Sheet đơn web</button>':''}<a class="btn" id="woOpen" target="_blank" rel="noopener" hidden>Mở Google Sheet</a></div>
     <div class="card"><div class="tabs" id="woTabs">${[['moi','Chưa xử lý'],['xong','Đã xử lý'],['all','Tất cả']].map(([k,l])=>`<button data-t="${k}" class="${woTab===k?'on':''}">${l} <span data-n="${k}"></span></button>`).join('')}</div>
     <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><input id="woq" placeholder="Tìm tên, SĐT, mã đơn, sản phẩm" value="${esc(woQ)}" style="flex:1;min-width:200px"></div>
     <div id="woList"><div class="small muted" style="padding:20px 0">Đang đọc Sheet đơn hàng web…</div></div>
@@ -4979,7 +4979,17 @@ function viewWebOrders(el,cnt){
   $$('#woTabs button',el).forEach(b=>b.onclick=()=>{woTab=b.dataset.t;$$('#woTabs button',el).forEach(x=>x.classList.toggle('on',x===b));draw()});
   $('#woq',el).oninput=e=>{woQ=e.target.value;draw()};
   $('#woRe',el).onclick=()=>{box.innerHTML='<div class="small muted" style="padding:20px 0">Đang đọc Sheet đơn hàng web…</div>';load(true)};
+  const sh=$('#woSh',el);sh&&(sh.onclick=()=>woSheetForm(()=>{WO=null;load(true)}));
   if(WO)draw();load(false);
+}
+function woSheetForm(after){
+  modal(`<h2>Nối Sheet đơn web</h2>
+    <div class="small muted" style="margin-bottom:8px">Dán link Google Sheet nhận đơn hàng của trang web (cột Họ và Tên, Số điện thoại, Loại = "Đơn hàng"). Sheet cần chia sẻ cho tài khoản chạy phần mềm, quyền Người xem. Để trống là dùng Sheet đơn hàng cài sẵn.</div>
+    <label class="f">Link Google Sheet<input id="wos_u" placeholder="https://docs.google.com/spreadsheets/d/…" value="${esc(WO&&WO.own?WO.sheet:'')}"></label>
+    <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="wos_ok">Lưu</button></div>`,
+  {onMount:(m,close)=>{$('#wos_ok',m).onclick=async()=>{const b=$('#wos_ok',m);b.disabled=true;
+    try{const r=await api('posWebOrderSheetSave',{url:$('#wos_u',m).value.trim()});close();toast(r.sheet?`Đã nối Sheet đơn web (${r.rows} đơn)`:'Đã chuyển về Sheet đơn hàng cài sẵn');after&&after()}
+    catch(e){toast(e.message);b.disabled=false}}}});
 }
 async function woSet(x,done,after,btn,note){
   if(btn)btn.disabled=true;
