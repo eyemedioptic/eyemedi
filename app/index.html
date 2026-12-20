@@ -2330,15 +2330,15 @@ function viewLeads(box,head){
     const n=k=>base.filter(x=>(x.l.status||'moi')===k).length,g=k=>base.filter(x=>x.i.stage===k).length;
     $('#ldSum',box).innerHTML=`${base.length} khách tiềm năng · Đã đặt lịch ${g('hen')} · Đã mua hàng ${g('mua')} · Mới ${n('moi')} · Đang chăm sóc ${n('dang')} · Đã hẹn ${n('hen')} · Đã thành khách ${n('chuyen')}${base.filter(x=>call(x.l)).length?` · <b style="color:var(--warn)">${base.filter(x=>call(x.l)).length} cần gọi hôm nay</b>`:''}`;
     const shown=rows.slice(0,300);
-    list.innerHTML=rows.length?`<div class="tbl-wrap"><table class="stbl"><thead><tr><th>Họ tên</th><th>Liên hệ</th><th>Nguồn / quan tâm</th><th>Đặt lịch</th><th>Mua hàng</th><th>Trạng thái</th><th>Chăm sóc</th>${allC&&SERVER?'<th>Chi nhánh</th>':''}</tr></thead><tbody>${shown.map(({l,i})=>`<tr class="click" data-ld="${esc(l.id)}">
-      <td data-l="Họ tên"><b>${esc(l.name)}</b><div>${ldStage(i.stage)}</div></td>
-      <td class="num small" data-l="Liên hệ" style="white-space:nowrap">${esc(l.phone||'')}${l.phone?phoneLinks(l.phone):''}${l.email?`<div class="muted">${esc(l.email)}</div>`:''}</td>
-      <td class="small" data-l="Nguồn">${esc(l.source||'')}${(x=>(x.prod?`<div><b>${esc(x.prod)}</b></div>`:'')+(x.od||x.os?`<div class="muted num">MP ${esc(x.od||'—')} · MT ${esc(x.os||'—')}</div>`:'')+(x.rest?`<div class="muted">${esc(x.rest)}</div>`:''))(ldSplit(l))}${l.log&&l.log.length?`<div class="muted">Gần nhất: ${esc(l.log[l.log.length-1].text.slice(0,80))}</div>`:''}</td>
-      <td class="num small" data-l="Đặt lịch">${i.book?esc(bkDay(i.book)):'<span class="muted">Chưa</span>'}</td>
-      <td class="num small" data-l="Mua hàng">${i.n?`<b>${fmtDate(i.buyLast)}</b><div class="muted">${i.n} lần mua${i.sum?' · '+money(i.sum):''}</div>`:'<span class="muted">Chưa</span>'}</td>
-      <td data-l="Trạng thái">${ldPill(l.status)}${l.nextAt?`<div class="small muted">Hẹn gọi ${esc(bkDay(l.nextAt))}</div>`:''}${call(l)?' <span class="pill bad">Cần gọi</span>':''}</td>
-      <td class="small" data-l="Chăm sóc">${i.due?ldDuePill(i)+`<div class="muted">${i.days} ngày từ ${ldRefTxt[i.refKind]}</div>`:`<span class="muted">${i.days} ngày từ ${ldRefTxt[i.refKind]}${i.next?` · mốc ${i.next} ngày còn ${i.toNext} ngày`:''}</span>`}</td>
-      ${allC&&SERVER?`<td class="small" data-l="Chi nhánh">${esc(l.branchId?brName(l.branchId):'')}</td>`:''}</tr>`).join('')}</tbody></table></div>${rows.length>shown.length?`<div class="small muted" style="margin-top:6px">Đang hiện 300 / ${rows.length} người, gõ tìm để lọc thêm.</div>`:''}`
+    list.innerHTML=rows.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th>${allC&&SERVER?'<th>Chi nhánh</th>':''}<th>Chăm sóc</th><th>Mua gần nhất</th><th>Đặt lịch</th><th>Trạng thái</th><th>Nguồn / quan tâm</th></tr></thead><tbody>${shown.map(({l,i})=>`<tr class="click" data-ld="${esc(l.id)}">
+      <td><b>${esc(l.name)}</b></td>
+      <td class="num" style="white-space:nowrap">${esc(l.phone||l.email||'')}${l.phone?phoneLinks(l.phone):''}</td>
+      ${allC&&SERVER?`<td class="small">${esc(l.branchId?brName(l.branchId):'')}</td>`:''}
+      <td class="small" style="white-space:nowrap">${i.due?ldDuePill(i):`<span class="muted">${i.next?`Mốc ${i.next} ngày còn ${i.toNext} ngày`:'—'}</span>`}${call(l)?' <span class="pill bad">Cần gọi</span>':''}</td>
+      <td class="num small" style="white-space:nowrap">${i.n?`<b>${fmtDate(i.buyLast)}</b>`:'<span class="muted">Chưa</span>'}</td>
+      <td class="num small" style="white-space:nowrap">${i.book?esc(bkDay(i.book)):'<span class="muted">Chưa</span>'}</td>
+      <td style="white-space:nowrap">${ldPill(l.status)}</td>
+      <td class="small muted" style="min-width:160px">${esc([l.source,(x=>x.prod||x.rest)(ldSplit(l))].filter(Boolean).join(' · ').slice(0,80))}</td></tr>`).join('')}</tbody></table></div>${rows.length>shown.length?`<div class="small muted" style="margin-top:6px">Đang hiện 300 / ${rows.length} người, gõ tìm để lọc thêm.</div>`:''}`
       :`<div class="empty">${base.length?'Không có khách tiềm năng nào khớp bộ lọc.':'Chưa có khách tiềm năng. Bấm "Nhập từ Excel / Google" hoặc "+ Thêm khách tiềm năng".'}</div>`;
     $$('[data-ld]',list).forEach(r=>r.onclick=()=>{const l=LD.find(x=>x.id===r.dataset.ld);l&&leadDetail(l,draw)});
   };
@@ -2491,13 +2491,13 @@ function leadImport(after){
     $('#li_ok',m).onclick=async()=>{if(!parsed||!parsed.items.length)return;const b=$('#li_ok',m);b.disabled=true;b.textContent='Đang nhập…';
       const src=srcIn.value.trim(),bs=$('#li_br',m),br=bs?bs.value:def;let add=0,up=0,oth=0;
       try{await ldLoad(false);
-        if(SERVER){for(let i=0;i<parsed.items.length;i+=500){const d=await api('posLeadImport',{items:parsed.items.slice(i,i+500),branch:br,source:src});add+=d.added;up+=d.updated;oth+=d.otherBranch||0;LD=d.list;LD_T=Date.now()}}
+        if(SERVER){for(let i=0;i<parsed.items.length;i+=500){b.textContent='Đang nhập '+Math.min(i+500,parsed.items.length).toLocaleString('vi-VN')+' / '+parsed.items.length.toLocaleString('vi-VN')+'…';const d=await api('posLeadImport',{items:parsed.items.slice(i,i+500),branch:br,source:src});add+=d.added;up+=d.updated;oth+=d.otherBranch||0;LD=d.list;LD_T=Date.now()}}
         else{parsed.items.forEach(it=>{if(!it.source)it.source=src;const h=LD.find(x=>it.phone?x.phone===it.phone:x.email===it.email);
           if(h){let ch=0;['name','email','addr','source','interest','product','odPow','osPow','birth'].forEach(k=>{if(it[k]&&!h[k]){h[k]=it[k];ch=1}});if(it.note&&!(h.note||'').includes(it.note)){h.note=(h.note?h.note+' | ':'')+it.note;ch=1}if(ch){h.updatedAt=Date.now();up++}}
           else{LD.push({id:uid(),createdAt:Date.now(),updatedAt:Date.now(),status:'moi',log:[],branchId:custBr(),...it,buys:(it.buys||[]).map(b=>({id:uid(),...b}))});add++}
           if(h&&it.buys){const have=new Set((h.buys||[]).map(b=>b.date+'|'+b.product));it.buys.forEach(b=>{if(!have.has(b.date+'|'+b.product))(h.buys=h.buys||[]).push({id:uid(),...b})})}});ldLocal()}
       }catch(e){toast(ldOld(e).message);b.disabled=false;b.textContent='Nhập';return}
-      close();after&&after();toast(`Đã nhập: thêm ${add} khách tiềm năng, cập nhật ${up}`+(oth?`, bỏ qua ${oth} người thuộc chi nhánh khác`:''));
+      close();after&&after();toast(`Đã nhập xong ${parsed.items.length.toLocaleString('vi-VN')} người: thêm ${add} khách tiềm năng, cập nhật ${up}`+(oth?`, bỏ qua ${oth} người thuộc chi nhánh khác`:''));
     };
   }});
 }
