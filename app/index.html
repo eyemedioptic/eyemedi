@@ -173,7 +173,7 @@ main a:not(.btn){color:var(--accent)}
 .sugg div:hover{background:var(--surface-2)}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.stats.s5{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:1100px){.stats.s5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats.s5{grid-template-columns:repeat(5,minmax(0,1fr))}.stats.s6{grid-template-columns:repeat(3,minmax(0,1fr))}.dbm-r{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.dbm-r .r{text-align:right;white-space:nowrap}@media (max-width:1100px){.stats.s5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat .lb{font-size:12px;color:var(--muted);font-weight:500}
 .stat .v{font-size:22px;font-weight:700;margin-top:4px}
 .stat .d{font-size:12px;margin-top:2px}
@@ -386,6 +386,7 @@ body.mpos .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
     <a href="#ban-hang" data-r="ban-hang" data-perm="ban_hang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11.2L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Bán hàng</a>
     <a href="#don-hang" data-mob data-r="don-hang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Đơn hàng</a>
     <a href="#so-quy" data-mob data-r="so-quy" data-perm="so_quy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2M6 6V4h12v2"/></svg>Sổ quỹ</a>
+    <a href="#cong-no" data-r="cong-no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h3"/><circle cx="15.5" cy="13.5" r="0.6" fill="currentColor"/></svg>Công nợ</a>
     <a href="#san-pham" data-r="san-pham"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="13" r="4"/><circle cx="17" cy="13" r="4"/><path d="M11 13h2M3 13 2 9M21 13l1-4"/></svg>Sản phẩm</a>
     <a href="#kho" data-r="kho" data-perm="kho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 12 4l9 5v11H3z"/><path d="M8 20v-6h8v6"/></svg>Kho hàng</a>
     <a href="#khach-hang" data-r="khach-hang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M19 15c2 1 3 3 3 6"/></svg>Khách hàng</a>
@@ -614,7 +615,7 @@ function stockPill(p){
 const validOrders=()=>ords().filter(o=>o.status==='done');
 
 /* ============ Router ============ */
-const ROUTES={'them':viewMore,'so-quy':viewCash,'nhan-vien':viewStaff,'tong-quan':viewDashboard,'ban-hang':viewPOS,'don-hang':viewOrders,'san-pham':viewProducts,'kho':viewStock,'khach-hang':viewCustomers,'dat-lich':viewBookings,'bao-cao':viewReports,'hop-dong':viewContracts};
+const ROUTES={'them':viewMore,'so-quy':viewCash,'nhan-vien':viewStaff,'tong-quan':viewDashboard,'ban-hang':viewPOS,'don-hang':viewOrders,'san-pham':viewProducts,'kho':viewStock,'khach-hang':viewCustomers,'dat-lich':viewBookings,'bao-cao':viewReports,'cong-no':viewDebt,'hop-dong':viewContracts};
 function route(){
   if(SERVER&&!ME){showLogin();return}
   const r=(location.hash||'').slice(1);let key=ROUTES[r]?r:defaultRoute();
@@ -3074,12 +3075,13 @@ function viewReports(el){
   const brRows=Object.values(brMap).sort((a,b)=>b.rev-a.rev),brTotal=brRows.reduce((a,x)=>a+x.rev,0);
   const ctvMap={};os.filter(o=>o.ctvId).forEach(o=>{const x=ctvMap[o.ctvId]=ctvMap[o.ctvId]||{n:0,rev:0,com:0};x.n++;x.rev+=o.total;x.com+=o.commission||0});
   el.innerHTML=`<div class="head"><h1>Báo cáo doanh thu${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><div class="chips" id="rr">${[['d0','Hôm nay'],['d1','Hôm qua'],[7,'7 ngày'],[30,'30 ngày'],[curM,'Tháng này'],[prevM,'Tháng trước'],[curY,'Năm nay'],['custom','Tùy chọn']].map(([v,l])=>`<button class="chip${v===repRange?' on':''}" data-v="${v}">${l}</button>`).join('')}<select id="rrSel" style="width:auto"><option value="">Chọn tháng, năm…</option><optgroup label="Theo tháng">${opts.map(([v,l])=>`<option value="${v}"${v===repRange?' selected':''}>${l}</option>`).join('')}</optgroup><optgroup label="Theo năm">${years.map(([v,l])=>`<option value="${v}"${v===repRange?' selected':''}>${l}</option>`).join('')}</optgroup></select></div>${isC?`<div style="flex-basis:100%;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap"><span class="small muted">Từ ngày</span><input type="date" id="rpD1" value="${repD1}" style="width:auto"><span class="small muted">đến ngày</span><input type="date" id="rpD2" value="${repD2}" style="width:auto"></div>`:''}</div>
-  <div class="stats s5">
+  <div class="stats s5 s6">
     <div class="card stat"><div class="lb">Doanh thu thuần</div><div class="v num">${money(rev)}</div><div class="d muted">${os.length} đơn hoàn thành</div></div>
     <div class="card stat"><div class="lb">Lợi nhuận gộp</div><div class="v num" style="color:var(--good)">${money(rev-cost)}</div><div class="d muted">Biên ${rev?Math.round((rev-cost)/rev*100):0}%</div></div>
     <div class="card stat"><div class="lb">Giảm giá đã áp</div><div class="v num">${money(disc)}</div><div class="d muted">Trên ${os.filter(o=>o.discount||(o.items||[]).some(i=>i.op>i.price)).length} đơn</div></div>
     <div class="card stat"><div class="lb">Giá trị TB / đơn</div><div class="v num">${money(os.length?rev/os.length:0)}</div><div class="d muted">${rangeLb}</div></div>
     <div class="card stat"><div class="lb">Tổng hoa hồng nhân viên</div><div class="v num" style="color:var(--accent)">${money(os.reduce((a,o)=>a+orderCom(o),0))}</div><div class="d muted">${os.length} đơn hoàn thành${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</div></div>
+    ${(d=>`<a class="card stat" href="#cong-no" style="text-decoration:none;color:inherit"><div class="lb">Công nợ chưa thu</div><div class="v num" style="color:${d.sum?'var(--bad)':'inherit'}">${money(d.sum)}</div><div class="d muted">${d.n} đơn chưa thanh toán · xem chi tiết ›</div></a>`)(debtSum())}
   </div>
   <div class="two">
     <div class="card chart"><h2>Doanh thu theo ${oneDay?'giờ':isY?'tháng':'ngày'}${isM||isY||isC||oneDay?' · '+rangeLb.toLowerCase():''}</h2>${barChart(days)}</div>
@@ -3560,7 +3562,7 @@ function noticeInner(){
   const pend=ords().filter(o=>o.status==='pending').length,ship=ords().filter(o=>o.status==='shipping').length;
   const ctvLink=SERVER&&can('don_tat_ca')?'/ctv/admin.html':'/ctv/';
   const chips=`<a class="nchip${pend?' warn':''}" href="#don-hang" data-go="pending">Chờ xác nhận <b class="num">${pend}</b></a>
-    <a class="nchip${ship?' info':''}" href="#don-hang" data-go="shipping">Đang giao <b class="num">${ship}</b></a>${ords().some(o=>o.status==='draft')?`<a class="nchip" href="#don-hang" data-go="draft">Đơn nháp <b class="num">${ords().filter(o=>o.status==='draft').length}</b></a>`:''}${!SERVER||can('khach_hang')||can('ban_hang')?(n=>`<a class="nchip${n?' bad':''}" href="#" id="careChip" title="Khách có đơn gần nhất quá 6 tháng">🔔 Tái đo kính <b class="num">${n}</b></a>`)(careList().length):''}`;
+    <a class="nchip${ship?' info':''}" href="#don-hang" data-go="shipping">Đang giao <b class="num">${ship}</b></a>${ords().some(o=>o.status==='draft')?`<a class="nchip" href="#don-hang" data-go="draft">Đơn nháp <b class="num">${ords().filter(o=>o.status==='draft').length}</b></a>`:''}${!SERVER||can('khach_hang')||can('ban_hang')?(n=>`<a class="nchip${n?' bad':''}" href="#" id="careChip" title="Khách có đơn gần nhất quá 6 tháng">🔔 Tái đo kính <b class="num">${n}</b></a>`)(careList().length):''}${(d=>d.n?`<a class="nchip warn" href="#cong-no" title="Đơn đã chốt nhưng chưa thanh toán">Công nợ <b class="num">${d.n}</b> · <b class="num">${money(d.sum)}</b></a>`:'')(debtSum())}`;
   if(!SERVER)return `${branchSelect()}<div class="nchips">${chips}</div><span class="nmeta${SERVER_NOTE?' nwarn':''}">${esc(SERVER_NOTE||'Chế độ một máy: dữ liệu lưu trên trình duyệt này.')}</span><span class="grow"></span>${installBtn()}<a class="btn sm" href="${ctvLink}" target="_blank" rel="noopener">Trang cộng tác viên ↗</a>`;
   const n=NOTICE||{};
   const latest=(n.latest||[]).slice(0,3);
@@ -4807,6 +4809,79 @@ function bkSheetForm(after){
 /* Lịch sử đặt lịch trong chi tiết khách */
 function bkHistory(c){const h=c.bookings||[];if(!h.length)return '';
   return `<div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử đặt lịch (${h.length})</div><div class="tbl-wrap"><table><thead><tr><th>Ngày hẹn</th><th>Trạng thái</th><th>Chi nhánh</th><th>Ghi chú</th><th>Người xử lý</th></tr></thead><tbody>${h.map(x=>`<tr><td class="num"><b>${esc(bkDay(x.date)||'Chưa rõ')}</b>${x.time?' · '+esc(x.time):''}</td><td>${bkPill(x.status)}</td><td class="small">${esc(x.branchId?brName(x.branchId):'')}</td><td class="small">${esc(x.note||'')}${x.staffNote?`<div class="muted">NV: ${esc(x.staffNote)}</div>`:''}<div class="muted">${esc(x.type||'')}${x.page?' · '+esc(x.page):''}</div></td><td class="small">${esc(x.by||'')}${x.at?`<div class="muted">${fmtDT(x.at)}</div>`:''}</td></tr>`).join('')}</tbody></table></div></div>`}
+/* ============ Công nợ: đơn đã chốt (không phải nháp, không hủy) mà chưa ghi nhận thanh toán ============ */
+let debtF={q:'',age:'all',kind:'all',tab:'kh'};
+const debtOrders=()=>ords().filter(o=>o.status!=='draft'&&o.status!=='cancelled'&&!isPaid(o)&&(o.total||0)>0);
+const debtDays=o=>Math.max(0,Math.round((startOfDay()-startOfDay(o.date||Date.now()))/86400000));
+const debtCust=o=>{const c=cust(o.customerId);return {key:c?c.id:'n:'+(o.customerName||''),name:c?c.name:(o.customerName||'Khách lẻ'),phone:c?c.phone||'':'',c}};
+const debtAgePill=d=>d>30?`<span class="pill bad">${d} ngày</span>`:d>7?`<span class="pill warn">${d} ngày</span>`:`<span class="pill neu">${d===0?'Hôm nay':d+' ngày'}</span>`;
+function debtSum(){const l=debtOrders();return {n:l.length,sum:l.reduce((a,o)=>a+(o.total||0),0)}}
+function viewDebt(el){
+  const all=debtOrders();
+  const q=norm(debtF.q);
+  const okAge={all:()=>true,'7':d=>d<=7,'30':d=>d>7&&d<=30,old:d=>d>30};
+  const okKind={all:()=>true,kh:o=>o.method!=='cod',cod:o=>o.method==='cod'};
+  const list=all.filter(o=>okAge[debtF.age](debtDays(o))&&okKind[debtF.kind](o)&&(!q||norm(o.code+' '+debtCust(o).name+' '+debtCust(o).phone).includes(q))).sort((a,b)=>(a.date||0)-(b.date||0));
+  const sum=list.reduce((a,o)=>a+(o.total||0),0);
+  const groups={};list.forEach(o=>{const k=debtCust(o);const g=groups[k.key]||(groups[k.key]={...k,orders:[],sum:0,oldest:0});g.orders.push(o);g.sum+=o.total||0;g.oldest=Math.max(g.oldest,debtDays(o))});
+  const gl=Object.values(groups).sort((a,b)=>b.sum-a.sum);
+  const old=list.filter(o=>debtDays(o)>30),cod=list.filter(o=>o.method==='cod');
+  const canPay=can('xu_ly_don');
+  el.innerHTML=`<div class="head"><h1>Công nợ${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><button class="btn" id="dbX">Xuất Excel</button></div>
+  <div class="stats s4">
+    <div class="card stat"><div class="lb">Tổng công nợ</div><div class="v num" style="color:var(--bad)">${money(sum)}</div><div class="d muted">${list.length} đơn chưa thanh toán</div></div>
+    <div class="card stat"><div class="lb">Số khách đang nợ</div><div class="v num">${gl.length}</div><div class="d muted">TB ${money(gl.length?sum/gl.length:0)} / khách</div></div>
+    <div class="card stat"><div class="lb">Nợ quá 30 ngày</div><div class="v num" style="color:${old.length?'var(--bad)':'inherit'}">${money(old.reduce((a,o)=>a+o.total,0))}</div><div class="d muted">${old.length} đơn</div></div>
+    <div class="card stat"><div class="lb">COD chưa đối soát</div><div class="v num">${money(cod.reduce((a,o)=>a+o.total,0))}</div><div class="d muted">${cod.length} đơn thu hộ</div></div>
+  </div>
+  <div class="card"><div class="tabs" id="dbTabs">${[['kh','Theo khách hàng'],['don','Theo đơn hàng']].map(([k,l])=>`<button data-t="${k}" class="${debtF.tab===k?'on':''}">${l}</button>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><input id="dbq" placeholder="Tìm mã đơn, tên hoặc số điện thoại" value="${esc(debtF.q)}" style="flex:1;min-width:200px">
+      <select id="dbAge" style="width:auto">${[['all','Mọi thời gian nợ'],['7','Trong 7 ngày'],['30','8 đến 30 ngày'],['old','Quá 30 ngày']].map(([v,l])=>`<option value="${v}"${debtF.age===v?' selected':''}>${l}</option>`).join('')}</select>
+      <select id="dbKind" style="width:auto">${[['all','Mọi hình thức'],['kh','Khách nợ (không COD)'],['cod','COD chưa đối soát']].map(([v,l])=>`<option value="${v}"${debtF.kind===v?' selected':''}>${l}</option>`).join('')}</select></div>
+    <div id="dbList">${!list.length?`<div class="empty">${all.length?'Không có đơn nợ nào khớp bộ lọc.':'Không có đơn nào chưa thanh toán.'}</div>`:debtF.tab==='kh'?
+      `<div class="tbl-wrap"><table class="stbl"><thead><tr><th>Khách hàng</th><th class="r">Số đơn</th><th class="r">Còn nợ</th><th>Nợ lâu nhất</th><th class="r">Thao tác</th></tr></thead><tbody>${gl.map((g,i)=>`<tr data-g="${i}">
+        <td data-l="Khách"><b>${esc(g.name)}</b>${g.phone?`<div class="num small">${esc(g.phone)}${phoneLinks(g.phone)}</div>`:''}</td>
+        <td class="r num" data-l="Số đơn">${g.orders.length}</td><td class="r num" data-l="Còn nợ"><b style="color:var(--bad)">${money(g.sum)}</b></td>
+        <td data-l="Nợ lâu nhất">${debtAgePill(g.oldest)}</td>
+        <td class="r sact" data-l=""><button class="btn sm" data-a="xem">Xem đơn</button>${canPay?' <button class="btn sm pri" data-a="thu">Thu '+(g.orders.length>1?'hết':'tiền')+'</button>':''}</td></tr>`).join('')}</tbody></table></div>`:
+      isMob()?`<div class="dbm">${list.map(o=>{const k=debtCust(o);return `<div class="dbm-r" data-oid="${o.id}"><div style="min-width:0;flex:1"><div><b>${esc(o.code)}</b> · ${esc(k.name)}</div><div class="small muted">${fmtDate(o.date)} · ${STATUS[o.status]?STATUS[o.status][0]:esc(o.status)} · ${esc(METHODS[o.method]||'')}</div></div><div class="r"><b class="num" style="color:var(--bad)">${money(o.total)}</b><div style="margin-top:4px">${debtAgePill(debtDays(o))}${canPay?' <button class="btn sm pri" data-pay>Thu</button>':''}</div></div></div>`}).join('')}</div>`:
+      `<div class="tbl-wrap"><table class="stbl"><thead><tr><th>Mã đơn</th><th>Ngày</th><th>Khách hàng</th><th>Trạng thái</th><th class="r">Còn nợ</th><th>Đã nợ</th><th class="r">Thao tác</th></tr></thead><tbody>${list.map(o=>{const k=debtCust(o);return `<tr class="click" data-oid="${o.id}">
+        <td data-l="Mã đơn"><b>${esc(o.code)}</b>${CUR_BR==='all'&&o.branchId?`<div class="small muted">${esc(brName(o.branchId))}</div>`:''}</td><td class="num" data-l="Ngày">${fmtDate(o.date)}</td>
+        <td data-l="Khách"><b>${esc(k.name)}</b>${k.phone?`<div class="num small">${esc(k.phone)}</div>`:''}</td>
+        <td data-l="Trạng thái">${STATUS[o.status]?statusPill(o.status):esc(o.status)}<div class="small muted">${esc(METHODS[o.method]||'')}${o.staffName?' · '+esc(o.staffName):''}</div></td>
+        <td class="r num" data-l="Còn nợ"><b style="color:var(--bad)">${money(o.total)}</b></td><td data-l="Đã nợ">${debtAgePill(debtDays(o))}</td>
+        <td class="r sact" data-l="">${canPay?'<button class="btn sm pri" data-pay>Thu tiền</button>':''}</td></tr>`}).join('')}</tbody></table></div>`}</div>
+    <div class="small muted" style="margin-top:8px">Công nợ gồm mọi đơn đã chốt (không tính đơn nháp, đơn hủy) mà chưa ghi nhận thanh toán. Bấm Thu tiền: phần mềm ghi phiếu thu vào sổ quỹ và đơn rời khỏi danh sách công nợ.</div></div>`;
+  $$('#dbTabs button',el).forEach(b=>b.onclick=()=>{debtF.tab=b.dataset.t;viewDebt(el)});
+  const qi=$('#dbq',el);let tm;qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{debtF.q=qi.value;const p=qi.selectionStart;viewDebt(el);const n=$('#dbq',el);n.focus();n.setSelectionRange(p,p)},300)};
+  $('#dbAge',el).onchange=e=>{debtF.age=e.target.value;viewDebt(el)};
+  $('#dbKind',el).onchange=e=>{debtF.kind=e.target.value;viewDebt(el)};
+  $$('tr[data-g]',el).forEach(tr=>{const g=gl[+tr.dataset.g];
+    $('[data-a="xem"]',tr).onclick=()=>{debtF.tab='don';debtF.q=g.phone||g.name;viewDebt(el)};
+    const t=$('[data-a="thu"]',tr);t&&(t.onclick=()=>g.orders.length>1?payMany(g):payOrder(g.orders[0]))});
+  $$('tr[data-oid],.dbm-r',el).forEach(tr=>{const o=S.orders.find(x=>x.id===tr.dataset.oid);if(!o)return;
+    tr.onclick=e=>{if(e.target.closest('[data-pay]')){e.stopPropagation();payOrder(o);return}if(e.target.closest('a'))return;showReceipt(o)}});
+  $('#dbX',el).onclick=async()=>{try{const X=await loadXlsx();
+    const rows=[['Mã đơn','Ngày','Khách hàng','SĐT','Chi nhánh','Trạng thái','Hình thức','Nhân viên','Còn nợ','Số ngày nợ']].concat(list.map(o=>{const k=debtCust(o);return [o.code,fmtDate(o.date),k.name,k.phone,o.branchId?brName(o.branchId):'',STATUS[o.status]?STATUS[o.status][0]:o.status,METHODS[o.method]||'',o.staffName||'',o.total||0,debtDays(o)]}));
+    rows.push(['Tổng','','','','','','','',sum,'']);
+    const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[10,11,24,13,16,14,13,18,13,10].map(w=>({wch:w}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'CongNo');X.writeFile(wb,'cong-no-'+new Date().toISOString().slice(0,10)+'.xlsx')}catch(err){toast(err.message)}};
+}
+/* Thu hết các đơn nợ của một khách: ghi từng đơn như nút Đã thanh toán (mỗi đơn một phiếu thu) */
+function payMany(g){
+  const total=g.sum;
+  modal(`<h2>Thu hết công nợ · ${esc(g.name)}</h2><div>${g.orders.length} đơn: ${g.orders.map(o=>esc(o.code)).join(', ')}</div><div style="margin-top:6px">Tổng thu: <b class="num">${money(total)}</b></div>
+    <div class="seg" id="pm">${Object.entries(PAY_METHODS).map(([k,v])=>`<button data-k="${k}" class="${k==='cash'?'on':''}">${v}</button>`).join('')}</div>
+    <div class="small muted">Mỗi đơn được ghi một phiếu thu vào sổ quỹ theo hình thức đã chọn.</div>
+    <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="pmOk">Xác nhận đã thu ${money(total)}</button></div>`,
+  {onMount:(m,close)=>{let k='cash';
+    $$('#pm button',m).forEach(b=>b.onclick=()=>{k=b.dataset.k;$$('#pm button',m).forEach(x=>x.classList.toggle('on',x===b))});
+    const ok=$('#pmOk',m);ok.onclick=async()=>{ok.disabled=true;let done=0;const errs=[];
+      for(const o of g.orders){ok.textContent='Đang ghi '+(done+errs.length+1)+'/'+g.orders.length+'…';
+        if(SERVER){try{const d=await api('posOrderPay',{id:o.id,method:k});upsert(S.orders,d.order);touched(d.order);done++}catch(e){errs.push(o.code+': '+e.message)}}
+        else{o.method=k;o.paid=o.total;o.paidAt=Date.now();o.cashed=true;cashForOrderLocal(o,'done');done++}}
+      if(!SERVER)save();
+      close();route();toast(errs.length?`Đã thu ${done} đơn. Lỗi: ${errs.join('; ')}`:`Đã thu ${done} đơn của ${g.name}: ${money(total)}`,{ms:errs.length?6000:3000})}}});
+}
 function viewMore(el){
   const pend=ords().filter(o=>o.status==='pending').length,ship=ords().filter(o=>o.status==='shipping').length;
   const ctvLink=SERVER&&can('don_tat_ca')?'/ctv/admin.html':'/ctv/';
@@ -4835,6 +4910,7 @@ function viewMore(el){
       ['web','Lấy sản phẩm từ website',()=>goTo('san-pham',importWebForm),can('san_pham')]]],
     ['Tài chính và báo cáo',[
       ['chart','Báo cáo doanh thu',()=>goTo('bao-cao'),can('bao_cao')],
+      ['cash','Công nợ (đơn chưa thanh toán)',()=>goTo('cong-no'),1,debtSum().n],
       ['cash','Sổ quỹ',()=>goTo('so-quy'),can('so_quy')],
       ['cash',can('quan_tri')?'Bảng lương nhân viên':'Lương của tôi',()=>payroll(),SERVER&&ME],
       ['doc','Quy chế lương thưởng',()=>payDoc(),SERVER&&ME],
