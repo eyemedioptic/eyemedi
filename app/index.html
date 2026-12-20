@@ -2782,8 +2782,9 @@ function phoneLinks(p,big,care){const t=telNum(p);if(!t)return '';
   return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" onclick="event.stopPropagation()" title="Gọi điện">📞${big?' Gọi':''}</a><a class="btn sm" href="https://zalo.me/${zaloNum(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"${care?' data-care-zalo title="Chép tin nhắn mời tái đo rồi mở Zalo"':' title="Mở Zalo"'}>Zalo</a></span>`}
 function viewCustomers(el){
   if(custTab==='tn'&&!can('tiem_nang'))custTab='kh';
+  if(custTab==='ctv'&&!canCtv())custTab='kh';
   el.innerHTML=`<div class="head"><h1>Khách hàng</h1><span class="grow"></span><span id="chead" style="display:contents"></span>${custTab==='kh'?(can('kh_sua')?'<button class="btn" id="tplC">Tải file mẫu</button>':'')+(can('kh_tai')?'<button class="btn" id="expC">Tải danh sách</button>':'')+(can('kh_sua')?'<button class="btn" id="impC">Nhập từ Sheet / Excel</button>':'')+'<button class="btn pri" id="addC">+ Thêm khách hàng</button>':''}</div>
-  <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng (${S.customers.length.toLocaleString('vi-VN')})</button>${can('tiem_nang')?`<button data-t="tn" class="${custTab==='tn'?'on':''}">Khách tiềm năng (<span id="ldCnt">${LD?LD.length.toLocaleString('vi-VN'):'…'}</span>)</button>`:''}<button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên (${(S.ctvs||[]).length.toLocaleString('vi-VN')})</button></div><div id="ctab"></div></div>`;
+  <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng (${S.customers.length.toLocaleString('vi-VN')})</button>${can('tiem_nang')?`<button data-t="tn" class="${custTab==='tn'?'on':''}">Khách tiềm năng (<span id="ldCnt">${LD?LD.length.toLocaleString('vi-VN'):'…'}</span>)</button>`:''}${canCtv()?`<button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên (${(S.ctvs||[]).length.toLocaleString('vi-VN')})</button>`:''}</div><div id="ctab"></div></div>`;
   $$('.tabs button',el).forEach(b=>b.onclick=()=>{custTab=b.dataset.t;viewCustomers(el)});
   const lcn=$('#ldCnt',el);lcn&&ldLoad(false).then(()=>{if(lcn.isConnected)lcn.textContent=LD.length.toLocaleString('vi-VN')}).catch(()=>{lcn.textContent='?'});
   if(custTab==='ctv'){viewCtvs($('#ctab',el));return}
@@ -3330,6 +3331,8 @@ function importSheet(){
 }
 
 /* ============ Cộng tác viên ============ */
+/* Quyền riêng cong_tac_vien (từ Code.gs 2026-12-20a). Máy chủ cũ chưa có quyền này thì theo quyền Khách hàng như trước. */
+const canCtv=()=>can('cong_tac_vien')||(SERVER&&!(PERMS_ALL||[]).includes('cong_tac_vien')&&can('khach_hang'));
 function viewCtvs(box){
   const stat=id=>{const os=ords().filter(o=>o.ctvId===id&&o.status!=='cancelled'&&o.status!=='draft');return {n:os.length,rev:os.filter(o=>o.status==='done').reduce((a,o)=>a+o.total,0),com:os.filter(o=>o.status==='done').reduce((a,o)=>a+(o.commission||0),0),pending:os.filter(o=>o.status!=='done').length}};
   box.innerHTML=`<div style="display:flex;justify-content:flex-end;margin-bottom:12px">${SERVER?'<button class="btn" id="matchCtv" style="margin-right:8px">Cập nhật từ trang CTV</button>':''}<button class="btn pri" id="addCtv">+ Thêm cộng tác viên</button></div>`+(S.ctvs.length?`<div class="tbl-wrap"><table><thead><tr><th>Cộng tác viên</th><th>SĐT</th><th>Link bán hàng</th><th class="r">% hoa hồng</th><th class="r">Số đơn</th><th class="r">Doanh thu đã giao</th><th class="r">Hoa hồng phải trả</th></tr></thead><tbody>${S.ctvs.map(x=>{const s=stat(x.id);return `<tr class="click" data-ctv="${x.id}"><td><b>${esc(x.name)}</b>${x.fromSite?' <span class="pill neu">Tự đăng ký</span>':''}${s.pending?` <span class="pill warn">${s.pending} đang xử lý</span>`:''}</td><td class="num">${esc(x.phone||'—')}</td><td class="small">${x.ref?`<span class="num">?ref=${esc(x.ref)}</span>`:'<span class="muted">Chưa có</span>'}</td><td class="r num">${x.rate}%</td><td class="r num">${s.n}</td><td class="r num">${money(s.rev)}</td><td class="r num"><b>${money(s.com)}</b></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Chưa có cộng tác viên. Cộng tác viên cũng được tạo tự động khi nhập đơn từ Google Sheet.</div>');
@@ -3398,11 +3401,13 @@ function editCtv(x,after){
 /* ============ Máy chủ, đăng nhập, phân quyền nhân viên ============ */
 let SERVER=false,ME=null,NOTICE=null,SERVER_NOTE='',seenOrders=null,pollT=null;
 const TKEY='eyemedi_pos_token';
-const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng, cộng tác viên (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',tiem_nang:'Xem, chăm sóc Khách tiềm năng',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
+const permSort=a=>{const k=Object.keys(PERM_LABEL);return a.slice().sort((x,y)=>(k.indexOf(x)+1||99)-(k.indexOf(y)+1||99))};
+const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',tiem_nang:'Xem, chăm sóc Khách tiềm năng',cong_tac_vien:'Cộng tác viên (xem, thêm, sửa, hoa hồng)',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
 const NV_STATUS={pending:['Chờ duyệt','warn'],active:['Đang hoạt động','good'],locked:['Đã khóa','bad']};
 const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
 const setTok=t=>{try{t?localStorage.setItem(TKEY,t):localStorage.removeItem(TKEY)}catch(e){}};
+let PERMS_ALL=null;
 const can=p=>!SERVER||!!(ME&&ME.perms&&ME.perms.includes(p));
 async function api(action,data){
   let j;
@@ -3452,7 +3457,7 @@ async function autoImportWeb(){
 async function boot(){
   const API_URL=window.POS_API||window.CTV_API,hasApi=API_URL&&/^https?:/.test(API_URL);
   if(hasApi){
-    try{const pg=await api('posPing');PING_BR=pg.branches||[];SERVER=true}
+    try{const pg=await api('posPing');PING_BR=pg.branches||[];PERMS_ALL=pg.perms||[];SERVER=true}
     catch(e){SERVER_NOTE=/không hợp lệ/i.test(e.message)?'Máy chủ chưa được cập nhật mã mới cho phần mềm bán hàng, nên phần mềm đang chạy chế độ một máy: dữ liệu chỉ lưu trên trình duyệt này.':'Chưa kết nối được máy chủ. Phần mềm đang chạy chế độ một máy: dữ liệu chỉ lưu trên trình duyệt này.'}
   }
   if(!SERVER){load();pickBranch();applyStockView();route();return}
@@ -4153,7 +4158,7 @@ async function viewStaff(el){
     <td data-l="Nhân viên"><b>${esc(s.full_name)}</b>${me?' <span class="small muted">(bạn)</span>':''}<div class="small muted num">${esc(s.phone||s.username||'')}${s.note?' · '+esc(s.note):''}</div></td>
     <td class="small" data-l="Online">${onlineCell(s,skew)}</td>
     <td data-l="Vai trò">${esc(ROLE_LABEL[s.role]||s.role)}</td><td class="small" data-l="Chi nhánh">${s.role==='admin'||s.perms.includes('moi_chi_nhanh')?'Mọi chi nhánh':(s.branches||[]).map(b=>esc(brName(b))).join('<br>')||'<span style="color:var(--warn)">Chưa phân công</span>'}</td>
-    <td class="small sperm" data-l="Quyền">${s.role==='admin'?'Toàn quyền':s.perms.length?`<details><summary>${s.perms.length} quyền · <u>Xem thêm</u></summary><ul>${s.perms.map(p=>`<li>${esc(PERM_LABEL[p]||p)}</li>`).join('')}</ul></details>`:'<span class="muted">Chưa có quyền</span>'}</td>
+    <td class="small sperm" data-l="Quyền">${s.role==='admin'?'Toàn quyền':s.perms.length?`<details><summary>${s.perms.length} quyền · <u>Xem thêm</u></summary><ul>${permSort(s.perms).map(p=>`<li>${esc(PERM_LABEL[p]||p)}</li>`).join('')}</ul></details>`:'<span class="muted">Chưa có quyền</span>'}</td>
     <td data-l="Trạng thái"><span class="pill ${NV_STATUS[s.status][1]}">${NV_STATUS[s.status][0]}</span></td>
     <td class="num small" data-l="Đăng nhập">${esc(s.last_login||'—')}</td>
     <td class="sact"><div class="sacts">${s.status==='pending'?`<button class="btn sm pri" data-a="approve" data-id="${s.id}">Duyệt</button>`:''}
@@ -4187,7 +4192,7 @@ function staffCreate(d,after){
     <label class="f">Ghi chú (ca làm…)<input id="sc_note"></label>
     <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri" id="sc_ok">Tạo tài khoản</button></div></form>`,
   {onMount:(m,close)=>{
-    const draw=()=>{const adm=role==='admin';$('#sp_perms',m).innerHTML=d.perms.filter(p=>adm||p!=='quan_tri').map(p=>`<label class="chk"><input type="checkbox" value="${p}"${adm||perms.includes(p)?' checked':''}${adm?' disabled':''}> ${esc(PERM_LABEL[p]||p)}</label>`).join('');
+    const draw=()=>{const adm=role==='admin';$('#sp_perms',m).innerHTML=permSort(d.perms).filter(p=>adm||p!=='quan_tri').map(p=>`<label class="chk"><input type="checkbox" value="${p}"${adm||perms.includes(p)?' checked':''}${adm?' disabled':''}> ${esc(PERM_LABEL[p]||p)}</label>`).join('');
       $$('#sp_perms input',m).forEach(i=>i.onchange=()=>{perms=$$('#sp_perms input:checked',m).map(x=>x.value)});$('#sp_pall',m).style.display=adm?'none':'inline-flex'};
     $('#sp_role',m).onchange=e=>{role=e.target.value;perms=roles[role].slice();draw()};
     $('#sp_all',m).onclick=()=>{perms=$$('#sp_perms input',m).map(x=>x.value);draw()};
@@ -4215,7 +4220,7 @@ function staffPerm(s,d,approve,after){
     <label class="f">Ghi chú (ca làm…)<input id="sp_note" value="${esc(s.note||'')}"></label>
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="sp_ok">${approve?'Duyệt tài khoản':'Lưu quyền'}</button></div>`,
   {onMount:(m,close)=>{
-    const draw=()=>{const adm=role==='admin';$('#sp_perms',m).innerHTML=d.perms.filter(p=>adm||p!=='quan_tri').map(p=>`<label class="chk"><input type="checkbox" value="${p}"${adm||perms.includes(p)?' checked':''}${adm?' disabled':''}> ${esc(PERM_LABEL[p]||p)}</label>`).join('');
+    const draw=()=>{const adm=role==='admin';$('#sp_perms',m).innerHTML=permSort(d.perms).filter(p=>adm||p!=='quan_tri').map(p=>`<label class="chk"><input type="checkbox" value="${p}"${adm||perms.includes(p)?' checked':''}${adm?' disabled':''}> ${esc(PERM_LABEL[p]||p)}</label>`).join('');
       $$('#sp_perms input',m).forEach(i=>i.onchange=()=>{perms=$$('#sp_perms input:checked',m).map(x=>x.value)});$('#sp_pall',m).style.display=adm?'none':'inline-flex'};
     $('#sp_role',m).onchange=e=>{role=e.target.value;perms=roles[role].slice();draw()};
     $('#sp_all',m).onclick=()=>{perms=$$('#sp_perms input',m).map(x=>x.value);draw()};
@@ -4821,6 +4826,7 @@ function viewMore(el){
       ['truck','Đơn đang giao',ordGo('shipping'),1,ship],
       ['users','Khách hàng',()=>{custTab='kh';goTo('khach-hang')},1],
       ['users','Khách tiềm năng',()=>{custTab='tn';goTo('khach-hang')},can('tiem_nang')],
+      ['users','Cộng tác viên',()=>{custTab='ctv';goTo('khach-hang')},canCtv()],
       ['cal','Đặt lịch hẹn (từ web)',()=>goTo('dat-lich'),SERVER&&can('khach_hang'),bkPend()],
       ['list','Kiến thức khúc xạ',refractionGuide,!SERVER||can('kien_thuc')]]],
     ['Quản lý sản phẩm',[
