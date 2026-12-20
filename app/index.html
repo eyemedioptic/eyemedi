@@ -390,6 +390,7 @@ body.mpos .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
     <a href="#kho" data-r="kho" data-perm="kho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 12 4l9 5v11H3z"/><path d="M8 20v-6h8v6"/></svg>Kho hàng</a>
     <a href="#khach-hang" data-r="khach-hang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M19 15c2 1 3 3 3 6"/></svg>Khách hàng</a>
     <a href="#dat-lich" data-r="dat-lich" data-perm="khach_hang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Đặt lịch hẹn</a>
+    <a href="#hop-thu" data-r="hop-thu" data-perm="hop_thu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg>Hộp thư</a>
     <a href="#bao-cao" data-mob data-r="bao-cao" data-perm="bao_cao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Báo cáo</a>
     <a href="#nhan-vien" data-r="nhan-vien" data-perm="quan_tri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/><path d="M17 3l2 2 3-3"/></svg>Nhân viên</a>
     <a href="#hop-dong" data-r="hop-dong" data-perm="quan_tri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg>Hợp đồng</a>
@@ -614,7 +615,7 @@ function stockPill(p){
 const validOrders=()=>ords().filter(o=>o.status==='done');
 
 /* ============ Router ============ */
-const ROUTES={'them':viewMore,'so-quy':viewCash,'nhan-vien':viewStaff,'tong-quan':viewDashboard,'ban-hang':viewPOS,'don-hang':viewOrders,'san-pham':viewProducts,'kho':viewStock,'khach-hang':viewCustomers,'dat-lich':viewBookings,'bao-cao':viewReports,'hop-dong':viewContracts};
+const ROUTES={'them':viewMore,'so-quy':viewCash,'nhan-vien':viewStaff,'tong-quan':viewDashboard,'ban-hang':viewPOS,'don-hang':viewOrders,'san-pham':viewProducts,'kho':viewStock,'khach-hang':viewCustomers,'dat-lich':viewBookings,'hop-thu':viewInbox,'bao-cao':viewReports,'hop-dong':viewContracts};
 function route(){
   if(SERVER&&!ME){showLogin();return}
   const r=(location.hash||'').slice(1);let key=ROUTES[r]?r:defaultRoute();
@@ -3402,7 +3403,7 @@ function editCtv(x,after){
 let SERVER=false,ME=null,NOTICE=null,SERVER_NOTE='',seenOrders=null,pollT=null;
 const TKEY='eyemedi_pos_token';
 const permSort=a=>{const k=Object.keys(PERM_LABEL);return a.slice().sort((x,y)=>(k.indexOf(x)+1||99)-(k.indexOf(y)+1||99))};
-const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',tiem_nang:'Xem, chăm sóc Khách tiềm năng',cong_tac_vien:'Cộng tác viên (xem, thêm, sửa, hoa hồng)',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
+const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',tiem_nang:'Xem, chăm sóc Khách tiềm năng',cong_tac_vien:'Cộng tác viên (xem, thêm, sửa, hoa hồng)',hop_thu:'Hộp thư: đơn web, chatbot, tin nhắn Facebook, Instagram, Threads',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
 const NV_STATUS={pending:['Chờ duyệt','warn'],active:['Đang hoạt động','good'],locked:['Đã khóa','bad']};
 const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
@@ -3529,7 +3530,8 @@ async function pollNotices(){
   if(!SERVER||!ME||POLL_BUSY)return;
   POLL_BUSY=true;POLL_AT=Date.now();
   try{
-    const n=await api('posNotices',{branch:CUR_BR==='all'?'':CUR_BR});NOTICE=n;if(n.att)ATT=n.att;
+    const prevIbx=NOTICE&&NOTICE.inbox;
+    const n=await api('posNotices',{branch:CUR_BR==='all'?'':CUR_BR});if(!n.inbox&&prevIbx&&can('hop_thu'))n.inbox=prevIbx;NOTICE=n;if(n.att)ATT=n.att;ibxAlert(prevIbx,n.inbox);
     const permsChanged=n.me&&(n.me.role!==ME.role||n.me.perms.join()!==ME.perms.join());
     // n.recent (máy chủ mới): các đơn vừa sửa gần nhất theo updated_at, gồm cả đơn cũ vừa lưu nháp/cập nhật/hoàn thành; máy chủ cũ chỉ có n.latest (8 đơn tạo sau cùng)
     const L=n.recent||n.latest||[],now=Date.now(),mine=l=>{const t=MINE_T.get(l.id);return t&&now-t<120000};
@@ -3571,6 +3573,7 @@ function noticeInner(){
   const latest=(n.latest||[]).slice(0,3);
   return `<div class="who"><b>${esc(ME.full_name)}</b> <span class="pill neu">${ROLE_LABEL[ME.role]||ME.role}</span><span class="ctvtop">${attBtn()}${installBtn()}<button class="btn sm" id="btnPw">Đổi mật khẩu</button><button class="btn sm" id="btnOut">Đăng xuất</button></span></div>
     <div class="brrow">${branchSelect()}<span class="attmob">${attBtn()}</span></div><div class="nchips">${shiftChip()}${chips}
+      ${can('hop_thu')?(k=>`<a class="nchip${k?' bad':''}" href="#hop-thu" title="Tin chưa xử lý: đơn web, chatbot, form web, Facebook, Instagram, Threads">💬 Hộp thư <b class="num">${k==null?'…':k}</b></a>`)(n.inbox?n.inbox.n:null):''}
       ${can('tiem_nang')?(k=>`<a class="nchip${k?' bad':''}" href="#" id="ldChip" title="Khách tiềm năng đến mốc chăm sóc 7, 30, 60, 90 ngày">🔔 Khách tiềm năng <b class="num">${k==null?'…':k}</b></a>`)(ldAlertN()):''}
       ${can('quan_tri')&&n.staffPending?`<a class="nchip warn" href="#nhan-vien">Nhân viên chờ duyệt <b class="num">${n.staffPending}</b></a>`:''}
       ${can('bao_cao')&&NOTICE?`<span class="nchip ok">Hôm nay ${n.today} đơn · <b class="num">${money(n.todayRevenue)}</b></span>`:''}
@@ -4705,7 +4708,7 @@ function bulkStockForm(){
   }});
 }
 /* Màn "Thêm": gom các chức năng phụ theo nhóm (dùng cho thanh điều hướng dưới cùng trên điện thoại) */
-const MI={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+const MI={chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   cart:'<path d="M3 4h2l2.4 11h11.2L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>',
   list:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -4731,6 +4734,119 @@ function goTo(h,fn){if(location.hash!=='#'+h){if(fn)window.addEventListener('has
 /* ============ Đặt lịch hẹn: đọc Sheet đặt lịch của trang web (form đặt lịch đo mắt, chatbot) ============
    Xác nhận / khách đã đến: máy chủ tự thêm khách (khớp SĐT) và lưu vào lịch sử đặt lịch của khách (c.bookings). */
 const BK_ST={cho:['Chờ xác nhận','warn'],xac_nhan:['Đã xác nhận','good'],den:['Khách đã đến','good'],huy:['Đã hủy','neu']};
+/* ---- Hộp thư: đơn web, chatbot, form web, Facebook, Instagram, Threads (TikTok mở hộp thư riêng) ---- */
+const IBX_SRC={web:['🛒','Đơn hàng web'],form:['📝','Form web'],chat:['🤖','Chatbot'],fb:['📘','Facebook'],ig:['📸','Instagram'],th:['🧵','Threads']};
+let IBX=null,IBX_T=0,ibxTab='moi',ibxSrc='all',ibxQ='';
+function ibxAlert(prev,cur){
+  if(!cur||!prev||!(cur.n>prev.n))return;
+  const old=new Set((prev.top||[]).map(x=>x.id)),x=(cur.top||[]).find(y=>!old.has(y.id))||(cur.top||[])[0];if(!x)return;
+  const s=IBX_SRC[x.src]||['💬',''],msg=`${s[0]} ${s[1]}: ${x.name}${x.text?' · '+x.text:''}`;
+  toast(msg);IBX_T=0;
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Hộp thư Eyemedi: '+s[1],{body:x.name+(x.text?': '+x.text:''),icon:'/app/icon-192.png',tag:'ibx-'+x.id})}catch(_){}
+  if(location.hash==='#hop-thu')route();
+}
+async function ibxLoad(force){
+  if(IBX&&!force&&Date.now()-IBX_T<60000)return IBX;
+  IBX=await api('posInboxList',{force:force?1:0});IBX_T=Date.now();
+  if(NOTICE){NOTICE.inbox={n:IBX.items.filter(x=>!x.done).length,top:IBX.items.filter(x=>!x.done).slice(0,3)};renderNotice()}
+  return IBX;
+}
+function ibxWhen(x){if(!x.t)return x.when||'';const d=new Date(x.t),m=(Date.now()-x.t)/60000;
+  if(m<1)return 'Vừa xong';if(m<60)return Math.floor(m)+' phút trước';if(m<1440&&d.toDateString()===new Date().toDateString())return 'Hôm nay '+d.toTimeString().slice(0,5);
+  return d.toLocaleDateString('vi-VN')+' '+d.toTimeString().slice(0,5)}
+function viewInbox(el){
+  if(!SERVER){el.innerHTML='<div class="head"><h1>Hộp thư</h1></div><div class="card small muted">Hộp thư cần nối máy chủ (đăng nhập tài khoản nhân viên).</div>';return}
+  el.innerHTML=`<div class="head"><h1>Hộp thư</h1><span class="grow"></span><button class="btn" id="ibRe">Tải lại</button>${can('quan_tri')?'<button class="btn" id="ibCfg">Nối kênh</button>':''}<a class="btn" id="ibTk" target="_blank" rel="noopener" href="https://www.tiktok.com/messages">TikTok ↗</a></div>
+    <div class="card"><div class="tabs" id="ibTabs">${[['moi','Chưa xử lý'],['xong','Đã xử lý'],['all','Tất cả']].map(([k,l])=>`<button data-t="${k}" class="${ibxTab===k?'on':''}">${l} <span data-n="${k}"></span></button>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><select id="ibS" style="min-width:160px"><option value="all">Mọi nguồn</option>${Object.entries(IBX_SRC).map(([k,v])=>`<option value="${k}"${ibxSrc===k?' selected':''}>${v[0]} ${v[1]}</option>`).join('')}</select><input id="ibq" placeholder="Tìm tên, SĐT, nội dung" value="${esc(ibxQ)}" style="flex:1;min-width:200px"></div>
+    <div id="ibWarn"></div><div id="ibList"><div class="small muted" style="padding:20px 0">Đang gom tin…</div></div>
+    <div class="small muted" style="margin-top:8px">Tự gom đơn hàng web, form đặt lịch / bảo hành, chatbot, tin nhắn Facebook, Instagram và bình luận Threads. Tin mới hiện ở khung thông báo và báo trên máy (kiểm tra mỗi phút). TikTok chưa cho phần mềm ngoài đọc tin nhắn, bấm nút TikTok để mở hộp thư.</div></div>`;
+  const box=$('#ibList',el);
+  const draw=()=>{if(!IBX)return;const q=norm(ibxQ);
+    const tk=$('#ibTk',el);tk&&IBX.tiktok&&(tk.href=IBX.tiktok);
+    const off=Object.keys(IBX_SRC).filter(k=>!IBX.on[k]),er=Object.entries(IBX.errs||{});
+    $('#ibWarn',el).innerHTML=(er.length?`<div class="banner" style="margin:0 0 8px">${er.map(([k,m])=>`<div>${IBX_SRC[k]?IBX_SRC[k][1]:k}: ${esc(m)}</div>`).join('')}</div>`:'')+(off.length?`<div class="small muted" style="margin-bottom:8px">Chưa nối: ${off.map(k=>IBX_SRC[k][1]).join(', ')}${IBX.admin?' · bấm Nối kênh để thêm':' · nhờ Admin nối kênh'}</div>`:'');
+    const bySrc=IBX.items.filter(x=>ibxSrc==='all'||x.src===ibxSrc);
+    const ok={moi:x=>!x.done,xong:x=>x.done,all:()=>true};
+    Object.keys(ok).forEach(k=>{const n=bySrc.filter(ok[k]).length,sp=$(`[data-n="${k}"]`,el);sp&&(sp.textContent=k==='all'?'':'('+n+')')});
+    const list=bySrc.filter(ok[ibxTab]).filter(x=>!q||norm([x.name,x.phone,x.text,x.title].join(' ')).includes(q)).slice(0,200);
+    box.innerHTML=list.length?`<div class="tbl-wrap"><table class="stbl ibtbl"><thead><tr><th>Nguồn</th><th>Khách</th><th>Nội dung</th><th>Lúc</th><th class="r">Thao tác</th></tr></thead><tbody>${list.map(x=>{const s=IBX_SRC[x.src]||['💬',x.src];const c=x.phone&&S.customers.find(y=>y.phone===normPhone(x.phone));
+      return `<tr data-ib="${esc(x.id)}"${x.done?' style="opacity:.7"':''}><td data-l="Nguồn">${s[0]} <b>${esc(s[1])}</b><div class="small muted">${esc(x.title||'')}</div></td>
+      <td data-l="Khách"><b>${esc(x.name||'')}</b>${x.phone?`<div class="num small">${esc(x.phone)}${phoneLinks(x.phone)}</div>`:''}${c?`<div class="small"><a href="#" data-a="kh">Khách: ${esc(c.name)}</a></div>`:''}</td>
+      <td class="small" data-l="Nội dung" style="white-space:pre-line;max-width:420px">${esc(String(x.text||'').slice(0,300))}${x.post?`<div class="muted">Bài: ${esc(x.post)}</div>`:''}${x.staffNote?`<div class="muted">NV: ${esc(x.staffNote)}</div>`:''}</td>
+      <td class="small num" data-l="Lúc">${esc(ibxWhen(x))}${x.done&&x.by?`<div class="muted">${esc(x.by)}</div>`:''}</td>
+      <td class="r sact" data-l=""><button class="btn sm" data-a="xem">Xem</button> ${x.done?'<button class="btn sm" data-a="mo">Mở lại</button>':'<button class="btn sm pri" data-a="xong">Đã xử lý</button>'}</td></tr>`}).join('')}</tbody></table></div>`
+      :`<div class="empty small muted" style="padding:24px 0;text-align:center">${ibxTab==='moi'?'Không có tin nào chưa xử lý.':'Không có tin.'}</div>`;
+    $$('[data-a]',box).forEach(bt=>bt.onclick=e=>{e.preventDefault();const x=IBX.items.find(y=>y.id===bt.closest('tr').dataset.ib);if(!x)return;
+      if(bt.dataset.a==='kh'){customerDetail(S.customers.find(y=>y.phone===normPhone(x.phone)));return}
+      if(bt.dataset.a==='xem'){ibxDetail(x,draw);return}
+      ibxSet(x,bt.dataset.a==='xong',draw,bt)});
+  };
+  const load=force=>ibxLoad(force).then(draw).catch(e=>{box.innerHTML=`<div class="banner"><span class="grow">${esc(e.message)}</span></div>`});
+  $$('#ibTabs button',el).forEach(b=>b.onclick=()=>{ibxTab=b.dataset.t;$$('#ibTabs button',el).forEach(x=>x.classList.toggle('on',x===b));draw()});
+  $('#ibS',el).onchange=e=>{ibxSrc=e.target.value;draw()};
+  $('#ibq',el).oninput=e=>{ibxQ=e.target.value;draw()};
+  $('#ibRe',el).onclick=()=>{box.innerHTML='<div class="small muted" style="padding:20px 0">Đang gom tin…</div>';load(true)};
+  const cb=$('#ibCfg',el);cb&&(cb.onclick=()=>ibxCfgForm(()=>load(true)));
+  if(IBX)draw();load(false);
+  try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(_){}
+}
+async function ibxSet(x,done,after,btn,note){
+  if(btn){btn.disabled=true}
+  try{const r=await api('posInboxSet',{id:x.id,done:done?1:0,t:x.t||0,note:note||''});x.done=done;x.by=r.item.by;x.staffNote=r.item.note||x.staffNote;
+    if(NOTICE&&NOTICE.inbox){NOTICE.inbox.n=Math.max(0,(NOTICE.inbox.n||0)+(done?-1:1));renderNotice()}
+    after&&after();toast(done?'Đã đánh dấu xử lý':'Đã mở lại tin')}
+  catch(e){toast(e.message);if(btn)btn.disabled=false}
+}
+function ibxDetail(x,after){
+  const s=IBX_SRC[x.src]||['💬',x.src],canRep=['fb','ig','th'].includes(x.src),conv=['fb','ig','chat'].includes(x.src);
+  const c=x.phone&&S.customers.find(y=>y.phone===normPhone(x.phone));
+  modal(`<h2>${s[0]} ${esc(s[1])} · ${esc(x.name||'')}</h2>
+    <div class="small muted" style="margin-bottom:8px">${esc(x.title||'')} · ${esc(ibxWhen(x))}${x.page?' · '+esc(x.page):''}${x.tab?' · tab '+esc(x.tab)+' dòng '+x.row:''}</div>
+    ${x.phone?`<div style="margin-bottom:8px"><b class="num">${esc(x.phone)}</b> ${phoneLinks(x.phone,true)}${c?` · khách <b>${esc(c.name)}</b>`:''}</div>`:''}
+    <div id="ib_msgs" class="small" style="white-space:pre-line;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2)">${conv?'Đang tải cuộc trò chuyện…':esc(x.text||'')}${x.post?`\n\nBài viết: ${esc(x.post)}`:''}</div>
+    ${canRep?`<label class="f" style="margin-top:10px">Trả lời khách${x.src!=='th'?' (Facebook chỉ cho trả lời trong 24 giờ kể từ tin cuối của khách)':''}<textarea id="ib_t" rows="3" placeholder="Nhập nội dung trả lời"></textarea></label>`:''}
+    <label class="f" style="margin-top:8px">Ghi chú xử lý<input id="ib_n" placeholder="Không bắt buộc, VD: đã gọi, đã lên đơn" value="${esc(x.staffNote||'')}"></label>
+    <div class="acts">${x.link?`<a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener">Mở trên ${esc(s[1])} ↗</a>`:''}${x.phone&&!c&&can('tiem_nang')?'<button class="btn" id="ib_ld">Thêm Khách tiềm năng</button>':''}<span class="grow"></span><button class="btn" data-close>Đóng</button>${canRep?'<button class="btn" id="ib_s">Gửi trả lời</button>':''}<button class="btn pri" id="ib_ok">${x.done?'Lưu ghi chú':'Đã xử lý'}</button></div>`,
+  {wide:true,onMount:(m,close)=>{
+    if(conv)api('posInboxThread',{id:x.id}).then(d=>{const b=$('#ib_msgs',m);if(!b)return;
+      b.style.whiteSpace='normal';b.innerHTML=(d.msgs||[]).map(g=>`<div style="display:flex;justify-content:${g.me?'flex-end':'flex-start'};margin:4px 0"><div style="max-width:80%;padding:6px 10px;border-radius:12px;white-space:pre-line;background:${g.me?'var(--pri-soft,#e6f0ff)':'var(--surface,#fff)'}"><div class="muted" style="font-size:11px">${esc(g.who||(g.me?'Trang':x.name))}${g.when?' · '+esc(g.when):''}</div>${esc(g.text||'')}${(g.files||[]).map(f=>`<div><a href="${esc(f)}" target="_blank" rel="noopener">Tệp / ảnh đính kèm ↗</a></div>`).join('')}</div></div>`).join('')||'<span class="muted">Chưa có tin nhắn.</span>';b.scrollTop=b.scrollHeight})
+      .catch(e=>{const b=$('#ib_msgs',m);b&&(b.textContent=(x.text||'')+'\n\n('+e.message+')')});
+    const ok=$('#ib_ok',m);ok.onclick=()=>ibxSet(x,true,()=>{close();after&&after()},ok,$('#ib_n',m).value.trim());
+    const sd=$('#ib_s',m);sd&&(sd.onclick=async()=>{const t=$('#ib_t',m).value.trim();if(!t){toast('Nhập nội dung trả lời');return}
+      sd.disabled=true;sd.textContent='Đang gửi…';
+      try{await api('posInboxReply',{id:x.id,uid:x.uid||'',text:t});x.done=true;x.by=ME.full_name;x.staffNote='Đã trả lời: '+t;toast('Đã gửi trả lời');close();after&&after()}
+      catch(e){toast(e.message);sd.disabled=false;sd.textContent='Gửi trả lời'}});
+    const ld=$('#ib_ld',m);ld&&(ld.onclick=async()=>{ld.disabled=true;
+      try{const r=await api('posLeadSave',{item:{name:x.name||x.phone,phone:normPhone(x.phone)||x.phone,source:s[1],interest:x.title||'',note:String(x.text||'').slice(0,300),status:'moi'},branch:CUR_BR==='all'?'':CUR_BR});
+        if(typeof LD!=='undefined'&&LD)upsert(LD,r.lead);toast('Đã thêm '+r.lead.name+' vào Khách tiềm năng');ld.remove()}
+      catch(e){toast(e.message);ld.disabled=false}});
+  }});
+}
+async function ibxCfgForm(after){
+  let c;try{c=await api('posInboxCfg',{})}catch(e){toast(e.message);return}
+  modal(`<h2>Nối kênh cho Hộp thư</h2>
+    <div class="small muted" style="margin-bottom:10px">Đơn hàng web và form đặt lịch / bảo hành đã tự lấy từ Sheet đơn hàng và Sheet đặt lịch. Mã truy cập lưu trên máy chủ, không hiện lại đầy đủ; để trống là giữ mã cũ, gõ <b>xoa</b> để bỏ.</div>
+    <label class="f">Link Google Sheet lịch sử chatbot<input id="ic_chat" placeholder="https://docs.google.com/spreadsheets/d/…" value="${esc(c.chatSheet)}"></label>
+    <div class="small muted" style="margin:2px 0 10px">Sheet có cột Mã khách, Khách hỏi, Bot trả lời (do chatbot trên eyemedi.vn ghi). Chia sẻ Sheet cho tài khoản chạy phần mềm.</div>
+    <div class="grid2"><label class="f">Facebook Page ID<input id="ic_pid" inputmode="numeric" value="${esc(c.pageId)}"></label><label class="f">Page access token<input id="ic_ptk" placeholder="${esc(c.pageToken||'EAAG…')}"></label></div>
+    <div style="display:flex;gap:16px;margin:8px 0;flex-wrap:wrap"><label><input type="checkbox" id="ic_fb"${c.fbOn?' checked':''}> Tin nhắn Facebook (Messenger)</label><label><input type="checkbox" id="ic_ig"${c.igOn?' checked':''}> Tin nhắn Instagram (tài khoản IG nối với Page)</label></div>
+    <label class="f">Threads access token<input id="ic_th" placeholder="${esc(c.thToken||'THAA…')}"></label>
+    <label class="f" style="margin-top:8px">Link hộp thư TikTok (nút TikTok)<input id="ic_tk" placeholder="https://www.tiktok.com/messages" value="${esc(c.tiktokUrl)}"></label>
+    <details style="margin-top:10px" class="small"><summary><b>Cách lấy mã Facebook, Instagram, Threads</b></summary><ol style="padding-left:18px;margin:6px 0">
+      <li>Vào developers.facebook.com, tạo ứng dụng loại Doanh nghiệp, thêm sản phẩm Messenger và Instagram (trường hợp dùng tài khoản IG đã nối với Page).</li>
+      <li>Trong Graph API Explorer chọn ứng dụng, chọn Page Eyemedi, xin quyền pages_show_list, pages_messaging, pages_read_engagement, pages_manage_metadata, instagram_basic, instagram_manage_messages, rồi tạo Page access token. Đổi sang mã dài hạn (Access Token Debugger → Extend) để không hết hạn sau 1 giờ.</li>
+      <li>Page ID xem ở trang Giới thiệu của Page (hoặc Explorer gọi /me?fields=id,name bằng mã Page).</li>
+      <li>Threads: thêm sản phẩm Threads API vào ứng dụng, xin threads_basic, threads_read_replies, threads_manage_replies, threads_manage_mentions, tạo mã dài hạn 60 ngày (cần làm mới trước khi hết hạn).</li>
+      <li>Người quản trị ứng dụng dùng được ngay cho Page của mình; muốn nhân viên khác đăng nhập ứng dụng thì mới cần Meta duyệt.</li></ol></details>
+    <div id="ic_res" class="small" style="margin-top:8px"></div>
+    <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn pri" id="ic_ok">Lưu và kiểm tra</button></div>`,
+  {wide:true,onMount:(m,close)=>{const b=$('#ic_ok',m);b.onclick=async()=>{b.disabled=true;b.textContent='Đang kiểm tra…';
+    try{const r=await api('posInboxCfgSave',{chatSheet:$('#ic_chat',m).value.trim(),pageId:$('#ic_pid',m).value.trim(),pageToken:$('#ic_ptk',m).value.trim(),fbOn:$('#ic_fb',m).checked,igOn:$('#ic_ig',m).checked,thToken:$('#ic_th',m).value.trim(),tiktokUrl:$('#ic_tk',m).value.trim()});
+      const t=Object.values(r.test||{});$('#ic_res',m).innerHTML=(t.length?t.map(esc).join('<br>'):'Đã lưu.');toast('Đã lưu kênh Hộp thư');IBX_T=0;after&&after()}
+    catch(e){$('#ic_res',m).innerHTML=`<span style="color:var(--bad)">${esc(e.message)}</span>`}
+    b.disabled=false;b.textContent='Lưu và kiểm tra'}}});
+}
 let BK=null,bkTab='cho',bkQ='',BK_T=0;
 const bkPill=s=>{const x=BK_ST[s]||BK_ST.cho;return `<span class="pill ${x[1]}">${x[0]}</span>`};
 const bkDay=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return dd+'/'+m+'/'+y};
@@ -4827,6 +4943,7 @@ function viewMore(el){
       ['users','Khách hàng',()=>{custTab='kh';goTo('khach-hang')},1],
       ['users','Khách tiềm năng',()=>{custTab='tn';goTo('khach-hang')},can('tiem_nang')],
       ['users','Cộng tác viên',()=>{custTab='ctv';goTo('khach-hang')},canCtv()],
+      ['chat','Hộp thư (đơn web, chatbot, mạng xã hội)',()=>goTo('hop-thu'),SERVER&&can('hop_thu'),(NOTICE&&NOTICE.inbox&&NOTICE.inbox.n)||0],
       ['cal','Đặt lịch hẹn (từ web)',()=>goTo('dat-lich'),SERVER&&can('khach_hang'),bkPend()],
       ['list','Kiến thức khúc xạ',refractionGuide,!SERVER||can('kien_thuc')]]],
     ['Quản lý sản phẩm',[
