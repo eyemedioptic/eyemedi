@@ -2200,7 +2200,7 @@ function importCustomers(){
    Máy chủ: PosData kind "lead" (Code.gs 2026-12-18b, posLead*). Chưa đăng nhập máy chủ: lưu S.leads trên trình duyệt. */
 const LD_ST={moi:['Mới','warn'],dang:['Đang chăm sóc','neu'],hen:['Đã hẹn','good'],chuyen:['Đã thành khách','good'],bo:['Không tiềm năng','bad']};
 const LD_COLS=['Họ tên','Số điện thoại','Email','Địa chỉ','Nguồn','Quan tâm','Ghi chú','Ngày sinh','Hẹn gọi lại','Trạng thái','Chi nhánh','Giai đoạn','Đặt lịch','Mua gần nhất','Số đơn','Chăm sóc'];
-let LD_TRY=0,LD=null,LD_T=0,ldQ='',ldSt='open',ldSrc='all',ldBrF='all',ldSg='all';
+let LD_TRY=0,LD=null,LD_T=0,ldQ='',ldSt='open',ldSrc='all',ldBrF=null,ldSg='all';
 const ldPill=s=>{const x=LD_ST[s]||LD_ST.moi;return `<span class="pill ${x[1]}">${x[0]}</span>`};
 const ldPhone=p=>{let s=String(p||'').replace(/\D/g,'');if(s.startsWith('84')&&s.length===11)s='0'+s.slice(2);if(/^[1-9]\d{8}$/.test(s))s='0'+s;return /^0\d{9}$/.test(s)?s:''};
 const ldEmail=s=>{s=String(s||'').trim().toLowerCase();return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s)?s:''};
@@ -2252,7 +2252,7 @@ function rowsToLeads(rows){
   });
   return {items,bad,google};
 }
-function ldVisible(){const allC=!SERVER||canAllBr();return (LD||[]).filter(l=>!allC||ldBrF==='all'||(ldBrF==='none'?!l.branchId:l.branchId===ldBrF))}
+function ldVisible(){const allC=!SERVER||canAllBr();if(ldBrF==null)ldBrF=CUR_BR||'all';return (LD||[]).filter(l=>!allC||ldBrF==='all'||(ldBrF==='none'?!l.branchId:l.branchId===ldBrF))}
 /* Thông tin tổng hợp: đã đặt lịch, đã mua hàng, mốc chăm sóc 7/30/60/90 ngày.
    Mốc tính từ ngày mua gần nhất; chưa mua thì từ ngày hẹn; chưa hẹn thì từ ngày thêm vào danh sách.
    Mỗi mốc "đến hạn" khi đủ số ngày mà chưa bấm Đã chăm sóc mốc đó (l.care['YYYY-MM-DD|k']). */
@@ -2314,10 +2314,10 @@ function viewLeads(box,head){
     ${allC&&SERVER?`<select id="ldbr" style="width:auto"><option value="all">Tất cả chi nhánh</option>${BR().map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>`:''}</div>
     <div id="ldSum" class="small muted" style="margin-bottom:8px"></div><div id="ldList"><div class="small muted" style="padding:20px 0">Đang tải danh sách khách tiềm năng…</div></div>
     <div class="small muted" style="margin-top:8px">Mốc chăm sóc 7, 30, 60, 90 ngày tính từ ngày mua hàng gần nhất (chưa mua thì từ ngày hẹn, chưa hẹn thì từ ngày thêm vào danh sách). Gọi hoặc nhắn xong, bấm vào khách rồi chọn <b>Đã chăm sóc mốc …</b> để tắt báo động.</div>`;
-  const st=$('#ldst',box),sg=$('#ldsg',box),sr=$('#ldsrc',box),bf=$('#ldbr',box);st.value=ldSt;sg.value=ldSg;bf&&(bf.value=ldBrF);
+  const st=$('#ldst',box),sg=$('#ldsg',box),sr=$('#ldsrc',box),bf=$('#ldbr',box);if(ldBrF==null)ldBrF=CUR_BR||'all';st.value=ldSt;sg.value=ldSg;bf&&(bf.value=ldBrF);
   const list=$('#ldList',box);
   const draw=()=>{
-    if(!LD)return;const t=bkToday(),q=norm(ldQ),base=ldVisible().map(l=>({l,i:ldInfo(l)}));{const c=$('#ldCnt');c&&(c.textContent=LD.length.toLocaleString('vi-VN'))}
+    if(!LD)return;const t=bkToday(),q=norm(ldQ),base=ldVisible().map(l=>({l,i:ldInfo(l)}));{const c=$('#ldCnt');c&&(c.textContent=base.length.toLocaleString('vi-VN'))}
     const srcs=[...new Set(base.map(x=>x.l.source||'').filter(Boolean))].sort();
     sr.innerHTML=`<option value="all">Mọi nguồn</option>${srcs.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}`;if(ldSrc!=='all'&&!srcs.includes(ldSrc))ldSrc='all';sr.value=ldSrc;
     const call=l=>l.nextAt&&l.nextAt<=t&&l.status!=='chuyen'&&l.status!=='bo';
@@ -2784,12 +2784,12 @@ function viewCustomers(el){
   if(custTab==='tn'&&!can('tiem_nang'))custTab='kh';
   if(custTab==='ctv'&&!canCtv())custTab='kh';
   el.innerHTML=`<div class="head"><h1>Khách hàng</h1><span class="grow"></span><span id="chead" style="display:contents"></span>${custTab==='kh'?(can('kh_sua')?'<button class="btn" id="tplC">Tải file mẫu</button>':'')+(can('kh_tai')?'<button class="btn" id="expC">Tải danh sách</button>':'')+(can('kh_sua')?'<button class="btn" id="impC">Nhập từ Sheet / Excel</button>':'')+'<button class="btn pri" id="addC">+ Thêm khách hàng</button>':''}</div>
-  <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng (${S.customers.length.toLocaleString('vi-VN')})</button>${can('tiem_nang')?`<button data-t="tn" class="${custTab==='tn'?'on':''}">Khách tiềm năng (<span id="ldCnt">${LD?LD.length.toLocaleString('vi-VN'):'…'}</span>)</button>`:''}${canCtv()?`<button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên (${(S.ctvs||[]).length.toLocaleString('vi-VN')})</button>`:''}</div><div id="ctab"></div></div>`;
+  <div class="card"><div class="tabs"><button data-t="kh" class="${custTab==='kh'?'on':''}">Khách hàng (<span id="khCnt">${(()=>{const f=(!SERVER||canAllBr())?(custBrF==null?CUR_BR||'all':custBrF):'all';return S.customers.filter(c=>f==='all'||(f==='none'?!c.branchId:c.branchId===f)).length})().toLocaleString('vi-VN')}</span>)</button>${can('tiem_nang')?`<button data-t="tn" class="${custTab==='tn'?'on':''}">Khách tiềm năng (<span id="ldCnt">${LD?ldVisible().length.toLocaleString('vi-VN'):'…'}</span>)</button>`:''}${canCtv()?`<button data-t="ctv" class="${custTab==='ctv'?'on':''}">Cộng tác viên (${(S.ctvs||[]).length.toLocaleString('vi-VN')})</button>`:''}</div><div id="ctab"></div></div>`;
   $$('.tabs button',el).forEach(b=>b.onclick=()=>{custTab=b.dataset.t;viewCustomers(el)});
-  const lcn=$('#ldCnt',el);lcn&&ldLoad(false).then(()=>{if(lcn.isConnected)lcn.textContent=LD.length.toLocaleString('vi-VN')}).catch(()=>{lcn.textContent='?'});
+  const lcn=$('#ldCnt',el);lcn&&ldLoad(false).then(()=>{if(lcn.isConnected)lcn.textContent=ldVisible().length.toLocaleString('vi-VN')}).catch(()=>{lcn.textContent='?'});
   if(custTab==='ctv'){viewCtvs($('#ctab',el));return}
   if(custTab==='tn'){viewLeads($('#ctab',el),$('#chead',el));return}
-  const allC=!SERVER||canAllBr();if(custBrF==null)custBrF='all';
+  const allC=!SERVER||canAllBr();if(custBrF==null)custBrF=CUR_BR||'all';
   $('#ctab',el).innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input id="cq" placeholder="Tìm tên hoặc số điện thoại" value="${esc(custQ)}" style="flex:1;min-width:200px">${allC?`<select id="cbr" style="width:auto"><option value="all">Tất cả chi nhánh</option>${BR().map(b=>`<option value="${b.id}"${custBrF===b.id?' selected':''}>${esc(b.name)}</option>`).join('')}<option value="none"${custBrF==='none'?' selected':''}>Chưa gắn chi nhánh</option></select>`:''}<button class="btn${custCare?' pri':''}" id="ccare">Cần tái đo kính <span id="ccareN"></span></button></div>${custCare?'<div class="small muted" style="margin-bottom:8px">Khách có đơn gần nhất đã quá 6 tháng. Gọi hoặc nhắn Zalo mời tái đo kính, xong bấm vào khách rồi chọn <b>Đã chăm sóc</b> để ẩn khỏi danh sách 6 tháng.</div>':''}<div id="clist"></div>`;
   $('#ccare',el).onclick=()=>{custCare=!custCare;viewCustomers(el)};
   const cb=$('#cbr',el);cb&&(cb.value=custBrF,cb.onchange=()=>{custBrF=cb.value;draw()});
@@ -2798,7 +2798,7 @@ function viewCustomers(el){
     const stats=id=>{const os=validOrders().filter(o=>o.customerId===id);return {n:os.length,sum:os.reduce((a,o)=>a+o.total,0),last:os.reduce((a,o)=>Math.max(a,o.date),0)}};
     const bf=allC?custBrF:'all';
     const base=S.customers.filter(c=>(bf==='all'||(bf==='none'?!c.branchId:c.branchId===bf))).map(c=>({c,s:stats(c.id)}));base.forEach(x=>x.due=careDue(x.c,x.s.last));
-    $('#ccareN',el).textContent='('+base.filter(x=>x.due).length+')';
+    $('#ccareN',el).textContent='('+base.filter(x=>x.due).length+')';{const k=$('#khCnt');k&&(k.textContent=base.length.toLocaleString('vi-VN'))}
     const list=base.filter(x=>(!custCare||x.due)&&(!q||norm(x.c.name+' '+x.c.phone).includes(q))).sort(custCare?(a,b)=>a.s.last-b.s.last:(a,b)=>((b.c.createdAt||0)-(a.c.createdAt||0))||(b.s.sum-a.s.sum));
     $('#clist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th>${allC?'<th>Chi nhánh</th>':''}<th class="r">Số đơn</th><th class="r">Tổng chi tiêu</th><th>Mua gần nhất</th><th>Đơn kính</th></tr></thead><tbody>${list.map(({c,s,due})=>`<tr class="click" data-cid="${c.id}"><td><b>${esc(c.name)}</b></td><td class="num" style="white-space:nowrap">${esc(c.phone)}${phoneLinks(c.phone,false,!!due)}</td>${allC?`<td class="small">${c.branchId?esc(brName(c.branchId)):'<span class="muted">Chưa gắn</span>'}</td>`:''}<td class="r num">${s.n}</td><td class="r num"><b>${money(s.sum)}</b></td><td class="num">${s.last?fmtDate(s.last):'—'}${due?' <span class="pill bad">Tái đo kính</span>':''}</td><td>${c.rx?'<span class="pill good">Có</span>':'<span class="pill neu">Chưa</span>'}</td></tr>`).join('')}</tbody></table></div>`:(custCare?'<div class="empty">Không có khách nào cần tái đo kính.</div>':'<div class="empty">Chưa có khách hàng.</div>');
     $$('[data-cid]',el).forEach(r=>r.onclick=()=>customerDetail(cust(r.dataset.cid)));
@@ -4424,7 +4424,7 @@ function pickBranch(){
   if(v==='all'&&canAllBr())CUR_BR='all';
   else CUR_BR=mine.includes(v)?v:(mine[0]||'');
 }
-function setBranch(v){CUR_BR=v;try{localStorage.setItem(BKEY,v)}catch(e){}applyStockView();route();if(SERVER)pollNotices()}
+function setBranch(v){CUR_BR=v;custBrF=ldBrF=v||'all';try{localStorage.setItem(BKEY,v)}catch(e){}applyStockView();route();if(SERVER)pollNotices()}
 function applyStockView(){
   (S.products||[]).forEach(p=>{
     if(p.service){p.stock=null;return}
