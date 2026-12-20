@@ -390,7 +390,7 @@ body.mpos .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
     <a href="#kho" data-r="kho" data-perm="kho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 12 4l9 5v11H3z"/><path d="M8 20v-6h8v6"/></svg>Kho hàng</a>
     <a href="#khach-hang" data-r="khach-hang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M19 15c2 1 3 3 3 6"/></svg>Khách hàng</a>
     <a href="#dat-lich" data-r="dat-lich" data-perm="khach_hang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Đơn &amp; lịch hẹn</a>
-    <a href="#hop-thu" data-r="hop-thu" data-perm="hop_thu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg>Eyemedi Chatbot</a>
+    <a href="#hop-thu" data-r="hop-thu" data-perm="hop_thu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg>Chát đa kênh</a>
     <a href="#bao-cao" data-mob data-r="bao-cao" data-perm="bao_cao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Báo cáo</a>
     <a href="#nhan-vien" data-r="nhan-vien" data-perm="quan_tri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/><path d="M17 3l2 2 3-3"/></svg>Nhân viên</a>
     <a href="#hop-dong" data-r="hop-dong" data-perm="quan_tri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg>Hợp đồng</a>
@@ -3405,7 +3405,7 @@ const TKEY='eyemedi_pos_token';
 /* Quay về từ trang đăng nhập Facebook / Threads (nút trong Hộp thư › Nối kênh): giữ code + state, làm sạch địa chỉ */
 (()=>{try{const q=new URLSearchParams(location.search);if(q.get('state')&&(q.get('code')||q.get('error'))){sessionStorage.setItem('ibx_oa',JSON.stringify({code:q.get('code')||'',state:q.get('state'),error:q.get('error_description')||q.get('error')||''}));history.replaceState(null,'',location.pathname+'#hop-thu')}}catch(_){}})();
 const permSort=a=>{const k=Object.keys(PERM_LABEL);return a.slice().sort((x,y)=>(k.indexOf(x)+1||99)-(k.indexOf(y)+1||99))};
-const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',tiem_nang:'Xem, chăm sóc Khách tiềm năng',cong_tac_vien:'Cộng tác viên (xem, thêm, sửa, hoa hồng)',hop_thu:'Eyemedi Chatbot: form web, chatbot, tin nhắn Facebook, Instagram, Threads',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
+const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',tiem_nang:'Xem, chăm sóc Khách tiềm năng',cong_tac_vien:'Cộng tác viên (xem, thêm, sửa, hoa hồng)',hop_thu:'Chát đa kênh: form web, chatbot, tin nhắn Facebook, Instagram, Threads',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
 const NV_STATUS={pending:['Chờ duyệt','warn'],active:['Đang hoạt động','good'],locked:['Đã khóa','bad']};
 const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
@@ -3575,7 +3575,7 @@ function noticeInner(){
   const latest=(n.latest||[]).slice(0,3);
   return `<div class="who"><b>${esc(ME.full_name)}</b> <span class="pill neu">${ROLE_LABEL[ME.role]||ME.role}</span><span class="ctvtop">${attBtn()}${installBtn()}<button class="btn sm" id="btnPw">Đổi mật khẩu</button><button class="btn sm" id="btnOut">Đăng xuất</button></span></div>
     <div class="brrow">${branchSelect()}<span class="attmob">${attBtn()}</span></div><div class="nchips">${shiftChip()}${chips}
-      ${can('hop_thu')?(k=>`<a class="nchip${k?' bad':''}" href="#hop-thu" title="Tin chưa xử lý: chatbot, form web, Facebook, Instagram, Threads">💬 Eyemedi Chatbot <b class="num">${k==null?'…':k}</b></a>`)(n.inbox?n.inbox.n:null):''}
+      ${can('hop_thu')?(k=>`<a class="nchip${k?' bad':''}" href="#hop-thu" title="Tin chưa xử lý: chatbot, form web, Facebook, Instagram, Threads">💬 Chát đa kênh <b class="num">${k==null?'…':k}</b></a>`)(n.inbox?n.inbox.n:null):''}
       ${(can('khach_hang')||can('ban_hang'))&&n.webOrders?(k=>`<a class="nchip${k?' bad':''}" href="#dat-lich" data-wo="1" title="Đơn hàng web chưa xử lý">🛒 Đơn web <b class="num">${k}</b></a>`)(n.webOrders.n):''}
       ${can('tiem_nang')?(k=>`<a class="nchip${k?' bad':''}" href="#" id="ldChip" title="Khách tiềm năng đến mốc chăm sóc 7, 30, 60, 90 ngày">🔔 Khách tiềm năng <b class="num">${k==null?'…':k}</b></a>`)(ldAlertN()):''}
       ${can('quan_tri')&&n.staffPending?`<a class="nchip warn" href="#nhan-vien">Nhân viên chờ duyệt <b class="num">${n.staffPending}</b></a>`:''}
@@ -4746,7 +4746,7 @@ function ibxAlert(prev,cur){
   const old=new Set((prev.top||[]).map(x=>x.id)),x=(cur.top||[]).find(y=>!old.has(y.id))||(cur.top||[])[0];if(!x)return;
   const s=IBX_SRC[x.src]||['💬',''],msg=`${s[0]} ${s[1]}: ${x.name}${x.text?' · '+x.text:''}`;
   toast(msg);IBX_T=0;
-  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Eyemedi Chatbot: '+s[1],{body:x.name+(x.text?': '+x.text:''),icon:'/app/icon-192.png',tag:'ibx-'+x.id})}catch(_){}
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Chát đa kênh: '+s[1],{body:x.name+(x.text?': '+x.text:''),icon:'/app/icon-192.png',tag:'ibx-'+x.id})}catch(_){}
   if(location.hash==='#hop-thu')route();
 }
 async function ibxLoad(force){
@@ -4759,8 +4759,8 @@ function ibxWhen(x){if(!x.t)return x.when||'';const d=new Date(x.t),m=(Date.now(
   if(m<1)return 'Vừa xong';if(m<60)return Math.floor(m)+' phút trước';if(m<1440&&d.toDateString()===new Date().toDateString())return 'Hôm nay '+d.toTimeString().slice(0,5);
   return d.toLocaleDateString('vi-VN')+' '+d.toTimeString().slice(0,5)}
 function viewInbox(el){
-  if(!SERVER){el.innerHTML='<div class="head"><h1>Eyemedi Chatbot</h1></div><div class="card small muted">Eyemedi Chatbot cần nối máy chủ (đăng nhập tài khoản nhân viên).</div>';return}
-  el.innerHTML=`<div class="head"><h1>Eyemedi Chatbot</h1><span class="grow"></span><button class="btn" id="ibRe">Tải lại</button>${can('quan_tri')?'<button class="btn" id="ibCfg">Nối kênh</button>':''}<a class="btn" id="ibTk" target="_blank" rel="noopener" href="https://www.tiktok.com/messages">TikTok ↗</a></div>
+  if(!SERVER){el.innerHTML='<div class="head"><h1>Chát đa kênh</h1></div><div class="card small muted">Chát đa kênh cần nối máy chủ (đăng nhập tài khoản nhân viên).</div>';return}
+  el.innerHTML=`<div class="head"><h1>Chát đa kênh</h1><span class="grow"></span><button class="btn" id="ibRe">Tải lại</button>${can('quan_tri')?'<button class="btn" id="ibCfg">Nối kênh</button>':''}<a class="btn" id="ibTk" target="_blank" rel="noopener" href="https://www.tiktok.com/messages">TikTok ↗</a></div>
     <div class="card"><div class="tabs" id="ibTabs">${[['moi','Chưa xử lý'],['xong','Đã xử lý'],['all','Tất cả']].map(([k,l])=>`<button data-t="${k}" class="${ibxTab===k?'on':''}">${l} <span data-n="${k}"></span></button>`).join('')}</div>
     <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><select id="ibS" style="min-width:160px"><option value="all">Mọi nguồn</option>${Object.entries(IBX_SRC).map(([k,v])=>`<option value="${k}"${ibxSrc===k?' selected':''}>${v[0]} ${v[1]}</option>`).join('')}</select><input id="ibq" placeholder="Tìm tên, SĐT, nội dung" value="${esc(ibxQ)}" style="flex:1;min-width:200px"></div>
     <div id="ibWarn"></div><div id="ibList"><div class="small muted" style="padding:20px 0">Đang gom tin…</div></div>
@@ -4838,7 +4838,7 @@ async function ibxOAuthReturn(){
   catch(e){toast(e.message)}
 }
 function ibxPickPage(pages){
-  modal(`<h2>Chọn Page cho Eyemedi Chatbot</h2><div class="small muted" style="margin-bottom:8px">Tài khoản Facebook này quản trị ${pages.length} Page. Chọn Page của cửa hàng.</div>
+  modal(`<h2>Chọn Page cho Chát đa kênh</h2><div class="small muted" style="margin-bottom:8px">Tài khoản Facebook này quản trị ${pages.length} Page. Chọn Page của cửa hàng.</div>
     ${pages.map(p=>`<button class="btn" style="display:block;width:100%;text-align:left;margin:6px 0" data-pg="${esc(p.id)}"><b>${esc(p.name)}</b>${p.ig?` <span class="small muted">· Instagram @${esc(p.ig)}</span>`:''}</button>`).join('')}
     <div class="acts"><button class="btn" data-close>Thôi</button></div>`,
   {onMount:(m,close)=>$$('[data-pg]',m).forEach(b=>b.onclick=async()=>{b.disabled=true;
@@ -4848,7 +4848,7 @@ async function ibxCfgForm(after){
   let c;try{c=await api('posInboxCfg',{})}catch(e){toast(e.message);return}
   const ok=(on,txt)=>`<span class="pill ${on?'good':'neu'}" style="margin-left:6px">${esc(txt)}</span>`;
   const thDays=c.thExp?Math.round((c.thExp-Date.now())/864e5):null;
-  modal(`<h2>Nối kênh cho Eyemedi Chatbot</h2>
+  modal(`<h2>Nối kênh cho Chát đa kênh</h2>
     <div class="small muted" style="margin-bottom:10px">Form đặt lịch / bảo hành tự lấy từ Sheet đặt lịch. Đơn hàng web nằm ở mục Đơn &amp; lịch hẹn. Mã bí mật lưu trên máy chủ, không hiện lại; để trống là giữ, gõ <b>xoa</b> để bỏ.</div>
     <label class="f">Link Google Sheet lịch sử chatbot${c.chatSheet?ok(1,'Đã nối'):''}<input id="ic_chat" placeholder="https://docs.google.com/spreadsheets/d/…" value="${esc(c.chatSheet)}"></label>
     <div class="card" style="margin:12px 0 0;padding:12px"><b>Facebook + Instagram</b>${c.pageId&&c.pageToken?ok(1,'Page '+(c.pageName||c.pageId)+(c.igUser?' · IG @'+c.igUser:'')):ok(0,'Chưa nối')}
@@ -4875,7 +4875,7 @@ async function ibxCfgForm(after){
     $('#ic_fbl',m).onclick=login('fb');$('#ic_thl',m).onclick=login('th');
     const b=$('#ic_ok',m);b.onclick=async()=>{b.disabled=true;b.textContent='Đang kiểm tra…';
     try{await saveApp();const r=await api('posInboxCfgSave',{chatSheet:v('#ic_chat'),pageId:v('#ic_pid'),pageToken:v('#ic_ptk'),fbOn:$('#ic_fb',m).checked,igOn:$('#ic_ig',m).checked,thToken:v('#ic_th'),tiktokUrl:v('#ic_tk')});
-      const t=Object.values(r.test||{});$('#ic_res',m).innerHTML=(t.length?t.map(esc).join('<br>'):'Đã lưu.');toast('Đã lưu kênh Eyemedi Chatbot');IBX_T=0;after&&after()}
+      const t=Object.values(r.test||{});$('#ic_res',m).innerHTML=(t.length?t.map(esc).join('<br>'):'Đã lưu.');toast('Đã lưu kênh Chát đa kênh');IBX_T=0;after&&after()}
     catch(e){$('#ic_res',m).innerHTML=`<span style="color:var(--bad)">${esc(e.message)}</span>`}
     b.disabled=false;b.textContent='Lưu và kiểm tra'}}});
 }
@@ -5064,7 +5064,7 @@ function viewMore(el){
       ['users','Khách hàng',()=>{custTab='kh';goTo('khach-hang')},1],
       ['users','Khách tiềm năng',()=>{custTab='tn';goTo('khach-hang')},can('tiem_nang')],
       ['users','Cộng tác viên',()=>{custTab='ctv';goTo('khach-hang')},canCtv()],
-      ['chat','Eyemedi Chatbot (chatbot, mạng xã hội)',()=>goTo('hop-thu'),SERVER&&can('hop_thu'),(NOTICE&&NOTICE.inbox&&NOTICE.inbox.n)||0],
+      ['chat','Chát đa kênh',()=>goTo('hop-thu'),SERVER&&can('hop_thu'),(NOTICE&&NOTICE.inbox&&NOTICE.inbox.n)||0],
       ['cal','Đơn & lịch hẹn (từ web)',()=>goTo('dat-lich'),SERVER&&(can('khach_hang')||can('ban_hang')),bkPend()+woPend()],
       ['list','Kiến thức khúc xạ',refractionGuide,!SERVER||can('kien_thuc')]]],
     ['Quản lý sản phẩm',[
