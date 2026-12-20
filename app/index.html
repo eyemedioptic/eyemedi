@@ -3402,6 +3402,8 @@ function editCtv(x,after){
 /* ============ Máy chủ, đăng nhập, phân quyền nhân viên ============ */
 let SERVER=false,ME=null,NOTICE=null,SERVER_NOTE='',seenOrders=null,pollT=null;
 const TKEY='eyemedi_pos_token';
+/* Quay về từ trang đăng nhập Facebook / Threads (nút trong Hộp thư › Nối kênh): giữ code + state, làm sạch địa chỉ */
+(()=>{try{const q=new URLSearchParams(location.search);if(q.get('state')&&(q.get('code')||q.get('error'))){sessionStorage.setItem('ibx_oa',JSON.stringify({code:q.get('code')||'',state:q.get('state'),error:q.get('error_description')||q.get('error')||''}));history.replaceState(null,'',location.pathname+'#hop-thu')}}catch(_){}})();
 const permSort=a=>{const k=Object.keys(PERM_LABEL);return a.slice().sort((x,y)=>(k.indexOf(x)+1||99)-(k.indexOf(y)+1||99))};
 const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',tiem_nang:'Xem, chăm sóc Khách tiềm năng',cong_tac_vien:'Cộng tác viên (xem, thêm, sửa, hoa hồng)',hop_thu:'Hộp thư: đơn web, chatbot, tin nhắn Facebook, Instagram, Threads',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
@@ -3522,7 +3524,7 @@ function changePw(){
 /* Kiểm tra máy chủ: 15 giây/lần khi đang mở app, 45 giây/lần khi app chạy nền; mở lại app là kiểm tra ngay */
 let POLL_AT=0,POLL_BUSY=false,NEED_REF=false;
 function pollTick(){const gap=document.hidden?45000:15000;if(Date.now()-POLL_AT>=gap-500)pollNotices()}
-function startPolling(){stopPolling();pollNotices();pollT=setInterval(pollTick,15000)}
+function startPolling(){stopPolling();pollNotices();pollT=setInterval(pollTick,15000);ibxOAuthReturn()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&pollT&&Date.now()-POLL_AT>4000)pollNotices()});
 function stopPolling(){if(pollT)clearInterval(pollT);pollT=null}
 let SHIFT_SEEN=false;
@@ -4823,26 +4825,54 @@ function ibxDetail(x,after){
       catch(e){toast(e.message);ld.disabled=false}});
   }});
 }
+async function ibxOAuthReturn(){
+  let o=null;try{o=JSON.parse(sessionStorage.getItem('ibx_oa')||'null');sessionStorage.setItem('ibx_oa','null')}catch(_){}
+  if(!o||!SERVER||!ME)return;
+  if(o.error||!o.code){toast('Chưa nối được: '+(o.error||'bạn chưa bấm Cho phép'));return}
+  toast('Đang nối tài khoản mạng xã hội…');
+  try{const r=await api('posInboxOAuthDone',{code:o.code,state:o.state});
+    if(r.pages){ibxPickPage(r.pages);return}
+    IBX_T=0;toast(r.done);if(location.hash==='#hop-thu')route()}
+  catch(e){toast(e.message)}
+}
+function ibxPickPage(pages){
+  modal(`<h2>Chọn Page cho Hộp thư</h2><div class="small muted" style="margin-bottom:8px">Tài khoản Facebook này quản trị ${pages.length} Page. Chọn Page của cửa hàng.</div>
+    ${pages.map(p=>`<button class="btn" style="display:block;width:100%;text-align:left;margin:6px 0" data-pg="${esc(p.id)}"><b>${esc(p.name)}</b>${p.ig?` <span class="small muted">· Instagram @${esc(p.ig)}</span>`:''}</button>`).join('')}
+    <div class="acts"><button class="btn" data-close>Thôi</button></div>`,
+  {onMount:(m,close)=>$$('[data-pg]',m).forEach(b=>b.onclick=async()=>{b.disabled=true;
+    try{const r=await api('posInboxPickPage',{pageId:b.dataset.pg});close();IBX_T=0;toast(r.done);if(location.hash==='#hop-thu')route()}catch(e){toast(e.message);b.disabled=false}})});
+}
 async function ibxCfgForm(after){
   let c;try{c=await api('posInboxCfg',{})}catch(e){toast(e.message);return}
+  const ok=(on,txt)=>`<span class="pill ${on?'good':'neu'}" style="margin-left:6px">${esc(txt)}</span>`;
+  const thDays=c.thExp?Math.round((c.thExp-Date.now())/864e5):null;
   modal(`<h2>Nối kênh cho Hộp thư</h2>
-    <div class="small muted" style="margin-bottom:10px">Đơn hàng web và form đặt lịch / bảo hành đã tự lấy từ Sheet đơn hàng và Sheet đặt lịch. Mã truy cập lưu trên máy chủ, không hiện lại đầy đủ; để trống là giữ mã cũ, gõ <b>xoa</b> để bỏ.</div>
-    <label class="f">Link Google Sheet lịch sử chatbot<input id="ic_chat" placeholder="https://docs.google.com/spreadsheets/d/…" value="${esc(c.chatSheet)}"></label>
-    <div class="small muted" style="margin:2px 0 10px">Sheet có cột Mã khách, Khách hỏi, Bot trả lời (do chatbot trên eyemedi.vn ghi). Chia sẻ Sheet cho tài khoản chạy phần mềm.</div>
-    <div class="grid2"><label class="f">Facebook Page ID<input id="ic_pid" inputmode="numeric" value="${esc(c.pageId)}"></label><label class="f">Page access token<input id="ic_ptk" placeholder="${esc(c.pageToken||'EAAG…')}"></label></div>
-    <div style="display:flex;gap:16px;margin:8px 0;flex-wrap:wrap"><label><input type="checkbox" id="ic_fb"${c.fbOn?' checked':''}> Tin nhắn Facebook (Messenger)</label><label><input type="checkbox" id="ic_ig"${c.igOn?' checked':''}> Tin nhắn Instagram (tài khoản IG nối với Page)</label></div>
-    <label class="f">Threads access token<input id="ic_th" placeholder="${esc(c.thToken||'THAA…')}"></label>
-    <label class="f" style="margin-top:8px">Link hộp thư TikTok (nút TikTok)<input id="ic_tk" placeholder="https://www.tiktok.com/messages" value="${esc(c.tiktokUrl)}"></label>
-    <details style="margin-top:10px" class="small"><summary><b>Cách lấy mã Facebook, Instagram, Threads</b></summary><ol style="padding-left:18px;margin:6px 0">
-      <li>Vào developers.facebook.com, tạo ứng dụng loại Doanh nghiệp, thêm sản phẩm Messenger và Instagram (trường hợp dùng tài khoản IG đã nối với Page).</li>
-      <li>Trong Graph API Explorer chọn ứng dụng, chọn Page Eyemedi, xin quyền pages_show_list, pages_messaging, pages_read_engagement, pages_manage_metadata, instagram_basic, instagram_manage_messages, rồi tạo Page access token. Đổi sang mã dài hạn (Access Token Debugger → Extend) để không hết hạn sau 1 giờ.</li>
-      <li>Page ID xem ở trang Giới thiệu của Page (hoặc Explorer gọi /me?fields=id,name bằng mã Page).</li>
-      <li>Threads: thêm sản phẩm Threads API vào ứng dụng, xin threads_basic, threads_read_replies, threads_manage_replies, threads_manage_mentions, tạo mã dài hạn 60 ngày (cần làm mới trước khi hết hạn).</li>
-      <li>Người quản trị ứng dụng dùng được ngay cho Page của mình; muốn nhân viên khác đăng nhập ứng dụng thì mới cần Meta duyệt.</li></ol></details>
+    <div class="small muted" style="margin-bottom:10px">Đơn hàng web và form đặt lịch / bảo hành tự lấy từ Sheet đơn hàng và Sheet đặt lịch. Mã bí mật lưu trên máy chủ, không hiện lại; để trống là giữ, gõ <b>xoa</b> để bỏ.</div>
+    <label class="f">Link Google Sheet lịch sử chatbot${c.chatSheet?ok(1,'Đã nối'):''}<input id="ic_chat" placeholder="https://docs.google.com/spreadsheets/d/…" value="${esc(c.chatSheet)}"></label>
+    <div class="card" style="margin:12px 0 0;padding:12px"><b>Facebook + Instagram</b>${c.pageId&&c.pageToken?ok(1,'Page '+(c.pageName||c.pageId)+(c.igUser?' · IG @'+c.igUser:'')):ok(0,'Chưa nối')}
+      <div class="grid2" style="margin-top:8px"><label class="f">Meta App ID<input id="ic_fa" inputmode="numeric" value="${esc(c.fbAppId)}"></label><label class="f">App Secret<input id="ic_fs" placeholder="${esc(c.fbSecret||'Dán 1 lần')}"></label></div>
+      <button class="btn pri" id="ic_fbl" style="margin-top:8px;width:100%">Đăng nhập Facebook để nối Page</button>
+      <div class="small muted" style="margin-top:4px">Đăng nhập tài khoản quản trị Page, chọn Page Eyemedi và tài khoản Instagram, bấm Cho phép.</div></div>
+    <div class="card" style="margin:12px 0 0;padding:12px"><b>Threads</b>${c.thToken?ok(1,(c.thUser?'@'+c.thUser:'Đã nối')+(thDays!=null?' · còn '+thDays+' ngày, tự gia hạn':'')):ok(0,'Chưa nối')}
+      <div class="grid2" style="margin-top:8px"><label class="f">Threads App ID<input id="ic_ta" inputmode="numeric" value="${esc(c.thAppId)}"></label><label class="f">Threads App Secret<input id="ic_ts" placeholder="${esc(c.thSecret||'Dán 1 lần')}"></label></div>
+      <button class="btn pri" id="ic_thl" style="margin-top:8px;width:100%">Đăng nhập Threads</button></div>
+    <div style="display:flex;gap:16px;margin:10px 0;flex-wrap:wrap"><label><input type="checkbox" id="ic_fb"${c.fbOn?' checked':''}> Nhận tin Facebook</label><label><input type="checkbox" id="ic_ig"${c.igOn?' checked':''}> Nhận tin Instagram</label></div>
+    <label class="f">Link hộp thư TikTok (nút TikTok)<input id="ic_tk" placeholder="https://www.tiktok.com/messages" value="${esc(c.tiktokUrl)}"></label>
+    <details style="margin-top:10px" class="small"><summary>Nhập mã thủ công (nếu không dùng nút đăng nhập)</summary>
+      <div class="grid2" style="margin-top:6px"><label class="f">Facebook Page ID<input id="ic_pid" inputmode="numeric" value="${esc(c.pageId)}"></label><label class="f">Page access token<input id="ic_ptk" placeholder="${esc(c.pageToken||'EAAG…')}"></label></div>
+      <label class="f">Threads access token<input id="ic_th" placeholder="${esc(c.thToken||'THAA…')}"></label>
+      <div class="muted" style="margin-top:6px">Địa chỉ quay về cần khai trong ứng dụng Meta: <b>${esc(c.redirect||'https://eyemedi.vn/app/')}</b></div></details>
     <div id="ic_res" class="small" style="margin-top:8px"></div>
-    <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn pri" id="ic_ok">Lưu và kiểm tra</button></div>`,
-  {wide:true,onMount:(m,close)=>{const b=$('#ic_ok',m);b.onclick=async()=>{b.disabled=true;b.textContent='Đang kiểm tra…';
-    try{const r=await api('posInboxCfgSave',{chatSheet:$('#ic_chat',m).value.trim(),pageId:$('#ic_pid',m).value.trim(),pageToken:$('#ic_ptk',m).value.trim(),fbOn:$('#ic_fb',m).checked,igOn:$('#ic_ig',m).checked,thToken:$('#ic_th',m).value.trim(),tiktokUrl:$('#ic_tk',m).value.trim()});
+    <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn" id="ic_ok">Lưu và kiểm tra</button></div>`,
+  {wide:true,onMount:(m,close)=>{
+    const v=id=>$(id,m).value.trim();
+    const saveApp=()=>api('posInboxAppSave',{fbAppId:v('#ic_fa'),fbSecret:v('#ic_fs'),thAppId:v('#ic_ta'),thSecret:v('#ic_ts')});
+    const login=kind=>async e=>{const b=e.target;b.disabled=true;b.textContent='Đang mở trang đăng nhập…';
+      try{await saveApp();const r=await api('posInboxOAuthStart',{kind});location.href=r.url}
+      catch(err){toast(err.message);b.disabled=false;b.textContent=kind==='th'?'Đăng nhập Threads':'Đăng nhập Facebook để nối Page'}};
+    $('#ic_fbl',m).onclick=login('fb');$('#ic_thl',m).onclick=login('th');
+    const b=$('#ic_ok',m);b.onclick=async()=>{b.disabled=true;b.textContent='Đang kiểm tra…';
+    try{await saveApp();const r=await api('posInboxCfgSave',{chatSheet:v('#ic_chat'),pageId:v('#ic_pid'),pageToken:v('#ic_ptk'),fbOn:$('#ic_fb',m).checked,igOn:$('#ic_ig',m).checked,thToken:v('#ic_th'),tiktokUrl:v('#ic_tk')});
       const t=Object.values(r.test||{});$('#ic_res',m).innerHTML=(t.length?t.map(esc).join('<br>'):'Đã lưu.');toast('Đã lưu kênh Hộp thư');IBX_T=0;after&&after()}
     catch(e){$('#ic_res',m).innerHTML=`<span style="color:var(--bad)">${esc(e.message)}</span>`}
     b.disabled=false;b.textContent='Lưu và kiểm tra'}}});
