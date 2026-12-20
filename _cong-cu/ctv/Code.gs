@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-20b';
+var POS_CODE_VERSION = '2026-12-20c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -3291,7 +3291,7 @@ function posIbxCollect_(force) {
     if (cfg.fbOn !== false) run('fb', function () { return posIbxMeta_(cfg, 'messenger'); });
     if (cfg.igOn) run('ig', function () { return posIbxMeta_(cfg, 'instagram'); });
   }
-  if (cfg.thToken) run('th', function () { return posIbxThreads_(cfg); });
+  if (cfg.thToken) run('th', function () { return posIbxThreads_(posIbxThRefresh_(cfg)); });
   items.sort(function (a, b) { return (b.t || 0) - (a.t || 0) || (b.row || 0) - (a.row || 0); });
   items = items.slice(0, 400);
   var out = { items: items, errs: errs, at: Date.now() };
@@ -3378,7 +3378,9 @@ API.posInboxCfg = function (r) {
   posAuth_(r, 'quan_tri');
   var c = posIbxCfg_(), mask = function (s) { return s ? '••••' + String(s).slice(-4) : ''; };
   return { chatSheet: c.chatSheet ? 'https://docs.google.com/spreadsheets/d/' + c.chatSheet + '/edit' : '', pageId: c.pageId || '', igId: c.igId || '', pageToken: mask(c.pageToken),
-           fbOn: c.fbOn !== false, igOn: !!c.igOn, thToken: mask(c.thToken), tiktokUrl: c.tiktokUrl || '', gv: c.gv };
+           fbOn: c.fbOn !== false, igOn: !!c.igOn, thToken: mask(c.thToken), tiktokUrl: c.tiktokUrl || '', gv: c.gv,
+           fbAppId: c.fbAppId || '', fbSecret: mask(c.fbSecret), fbConfigId: c.fbConfigId || '', thAppId: c.thAppId || '', thSecret: mask(c.thSecret),
+           pageName: c.pageName || '', igUser: c.igUser || '', thUser: c.thUser || '', thExp: c.thExp || 0, redirect: POS_IBX_REDIRECT };
 };
 API.posInboxCfgSave = function (r) {
   posAuth_(r, 'quan_tri');
@@ -3388,8 +3390,9 @@ API.posInboxCfgSave = function (r) {
   if (u && !m) throw new Error('Link Sheet chatbot không hợp lệ');
   if (m) { try { SpreadsheetApp.openById(m[1]).getName(); } catch (e) { throw new Error('Không mở được Sheet chatbot. Chia sẻ Sheet cho tài khoản chạy phần mềm rồi thử lại.'); } }
   c.chatSheet = m ? m[1] : '';
+  var oldPage = c.pageId;
   c.pageId = String(r.pageId || '').replace(/\D/g, '').slice(0, 30);
-  c.igId = String(r.igId || '').replace(/\D/g, '').slice(0, 30);
+  c.igId = String(r.igId || '').replace(/\D/g, '').slice(0, 30) || (c.pageId === oldPage ? c.igId || '' : '');
   var tok = function (v, old) { v = String(v || '').trim(); if (/^xoa$/i.test(v)) return ''; if (!v || /^•/.test(v)) return old || ''; return v.replace(/\s/g, '').slice(0, 600); };
   c.pageToken = tok(r.pageToken, c.pageToken); c.thToken = tok(r.thToken, c.thToken);
   c.fbOn = r.fbOn !== false; c.igOn = !!r.igOn;
@@ -3406,3 +3409,88 @@ API.posInboxCfgSave = function (r) {
   var cache = CacheService.getScriptCache(); cache.remove('ibx_all'); cache.remove('ibx_new');
   return { test: test };
 };
+
+/* ---------- Hộp thư: nút "Đăng nhập Facebook" / "Đăng nhập Threads" (OAuth) ----------
+   Admin nhập 1 lần App ID + App Secret của ứng dụng Meta (Facebook) và của Threads (trong cùng ứng dụng, mã riêng).
+   Bấm nút → trang đăng nhập của Meta → quay về https://eyemedi.vn/app/?code=…&state=… → phần mềm gửi code lên đây,
+   máy chủ đổi lấy mã dài hạn: Facebook = Page token không hết hạn (từ mã người dùng dài hạn), Threads = mã 60 ngày, tự làm mới. */
+var POS_IBX_REDIRECT = 'https://eyemedi.vn/app/';
+var POS_IBX_FB_SCOPE = 'pages_show_list,pages_messaging,pages_read_engagement,pages_manage_metadata,business_management,instagram_basic,instagram_manage_messages';
+var POS_IBX_TH_SCOPE = 'threads_basic,threads_read_replies,threads_manage_replies,threads_manage_mentions';
+function posIbxCfgPut_(c) {
+  var keep = {}; Object.keys(c).forEach(function (k) { if (k !== 'from') keep[k] = c[k]; });
+  PropertiesService.getScriptProperties().setProperty('POS_INBOX_CFG', JSON.stringify(keep));
+  var cache = CacheService.getScriptCache(); cache.remove('ibx_all'); cache.remove('ibx_new');
+}
+API.posInboxAppSave = function (r) {   // App ID / App Secret: để trống = giữ, "xoa" = bỏ
+  posAuth_(r, 'quan_tri');
+  var c = posIbxCfg_(), id = function (v, o) { v = String(v || '').trim(); if (/^xoa$/i.test(v)) return ''; v = v.replace(/\D/g, ''); return v || o || ''; };
+  var sec = function (v, o) { v = String(v || '').trim(); if (/^xoa$/i.test(v)) return ''; if (!v || /^•/.test(v)) return o || ''; return v.replace(/\s/g, '').slice(0, 100); };
+  c.fbAppId = id(r.fbAppId, c.fbAppId); c.fbSecret = sec(r.fbSecret, c.fbSecret);
+  c.thAppId = id(r.thAppId, c.thAppId); c.thSecret = sec(r.thSecret, c.thSecret);
+  c.fbConfigId = r.fbConfigId === undefined ? (c.fbConfigId || '') : String(r.fbConfigId || '').replace(/\D/g, '');
+  posIbxCfgPut_(c);
+  return { ok: true };
+};
+API.posInboxOAuthStart = function (r) {
+  var nv = posAuth_(r, 'quan_tri'), c = posIbxCfg_(), kind = r.kind === 'th' ? 'th' : 'fb';
+  var state = Utilities.getUuid().replace(/-/g, '');
+  CacheService.getScriptCache().put('ibx_st_' + state, JSON.stringify({ kind: kind, nv: nv.id }), 900);
+  var ru = encodeURIComponent(POS_IBX_REDIRECT);
+  if (kind === 'fb') {
+    if (!c.fbAppId || !c.fbSecret) throw new Error('Nhập App ID và App Secret của ứng dụng Facebook trước');
+    return { url: 'https://www.facebook.com/' + c.gv + '/dialog/oauth?client_id=' + c.fbAppId + '&redirect_uri=' + ru + '&state=' + state + '&response_type=code' +
+      (c.fbConfigId ? '&config_id=' + c.fbConfigId + '&override_default_response_type=true' : '&scope=' + encodeURIComponent(POS_IBX_FB_SCOPE)) };
+  }
+  if (!c.thAppId || !c.thSecret) throw new Error('Nhập Threads App ID và Threads App Secret trước');
+  return { url: 'https://threads.net/oauth/authorize?client_id=' + c.thAppId + '&redirect_uri=' + ru + '&scope=' + encodeURIComponent(POS_IBX_TH_SCOPE) + '&response_type=code&state=' + state };
+};
+API.posInboxOAuthDone = function (r) {
+  var nv = posAuth_(r, 'quan_tri'), cache = CacheService.getScriptCache(), state = String(r.state || '');
+  var st = null; try { st = JSON.parse(cache.get('ibx_st_' + state) || 'null'); } catch (e) {}
+  if (!st || st.nv !== nv.id) throw new Error('Phiên đăng nhập mạng xã hội đã hết hạn, bấm nút đăng nhập lại');
+  cache.remove('ibx_st_' + state);
+  var c = posIbxCfg_(), code = String(r.code || '').replace(/#_$/, '');
+  if (!code) throw new Error('Chưa được cho phép');
+  if (st.kind === 'th') {
+    var s = posIbxPost_('https://graph.threads.net/oauth/access_token', { client_id: c.thAppId, client_secret: c.thSecret, grant_type: 'authorization_code', redirect_uri: POS_IBX_REDIRECT, code: code });
+    var l = posIbxGet_('https://graph.threads.net/access_token?grant_type=th_exchange_token&client_secret=' + encodeURIComponent(c.thSecret) + '&access_token=' + encodeURIComponent(s.access_token));
+    c.thToken = l.access_token; c.thAt = Date.now(); c.thExp = Date.now() + (Number(l.expires_in) || 5184000) * 1000;
+    var me = posIbxGet_('https://graph.threads.net/v1.0/me?fields=username&access_token=' + encodeURIComponent(c.thToken));
+    c.thUser = me.username || ''; posIbxCfgPut_(c);
+    return { kind: 'th', done: 'Đã nối Threads @' + c.thUser };
+  }
+  var g = 'https://graph.facebook.com/' + c.gv + '/';
+  var t1 = posIbxGet_(g + 'oauth/access_token?client_id=' + c.fbAppId + '&redirect_uri=' + encodeURIComponent(POS_IBX_REDIRECT) + '&client_secret=' + encodeURIComponent(c.fbSecret) + '&code=' + encodeURIComponent(code));
+  var t2 = posIbxGet_(g + 'oauth/access_token?grant_type=fb_exchange_token&client_id=' + c.fbAppId + '&client_secret=' + encodeURIComponent(c.fbSecret) + '&fb_exchange_token=' + encodeURIComponent(t1.access_token));
+  var pages = (posIbxGet_(g + 'me/accounts?fields=' + encodeURIComponent('id,name,access_token,instagram_business_account{id,username}') + '&limit=50&access_token=' + encodeURIComponent(t2.access_token)).data || [])
+    .filter(function (p) { return p.access_token; });
+  if (!pages.length) throw new Error('Tài khoản Facebook này chưa quản trị Page nào, hoặc chưa tích chọn Page khi cho phép');
+  cache.put('ibx_pg_' + nv.id, JSON.stringify(pages), 900);
+  var list = pages.map(function (p) { return { id: p.id, name: p.name, ig: p.instagram_business_account ? (p.instagram_business_account.username || p.instagram_business_account.id) : '' }; });
+  if (pages.length === 1) return API.posInboxPickPage({ token: r.token, pageId: pages[0].id });
+  return { kind: 'fb', pages: list };
+};
+API.posInboxPickPage = function (r) {
+  var nv = posAuth_(r, 'quan_tri'), cache = CacheService.getScriptCache(), pages = [];
+  try { pages = JSON.parse(cache.get('ibx_pg_' + nv.id) || '[]'); } catch (e) {}
+  var p = pages.filter(function (x) { return x.id === String(r.pageId || ''); })[0];
+  if (!p) throw new Error('Phiên chọn Page đã hết hạn, bấm Đăng nhập Facebook lại');
+  cache.remove('ibx_pg_' + nv.id);
+  var c = posIbxCfg_();
+  c.pageId = p.id; c.pageName = p.name; c.pageToken = p.access_token; c.fbOn = true;
+  if (p.instagram_business_account) { c.igId = p.instagram_business_account.id; c.igUser = p.instagram_business_account.username || ''; c.igOn = true; }
+  // Đăng ký nhận tin cho Page (để Meta cho đọc hộp thư qua ứng dụng); lỗi thì bỏ qua
+  try { posIbxPost_('https://graph.facebook.com/' + c.gv + '/' + p.id + '/subscribed_apps?access_token=' + encodeURIComponent(p.access_token), { subscribed_fields: 'messages' }); } catch (e) {}
+  posIbxCfgPut_(c);
+  return { kind: 'fb', done: 'Đã nối Page ' + p.name + (c.igUser ? ' và Instagram @' + c.igUser : p.instagram_business_account ? ' và Instagram' : ' (Page chưa nối tài khoản Instagram doanh nghiệp)') };
+};
+// Mã Threads 60 ngày: tự làm mới khi đã quá 20 ngày (gọi khi gom tin)
+function posIbxThRefresh_(c) {
+  if (!c.thToken || !c.thAt || Date.now() - c.thAt < 20 * 864e5) return c;
+  try {
+    var j = posIbxGet_('https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=' + encodeURIComponent(c.thToken));
+    if (j.access_token) { c.thToken = j.access_token; c.thAt = Date.now(); c.thExp = Date.now() + (Number(j.expires_in) || 5184000) * 1000; posIbxCfgPut_(c); }
+  } catch (e) {}
+  return c;
+}
