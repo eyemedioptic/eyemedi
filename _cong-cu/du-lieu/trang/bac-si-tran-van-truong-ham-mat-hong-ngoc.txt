@@ -1,0 +1,37 @@
+TIEU_DE: BS.CKI Trần Văn Trường – chỉnh hình xương hàm mặt, BVĐK Hồng Ngọc
+TITLE: Bác sĩ Trần Văn Trường – chỉnh hình hàm mặt Hồng Ngọc
+SLUG: bac-si-tran-van-truong-ham-mat-hong-ngoc
+TU_KHOA_CHINH: bác sĩ Trần Văn Trường hàm mặt Hồng Ngọc
+TU_KHOA_PHU: phẫu thuật hàm hô móm Hà Nội, gọt hàm V-line Hồng Ngọc, hạ gò má Hà Nội, trượt cằm Bệnh viện Hồng Ngọc
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS.CKI Trần Văn Trường, Thẩm mỹ Bệnh viện Hồng Ngọc: chỉnh hình xương hàm hô, móm, lệch mặt; V-line, gò má, trượt cằm; địa chỉ 55 Yên Ninh, Hà Nội.
+NGAY_DANG: 2026-12-20
+DOAN_MO_DAU: Hô, móm hay mặt lệch do xương thường không xử lý được chỉ bằng niềng răng, và nhiều trường hợp cần phẫu thuật phối hợp chỉnh nha. BS.CKI Trần Văn Trường là bác sĩ chuyên ngành phẫu thuật chỉnh hình xương hàm mặt và thẩm mỹ khuôn mặt tại Thẩm mỹ Bệnh viện Đa khoa Hồng Ngọc, Hà Nội.
+ANH_RIENG:
+anh-rieng/bac-si-tran-van-truong-ham-mat-hong-ngoc-1.jpg | BS.CKI Trần Văn Trường – Thẩm mỹ Bệnh viện Hồng Ngọc
+anh-rieng/bac-si-tran-van-truong-ham-mat-hong-ngoc-2.jpg | Không gian cửa hàng EYEMEDI
+anh-rieng/bac-si-tran-van-truong-ham-mat-hong-ngoc-3.jpg | Tư vấn chọn kính tại EYEMEDI
+H2_1: Dịch vụ thực hiện
+NOI_DUNG_1: <p>Theo trang hồ sơ của Bệnh viện Hồng Ngọc, <b>BS.CKI Trần Văn Trường</b> thực hiện:</p>
+<ul><li>Phẫu thuật chỉnh hình xương hàm mặt, phối hợp bác sĩ chỉnh nha: móm, hô, mặt lệch, cười hở lợi, sai khớp cắn nặng có chỉ định phẫu thuật.</li><li>Phẫu thuật thẩm mỹ đường viền khuôn mặt: nâng hoặc hạ gò má, gọt hàm V-line, trượt cằm.</li><li>Phẫu thuật chấn thương hàm mặt và di chứng.</li><li>Phẫu thuật dị tật bẩm sinh hàm mặt ở người lớn và trẻ em: khe hở môi – vòm miệng, teo lép nửa mặt, hội chứng Treacher Collins.</li></ul>
+H2_2: Con đường đào tạo
+NOI_DUNG_2: <p>Hồ sơ ghi bác sĩ tốt nghiệp bác sĩ đa khoa và chuyên khoa I Phẫu thuật Tạo hình Thẩm mỹ tại Trường Đại học Y Hà Nội, học chuyên khoa cơ bản Phẫu thuật Tạo hình Hàm mặt tại Bệnh viện Hữu nghị Việt Đức. Trước đó, bác sĩ làm việc ở lĩnh vực gây mê – hồi sức ngoại khoa tại Hồng Ngọc. Bác sĩ tu nghiệp tại Khoa Phẫu thuật Tạo hình và Tái tạo, Trung tâm y tế Wake Forest Baptist (Hoa Kỳ) và học khóa chỉnh hình xương hàm mặt nâng cao tại Chang Gung Memorial Hospital (Đài Loan). Bác sĩ là hội viên Hội Phẫu thuật miệng – hàm mặt và tạo hình Việt Nam. Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://hongngochospital.vn/vi/bsck-i-tran-van-truong" target="_blank" rel="noopener">trang chính thức của Bệnh viện Hồng Ngọc</a>.</p>
+H2_3: Địa chỉ và chuẩn bị khi khám
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Đa khoa Hồng Ngọc – Yên Ninh, 55 Yên Ninh, Phường Ba Đình, Hà Nội (hồ sơ ghi thêm cơ sở Phúc Trường Minh). <b>Tổng đài:</b> 024 3927 5568. Nên mang phim X-quang, CT hàm mặt và hồ sơ chỉnh nha nếu có. Đọc thêm <a href="/bac-si-vo-duc-tuan-benh-vien-rang-ham-mat.html">BS.CKII Võ Đức Tuấn – tạo hình hàm mặt</a> và <a href="/bac-si-do-thanh-tri-benh-vien-thong-nhat.html">TS.BS Đỗ Thành Trí – hàm mặt Thống Nhất</a>.</p>
+<p>Bài viết chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Khuôn mặt thay đổi sau phẫu thuật hàm có thể khiến gọng kính cũ không còn vừa. EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM chỉnh gọng và đo lại kính miễn phí.
+HOI_1: Bác sĩ Trần Văn Trường làm những phẫu thuật nào?
+DAP_1: Chỉnh hình xương hàm (hô, móm, lệch mặt, cười hở lợi), đường viền mặt (gò má, V-line, trượt cằm), chấn thương và dị tật bẩm sinh hàm mặt.
+HOI_2: Phẫu thuật hàm có cần phối hợp chỉnh nha không?
+DAP_2: Theo hồ sơ của bệnh viện, phẫu thuật chỉnh hình xương hàm mặt được bác sĩ thực hiện phối hợp với bác sĩ chỉnh nha; chỉ định cụ thể do bác sĩ quyết định sau khi khám.
+HOI_3: Bác sĩ tu nghiệp ở nước ngoài tại đâu?
+DAP_3: Tại Trung tâm y tế Wake Forest Baptist (Hoa Kỳ) và khóa chỉnh hình xương hàm mặt nâng cao ở Chang Gung Memorial Hospital (Đài Loan).
+SAN_PHAM: eye-coffret-sheer-make, eyemedi-korea-metal-style, pk-boc-cang-silicon, pk-hop-kinh-eyemedi, razza-sports, trong-156-uv420-blue-cut, trong-160-x-drive, ventor-g
+LIEN_QUAN: bac-si-vo-duc-tuan-benh-vien-rang-ham-mat | BS.CKII Võ Đức Tuấn – BV Răng Hàm Mặt; bac-si-do-thanh-tri-benh-vien-thong-nhat | TS.BS Đỗ Thành Trí – BV Thống Nhất; bac-si-tran-ngoc-van-ham-mat-viet-duc | BS Trần Ngọc Vân – BV Việt Đức
+LINK_TRONG_BAI: BS.CKII Võ Đức Tuấn – tạo hình hàm mặt → bac-si-vo-duc-tuan-benh-vien-rang-ham-mat; TS.BS Đỗ Thành Trí – hàm mặt Thống Nhất → bac-si-do-thanh-tri-benh-vien-thong-nhat
+LINK_VAO_TU: bac-si-vo-duc-tuan-benh-vien-rang-ham-mat, bac-si-tran-ngoc-van-ham-mat-viet-duc
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_7853, IMG_9088)
+NGUON_THAM_KHAO: Bệnh viện Hồng Ngọc – BSCK I Trần Văn Trường (https://hongngochospital.vn/vi/bsck-i-tran-van-truong); Thẩm mỹ Bệnh viện Hồng Ngọc (https://hongngochospital.vn/vi/khoa-tham-my-hong-ngoc)

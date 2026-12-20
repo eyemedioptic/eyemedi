@@ -1,0 +1,38 @@
+TIEU_DE: ThS.BS Vũ Thị Thùy Trang – Da liễu – Thẩm mỹ da, BVĐK Tâm Anh TP.HCM
+TITLE: ThS.BS Vũ Thị Thùy Trang: sẹo rỗ, nám – Tâm Anh TP.HCM
+SLUG: bac-si-vu-thi-thuy-trang-da-lieu-tam-anh
+TU_KHOA_CHINH: bác sĩ Vũ Thị Thùy Trang Tâm Anh
+TU_KHOA_PHU: điều trị sẹo rỗ TP.HCM, trị nám Tâm Anh, thạc sĩ da liễu Tân Bình, botox filler Tâm Anh TP.HCM
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Vũ Thị Thùy Trang, Da liễu – Thẩm mỹ da BVĐK Tâm Anh TP.HCM: trị mụn, nám, sẹo rỗ, laser, botox, filler; địa chỉ 2B Phổ Quang, Tân Sơn Hòa.
+NGAY_DANG: 2026-12-20
+DOAN_MO_DAU: Sẹo rỗ sau mụn là vấn đề da phổ biến và thường cần phối hợp nhiều phương pháp. ThS.BS Vũ Thị Thùy Trang là bác sĩ chuyên khoa Da liễu – Thẩm mỹ da tại Bệnh viện Đa khoa Tâm Anh TP.HCM, có công trình nghiên cứu về điều trị sẹo mụn đăng trên tạp chí quốc tế năm 2024.
+ANH_RIENG:
+anh-rieng/bac-si-vu-thi-thuy-trang-da-lieu-tam-anh-1.jpg | ThS.BS Vũ Thị Thùy Trang – BVĐK Tâm Anh TP.HCM
+anh-rieng/bac-si-vu-thi-thuy-trang-da-lieu-tam-anh-2.jpg | Quầy kính tại cửa hàng EYEMEDI
+anh-rieng/bac-si-vu-thi-thuy-trang-da-lieu-tam-anh-3.jpg | Khách hàng tại EYEMEDI
+H2_1: Học vấn và nghiên cứu
+NOI_DUNG_1: <p>Trang Tâm Anh ghi bác sĩ học bác sĩ đa khoa (2010–2016) và thạc sĩ Da liễu (2017–2019) tại Đại học Y Dược TP.HCM, học thêm ứng dụng laser – ánh sáng và thủ thuật, tiểu phẫu da tại Bệnh viện Da Liễu TP.HCM, khóa tiêm filler tại Đại học Mahidol, Thái Lan (11/2019). Trước khi về Tâm Anh, bác sĩ làm tại khoa Da liễu Bệnh viện Quận 11 (2018–2023) và một phòng khám da liễu thẩm mỹ.</p>
+<p>Năm 2024, bác sĩ có bài trên tạp chí Dermatologic Surgery so sánh TCA 50% và TCA 80% trong điều trị sẹo mụn dạng đáy nhọn. Bác sĩ là hội viên Liên chi hội Da liễu TP.HCM.</p>
+H2_2: Dịch vụ thực hiện
+NOI_DUNG_2: <ul><li>Điều trị bệnh da: viêm da cơ địa, chàm, vảy nến, thủy đậu, zona, mụn.</li><li>Điều trị nám, tàn nhang, sẹo rỗ, sẹo thâm, thịt dư.</li><li>Laser và ánh sáng trong da liễu.</li><li>Xóa nếp nhăn, trẻ hóa, thu gọn gương mặt, cải thiện chảy xệ bằng botox và filler.</li></ul>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://tamanhhospital.vn/chuyen-gia/vu-thi-thuy-trang/" target="_blank" rel="noopener">trang chính thức của Bệnh viện Tâm Anh</a>.</p>
+H2_3: Địa chỉ và gợi ý trước khi khám
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Đa khoa Tâm Anh TP.HCM, 2B Phổ Quang, Phường Tân Sơn Hòa, TP.HCM. <b>Tổng đài:</b> 0287 102 6789. Nên chụp ảnh tình trạng da theo thời gian và mang danh sách thuốc, mỹ phẩm đang dùng. Đọc thêm <a href="/bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh.html">TS.BS.CKII Đặng Thị Ngọc Bích – da liễu Tâm Anh</a> và <a href="/bac-si-pham-hieu-liem-benh-vien-da-lieu.html">PGS.TS.BS Phạm Hiếu Liêm – BV Da liễu</a>.</p>
+<p>Thông tin chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Điều trị nám cần chống nắng kỹ, cả cho vùng mắt. EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có kính râm UV400 nhiều dáng và hộp đựng kính tiện mang theo.
+HOI_1: ThS.BS Vũ Thị Thùy Trang khám ở cơ sở nào?
+DAP_1: Bác sĩ công tác tại chuyên khoa Da liễu – Thẩm mỹ da, Bệnh viện Đa khoa Tâm Anh TP.HCM, 2B Phổ Quang, Phường Tân Sơn Hòa.
+HOI_2: Bác sĩ có nghiên cứu gì về sẹo mụn?
+DAP_2: Theo trang Tâm Anh, bác sĩ có bài trên Dermatologic Surgery (2024) so sánh TCA 50% và TCA 80% với sẹo mụn dạng đáy nhọn.
+HOI_3: Bác sĩ có tiêm botox, filler không?
+DAP_3: Có. Hồ sơ ghi bác sĩ dùng botox và filler để xóa nếp nhăn, trẻ hóa và cải thiện chảy xệ, sau khi khám và tư vấn.
+SAN_PHAM: kingbraver-6413, kinh-xuyen-dem-night-view, lens-can-loan, mayblass-s11890, p-sufiar-fc9885, p-sufiar-fc9909, pk-boc-cang-silicon, pk-nuoc-xit-ao
+LIEN_QUAN: bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh | TS.BS.CKII Đặng Thị Ngọc Bích – Tâm Anh; bac-si-pham-hieu-liem-benh-vien-da-lieu | PGS.TS.BS Phạm Hiếu Liêm – BV Da liễu; bac-si-be-thu-thuy-tham-my-tam-anh-ha-noi | BS.CKI Bế Thu Thủy – Tâm Anh Hà Nội
+LINK_TRONG_BAI: TS.BS.CKII Đặng Thị Ngọc Bích – da liễu Tâm Anh → bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh; PGS.TS.BS Phạm Hiếu Liêm – BV Da liễu → bac-si-pham-hieu-liem-benh-vien-da-lieu
+LINK_VAO_TU: bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh, bac-si-be-thu-thuy-tham-my-tam-anh-ha-noi
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_7853, IMG_9092)
+NGUON_THAM_KHAO: Bệnh viện Tâm Anh – ThS.BS Vũ Thị Thùy Trang (https://tamanhhospital.vn/chuyen-gia/vu-thi-thuy-trang/)

@@ -1,0 +1,40 @@
+TIEU_DE: ThS.BS Nguyễn Hữu Trọng – phẫu thuật tạo hình thẩm mỹ, BV Bạch Mai
+TITLE: ThS.BS Nguyễn Hữu Trọng: phẫu thuật viên tạo hình Bạch Mai
+SLUG: bac-si-nguyen-huu-trong-tao-hinh-bach-mai
+TU_KHOA_CHINH: bác sĩ Nguyễn Hữu Trọng Bạch Mai
+TU_KHOA_PHU: khoa phẫu thuật tạo hình thẩm mỹ Bạch Mai, bác sĩ nội trú tạo hình Hà Nội, nâng mũi cắt mí Bạch Mai, 78 Giải Phóng
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Nguyễn Hữu Trọng, Khoa PT Tạo hình – Thẩm mỹ BV Bạch Mai: bác sĩ nội trú, thạc sĩ tạo hình, học tại ĐH Tsukuba; dịch vụ và địa chỉ 78 Giải Phóng.
+NGAY_DANG: 2026-12-20
+DOAN_MO_DAU: Khoa Phẫu thuật Tạo hình – Thẩm mỹ Bệnh viện Bạch Mai thành lập ngày 21/10/2020, đặt tại tầng 8 nhà Q. ThS.BS Nguyễn Hữu Trọng là phẫu thuật viên tạo hình – thẩm mỹ trong đội ngũ bác sĩ của khoa. Bài viết tóm tắt thông tin do Bệnh viện Bạch Mai công bố.
+ANH_RIENG:
+anh-rieng/bac-si-nguyen-huu-trong-tao-hinh-bach-mai-1.jpg | ThS.BS Nguyễn Hữu Trọng – BV Bạch Mai
+anh-rieng/bac-si-nguyen-huu-trong-tao-hinh-bach-mai-2.jpg | Khách nhận kính tại EYEMEDI
+anh-rieng/bac-si-nguyen-huu-trong-tao-hinh-bach-mai-3.jpg | Đo khúc xạ tại EYEMEDI
+H2_1: Học vấn theo hồ sơ của bệnh viện
+NOI_DUNG_1: <p>Trang Bệnh viện Bạch Mai ghi các mốc của <b>ThS.BS Nguyễn Hữu Trọng</b>:</p>
+<ul><li>2019: tốt nghiệp bác sĩ đa khoa, Trường Đại học Y Hà Nội.</li><li>2022: tốt nghiệp bác sĩ nội trú ngoại khoa và thạc sĩ Phẫu thuật tạo hình, Trường Đại học Y Hà Nội.</li><li>2023: khóa đào tạo ngắn hạn tại Khoa Phẫu thuật tạo hình – thẩm mỹ, Bệnh viện Đại học Tsukuba, Nhật Bản.</li></ul>
+<p>Hồ sơ không liệt kê thủ thuật riêng của bác sĩ. Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://bachmai.gov.vn/en/doctors/95e49267-bd85-4ac9-a81e-7a7e83a5b0dd" target="_blank" rel="noopener">trang chính thức của Bệnh viện Bạch Mai</a>.</p>
+H2_2: Dịch vụ thực hiện tại khoa
+NOI_DUNG_2: <p>Theo trang giới thiệu khoa, các nhóm dịch vụ gồm:</p>
+<ul><li>Thẩm mỹ vùng mặt: nâng mũi, thu gọn cánh mũi, mắt hai mí, mí trên – mí dưới, tai, môi, phẫu thuật hàm, căng da mặt, cấy mỡ, tiêm filler và botox, sửa sẹo.</li><li>Thẩm mỹ vùng ngực: nâng ngực, thu nhỏ ngực, nâng núm vú, điều trị tuyến vú to ở nam giới.</li><li>Tạo hình bệnh lý: chấn thương hàm mặt, vi phẫu, che phủ khuyết mô mềm, sứt môi – hở hàm ếch, u máu, sẹo bỏng, tái tạo sau cắt bỏ khối u.</li></ul>
+<p>Khoa có 40 giường nội trú, 3 phòng khám và 2 phòng tiểu phẫu; PGS.TS Phạm Thị Việt Dung là trưởng khoa.</p>
+H2_3: Địa chỉ và cách đặt lịch
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Khoa Phẫu thuật Tạo hình – Thẩm mỹ, tầng 8 nhà Q, Bệnh viện Bạch Mai, 78 Giải Phóng, Phường Kim Liên, Hà Nội. <b>Tổng đài:</b> 1900 888 866. Người bệnh nên ghi sẵn tiền sử dị ứng thuốc, bệnh nền và các lần can thiệp thẩm mỹ trước. Tìm hiểu thêm <a href="/bac-si-pham-thi-viet-dung-benh-vien-bach-mai.html">PGS.TS Phạm Thị Việt Dung – trưởng khoa</a> và <a href="/bac-si-ta-thi-hong-thuy-benh-vien-bach-mai.html">ThS.BS Tạ Thị Hồng Thúy – phó trưởng khoa</a>.</p>
+<p>Nội dung mang tính tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau cắt mí hay nâng mũi, kính nặng dễ gây áp lực lên vùng mổ. EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có gọng titan siêu nhẹ và kính râm UV400.
+HOI_1: ThS.BS Nguyễn Hữu Trọng tốt nghiệp nội trú năm nào?
+DAP_1: Theo trang Bạch Mai, bác sĩ tốt nghiệp bác sĩ nội trú ngoại khoa và thạc sĩ Phẫu thuật tạo hình tại Trường Đại học Y Hà Nội năm 2022.
+HOI_2: Khoa tạo hình thẩm mỹ Bạch Mai nằm ở đâu?
+DAP_2: Tầng 8 nhà Q, Bệnh viện Bạch Mai, 78 Giải Phóng, Phường Kim Liên, Hà Nội; tổng đài 1900 888 866.
+HOI_3: Khoa có điều trị sẹo bỏng không?
+DAP_3: Có. Trang khoa liệt kê tạo hình di chứng sẹo do bỏng, chấn thương và xạ trị trong nhóm phẫu thuật tạo hình bệnh lý.
+SAN_PHAM: da-trong-158-kts-vien, eye-coffret-natural-make, kinh-mat-nu-g-style, kinh-mat-nu-oval, santino-one-0124, sun-luxury, ventor-g, vidic-sun-luxury-p29037
+LIEN_QUAN: bac-si-pham-thi-viet-dung-benh-vien-bach-mai | PGS.TS Phạm Thị Việt Dung – BV Bạch Mai; bac-si-ta-thi-hong-thuy-benh-vien-bach-mai | ThS.BS Tạ Thị Hồng Thúy – BV Bạch Mai; bac-si-nguyen-hoang-dang-tao-hinh-bach-mai | ThS.BS Nguyễn Hoàng Đăng – BV Bạch Mai
+LINK_TRONG_BAI: PGS.TS Phạm Thị Việt Dung – trưởng khoa → bac-si-pham-thi-viet-dung-benh-vien-bach-mai; ThS.BS Tạ Thị Hồng Thúy – phó trưởng khoa → bac-si-ta-thi-hong-thuy-benh-vien-bach-mai
+LINK_VAO_TU: bac-si-pham-thi-viet-dung-benh-vien-bach-mai, bac-si-nguyen-hoang-dang-tao-hinh-bach-mai
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_9092, IMG_9101)
+NGUON_THAM_KHAO: Bệnh viện Bạch Mai – Nguyễn Hữu Trọng (https://bachmai.gov.vn/en/doctors/95e49267-bd85-4ac9-a81e-7a7e83a5b0dd); Khoa Phẫu thuật Tạo hình – Thẩm mỹ (https://bachmai.gov.vn/en/department/khoa-phau-thuat-tao-hinh-tham-my/f9c1fb0b-da7c-0dad-cfe9-1b09b28d514a)
