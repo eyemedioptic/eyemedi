@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-20e';
+var POS_CODE_VERSION = '2026-12-20f';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -3305,16 +3305,24 @@ function posIbxPost_(url, payload) {
   return j;
 }
 /* Facebook Page (platform messenger) hoặc Instagram (platform instagram, tài khoản IG nối với Page) */
-function posIbxMeta_(cfg, plat) {
+/* Danh sách Page đã nối (nhiều Page: Eyemedi Optic, Eyemedi Lens…). Bản cũ chỉ có 1 Page ở pageId/pageToken. */
+function posIbxPages_(cfg) {
+  var l = (cfg.pages || []).filter(function (x) { return x && x.id && x.token; });
+  if (!l.length && cfg.pageId && cfg.pageToken) l = [{ id: cfg.pageId, name: cfg.pageName || cfg.pageId, token: cfg.pageToken, igId: cfg.igId || '', igUser: cfg.igUser || '', on: true }];
+  return l;
+}
+function posIbxPage_(cfg, id) { return posIbxPages_(cfg).filter(function (x) { return x.id === String(id); })[0] || null; }
+/* Facebook Page (platform messenger) hoặc Instagram (platform instagram, tài khoản IG nối với Page). Mã tin: fb:<pageId>:<conversationId> */
+function posIbxMeta_(cfg, pg, plat) {
   var src = plat === 'instagram' ? 'ig' : 'fb';
-  var url = 'https://graph.facebook.com/' + cfg.gv + '/' + encodeURIComponent(cfg.pageId) + '/conversations?platform=' + plat +
-    '&fields=' + encodeURIComponent('id,updated_time,unread_count,link,participants,messages.limit(1){message,from,created_time}') + '&limit=30&access_token=' + encodeURIComponent(cfg.pageToken);
+  var url = 'https://graph.facebook.com/' + cfg.gv + '/' + encodeURIComponent(pg.id) + '/conversations?platform=' + plat +
+    '&fields=' + encodeURIComponent('id,updated_time,unread_count,link,participants,messages.limit(1){message,from,created_time}') + '&limit=30&access_token=' + encodeURIComponent(pg.token);
   var j = posIbxGet_(url);
   return (j.data || []).map(function (cv) {
-    var m = ((cv.messages || {}).data || [])[0] || {}, who = ((cv.participants || {}).data || []).filter(function (p) { return p.id !== cfg.pageId && p.id !== cfg.igId; })[0] || {};
-    var t = Date.parse(m.created_time || cv.updated_time) || 0, fromPage = m.from && (m.from.id === cfg.pageId || m.from.id === cfg.igId);
-    return { id: src + ':' + cv.id, src: src, conv: cv.id, uid: who.id || '', name: clean_(who.name || who.username || (m.from && (m.from.name || m.from.username)) || 'Khách', 80), phone: '',
-             title: POS_IBX_SRC[src], text: clean_((fromPage ? 'Trang: ' : '') + (m.message || '[Ảnh / tệp đính kèm]'), 400), t: t, when: posIbxFmt_(new Date(t)),
+    var m = ((cv.messages || {}).data || [])[0] || {}, who = ((cv.participants || {}).data || []).filter(function (p) { return p.id !== pg.id && p.id !== pg.igId; })[0] || {};
+    var t = Date.parse(m.created_time || cv.updated_time) || 0, fromPage = m.from && (m.from.id === pg.id || m.from.id === pg.igId);
+    return { id: src + ':' + pg.id + ':' + cv.id, src: src, pg: pg.id, conv: cv.id, uid: who.id || '', name: clean_(who.name || who.username || (m.from && (m.from.name || m.from.username)) || 'Khách', 80), phone: '',
+             title: src === 'ig' ? 'Instagram' + (pg.igUser ? ' @' + pg.igUser : '') : 'Facebook · ' + (pg.name || pg.id), text: clean_((fromPage ? 'Trang: ' : '') + (m.message || '[Ảnh / tệp đính kèm]'), 400), t: t, when: posIbxFmt_(new Date(t)),
              link: cv.link ? (/^https?:/.test(cv.link) ? cv.link : 'https://business.facebook.com' + cv.link) : '', unread: Number(cv.unread_count) || 0, mine: !!fromPage, old: t < cfg.from };
   });
 }
@@ -3353,10 +3361,11 @@ function posIbxCollect_(force) {
   if (oid) run('form', function () { return posIbxSheet_(oid, '', posCfg_('POS_ORDER_SHEET_GID')).filter(function (x) { return x.src !== 'web'; }); });
   if (bk.id && bk.id !== oid) run('form', function () { return posIbxSheet_(bk.id, ''); });
   if (cfg.chatSheet) run('chat', function () { return posIbxChat_(cfg.chatSheet); });
-  if (cfg.pageId && cfg.pageToken) {
-    if (cfg.fbOn !== false) run('fb', function () { return posIbxMeta_(cfg, 'messenger'); });
-    if (cfg.igOn) run('ig', function () { return posIbxMeta_(cfg, 'instagram'); });
-  }
+  posIbxPages_(cfg).forEach(function (pg) {
+    if (pg.on === false) return;
+    if (cfg.fbOn !== false) run('fb', function () { return posIbxMeta_(cfg, pg, 'messenger'); });
+    if (cfg.igOn !== false && pg.igId) run('ig', function () { return posIbxMeta_(cfg, pg, 'instagram'); });
+  });
   if (cfg.thToken) run('th', function () { return posIbxThreads_(posIbxThRefresh_(cfg)); });
   items.sort(function (a, b) { return (b.t || 0) - (a.t || 0) || (b.row || 0) - (a.row || 0); });
   items = items.slice(0, 400);
@@ -3390,7 +3399,7 @@ API.posInboxList = function (r) {
   var d = posIbxCollect_(!!r.force), items = posIbxMerge_(d.items);
   if (r.force) CacheService.getScriptCache().remove('ibx_new');
   return { items: items, errs: d.errs, at: d.at,
-           on: { form: !!posBkSheetId_().id, chat: !!cfg.chatSheet, fb: !!(cfg.pageId && cfg.pageToken && cfg.fbOn !== false), ig: !!(cfg.pageId && cfg.pageToken && cfg.igOn), th: !!cfg.thToken },
+           on: { form: !!posBkSheetId_().id, chat: !!cfg.chatSheet, fb: posIbxPages_(cfg).length > 0 && cfg.fbOn !== false, ig: posIbxPages_(cfg).some(function (x) { return x.igId; }) && cfg.igOn !== false, th: !!cfg.thToken },
            tiktok: cfg.tiktokUrl || 'https://www.tiktok.com/messages', admin: posCan_(nv, 'quan_tri') };
 };
 API.posInboxSet = function (r) {
@@ -3407,10 +3416,12 @@ API.posInboxThread = function (r) {
   posAuth_(r, 'hop_thu');
   var cfg = posIbxCfg_(), id = String(r.id || ''), src = id.split(':')[0];
   if (src === 'fb' || src === 'ig') {
-    var j = posIbxGet_('https://graph.facebook.com/' + cfg.gv + '/' + encodeURIComponent(id.slice(3)) + '?fields=' + encodeURIComponent('messages.limit(30){message,from,created_time,attachments{image_data,file_url,name}}') + '&access_token=' + encodeURIComponent(cfg.pageToken));
+    var pp = id.split(':'), pg = pp.length > 2 ? posIbxPage_(cfg, pp[1]) : posIbxPages_(cfg)[0];
+    if (!pg) throw new Error('Page của tin này chưa nối hoặc đã gỡ');
+    var j = posIbxGet_('https://graph.facebook.com/' + cfg.gv + '/' + encodeURIComponent(pp[pp.length - 1]) + '?fields=' + encodeURIComponent('messages.limit(30){message,from,created_time,attachments{image_data,file_url,name}}') + '&access_token=' + encodeURIComponent(pg.token));
     return { msgs: ((j.messages || {}).data || []).reverse().map(function (m) {
       var at = ((m.attachments || {}).data || []).map(function (a) { return (a.image_data && a.image_data.url) || a.file_url || ''; }).filter(String);
-      return { me: !!(m.from && (m.from.id === cfg.pageId || m.from.id === cfg.igId)), who: (m.from && (m.from.name || m.from.username)) || '', text: m.message || '', when: posIbxFmt_(new Date(Date.parse(m.created_time))), files: at };
+      return { me: !!(m.from && (m.from.id === pg.id || m.from.id === pg.igId)), who: (m.from && (m.from.name || m.from.username)) || '', text: m.message || '', when: posIbxFmt_(new Date(Date.parse(m.created_time))), files: at };
     }) };
   }
   if (src === 'chat') {
@@ -3427,7 +3438,9 @@ API.posInboxReply = function (r) {
   if (!text) throw new Error('Nhập nội dung trả lời');
   if (src === 'fb' || src === 'ig') {
     if (!r.uid) throw new Error('Không rõ người nhận');
-    posIbxPost_('https://graph.facebook.com/' + cfg.gv + '/' + encodeURIComponent(cfg.pageId) + '/messages?access_token=' + encodeURIComponent(cfg.pageToken),
+    var rp = id.split(':'), rpg = rp.length > 2 ? posIbxPage_(cfg, rp[1]) : posIbxPages_(cfg)[0];
+    if (!rpg) throw new Error('Page của tin này chưa nối hoặc đã gỡ');
+    posIbxPost_('https://graph.facebook.com/' + cfg.gv + '/' + encodeURIComponent(rpg.id) + '/messages?access_token=' + encodeURIComponent(rpg.token),
       { recipient: JSON.stringify({ id: String(r.uid) }), messaging_type: 'RESPONSE', message: JSON.stringify({ text: text }) });
   } else if (src === 'th') {
     var api = 'https://graph.threads.net/v1.0/', tk = encodeURIComponent(cfg.thToken);
@@ -3446,6 +3459,7 @@ API.posInboxCfg = function (r) {
   return { chatSheet: c.chatSheet ? 'https://docs.google.com/spreadsheets/d/' + c.chatSheet + '/edit' : '', pageId: c.pageId || '', igId: c.igId || '', pageToken: mask(c.pageToken),
            fbOn: c.fbOn !== false, igOn: !!c.igOn, thToken: mask(c.thToken), tiktokUrl: c.tiktokUrl || '', gv: c.gv,
            fbAppId: c.fbAppId || '', fbSecret: mask(c.fbSecret), fbConfigId: c.fbConfigId || '', thAppId: c.thAppId || '', thSecret: mask(c.thSecret),
+           pages: posIbxPages_(c).map(function (x) { return { id: x.id, name: x.name, igUser: x.igUser || '', ig: !!x.igId, on: x.on !== false }; }),
            pageName: c.pageName || '', igUser: c.igUser || '', thUser: c.thUser || '', thExp: c.thExp || 0, redirect: POS_IBX_REDIRECT };
 };
 API.posInboxCfgSave = function (r) {
@@ -3465,9 +3479,11 @@ API.posInboxCfgSave = function (r) {
   c.tiktokUrl = /^https:\/\//.test(String(r.tiktokUrl || '')) ? String(r.tiktokUrl).slice(0, 300) : '';
   if (/^v\d{2}\.0$/.test(String(r.gv || ''))) c.gv = String(r.gv);
   var test = {};
-  if (c.pageId && c.pageToken) {
+  if (c.pageId && c.pageToken && String(r.pageToken || '').trim() && !/^•/.test(String(r.pageToken).trim())) {   // vừa dán mã Page mới
     try { var pg = posIbxGet_('https://graph.facebook.com/' + (c.gv || 'v23.0') + '/' + c.pageId + '?fields=name,instagram_business_account{id,username}&access_token=' + encodeURIComponent(c.pageToken));
-      test.fb = 'Đã nối Page ' + pg.name; if (pg.instagram_business_account) { c.igId = c.igId || pg.instagram_business_account.id; test.ig = 'Instagram @' + (pg.instagram_business_account.username || c.igId); } }
+      var ia = pg.instagram_business_account || {};
+      c.pages = posIbxPages_(c).filter(function (x) { return x.id !== c.pageId; }).concat([{ id: c.pageId, name: pg.name, token: c.pageToken, igId: ia.id || '', igUser: ia.username || '', on: true }]);
+      test.fb = 'Đã nối Page ' + pg.name; if (ia.id) test.ig = 'Instagram @' + (ia.username || ia.id); }
     catch (e) { test.fb = 'Lỗi: ' + e.message; }
   }
   if (c.thToken) { try { test.th = 'Đã nối Threads @' + posIbxGet_('https://graph.threads.net/v1.0/me?fields=username&access_token=' + encodeURIComponent(c.thToken)).username; } catch (e) { test.th = 'Lỗi: ' + e.message; } }
@@ -3534,22 +3550,78 @@ API.posInboxOAuthDone = function (r) {
   if (!pages.length) throw new Error('Tài khoản Facebook này chưa quản trị Page nào, hoặc chưa tích chọn Page khi cho phép');
   cache.put('ibx_pg_' + nv.id, JSON.stringify(pages), 900);
   var list = pages.map(function (p) { return { id: p.id, name: p.name, ig: p.instagram_business_account ? (p.instagram_business_account.username || p.instagram_business_account.id) : '' }; });
-  if (pages.length === 1) return API.posInboxPickPage({ token: r.token, pageId: pages[0].id });
   return { kind: 'fb', pages: list };
 };
-API.posInboxPickPage = function (r) {
+API.posInboxPickPage = function (r) {   // r.pageIds: các Page muốn nối (bản cũ gửi r.pageId)
   var nv = posAuth_(r, 'quan_tri'), cache = CacheService.getScriptCache(), pages = [];
   try { pages = JSON.parse(cache.get('ibx_pg_' + nv.id) || '[]'); } catch (e) {}
-  var p = pages.filter(function (x) { return x.id === String(r.pageId || ''); })[0];
-  if (!p) throw new Error('Phiên chọn Page đã hết hạn, bấm Đăng nhập Facebook lại');
+  var want = [].concat(r.pageIds || r.pageId || []).map(String);
+  var pick = pages.filter(function (x) { return want.indexOf(x.id) >= 0; });
+  if (!pick.length) throw new Error(pages.length ? 'Chọn ít nhất 1 Page' : 'Phiên chọn Page đã hết hạn, bấm Đăng nhập Facebook lại');
   cache.remove('ibx_pg_' + nv.id);
-  var c = posIbxCfg_();
-  c.pageId = p.id; c.pageName = p.name; c.pageToken = p.access_token; c.fbOn = true;
-  if (p.instagram_business_account) { c.igId = p.instagram_business_account.id; c.igUser = p.instagram_business_account.username || ''; c.igOn = true; }
-  // Đăng ký nhận tin cho Page (để Meta cho đọc hộp thư qua ứng dụng); lỗi thì bỏ qua
-  try { posIbxPost_('https://graph.facebook.com/' + c.gv + '/' + p.id + '/subscribed_apps?access_token=' + encodeURIComponent(p.access_token), { subscribed_fields: 'messages' }); } catch (e) {}
+  var c = posIbxCfg_(), list = posIbxPages_(c), names = [];
+  pick.forEach(function (p) {
+    var ia = p.instagram_business_account || {};
+    list = list.filter(function (x) { return x.id !== p.id; }).concat([{ id: p.id, name: p.name, token: p.access_token, igId: ia.id || '', igUser: ia.username || '', on: true, at: Date.now() }]);
+    posIbxSub_(c, p.id, p.access_token);
+    names.push(p.name + (ia.id ? ' (IG @' + (ia.username || ia.id) + ')' : ''));
+  });
+  c.pages = list; c.fbOn = true; if (c.igOn === undefined) c.igOn = true;
+  delete c.pageToken;   // chuyển hẳn sang danh sách Page
+  c.pageId = list[0].id; c.pageName = list[0].name;
   posIbxCfgPut_(c);
-  return { kind: 'fb', done: 'Đã nối Page ' + p.name + (c.igUser ? ' và Instagram @' + c.igUser : p.instagram_business_account ? ' và Instagram' : ' (Page chưa nối tài khoản Instagram doanh nghiệp)') };
+  return { kind: 'fb', done: 'Đã nối ' + names.join(', ') };
+};
+/* Đăng ký nhận tin nhắn, bình luận của Page cho ứng dụng (subscribed_apps). Lỗi thì trả về lỗi để hiện ở Tình trạng kết nối. */
+function posIbxSub_(c, pageId, token) {
+  try { posIbxPost_('https://graph.facebook.com/' + c.gv + '/' + pageId + '/subscribed_apps?access_token=' + encodeURIComponent(token), { subscribed_fields: 'messages,messaging_postbacks,feed' }); return ''; }
+  catch (e) { return String(e.message || e); }
+}
+/* Tình trạng kết nối: cấp quyền từng Page / Instagram / Threads / Sheet, và đăng ký theo dõi tin nhắn từng Page */
+API.posInboxStatus = function (r) {
+  posAuth_(r, 'quan_tri');
+  var c = posIbxCfg_(), g = 'https://graph.facebook.com/' + c.gv + '/', perm = [], sub = [];
+  var sheet = function (kind, name, id) {
+    if (!id) { perm.push({ kind: kind, name: name, sub: 'Chưa nối', ok: false, off: true }); return; }
+    try { perm.push({ kind: kind, name: name, sub: SpreadsheetApp.openById(id).getName(), ok: true }); } catch (e) { perm.push({ kind: kind, name: name, sub: id, ok: false, err: 'Không mở được Sheet, cần chia sẻ cho tài khoản chạy phần mềm' }); }
+  };
+  sheet('chat', 'Chatbot trên web', c.chatSheet);
+  sheet('form', 'Form đặt lịch, bảo hành', posBkSheetId_().id);
+  posIbxPages_(c).forEach(function (p) {
+    var ok = true, err = '', name = p.name;
+    try { var j = posIbxGet_(g + p.id + '?fields=name&access_token=' + encodeURIComponent(p.token)); name = j.name || name; } catch (e) { ok = false; err = e.message; }
+    perm.push({ kind: 'fb', id: p.id, name: name, sub: p.id, ok: ok, err: err, on: p.on !== false });
+    if (p.igId) perm.push({ kind: 'ig', id: p.igId, page: p.id, name: p.igUser ? '@' + p.igUser : 'Instagram', sub: 'Nối với ' + name, ok: ok, err: err, on: p.on !== false });
+    var s = false, serr = '';
+    if (ok) { try { s = (posIbxGet_(g + p.id + '/subscribed_apps?access_token=' + encodeURIComponent(p.token)).data || []).some(function (a) { return !c.fbAppId || String(a.id) === String(c.fbAppId); }); } catch (e) { serr = e.message; } }
+    sub.push({ kind: 'fb', id: p.id, name: name, sub: p.id, ok: s, err: serr });
+  });
+  if (c.thToken) {
+    var tok = true, terr = '', tu = c.thUser || '';
+    try { tu = posIbxGet_('https://graph.threads.net/v1.0/me?fields=username&access_token=' + encodeURIComponent(c.thToken)).username || tu; } catch (e) { tok = false; terr = e.message; }
+    perm.push({ kind: 'th', name: tu ? '@' + tu : 'Threads', sub: c.thExp ? 'Mã còn ' + Math.max(0, Math.round((c.thExp - Date.now()) / 864e5)) + ' ngày, tự gia hạn' : '', ok: tok, err: terr });
+  } else perm.push({ kind: 'th', name: 'Threads', sub: 'Chưa nối', ok: false, off: true });
+  perm.push({ kind: 'tt', name: 'TikTok', sub: 'TikTok chưa mở API tin nhắn cho phần mềm ngoài, dùng nút mở hộp thư TikTok', ok: false, off: true });
+  var allOk = perm.every(function (x) { return x.ok || x.off; }) && sub.every(function (x) { return x.ok; });
+  return { perm: perm, sub: sub, allOk: allOk, app: !!(c.fbAppId && c.fbSecret), thApp: !!(c.thAppId && c.thSecret) };
+};
+API.posInboxResub = function (r) {
+  posAuth_(r, 'quan_tri');
+  var c = posIbxCfg_(), p = posIbxPage_(c, r.pageId);
+  if (!p) throw new Error('Không tìm thấy Page');
+  var e = posIbxSub_(c, p.id, p.token);
+  if (e) throw new Error('Đăng ký lại không được: ' + e);
+  CacheService.getScriptCache().remove('ibx_all');
+  return { ok: true };
+};
+API.posInboxPageSet = function (r) {   // bật / tắt / gỡ 1 Page
+  posAuth_(r, 'quan_tri');
+  var c = posIbxCfg_(), l = posIbxPages_(c), id = String(r.pageId || '');
+  if (r.remove) l = l.filter(function (x) { return x.id !== id; });
+  else l.forEach(function (x) { if (x.id === id) x.on = !!r.on; });
+  c.pages = l; delete c.pageToken; if (l[0]) { c.pageId = l[0].id; c.pageName = l[0].name; } else { c.pageId = ''; c.pageName = ''; }
+  posIbxCfgPut_(c);
+  return { ok: true };
 };
 // Mã Threads 60 ngày: tự làm mới khi đã quá 20 ngày (gọi khi gom tin)
 function posIbxThRefresh_(c) {
