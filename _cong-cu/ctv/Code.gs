@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-20a';
+var POS_CODE_VERSION = '2026-12-20b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1964,6 +1964,7 @@ API.posNotices = function (r) {
       posCtvRows_('DonHang').forEach(function (o) { if (o.status === 'new') out.ctvNew++; if (o.status === 'confirmed') out.ctvConfirmed++; });
     } catch (e) {}
   }
+  if (posCan_(nv, 'hop_thu')) { try { out.inbox = posIbxNew_(nv); } catch (e) {} }
   if (posCan_(nv, 'quan_tri')) out.staffPending = posTable_('NhanVien').all().filter(function (x) { return x.status === 'pending'; }).length;
   // Lịch làm việc nhân sự vừa đăng ký, chờ quản lý chi nhánh / Admin duyệt
   if (posCan_(nv, 'quan_tri') || (nv.role === 'quan_ly' && posCan_(nv, 'lich_lam'))) {
@@ -3121,4 +3122,287 @@ API.posPayTargetSet = function (r) {
     n++;
   });
   return { saved: n };
+};
+
+/* ---------------- HỘP THƯ: gom đơn web, chatbot, form web, Facebook, Instagram, Threads về một chỗ ----------------
+   Nguồn:
+   - Đơn hàng web: Sheet đơn hàng (POS_ORDER_SHEET_ID), các dòng có cột tên + SĐT.
+   - Form web (đặt lịch, bảo hành, tư vấn…): Sheet đặt lịch (posBkSheetId_), mọi tab.
+   - Chatbot: Sheet lịch sử chat (Admin dán link), gom theo Mã khách.
+   - Facebook Page + Instagram: Graph API /{page}/conversations (Page access token), trả lời qua /{page}/messages.
+   - Threads: Threads API, bình luận trả lời bài viết của trang (replies) + lượt nhắc tên (mentions).
+   - TikTok: chưa có API tin nhắn công khai, chỉ có nút mở hộp thư TikTok.
+   Cấu hình ở Script Property POS_INBOX_CFG (JSON, chỉ Admin sửa; mã truy cập không trả về máy khách).
+   Trạng thái "đã xử lý" từng mục lưu ở PosData kind "inbox" {id, t (thời điểm tin đã xử lý), by, at}.
+   Dòng Sheet có trước lần đầu bật Hộp thư coi như đã xử lý (mốc số dòng POS_INBOX_BASE), tin mạng xã hội trước mốc POS_INBOX_FROM cũng vậy. */
+POS_PERMS.push('hop_thu');   // xem, xử lý Hộp thư khách nhắn: Admin cấp riêng cho từng nhân viên
+var POS_IBX_SRC = { web: 'Đơn hàng web', form: 'Form web', chat: 'Chatbot', fb: 'Facebook', ig: 'Instagram', th: 'Threads' };
+function posIbxCfg_() {
+  var p = PropertiesService.getScriptProperties(), c = {};
+  try { c = JSON.parse(p.getProperty('POS_INBOX_CFG') || '{}') || {}; } catch (e) { c = {}; }
+  if (!p.getProperty('POS_INBOX_FROM')) p.setProperty('POS_INBOX_FROM', String(Date.now()));
+  c.from = Number(p.getProperty('POS_INBOX_FROM')) || 0;
+  c.gv = c.gv || 'v23.0';
+  return c;
+}
+function posIbxBase_(key, last) {   // mốc số dòng của từng tab Sheet khi Hộp thư thấy lần đầu
+  var p = PropertiesService.getScriptProperties(), b = {};
+  try { b = JSON.parse(p.getProperty('POS_INBOX_BASE') || '{}') || {}; } catch (e) { b = {}; }
+  if (b[key] == null) { b[key] = last; p.setProperty('POS_INBOX_BASE', JSON.stringify(b)); }
+  return b[key];
+}
+function posIbxTime_(v) {   // ô thời gian của Sheet → mili giây (0 nếu không đọc được)
+  if (v instanceof Date) return v.getTime();
+  var s = String(v || '').trim(), m;
+  if (!s) return 0;
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/)))
+    return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)).getTime();
+  var t = Date.parse(s); return isFinite(t) ? t : 0;
+}
+function posIbxFmt_(v) { return v instanceof Date ? Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm') : String(v == null ? '' : v).trim(); }
+/* Đọc các tab có cột tên + SĐT của một Sheet, mỗi tab tối đa 300 dòng cuối */
+function posIbxSheet_(id, src, gid) {
+  var ss = SpreadsheetApp.openById(id), out = [];
+  ss.getSheets().forEach(function (sh) {
+    if (gid && String(sh.getSheetId()) !== String(gid)) return;
+    if (/_truoc_|sao luu|backup/i.test(posBkNorm_(sh.getName()))) return;
+    var last = sh.getLastRow(), lc = sh.getLastColumn();
+    if (last < 2 || lc < 2) return;
+    var head = sh.getRange(1, 1, 1, lc).getDisplayValues()[0], col = function (n) { return posBkCol_(head, n); };
+    var c = {
+      name: col(['ho va ten', 'ho ten', 'ten khach', 'ten khach hang', 'khach hang', 'ten', 'name', 'full name']),
+      phone: col(['so dien thoai', 'sdt', 'dien thoai', 'phone', 'so dt']),
+      type: col(['loai', 'loai don', 'type']),
+      code: col(['ma don', 'ma don hang', 'order code']),
+      prod: col(['chi tiet don hang', 'san pham', 'dich vu', 'noi dung', 'tom tat don hang']),
+      total: col(['tong tien', 'tong cong', 'tam tinh', 'tong', 'total']),
+      addr: col(['dia chi nhan hang', 'dia chi', 'address']),
+      note: col(['ghi chu', 'note', 'loi nhan']),
+      page: col(['trang', 'nguon', 'page']),
+      ts: col(['timestamp', 'dau thoi gian', 'thoi gian', 'ngay tao', 'created_at', 'thoi gian gui', 'ngay gui']),
+      date: col(['ngay hen']), time: col(['khung gio', 'gio hen'])
+    };
+    if (c.name < 0 || c.phone < 0) return;
+    var key = id.slice(0, 10) + ':' + sh.getSheetId(), base = posIbxBase_(key, last);
+    var from = Math.max(2, last - 299), vals = sh.getRange(from, 1, last - from + 1, lc).getValues();
+    vals.forEach(function (v, k) {
+      var g = function (i) { return i >= 0 ? posIbxFmt_(v[i]) : ''; }, row = from + k;
+      if (!g(c.name) && !g(c.phone)) return;
+      var phone = normPhone_(g(c.phone)) || g(c.phone).replace(/\s/g, ''), type = g(c.type);
+      var s = src || (/don hang/.test(posBkNorm_(type)) || g(c.code) ? 'web' : 'form');
+      var lines = [g(c.prod), g(c.date) ? 'Ngày hẹn: ' + g(c.date) + (g(c.time) ? ' ' + g(c.time) : '') : '', g(c.addr) ? 'Địa chỉ: ' + g(c.addr) : '', g(c.total) ? 'Tổng: ' + g(c.total) : '', g(c.note) ? 'Ghi chú: ' + g(c.note) : ''].filter(String);
+      out.push({ id: s + ':' + key + ':' + row, src: s, name: clean_(g(c.name), 80), phone: phone, title: clean_(type || POS_IBX_SRC[s], 60) + (g(c.code) ? ' ' + clean_(g(c.code), 30) : ''),
+                 text: clean_(lines.join('\n'), 1500).replace(/ {2,}/g, ' '), t: posIbxTime_(c.ts >= 0 ? v[c.ts] : '') || 0, when: g(c.ts), page: clean_(g(c.page), 120),
+                 old: row <= base, row: row, tab: sh.getName() });
+    });
+  });
+  return out;
+}
+/* Chatbot: Sheet lịch sử chat (Mã khách, Khách hỏi, Bot trả lời, Trang, Thiết bị). Gom theo Mã khách + ngày. */
+function posIbxChat_(id, full) {
+  var ss = SpreadsheetApp.openById(id), conv = {}, list = [];
+  ss.getSheets().forEach(function (sh) {
+    var last = sh.getLastRow(), lc = sh.getLastColumn();
+    if (last < 2 || lc < 2) return;
+    var head = sh.getRange(1, 1, 1, lc).getDisplayValues()[0], col = function (n) { return posBkCol_(head, n); };
+    var c = { uid: col(['ma khach', 'ma khach hang', 'uid']), q: col(['khach hoi', 'cau hoi', 'question']), a: col(['bot tra loi', 'tra loi', 'answer']),
+              page: col(['trang', 'page']), dev: col(['thiet bi', 'device']), ts: col(['timestamp', 'dau thoi gian', 'thoi gian', 'ngay tao', 'created_at']) };
+    if (c.uid < 0 || c.q < 0) return;
+    var key = id.slice(0, 10) + ':' + sh.getSheetId(), base = posIbxBase_(key, last);
+    var from = Math.max(2, last - (full ? 2999 : 799)), vals = sh.getRange(from, 1, last - from + 1, lc).getValues();
+    vals.forEach(function (v, k) {
+      var g = function (i) { return i >= 0 ? posIbxFmt_(v[i]) : ''; }, uid = g(c.uid), row = from + k;
+      if (!uid || !g(c.q)) return;
+      var t = posIbxTime_(c.ts >= 0 ? v[c.ts] : ''), day = t ? Utilities.formatDate(new Date(t), 'Asia/Ho_Chi_Minh', 'yyyyMMdd') : '';
+      var ck = 'chat:' + uid + ':' + day, x = conv[ck];
+      if (!x) { x = conv[ck] = { id: ck, src: 'chat', name: uid, phone: '', title: 'Chatbot', text: '', t: 0, when: '', page: '', n: 0, old: true, row: 0, msgs: [] }; list.push(x); }
+      x.n++; x.text = clean_(g(c.q), 300); x.page = clean_(g(c.page), 120); x.dev = clean_(g(c.dev), 60);
+      if (t >= x.t) { x.t = t; x.when = g(c.ts); }
+      if (row > x.row) x.row = row;
+      if (row > base) x.old = false;
+      var ph = String(g(c.q)).match(/0\d{9}\b/); if (ph && !x.phone) x.phone = ph[0];
+      x.msgs.push({ q: clean_(g(c.q), 500), a: clean_(g(c.a), 1500), when: g(c.ts) });
+    });
+  });
+  list.forEach(function (x) { x.msgs = x.msgs.slice(-40); x.title = 'Chatbot · ' + x.n + ' câu hỏi'; if (!full) delete x.msgs; });
+  return list;
+}
+function posIbxGet_(url) {
+  var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true }), body = res.getContentText(), j = {};
+  try { j = JSON.parse(body); } catch (e) { throw new Error('Máy chủ mạng xã hội trả lời không hợp lệ (' + res.getResponseCode() + ')'); }
+  if (j.error) throw new Error((j.error.message || 'Lỗi API') + (j.error.code ? ' (mã ' + j.error.code + ')' : ''));
+  return j;
+}
+function posIbxPost_(url, payload) {
+  var res = UrlFetchApp.fetch(url, { method: 'post', payload: payload, muteHttpExceptions: true }), j = {};
+  try { j = JSON.parse(res.getContentText()); } catch (e) { throw new Error('Gửi không thành công (' + res.getResponseCode() + ')'); }
+  if (j.error) throw new Error((j.error.message || 'Lỗi API') + (j.error.code ? ' (mã ' + j.error.code + ')' : ''));
+  return j;
+}
+/* Facebook Page (platform messenger) hoặc Instagram (platform instagram, tài khoản IG nối với Page) */
+function posIbxMeta_(cfg, plat) {
+  var src = plat === 'instagram' ? 'ig' : 'fb';
+  var url = 'https://graph.facebook.com/' + cfg.gv + '/' + encodeURIComponent(cfg.pageId) + '/conversations?platform=' + plat +
+    '&fields=' + encodeURIComponent('id,updated_time,unread_count,link,participants,messages.limit(1){message,from,created_time}') + '&limit=30&access_token=' + encodeURIComponent(cfg.pageToken);
+  var j = posIbxGet_(url);
+  return (j.data || []).map(function (cv) {
+    var m = ((cv.messages || {}).data || [])[0] || {}, who = ((cv.participants || {}).data || []).filter(function (p) { return p.id !== cfg.pageId && p.id !== cfg.igId; })[0] || {};
+    var t = Date.parse(m.created_time || cv.updated_time) || 0, fromPage = m.from && (m.from.id === cfg.pageId || m.from.id === cfg.igId);
+    return { id: src + ':' + cv.id, src: src, conv: cv.id, uid: who.id || '', name: clean_(who.name || who.username || (m.from && (m.from.name || m.from.username)) || 'Khách', 80), phone: '',
+             title: POS_IBX_SRC[src], text: clean_((fromPage ? 'Trang: ' : '') + (m.message || '[Ảnh / tệp đính kèm]'), 400), t: t, when: posIbxFmt_(new Date(t)),
+             link: cv.link ? (/^https?:/.test(cv.link) ? cv.link : 'https://business.facebook.com' + cv.link) : '', unread: Number(cv.unread_count) || 0, mine: !!fromPage, old: t < cfg.from };
+  });
+}
+/* Threads: bình luận trả lời 10 bài mới nhất + lượt nhắc tên trang */
+function posIbxThreads_(cfg) {
+  var api = 'https://graph.threads.net/v1.0/', tk = '&access_token=' + encodeURIComponent(cfg.thToken), out = [];
+  var me = posIbxGet_(api + 'me?fields=id,username' + tk);
+  var posts = posIbxGet_(api + 'me/threads?fields=id,text,timestamp,permalink&limit=10' + tk).data || [];
+  posts.forEach(function (p) {
+    var rep = [];
+    try { rep = posIbxGet_(api + p.id + '/replies?fields=id,text,username,timestamp,permalink&limit=25' + tk).data || []; } catch (e) { return; }
+    rep.forEach(function (x) {
+      if (x.username === me.username) return;
+      var t = Date.parse(x.timestamp) || 0;
+      out.push({ id: 'th:' + x.id, src: 'th', mid: x.id, name: '@' + clean_(x.username || 'khach', 60), phone: '', title: 'Threads · trả lời bài viết',
+                 text: clean_(x.text || '[Ảnh / video]', 400), post: clean_(p.text || '', 120), t: t, when: posIbxFmt_(new Date(t)), link: x.permalink || p.permalink || '', old: t < cfg.from });
+    });
+  });
+  try {
+    (posIbxGet_(api + 'me/mentions?fields=id,text,username,timestamp,permalink&limit=25' + tk).data || []).forEach(function (x) {
+      var t = Date.parse(x.timestamp) || 0;
+      out.push({ id: 'th:' + x.id, src: 'th', mid: x.id, name: '@' + clean_(x.username || 'khach', 60), phone: '', title: 'Threads · nhắc tên trang',
+                 text: clean_(x.text || '', 400), t: t, when: posIbxFmt_(new Date(t)), link: x.permalink || '', old: t < cfg.from });
+    });
+  } catch (e) {}
+  return out;
+}
+/* Gom mọi nguồn. Kết quả lưu bộ nhớ đệm 60 giây cho mọi máy (khung thông báo hỏi 15 giây/lần). */
+function posIbxCollect_(force) {
+  var cache = CacheService.getScriptCache(), hit = !force && cache.get('ibx_all');
+  if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  var cfg = posIbxCfg_(), items = [], errs = {}, seen = {};
+  var run = function (k, f) { try { f().forEach(function (x) { if (!seen[x.id]) { seen[x.id] = 1; items.push(x); } }); } catch (e) { errs[k] = String(e.message || e).slice(0, 200); } };
+  var oid = posCfg_('POS_ORDER_SHEET_ID'), bk = posBkSheetId_();
+  if (oid) run('web', function () { return posIbxSheet_(oid, '', posCfg_('POS_ORDER_SHEET_GID')); });
+  if (bk.id && bk.id !== oid) run('form', function () { return posIbxSheet_(bk.id, ''); });
+  if (cfg.chatSheet) run('chat', function () { return posIbxChat_(cfg.chatSheet); });
+  if (cfg.pageId && cfg.pageToken) {
+    if (cfg.fbOn !== false) run('fb', function () { return posIbxMeta_(cfg, 'messenger'); });
+    if (cfg.igOn) run('ig', function () { return posIbxMeta_(cfg, 'instagram'); });
+  }
+  if (cfg.thToken) run('th', function () { return posIbxThreads_(cfg); });
+  items.sort(function (a, b) { return (b.t || 0) - (a.t || 0) || (b.row || 0) - (a.row || 0); });
+  items = items.slice(0, 400);
+  var out = { items: items, errs: errs, at: Date.now() };
+  try { var s = JSON.stringify(out); if (s.length < 95000) cache.put('ibx_all', s, 60); } catch (e) {}
+  return out;
+}
+function posIbxMerge_(items) {   // gắn trạng thái đã xử lý; tin mới sau lúc đánh dấu thì lại thành chưa xử lý
+  var st = {}; posData_('inbox').forEach(function (x) { st[x.id] = x; });
+  items.forEach(function (x) {
+    var s = st[x.id];
+    x.done = s ? (s.open ? false : !(x.t && s.t && x.t > s.t && !x.mine)) : !!x.old || !!x.mine;
+    if (s) { x.by = s.by; x.at = s.at; x.staffNote = s.note || ''; }
+  });
+  return items;
+}
+function posIbxNew_(nv) {   // số tin chưa xử lý, dùng cho khung thông báo (lỗi thì bỏ qua)
+  var c = CacheService.getScriptCache(), n = c.get('ibx_new');
+  if (n != null) return JSON.parse(n);
+  if (c.get('ibx_busy')) return null;   // máy khác đang gom tin (không dùng khóa chung để không làm chậm lưu đơn)
+  c.put('ibx_busy', '1', 30);
+  try {
+    var it = posIbxMerge_(posIbxCollect_().items).filter(function (x) { return !x.done; });
+    var o = { n: it.length, top: it.slice(0, 3).map(function (x) { return { id: x.id, src: x.src, name: x.name, text: String(x.text || '').slice(0, 80) }; }) };
+    c.put('ibx_new', JSON.stringify(o), 60);
+    return o;
+  } catch (e) { return null; } finally { c.remove('ibx_busy'); }
+}
+API.posInboxList = function (r) {
+  var nv = posAuth_(r, 'hop_thu'), cfg = posIbxCfg_();
+  var d = posIbxCollect_(!!r.force), items = posIbxMerge_(d.items);
+  if (r.force) CacheService.getScriptCache().remove('ibx_new');
+  return { items: items, errs: d.errs, at: d.at,
+           on: { web: !!posCfg_('POS_ORDER_SHEET_ID'), form: !!posBkSheetId_().id, chat: !!cfg.chatSheet, fb: !!(cfg.pageId && cfg.pageToken && cfg.fbOn !== false), ig: !!(cfg.pageId && cfg.pageToken && cfg.igOn), th: !!cfg.thToken },
+           tiktok: cfg.tiktokUrl || 'https://www.tiktok.com/messages', admin: posCan_(nv, 'quan_tri') };
+};
+API.posInboxSet = function (r) {
+  var nv = posAuth_(r, 'hop_thu'), id = String(r.id || '').slice(0, 200);
+  if (!id) throw new Error('Thiếu mã tin');
+  var rec = { id: id, t: Math.max(Number(r.t) || 0, Date.now()), by: nv.full_name, at: Date.now(), note: clean_(r.note, 300) };
+  if (!r.done) rec.open = true;   // mở lại: chưa xử lý cho tới khi đánh dấu lại
+  posPut_('inbox', rec, nv);
+  CacheService.getScriptCache().remove('ibx_new');
+  return { item: rec };
+};
+/* Xem cả cuộc trò chuyện */
+API.posInboxThread = function (r) {
+  posAuth_(r, 'hop_thu');
+  var cfg = posIbxCfg_(), id = String(r.id || ''), src = id.split(':')[0];
+  if (src === 'fb' || src === 'ig') {
+    var j = posIbxGet_('https://graph.facebook.com/' + cfg.gv + '/' + encodeURIComponent(id.slice(3)) + '?fields=' + encodeURIComponent('messages.limit(30){message,from,created_time,attachments{image_data,file_url,name}}') + '&access_token=' + encodeURIComponent(cfg.pageToken));
+    return { msgs: ((j.messages || {}).data || []).reverse().map(function (m) {
+      var at = ((m.attachments || {}).data || []).map(function (a) { return (a.image_data && a.image_data.url) || a.file_url || ''; }).filter(String);
+      return { me: !!(m.from && (m.from.id === cfg.pageId || m.from.id === cfg.igId)), who: (m.from && (m.from.name || m.from.username)) || '', text: m.message || '', when: posIbxFmt_(new Date(Date.parse(m.created_time))), files: at };
+    }) };
+  }
+  if (src === 'chat') {
+    var x = null; posIbxChat_(cfg.chatSheet, true).forEach(function (c) { if (c.id === id) x = c; });
+    if (!x) throw new Error('Không tìm thấy cuộc trò chuyện chatbot');
+    var msgs = []; x.msgs.forEach(function (m) { msgs.push({ me: false, text: m.q, when: m.when }); if (m.a) msgs.push({ me: true, who: 'Chatbot', text: m.a }); });
+    return { msgs: msgs, page: x.page, dev: x.dev };
+  }
+  throw new Error('Nguồn này không có cuộc trò chuyện');
+};
+/* Trả lời khách từ phần mềm: Facebook / Instagram (trong 24 giờ kể từ tin cuối của khách) và Threads (trả lời bình luận) */
+API.posInboxReply = function (r) {
+  var nv = posAuth_(r, 'hop_thu'), cfg = posIbxCfg_(), id = String(r.id || ''), src = id.split(':')[0], text = String(r.text || '').trim().slice(0, 1900);
+  if (!text) throw new Error('Nhập nội dung trả lời');
+  if (src === 'fb' || src === 'ig') {
+    if (!r.uid) throw new Error('Không rõ người nhận');
+    posIbxPost_('https://graph.facebook.com/' + cfg.gv + '/' + encodeURIComponent(cfg.pageId) + '/messages?access_token=' + encodeURIComponent(cfg.pageToken),
+      { recipient: JSON.stringify({ id: String(r.uid) }), messaging_type: 'RESPONSE', message: JSON.stringify({ text: text }) });
+  } else if (src === 'th') {
+    var api = 'https://graph.threads.net/v1.0/', tk = encodeURIComponent(cfg.thToken);
+    var c = posIbxPost_(api + 'me/threads?access_token=' + tk, { media_type: 'TEXT', text: text, reply_to_id: id.slice(3) });
+    Utilities.sleep(1500);
+    posIbxPost_(api + 'me/threads_publish?access_token=' + tk, { creation_id: c.id });
+  } else throw new Error('Nguồn này không trả lời được từ phần mềm, hãy gọi hoặc nhắn Zalo cho khách');
+  posPut_('inbox', { id: id, t: Date.now(), by: nv.full_name, at: Date.now(), note: 'Đã trả lời: ' + clean_(text, 200) }, nv);
+  var cache = CacheService.getScriptCache(); cache.remove('ibx_all'); cache.remove('ibx_new');
+  return { ok: true };
+};
+/* Admin nối kênh. Mã truy cập để trống = giữ mã cũ; gõ "xoa" = bỏ. */
+API.posInboxCfg = function (r) {
+  posAuth_(r, 'quan_tri');
+  var c = posIbxCfg_(), mask = function (s) { return s ? '••••' + String(s).slice(-4) : ''; };
+  return { chatSheet: c.chatSheet ? 'https://docs.google.com/spreadsheets/d/' + c.chatSheet + '/edit' : '', pageId: c.pageId || '', igId: c.igId || '', pageToken: mask(c.pageToken),
+           fbOn: c.fbOn !== false, igOn: !!c.igOn, thToken: mask(c.thToken), tiktokUrl: c.tiktokUrl || '', gv: c.gv };
+};
+API.posInboxCfgSave = function (r) {
+  posAuth_(r, 'quan_tri');
+  var p = PropertiesService.getScriptProperties(), c = {};
+  try { c = JSON.parse(p.getProperty('POS_INBOX_CFG') || '{}') || {}; } catch (e) {}
+  var u = String(r.chatSheet || '').trim(), m = u.match(/\/d\/([a-zA-Z0-9_-]{20,})/) || u.match(/^([a-zA-Z0-9_-]{20,})$/);
+  if (u && !m) throw new Error('Link Sheet chatbot không hợp lệ');
+  if (m) { try { SpreadsheetApp.openById(m[1]).getName(); } catch (e) { throw new Error('Không mở được Sheet chatbot. Chia sẻ Sheet cho tài khoản chạy phần mềm rồi thử lại.'); } }
+  c.chatSheet = m ? m[1] : '';
+  c.pageId = String(r.pageId || '').replace(/\D/g, '').slice(0, 30);
+  c.igId = String(r.igId || '').replace(/\D/g, '').slice(0, 30);
+  var tok = function (v, old) { v = String(v || '').trim(); if (/^xoa$/i.test(v)) return ''; if (!v || /^•/.test(v)) return old || ''; return v.replace(/\s/g, '').slice(0, 600); };
+  c.pageToken = tok(r.pageToken, c.pageToken); c.thToken = tok(r.thToken, c.thToken);
+  c.fbOn = r.fbOn !== false; c.igOn = !!r.igOn;
+  c.tiktokUrl = /^https:\/\//.test(String(r.tiktokUrl || '')) ? String(r.tiktokUrl).slice(0, 300) : '';
+  if (/^v\d{2}\.0$/.test(String(r.gv || ''))) c.gv = String(r.gv);
+  var test = {};
+  if (c.pageId && c.pageToken) {
+    try { var pg = posIbxGet_('https://graph.facebook.com/' + (c.gv || 'v23.0') + '/' + c.pageId + '?fields=name,instagram_business_account{id,username}&access_token=' + encodeURIComponent(c.pageToken));
+      test.fb = 'Đã nối Page ' + pg.name; if (pg.instagram_business_account) { c.igId = c.igId || pg.instagram_business_account.id; test.ig = 'Instagram @' + (pg.instagram_business_account.username || c.igId); } }
+    catch (e) { test.fb = 'Lỗi: ' + e.message; }
+  }
+  if (c.thToken) { try { test.th = 'Đã nối Threads @' + posIbxGet_('https://graph.threads.net/v1.0/me?fields=username&access_token=' + encodeURIComponent(c.thToken)).username; } catch (e) { test.th = 'Lỗi: ' + e.message; } }
+  p.setProperty('POS_INBOX_CFG', JSON.stringify(c));
+  var cache = CacheService.getScriptCache(); cache.remove('ibx_all'); cache.remove('ibx_new');
+  return { test: test };
 };
