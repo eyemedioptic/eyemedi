@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-20c';
+var POS_CODE_VERSION = '2026-12-20d';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1965,6 +1965,7 @@ API.posNotices = function (r) {
     } catch (e) {}
   }
   if (posCan_(nv, 'hop_thu')) { try { out.inbox = posIbxNew_(nv); } catch (e) {} }
+  if (posCan_(nv, 'khach_hang') || posCan_(nv, 'ban_hang')) { try { out.webOrders = posWebNew_(); } catch (e) {} }
   if (posCan_(nv, 'quan_tri')) out.staffPending = posTable_('NhanVien').all().filter(function (x) { return x.status === 'pending'; }).length;
   // Lịch làm việc nhân sự vừa đăng ký, chờ quản lý chi nhánh / Admin duyệt
   if (posCan_(nv, 'quan_tri') || (nv.role === 'quan_ly' && posCan_(nv, 'lich_lam'))) {
@@ -2196,6 +2197,51 @@ API.posBookingSheetSave = function (r) {
   try { SpreadsheetApp.openById(m[1]).getName(); } catch (e) { throw new Error('Không mở được Sheet này. Chia sẻ Sheet cho tài khoản chạy phần mềm rồi thử lại.'); }
   p.setProperty('POS_BOOKING_SHEET', m[1]);
   return { sheet: 'https://docs.google.com/spreadsheets/d/' + m[1] + '/edit', rows: posBkRows_().length };
+};
+/* ---------- Đơn hàng web (mục "Đơn & lịch hẹn") ----------
+   Đọc Sheet đơn hàng của trang web (POS_ORDER_SHEET_ID), chỉ các dòng là đơn hàng (Loại có "đơn hàng" hoặc có Mã đơn).
+   Trạng thái đã xử lý dùng chung PosData kind "inbox" (mã "web:…" giống Hộp thư cũ, nên đơn đã đánh dấu trước đây vẫn giữ). */
+function posWebOrders_(force) {
+  var cache = CacheService.getScriptCache(), hit = !force && cache.get('web_all');
+  if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  var oid = posCfg_('POS_ORDER_SHEET_ID');
+  if (!oid) throw new Error('Chưa nối Sheet đơn hàng của trang web (POS_ORDER_SHEET_ID trong khối cấu hình).');
+  var items;
+  try { items = posIbxSheet_(oid, '', posCfg_('POS_ORDER_SHEET_GID')).filter(function (x) { return x.src === 'web'; }); }
+  catch (e) { throw new Error('Không mở được Sheet đơn hàng web. Chia sẻ Sheet cho tài khoản chạy phần mềm rồi thử lại.'); }
+  items.sort(function (a, b) { return (b.t || 0) - (a.t || 0) || (b.row || 0) - (a.row || 0); });
+  items = items.slice(0, 300);
+  try { var s = JSON.stringify(items); if (s.length < 95000) cache.put('web_all', s, 60); } catch (e) {}
+  return items;
+}
+function posWebNew_() {   // số đơn web chưa xử lý cho khung thông báo
+  var c = CacheService.getScriptCache(), n = c.get('web_new');
+  if (n != null) return JSON.parse(n);
+  if (c.get('web_busy')) return null;
+  c.put('web_busy', '1', 30);
+  try {
+    var it = posIbxMerge_(posWebOrders_()).filter(function (x) { return !x.done; });
+    var o = { n: it.length, top: it.slice(0, 3).map(function (x) { return { id: x.id, name: x.name, text: String(x.prod || x.text || '').slice(0, 80) }; }) };
+    c.put('web_new', JSON.stringify(o), 60);
+    return o;
+  } catch (e) { return null; } finally { c.remove('web_busy'); }
+}
+API.posWebOrderList = function (r) {
+  var nv = posAuth_(r); posBkCanSee_(nv);
+  var items = posIbxMerge_(posWebOrders_(!!r.force));
+  if (r.force) CacheService.getScriptCache().remove('web_new');
+  var oid = posCfg_('POS_ORDER_SHEET_ID');
+  return { items: items, sheet: oid ? 'https://docs.google.com/spreadsheets/d/' + oid + '/edit' : '', at: Date.now() };
+};
+API.posWebOrderSet = function (r) {
+  var nv = posAuth_(r); posBkCanSee_(nv);
+  var id = String(r.id || '').slice(0, 200);
+  if (!/^web:/.test(id)) throw new Error('Mã đơn web không hợp lệ');
+  var rec = { id: id, t: Math.max(Number(r.t) || 0, Date.now()), by: nv.full_name, at: Date.now(), note: clean_(r.note, 300) };
+  if (!r.done) rec.open = true;
+  posPut_('inbox', rec, nv);
+  CacheService.getScriptCache().remove('web_new');
+  return { item: rec };
 };
 /* ---------- Khách hàng tiềm năng (PosData kind "lead") ----------
    Danh sách người có thể thành khách: nhập tay, từ file Excel/CSV (cả file danh bạ Google Contacts xuất ra .csv)
@@ -3193,7 +3239,8 @@ function posIbxSheet_(id, src, gid) {
       var lines = [g(c.prod), g(c.date) ? 'Ngày hẹn: ' + g(c.date) + (g(c.time) ? ' ' + g(c.time) : '') : '', g(c.addr) ? 'Địa chỉ: ' + g(c.addr) : '', g(c.total) ? 'Tổng: ' + g(c.total) : '', g(c.note) ? 'Ghi chú: ' + g(c.note) : ''].filter(String);
       out.push({ id: s + ':' + key + ':' + row, src: s, name: clean_(g(c.name), 80), phone: phone, title: clean_(type || POS_IBX_SRC[s], 60) + (g(c.code) ? ' ' + clean_(g(c.code), 30) : ''),
                  text: clean_(lines.join('\n'), 1500).replace(/ {2,}/g, ' '), t: posIbxTime_(c.ts >= 0 ? v[c.ts] : '') || 0, when: g(c.ts), page: clean_(g(c.page), 120),
-                 old: row <= base, row: row, tab: sh.getName() });
+                 old: row <= base, row: row, tab: sh.getName(),
+                 code: clean_(g(c.code), 30), addr: clean_(g(c.addr), 300), total: clean_(g(c.total), 40), prod: clean_(g(c.prod), 1000), note: clean_(g(c.note), 300) });
     });
   });
   return out;
@@ -3284,7 +3331,8 @@ function posIbxCollect_(force) {
   var cfg = posIbxCfg_(), items = [], errs = {}, seen = {};
   var run = function (k, f) { try { f().forEach(function (x) { if (!seen[x.id]) { seen[x.id] = 1; items.push(x); } }); } catch (e) { errs[k] = String(e.message || e).slice(0, 200); } };
   var oid = posCfg_('POS_ORDER_SHEET_ID'), bk = posBkSheetId_();
-  if (oid) run('web', function () { return posIbxSheet_(oid, '', posCfg_('POS_ORDER_SHEET_GID')); });
+  // Đơn hàng web đã chuyển sang mục "Đơn & lịch hẹn" (posWebOrderList); Hộp thư chỉ còn các dòng form trong Sheet đơn hàng
+  if (oid) run('form', function () { return posIbxSheet_(oid, '', posCfg_('POS_ORDER_SHEET_GID')).filter(function (x) { return x.src !== 'web'; }); });
   if (bk.id && bk.id !== oid) run('form', function () { return posIbxSheet_(bk.id, ''); });
   if (cfg.chatSheet) run('chat', function () { return posIbxChat_(cfg.chatSheet); });
   if (cfg.pageId && cfg.pageToken) {
@@ -3324,7 +3372,7 @@ API.posInboxList = function (r) {
   var d = posIbxCollect_(!!r.force), items = posIbxMerge_(d.items);
   if (r.force) CacheService.getScriptCache().remove('ibx_new');
   return { items: items, errs: d.errs, at: d.at,
-           on: { web: !!posCfg_('POS_ORDER_SHEET_ID'), form: !!posBkSheetId_().id, chat: !!cfg.chatSheet, fb: !!(cfg.pageId && cfg.pageToken && cfg.fbOn !== false), ig: !!(cfg.pageId && cfg.pageToken && cfg.igOn), th: !!cfg.thToken },
+           on: { form: !!posBkSheetId_().id, chat: !!cfg.chatSheet, fb: !!(cfg.pageId && cfg.pageToken && cfg.fbOn !== false), ig: !!(cfg.pageId && cfg.pageToken && cfg.igOn), th: !!cfg.thToken },
            tiktok: cfg.tiktokUrl || 'https://www.tiktok.com/messages', admin: posCan_(nv, 'quan_tri') };
 };
 API.posInboxSet = function (r) {
