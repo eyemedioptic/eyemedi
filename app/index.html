@@ -5065,7 +5065,7 @@ function viewMore(el){
       ['users','Khách tiềm năng',()=>{custTab='tn';goTo('khach-hang')},can('tiem_nang')],
       ['users','Cộng tác viên',()=>{custTab='ctv';goTo('khach-hang')},canCtv()],
       ['chat','Chát đa kênh',()=>goTo('hop-thu'),SERVER&&can('hop_thu'),(NOTICE&&NOTICE.inbox&&NOTICE.inbox.n)||0],
-      ['cal','Đơn & lịch hẹn (từ web)',()=>goTo('dat-lich'),SERVER&&(can('khach_hang')||can('ban_hang')),bkPend()+woPend()],
+      ['cal','Đơn & lịch hẹn',()=>goTo('dat-lich'),SERVER&&(can('khach_hang')||can('ban_hang')),bkPend()+woPend()],
       ['list','Kiến thức khúc xạ',refractionGuide,!SERVER||can('kien_thuc')]]],
     ['Quản lý sản phẩm',[
       ['glasses','Sản phẩm',()=>goTo('san-pham'),1],
