@@ -2323,7 +2323,7 @@ function viewLeads(box,head){
     const call=l=>l.nextAt&&l.nextAt<=t&&l.status!=='chuyen'&&l.status!=='bo';
     const ok=({l,i})=>ldSt==='all'||(ldSt==='open'?(l.status!=='chuyen'||!!i.due)&&l.status!=='bo':ldSt==='call'?call(l):ldSt==='due'?!!i.due:/^c\d+$/.test(ldSt)?i.due===+ldSt.slice(1):(l.status||'moi')===ldSt);
     const rows=base.filter(ok).filter(x=>ldSg==='all'||x.i.stage===ldSg).filter(x=>ldSrc==='all'||x.l.source===ldSrc).filter(x=>!q||norm([x.l.name,x.l.phone,x.l.email].join(' ')).includes(q))
-      .sort((a,b)=>((b.i.due?1:0)-(a.i.due?1:0))||(call(b.l)-call(a.l))||(b.i.due-a.i.due)||((b.l.updatedAt||b.l.createdAt||0)-(a.l.updatedAt||a.l.createdAt||0)));
+      .sort((a,b)=>((b.l.createdAt||0)-(a.l.createdAt||0)));
     const cn=k=>base.filter(x=>x.i.due===k).length,nd=base.filter(x=>x.i.due).length;
     $('#ldCyc',box).innerHTML=`<span class="small" style="font-weight:600">Báo động chăm sóc:</span>${LD_CYC.map(k=>`<button class="btn sm${ldSt==='c'+k?' pri':''}" data-cy="c${k}">${k} ngày <b style="color:${cn(k)&&ldSt!=='c'+k?'var(--bad)':'inherit'}">${cn(k)}</b></button>`).join('')}${nd?`<button class="btn sm${ldSt==='due'?' pri':''}" data-cy="due">Tất cả mốc (${nd})</button>`:''}`;
     $$('[data-cy]',box).forEach(b=>b.onclick=()=>{ldSt=ldSt===b.dataset.cy?'open':b.dataset.cy;st.value=ldSt;draw()});
@@ -2799,7 +2799,7 @@ function viewCustomers(el){
     const bf=allC?custBrF:'all';
     const base=S.customers.filter(c=>(bf==='all'||(bf==='none'?!c.branchId:c.branchId===bf))).map(c=>({c,s:stats(c.id)}));base.forEach(x=>x.due=careDue(x.c,x.s.last));
     $('#ccareN',el).textContent='('+base.filter(x=>x.due).length+')';
-    const list=base.filter(x=>(!custCare||x.due)&&(!q||norm(x.c.name+' '+x.c.phone).includes(q))).sort(custCare?(a,b)=>a.s.last-b.s.last:(a,b)=>b.s.sum-a.s.sum);
+    const list=base.filter(x=>(!custCare||x.due)&&(!q||norm(x.c.name+' '+x.c.phone).includes(q))).sort(custCare?(a,b)=>a.s.last-b.s.last:(a,b)=>((b.c.createdAt||0)-(a.c.createdAt||0))||(b.s.sum-a.s.sum));
     $('#clist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th>${allC?'<th>Chi nhánh</th>':''}<th class="r">Số đơn</th><th class="r">Tổng chi tiêu</th><th>Mua gần nhất</th><th>Đơn kính</th></tr></thead><tbody>${list.map(({c,s,due})=>`<tr class="click" data-cid="${c.id}"><td><b>${esc(c.name)}</b></td><td class="num" style="white-space:nowrap">${esc(c.phone)}${phoneLinks(c.phone,false,!!due)}</td>${allC?`<td class="small">${c.branchId?esc(brName(c.branchId)):'<span class="muted">Chưa gắn</span>'}</td>`:''}<td class="r num">${s.n}</td><td class="r num"><b>${money(s.sum)}</b></td><td class="num">${s.last?fmtDate(s.last):'—'}${due?' <span class="pill bad">Tái đo kính</span>':''}</td><td>${c.rx?'<span class="pill good">Có</span>':'<span class="pill neu">Chưa</span>'}</td></tr>`).join('')}</tbody></table></div>`:(custCare?'<div class="empty">Không có khách nào cần tái đo kính.</div>':'<div class="empty">Chưa có khách hàng.</div>');
     $$('[data-cid]',el).forEach(r=>r.onclick=()=>customerDetail(cust(r.dataset.cid)));
   };
