@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-18g';
+var POS_CODE_VERSION = '2026-12-20a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1106,6 +1106,7 @@ function posPublic_(nv) {
            status: nv.status, perms: posPerms_(nv), branches: String(nv.branches || '').split(',').filter(String), note: nv.note, created_at: nv.created_at, last_login: nv.last_login };
 }
 function posAuth_(r, perm) {
+  try { if (typeof posMigCtvPerm_ === 'function') posMigCtvPerm_(); } catch (e) {}
   var token = String(r.token || '');
   if (token.length < 40) throw new Error('Phiên đăng nhập hết hạn, vui lòng đăng nhập lại');
   var cache = CacheService.getScriptCache(), id = cache.get('pn_' + token);
@@ -1402,7 +1403,7 @@ API.posLoad = function (r) {
 };
 
 API.posSave = function (r) {
-  var need = { product: null, customer: null, ctv: 'khach_hang', contract: 'quan_tri' }[r.kind];
+  var need = { product: null, customer: null, ctv: null, contract: 'quan_tri' }[r.kind];
   if (need === undefined) throw new Error('Loại dữ liệu không hợp lệ');
   var nv = posAuth_(r, need);
   // Sản phẩm: sửa cần quyền san_pham; tạo mới được thêm cho nhân viên bán hàng / kho (tạo nhanh khi lên đơn, nhập hàng)
@@ -1417,6 +1418,10 @@ API.posSave = function (r) {
   }
   if (priceOnly) { posPut_('product', posNormStock_(priceOnly), nv); return priceOnly; }
   if (r.kind === 'customer' && !posCan_(nv, 'khach_hang') && !posCan_(nv, 'ban_hang')) throw new Error('Bạn chưa được cấp quyền cho việc này');
+  if (r.kind === 'ctv' && !posCan_(nv, 'cong_tac_vien')) {   // không có quyền CTV: chỉ được thêm CTV mới khi lên đơn kênh CTV
+    var ctvId = String((r.item || {}).id || '');
+    if (!posCan_(nv, 'ban_hang') || posData_('ctv').some(function (x) { return x.id === ctvId; })) throw new Error('Bạn chưa được cấp quyền Cộng tác viên');
+  }
   var o = posCleanItem_(r.kind, r.item);
   var list = posData_(r.kind), old = null;
   list.forEach(function (x) { if (x.id === o.id) old = x; });
@@ -1588,7 +1593,7 @@ API.posImportProducts = function (r) {
 };
 
 API.posDelete = function (r) {
-  var need = { product: 'san_pham', ctv: 'khach_hang', customer: null, contract: 'quan_tri' }[r.kind];
+  var need = { product: 'san_pham', ctv: 'cong_tac_vien', customer: null, contract: 'quan_tri' }[r.kind];
   if (need === undefined) throw new Error('Loại dữ liệu không hợp lệ');
   var nv = posAuth_(r, need);
   if (r.kind === 'customer') {
@@ -1970,7 +1975,7 @@ API.posNotices = function (r) {
 
 /* Tài khoản trên trang cộng tác viên (tab CTV): để khớp CTV trong phần mềm theo số điện thoại và lấy link bán hàng */
 API.posCtvAccounts = function (r) {
-  posAuth_(r, 'khach_hang');
+  posAuth_(r, 'cong_tac_vien');
   return posCtvRows_('CTV').map(function (u) {
     return { name: u.full_name, phone: normPhone_(u.phone) || String(u.phone || ''), ref: String(u.ref_code || '').toUpperCase(), status: u.status, kind: u.kind };
   }).filter(function (u) { return u.ref; });
@@ -1978,7 +1983,7 @@ API.posCtvAccounts = function (r) {
 /* Đồng bộ danh sách CTV với tài khoản đăng ký trên trang cộng tác viên:
    CTV mới đăng ký được thêm vào (kèm SĐT, link bán hàng); CTV đã có khớp theo SĐT hoặc mã ref thì gắn link. */
 API.posCtvSync = function (r) {
-  var nv = posAuth_(r, 'khach_hang');
+  var nv = posAuth_(r, 'cong_tac_vien');
   var accs = posCtvRows_('CTV'), list = posData_('ctv'), byPhone = {}, byRef = {}, added = 0, linked = 0;
   list.forEach(function (x) { if (x.phone) byPhone[normPhone_(x.phone) || x.phone] = x; if (x.ref) byRef[String(x.ref).toUpperCase()] = x; });
   accs.forEach(function (u) {
@@ -2439,6 +2444,21 @@ SHEETS.PosQuy = ['id', 'code', 'created_at', 'date', 'type', 'fund', 'category',
 POS_PERMS.push('so_quy');
 POS_PERMS.push('kh_sua', 'kh_xoa', 'kh_tai');
 POS_PERMS.push('kien_thuc', 'lich_lam', 'tiem_nang');   // tiem_nang: xem Khách tiềm năng, mặc định tắt, Admin cấp riêng
+POS_PERMS.push('cong_tac_vien');   // xem, thêm, sửa, xóa Cộng tác viên: Admin chọn hoặc bỏ cho từng nhân viên
+POS_ROLES.quan_ly.push('cong_tac_vien'); POS_ROLES.ban_hang.push('cong_tac_vien');
+/* Chuyển đổi 1 lần: trước đây quyền Khách hàng gồm cả Cộng tác viên. Nhân viên đang có khach_hang được thêm cong_tac_vien
+   để không mất quyền; sau đó Admin bỏ tích riêng nếu muốn. */
+function posMigCtvPerm_() {
+  if (posMigCtvPerm_.done) return; posMigCtvPerm_.done = true;
+  var pr = PropertiesService.getScriptProperties();
+  if (pr.getProperty('POS_MIG_CTV_PERM')) return;
+  var t = posTable_('NhanVien');
+  t.all().forEach(function (nv) {
+    var a = String(nv.perms || '').split(',').map(function (x) { return x.trim(); }).filter(String);
+    if (a.indexOf('khach_hang') >= 0 && a.indexOf('cong_tac_vien') < 0) { a.push('cong_tac_vien'); t.update(nv, { perms: a.join(',') }); }
+  });
+  pr.setProperty('POS_MIG_CTV_PERM', String(Date.now()));
+}
    // xem mục Kiến thức khúc xạ: Admin cấp riêng cho từng nhân viên   // sửa / xóa / tải danh sách khách hàng: Admin cấp riêng cho từng nhân viên
 POS_ROLES.quan_ly.push('so_quy');
 var CASH_DEFAULT_FUNDS = [{ id: 'tien_mat', name: 'Tiền mặt', opening: 0 }, { id: 'ngan_hang', name: 'Ngân hàng', opening: 0 }];
