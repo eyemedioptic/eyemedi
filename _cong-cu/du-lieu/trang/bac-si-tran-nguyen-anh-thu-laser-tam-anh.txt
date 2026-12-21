@@ -1,0 +1,38 @@
+TIEU_DE: ThS.BSNT.CKI Trần Nguyễn Anh Thư – Da liễu, Thẩm mỹ da BVĐK Tâm Anh TP.HCM
+TITLE: BS Trần Nguyễn Anh Thư: viêm da cơ địa, laser – Tâm Anh
+SLUG: bac-si-tran-nguyen-anh-thu-laser-tam-anh
+TU_KHOA_CHINH: bác sĩ Trần Nguyễn Anh Thư Tâm Anh
+TU_KHOA_PHU: điều trị viêm da cơ địa TP.HCM, vảy nến Tâm Anh, laser thẩm mỹ da Tân Sơn Hòa, bác sĩ nội trú da liễu Cần Thơ
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BSNT.CKI Trần Nguyễn Anh Thư, Da liễu – Thẩm mỹ da Tâm Anh TP.HCM: viêm da cơ địa, chàm, vảy nến, laser, botulinum toxin; địa chỉ 2B Phổ Quang.
+NGAY_DANG: 2026-12-21
+DOAN_MO_DAU: Viêm da cơ địa và vảy nến là bệnh mạn tính, cần theo dõi lâu dài thay vì chỉ xử lý từng đợt. ThS.BSNT.CKI Trần Nguyễn Anh Thư đang công tác tại chuyên khoa Da liễu – Thẩm mỹ da, Bệnh viện Đa khoa Tâm Anh TP.HCM, với nhiều đề tài nghiên cứu về bệnh da.
+ANH_RIENG:
+anh-rieng/bac-si-tran-nguyen-anh-thu-laser-tam-anh-1.jpg | ThS.BSNT.CKI Trần Nguyễn Anh Thư – BVĐK Tâm Anh TP.HCM
+anh-rieng/bac-si-tran-nguyen-anh-thu-laser-tam-anh-2.jpg | Đo khúc xạ bằng máy tại EYEMEDI
+anh-rieng/bac-si-tran-nguyen-anh-thu-laser-tam-anh-3.jpg | Tư vấn khách hàng tại EYEMEDI
+H2_1: Dịch vụ thực hiện
+NOI_DUNG_1: <ul><li>Điều trị viêm da cơ địa, chàm, vảy nến.</li><li>Điều trị bệnh da bọng nước tự miễn.</li><li>Ứng dụng laser, ánh sáng và thiết bị năng lượng trong điều trị da thẩm mỹ.</li><li>Tiêm botulinum toxin trong thẩm mỹ da.</li></ul>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://tamanhhospital.vn/chuyen-gia/tran-nguyen-anh-thu/" target="_blank" rel="noopener">trang chính thức của Bệnh viện Tâm Anh</a>.</p>
+H2_2: Đào tạo nội trú và nghiên cứu
+NOI_DUNG_2: <p>Bác sĩ tốt nghiệp bác sĩ y đa khoa tại Đại học Y Dược Cần Thơ (2013–2019), sau đó học song song bác sĩ nội trú, thạc sĩ Nội khoa – Da liễu và chuyên khoa I (2019–2022), cả ba bằng đều loại xuất sắc. Giai đoạn 2019–2023, bác sĩ là bác sĩ nội trú Da liễu tại Bệnh viện Da liễu TP Cần Thơ. Bác sĩ học thêm khóa ứng dụng laser, ánh sáng và thiết bị năng lượng trong điều trị da thẩm mỹ (2021).</p>
+<p>Hồ sơ liệt kê các bài báo trên Tạp chí Da liễu học Việt Nam, Tạp chí Y học Việt Nam và Macedonian Journal of Medical Sciences, trong đó có đề tài về nồng độ IgE huyết thanh ở bệnh nhân viêm da cơ địa.</p>
+H2_3: Địa chỉ khám
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Đa khoa Tâm Anh TP.HCM, 2B Phổ Quang, Phường Tân Sơn Hòa, TP.HCM. <b>Tổng đài:</b> 0287 102 6789. Người bệnh nên ghi lại thời điểm bùng phát, thực phẩm hay mỹ phẩm nghi ngờ gây kích ứng. Đọc thêm <a href="/bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh.html">TS.BS.CKII Đặng Thị Ngọc Bích – Tâm Anh TP.HCM</a> và <a href="/bac-si-vo-thi-tuong-duy-da-lieu-tam-anh-quan-7.html">BS.CKI Võ Thị Tường Duy – Tâm Anh Quận 7</a>.</p>
+<p>Thông tin chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Người viêm da cơ địa thường dễ kích ứng vùng da tiếp xúc gọng kính. EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có gọng titan, nhựa TR90 và bọc càng silicon mềm.
+HOI_1: ThS.BSNT.CKI Trần Nguyễn Anh Thư điều trị những bệnh gì?
+DAP_1: Hồ sơ ghi bác sĩ điều trị viêm da cơ địa, chàm, vảy nến, bệnh da bọng nước tự miễn và ứng dụng laser, ánh sáng trong thẩm mỹ da.
+HOI_2: Bác sĩ được đào tạo ở đâu?
+DAP_2: Bác sĩ học đa khoa, nội trú, thạc sĩ và chuyên khoa I tại Đại học Y Dược Cần Thơ; học thêm tiêm botulinum toxin tại Đại học Y Dược TP.HCM (2023).
+HOI_3: Khám da liễu tại Tâm Anh TP.HCM ở địa chỉ nào?
+DAP_3: Bệnh viện Đa khoa Tâm Anh TP.HCM, 2B Phổ Quang, Phường Tân Sơn Hòa; tổng đài 0287 102 6789.
+SAN_PHAM: da-trong-156-hsmc-asx, da-trong-dat-theo-yeu-cau, kingbraver-6413, kinh-mat-nam-rb-deo, kinh-mat-nam-rb-tam, p-sufiar-fc7721, santino-one-0124, vision-one
+LIEN_QUAN: bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh | TS.BS.CKII Đặng Thị Ngọc Bích – Tâm Anh; bac-si-vo-thi-tuong-duy-da-lieu-tam-anh-quan-7 | BS.CKI Võ Thị Tường Duy – Tâm Anh Q7; bac-si-da-lieu-tri-seo-uy-tin-tai-tphcm | Bác sĩ da liễu điều trị sẹo tại TP.HCM
+LINK_TRONG_BAI: TS.BS.CKII Đặng Thị Ngọc Bích – Tâm Anh TP.HCM → bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh; BS.CKI Võ Thị Tường Duy – Tâm Anh Quận 7 → bac-si-vo-thi-tuong-duy-da-lieu-tam-anh-quan-7
+LINK_VAO_TU: bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh, bac-si-vo-thi-tuong-duy-da-lieu-tam-anh-quan-7
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_6020, IMG_9076)
+NGUON_THAM_KHAO: Bệnh viện Tâm Anh – ThS.BSNT.CKI Trần Nguyễn Anh Thư (https://tamanhhospital.vn/chuyen-gia/tran-nguyen-anh-thu/)

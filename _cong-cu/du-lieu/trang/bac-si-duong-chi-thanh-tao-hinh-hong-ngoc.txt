@@ -1,0 +1,38 @@
+TIEU_DE: BS Dương Chí Thành – phẫu thuật tạo hình thẩm mỹ và dị tật đầu mặt cổ, BVĐK Hồng Ngọc
+TITLE: BS Dương Chí Thành: nâng ngực, nâng mông – BVĐK Hồng Ngọc
+SLUG: bac-si-duong-chi-thanh-tao-hinh-hong-ngoc
+TU_KHOA_CHINH: bác sĩ Dương Chí Thành Hồng Ngọc
+TU_KHOA_PHU: phẫu thuật tạo hình Hồng Ngọc Yên Ninh, nâng mông Hà Nội, dị tật bẩm sinh đầu mặt cổ, thẩm mỹ Hồng Ngọc Phúc Trường Minh
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: BS Dương Chí Thành, Phẫu thuật Tạo hình – Thẩm mỹ BVĐK Hồng Ngọc: nâng ngực, nâng mông, filler, dị tật đầu mặt cổ; địa chỉ 55 Yên Ninh, Ba Đình, Hà Nội.
+NGAY_DANG: 2026-12-21
+DOAN_MO_DAU: Phẫu thuật tạo hình không chỉ phục vụ làm đẹp mà còn giúp sửa các dị tật bẩm sinh vùng đầu, mặt, cổ. BS Dương Chí Thành là bác sĩ chuyên khoa Phẫu thuật Tạo hình – Thẩm mỹ của Bệnh viện Đa khoa Hồng Ngọc, Hà Nội. Nội dung dưới đây dựa trên hồ sơ bệnh viện công bố.
+ANH_RIENG:
+anh-rieng/bac-si-duong-chi-thanh-tao-hinh-hong-ngoc-1.jpg | BS Dương Chí Thành – BVĐK Hồng Ngọc
+anh-rieng/bac-si-duong-chi-thanh-tao-hinh-hong-ngoc-2.jpg | Không gian cửa hàng EYEMEDI
+anh-rieng/bac-si-duong-chi-thanh-tao-hinh-hong-ngoc-3.jpg | Tư vấn khách hàng tại EYEMEDI
+H2_1: Dịch vụ thực hiện
+NOI_DUNG_1: <ul><li>Phẫu thuật tạo hình – thẩm mỹ ngực (bác sĩ có chứng nhận hội thảo túi ngực Mentor MemoryGel Xtra).</li><li>Nâng mông.</li><li>Tiêm chất làm đầy.</li><li>Phẫu thuật hàm mặt tạo hình thẩm mỹ cơ bản.</li><li>Tạo hình dị tật bẩm sinh vùng đầu, mặt, cổ.</li></ul>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://hongngochospital.vn/vi/duong-chi-thanh" target="_blank" rel="noopener">trang chính thức của Bệnh viện Hồng Ngọc</a>.</p>
+H2_2: Đào tạo và hoạt động
+NOI_DUNG_2: <p>Hồ sơ ghi bác sĩ có 7 năm kinh nghiệm phẫu thuật thẩm mỹ, được đào tạo theo tiêu chuẩn của Hiệp hội Phẫu thuật Hoàng gia Anh (RCS) và tham gia phẫu thuật dị tật bẩm sinh đầu, mặt, cổ cùng chuyên gia của tổ chức RICE (Hoa Kỳ) và Facing The World (Anh). Bác sĩ là thành viên VSAPS và làm việc được bằng tiếng Anh.</p>
+<p>Khoa Thẩm mỹ Hồng Ngọc nhận cả đại phẫu cơ thể, khuôn mặt và khám, phẫu thuật sứt môi, hở hàm ếch, dị tật tai. Khoa có phòng mổ theo tiêu chuẩn Anh Quốc, dàn nội soi Karl Storz và hệ thống mô phỏng 3D Vectra XT.</p>
+H2_3: Địa chỉ và lưu ý trước khi đặt lịch
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Đa khoa Hồng Ngọc – Yên Ninh, số 55 Phố Yên Ninh, Phường Ba Đình, Hà Nội; bác sĩ cũng có lịch tại Hồng Ngọc – Phúc Trường Minh. <b>Tổng đài:</b> 024 3927 5568. Với dị tật ở trẻ, nên mang hồ sơ khám cũ. Đọc thêm <a href="/bac-si-tran-van-truong-ham-mat-hong-ngoc.html">BS.CKI Trần Văn Trường – hàm mặt, Hồng Ngọc</a> và <a href="/bac-si-vu-duc-nha-vinmec-times-city.html">BS Vũ Đức Nhã – Vinmec Times City</a>.</p>
+<p>Thông tin chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau phẫu thuật vùng mặt, đeo kính nặng có thể gây khó chịu. EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có gọng titan siêu nhẹ và thay đệm mũi silicon miễn phí.
+HOI_1: BS Dương Chí Thành khám ở cơ sở nào?
+DAP_1: Hồ sơ ghi bác sĩ làm việc tại Bệnh viện Đa khoa Hồng Ngọc – Yên Ninh (55 Phố Yên Ninh, Ba Đình) và Hồng Ngọc – Phúc Trường Minh.
+HOI_2: Bác sĩ có nhận phẫu thuật dị tật bẩm sinh không?
+DAP_2: Có. Bác sĩ từng tham gia phẫu thuật dị tật bẩm sinh vùng đầu, mặt, cổ cùng chuyên gia RICE và Facing The World; khoa nhận khám sứt môi, hở hàm ếch, dị tật tai.
+HOI_3: Đặt lịch với khoa Thẩm mỹ Hồng Ngọc bằng cách nào?
+DAP_3: Gọi tổng đài 024 3927 5568 của Bệnh viện Hồng Ngọc hoặc đặt trên website chính thức của bệnh viện.
+SAN_PHAM: da-trong-156-hsmc, da-trong-158-kts-can, king-braver-61006-9670, kinh-mat-nu-350, mayblass-24030, p-sufiar-fc9909, trong-174-blue-protect, vision-one
+LIEN_QUAN: bac-si-vo-tung-tham-my-hong-ngoc | ThS.BS Võ Tùng – BVĐK Hồng Ngọc; bac-si-tran-van-truong-ham-mat-hong-ngoc | BS.CKI Trần Văn Trường – BVĐK Hồng Ngọc; bac-si-vu-duc-nha-vinmec-times-city | BS Vũ Đức Nhã – Vinmec Times City
+LINK_TRONG_BAI: BS.CKI Trần Văn Trường – hàm mặt, Hồng Ngọc → bac-si-tran-van-truong-ham-mat-hong-ngoc; BS Vũ Đức Nhã – Vinmec Times City → bac-si-vu-duc-nha-vinmec-times-city
+LINK_VAO_TU: bac-si-vo-tung-tham-my-hong-ngoc, bac-si-tran-van-truong-ham-mat-hong-ngoc
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_6022, IMG_9076)
+NGUON_THAM_KHAO: Bệnh viện Hồng Ngọc – BS Dương Chí Thành (https://hongngochospital.vn/vi/duong-chi-thanh); Bệnh viện Hồng Ngọc – Thẩm mỹ Bệnh viện Hồng Ngọc (https://hongngochospital.vn/vi/khoa-tham-my-hong-ngoc)

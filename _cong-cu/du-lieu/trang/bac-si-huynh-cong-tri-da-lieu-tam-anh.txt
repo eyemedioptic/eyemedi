@@ -1,0 +1,38 @@
+TIEU_DE: ThS.BS Huỳnh Công Trí – Da liễu, Thẩm mỹ da tại BVĐK Tâm Anh TP.HCM
+TITLE: ThS.BS Huỳnh Công Trí: laser, botox, filler – Tâm Anh HCM
+SLUG: bac-si-huynh-cong-tri-da-lieu-tam-anh
+TU_KHOA_CHINH: bác sĩ Huỳnh Công Trí Tâm Anh
+TU_KHOA_PHU: bác sĩ da liễu Tâm Anh TP.HCM, laser da liễu Tân Sơn Hòa, tiêm botulinum toxin TP.HCM, thẩm mỹ da 2B Phổ Quang
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Huỳnh Công Trí, Da liễu – Thẩm mỹ da BVĐK Tâm Anh TP.HCM: khám bệnh da, laser, ánh sáng, botulinum toxin, filler; địa chỉ 2B Phổ Quang, TP.HCM.
+NGAY_DANG: 2026-12-21
+DOAN_MO_DAU: Mỗi làn da phản ứng khác nhau với laser hay thuốc bôi, nên điều trị thường cần cá thể hóa. ThS.BS Huỳnh Công Trí là bác sĩ chuyên khoa Da liễu – Thẩm mỹ da tại Bệnh viện Đa khoa Tâm Anh TP.HCM từ tháng 10/2024. Bài viết tóm tắt hồ sơ trên trang của bệnh viện.
+ANH_RIENG:
+anh-rieng/bac-si-huynh-cong-tri-da-lieu-tam-anh-1.jpg | ThS.BS Huỳnh Công Trí – BVĐK Tâm Anh TP.HCM
+anh-rieng/bac-si-huynh-cong-tri-da-lieu-tam-anh-2.jpg | Không gian cửa hàng EYEMEDI
+anh-rieng/bac-si-huynh-cong-tri-da-lieu-tam-anh-3.jpg | Tư vấn chọn kính tại EYEMEDI
+H2_1: Quá trình học tập và công tác
+NOI_DUNG_1: <p>Bác sĩ học bác sĩ đa khoa (2013–2019) và thạc sĩ Da liễu (2020–2022) tại Đại học Y Dược TP.HCM. Tại Bệnh viện Da Liễu TP.HCM, bác sĩ học thêm các khóa ứng dụng laser – ánh sáng trong da liễu (2019), tiêm botulinum toxin và chất làm đầy trong thẩm mỹ (2024), kỹ thuật cơ bản trong chăm sóc da (2024).</p>
+<p>Từ 04/2023 đến 10/2024, bác sĩ thực hành tại Bệnh viện Da Liễu TP.HCM, sau đó về Tâm Anh. Hồ sơ nhấn mạnh hướng cá thể hóa điều trị: phác đồ được điều chỉnh theo loại da, mức độ tổn thương và mong muốn của từng người bệnh.</p>
+H2_2: Dịch vụ thực hiện
+NOI_DUNG_2: <ul><li>Khám và điều trị các bệnh da liễu thường gặp.</li><li>Ứng dụng laser và ánh sáng trong điều trị da.</li><li>Tiêm botulinum toxin trong thẩm mỹ.</li><li>Tiêm chất làm đầy.</li><li>Tư vấn chăm sóc da cơ bản.</li></ul>
+<p>Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://tamanhhospital.vn/chuyen-gia/huynh-cong-tri/" target="_blank" rel="noopener">trang chính thức của Bệnh viện Tâm Anh</a>.</p>
+H2_3: Nơi khám và chuẩn bị
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Đa khoa Tâm Anh TP.HCM, 2B Phổ Quang, Phường Tân Sơn Hòa, TP.HCM. <b>Tổng đài:</b> 0287 102 6789. Trước khi làm laser, nên báo bác sĩ nếu đang dùng thuốc trị mụn đường uống hoặc từng bị sẹo lồi. Hiệu quả mỗi người khác nhau, phụ thuộc tình trạng da ban đầu. Đọc thêm <a href="/bac-si-vu-thi-thuy-trang-da-lieu-tam-anh.html">ThS.BS Vũ Thị Thùy Trang – Tâm Anh TP.HCM</a> và <a href="/bac-si-pham-hieu-liem-benh-vien-da-lieu.html">PGS.TS.BS Phạm Hiếu Liêm – BV Da liễu</a>.</p>
+<p>Thông tin chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau laser, da nhạy cảm với nắng hơn, kể cả vùng quanh mắt. EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có kính râm chống UV400 và tròng đổi màu khi ra nắng.
+HOI_1: ThS.BS Huỳnh Công Trí khám ở đâu?
+DAP_1: Bác sĩ thuộc chuyên khoa Da liễu – Thẩm mỹ da, Bệnh viện Đa khoa Tâm Anh TP.HCM, 2B Phổ Quang, Phường Tân Sơn Hòa.
+HOI_2: Bác sĩ được đào tạo những kỹ thuật thẩm mỹ nào?
+DAP_2: Hồ sơ ghi các khóa laser – ánh sáng trong da liễu, tiêm botulinum toxin và chất làm đầy, kỹ thuật chăm sóc da cơ bản tại Bệnh viện Da Liễu TP.HCM.
+HOI_3: Có cần đặt lịch trước khi khám da ở Tâm Anh không?
+DAP_3: Nên đặt lịch qua tổng đài 0287 102 6789 hoặc website bệnh viện để chọn bác sĩ và giờ khám phù hợp.
+SAN_PHAM: gold-optic-2231, king-braver-61006-9670, kinh-mat-nu-kmtt, p-sufiar-fc9909, santino-one-0124, tommy-gold-33029, trong-trang-cung-156, vision-one
+LIEN_QUAN: bac-si-vu-thi-thuy-trang-da-lieu-tam-anh | ThS.BS Vũ Thị Thùy Trang – Tâm Anh; bac-si-pham-hieu-liem-benh-vien-da-lieu | PGS.TS.BS Phạm Hiếu Liêm – BV Da liễu; bac-si-dang-thi-ngoc-bich-da-lieu-tam-anh | TS.BS.CKII Đặng Thị Ngọc Bích – Tâm Anh
+LINK_TRONG_BAI: ThS.BS Vũ Thị Thùy Trang – Tâm Anh TP.HCM → bac-si-vu-thi-thuy-trang-da-lieu-tam-anh; PGS.TS.BS Phạm Hiếu Liêm – BV Da liễu → bac-si-pham-hieu-liem-benh-vien-da-lieu
+LINK_VAO_TU: bac-si-vu-thi-thuy-trang-da-lieu-tam-anh, bac-si-pham-hieu-liem-benh-vien-da-lieu
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_6022, IMG_9078)
+NGUON_THAM_KHAO: Bệnh viện Tâm Anh – ThS.BS Huỳnh Công Trí (https://tamanhhospital.vn/chuyen-gia/huynh-cong-tri/)

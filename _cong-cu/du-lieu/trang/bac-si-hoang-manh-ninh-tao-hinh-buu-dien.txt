@@ -1,0 +1,38 @@
+TIEU_DE: ThS.BS Hoàng Mạnh Ninh – Trưởng khoa Phẫu thuật Tạo hình và Thẩm mỹ, Bệnh viện Bưu điện
+TITLE: ThS.BS Hoàng Mạnh Ninh: tạo hình thành bụng, BV Bưu điện
+SLUG: bac-si-hoang-manh-ninh-tao-hinh-buu-dien
+TU_KHOA_CHINH: bác sĩ Hoàng Mạnh Ninh Bệnh viện Bưu điện
+TU_KHOA_PHU: thẩm mỹ Bệnh viện Bưu điện, tạo hình thành bụng Hà Nội, thẩm mỹ sau sinh Hà Nội, khoa tạo hình thẩm mỹ 49 Trần Điền
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Hoàng Mạnh Ninh, Trưởng khoa Phẫu thuật Tạo hình và Thẩm mỹ BV Bưu điện: tạo hình thành bụng, nâng ngực, hút mỡ; địa chỉ 49 Trần Điền, Hà Nội.
+NGAY_DANG: 2026-12-21
+DOAN_MO_DAU: Sau sinh, nhiều phụ nữ gặp tình trạng da bụng chùng, giãn cơ thành bụng và muốn tìm hiểu phẫu thuật tạo hình. ThS.BS Hoàng Mạnh Ninh là Trưởng khoa Phẫu thuật Tạo hình và Thẩm mỹ, Bệnh viện Bưu điện (Hà Nội). Bài viết tổng hợp thông tin đã công bố trên báo chí và tạp chí chuyên ngành.
+ANH_RIENG:
+anh-rieng/bac-si-hoang-manh-ninh-tao-hinh-buu-dien-1.jpg | ThS.BS Hoàng Mạnh Ninh – Bệnh viện Bưu điện
+anh-rieng/bac-si-hoang-manh-ninh-tao-hinh-buu-dien-2.jpg | Đo khúc xạ bằng máy tại EYEMEDI
+anh-rieng/bac-si-hoang-manh-ninh-tao-hinh-buu-dien-3.jpg | Tư vấn chọn kính tại EYEMEDI
+H2_1: Kinh nghiệm và hoạt động chuyên môn
+NOI_DUNG_1: <p>Theo bài trên báo An ninh Thủ đô (09/2026), bác sĩ có hơn 15 năm làm nghề thẩm mỹ và trực tiếp phụ trách các ca phẫu thuật của khoa. Bài trên VTC News (10/2024) ghi bác sĩ tốt nghiệp Đại học Y Hà Nội. Báo chí cũng cho biết khoa dùng hệ thống chụp mô phỏng 3D Vectra XT và máy hút mỡ Vaser.</p>
+<p>Trên trang Hội Phẫu thuật Tạo hình Thẩm mỹ (VNRAS), bác sĩ là tác giả liên hệ của nghiên cứu "Đánh giá kết quả tạo hình thành bụng bằng phương pháp Saldanha tại Bệnh viện Bưu điện" (01/2026).</p>
+H2_2: Dịch vụ thực hiện tại khoa
+NOI_DUNG_2: <ul><li>Thẩm mỹ mắt, mũi.</li><li>Nâng ngực, hút mỡ, tạo hình thành bụng.</li><li>Trị liệu, trẻ hóa da.</li><li>Thẩm mỹ vùng kín, nam khoa.</li></ul>
+<p>Khoa nêu quy trình gồm tư vấn, xét nghiệm sức khỏe trước mổ và theo dõi hậu phẫu, có phối hợp với khoa Gây mê hồi sức. Xem thêm thông tin và hình ảnh bác sĩ trong <a href="https://anninhthudo.vn/phau-thuat-tao-hinh-va-tham-my-benh-vien-buu-dien-dia-chi-lam-dep-an-toan-tin-cay-post665796.antd" target="_blank" rel="noopener">bài giới thiệu khoa trên báo An ninh Thủ đô</a>.</p>
+H2_3: Địa chỉ và liên hệ
+NOI_DUNG_3: <p><b>Địa chỉ:</b> Bệnh viện Bưu điện, số 49 Trần Điền, Phường Phương Liệt, Hà Nội. <b>Liên hệ khoa</b> theo thông tin công bố trên báo An ninh Thủ đô: 093 884 9991. Nên mang theo kết quả khám, danh sách thuốc đang dùng và hỏi kỹ về thời gian hồi phục. Tham khảo thêm <a href="/bac-si-pham-kien-nhat-hut-mo-bach-mai.html">ThS.BS Phạm Kiến Nhất – hút mỡ, BV Bạch Mai</a> và <a href="/bac-si-vo-tung-tham-my-hong-ngoc.html">ThS.BS Võ Tùng – BVĐK Hồng Ngọc</a>.</p>
+<p>Thông tin chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Thời gian nghỉ dưỡng sau phẫu thuật là dịp tốt để kiểm tra lại thị lực. EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM đo mắt miễn phí và tư vấn tròng chống ánh sáng xanh.
+HOI_1: ThS.BS Hoàng Mạnh Ninh làm việc ở đâu?
+DAP_1: Bác sĩ là Trưởng khoa Phẫu thuật Tạo hình và Thẩm mỹ, Bệnh viện Bưu điện, số 49 Trần Điền, Phường Phương Liệt, Hà Nội.
+HOI_2: Tạo hình thành bụng theo phương pháp Saldanha là gì?
+DAP_2: Đây là một kỹ thuật tạo hình thành bụng có kết hợp hút mỡ. Bác sĩ là tác giả liên hệ của nghiên cứu về kỹ thuật này tại Bệnh viện Bưu điện, đăng trên trang VNRAS năm 2026.
+HOI_3: Khoa có nhận khách cần thẩm mỹ sau sinh không?
+DAP_3: Có. Theo báo chí, khoa chăm sóc nhóm phụ nữ sau sinh với các dịch vụ như tạo hình thành bụng, hút mỡ, nâng ngực; cần khám để bác sĩ đánh giá chỉ định.
+SAN_PHAM: baby-2212, da-trong-156-hsmc, kinh-mat-nam-rb-deo, kinh-mat-nu-g-style, mayblass-24030, p-sufiar-fc9885, trong-174-blue-protect, vidic-sun-luxury-p29037
+LIEN_QUAN: bac-si-pham-kien-nhat-hut-mo-bach-mai | ThS.BS Phạm Kiến Nhất – BV Bạch Mai; bac-si-vo-tung-tham-my-hong-ngoc | ThS.BS Võ Tùng – BVĐK Hồng Ngọc; bac-si-truong-the-duy-tham-my-nguc-bach-mai | ThS.BS Trương Thế Duy – BV Bạch Mai
+LINK_TRONG_BAI: ThS.BS Phạm Kiến Nhất – hút mỡ, BV Bạch Mai → bac-si-pham-kien-nhat-hut-mo-bach-mai; ThS.BS Võ Tùng – BVĐK Hồng Ngọc → bac-si-vo-tung-tham-my-hong-ngoc
+LINK_VAO_TU: bac-si-pham-kien-nhat-hut-mo-bach-mai, bac-si-truong-the-duy-tham-my-nguc-bach-mai
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_6020, IMG_9078)
+NGUON_THAM_KHAO: An ninh Thủ đô – Phẫu thuật Tạo hình và Thẩm mỹ Bệnh viện Bưu điện (https://anninhthudo.vn/phau-thuat-tao-hinh-va-tham-my-benh-vien-buu-dien-dia-chi-lam-dep-an-toan-tin-cay-post665796.antd); VTC News – ThS.BS Hoàng Mạnh Ninh (https://vtcnews.vn/ths-bs-hoang-manh-ninh-tham-my-khong-chi-dep-ma-con-la-su-phu-hop-ar899423.html); VNRAS – Tạo hình thành bụng bằng phương pháp Saldanha tại BV Bưu điện (https://vnras.com/danh-gia-ket-qua-tao-hinh-thanh-bung-bang-phuong-phap-saldanha-tai-benh-vien-buu-dien/); Bệnh viện Bưu điện – thông báo 2072/TB-BVBĐ-NSTH (địa chỉ cơ sở I)

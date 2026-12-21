@@ -1,0 +1,37 @@
+TIEU_DE: ThS.BS Doãn Minh Thành – Da liễu thẩm mỹ, BVĐK Tâm Anh Hà Nội
+TITLE: ThS.BS Doãn Minh Thành: Ultherapy, Thermage – Tâm Anh HN
+SLUG: bac-si-doan-minh-thanh-da-lieu-tam-anh-ha-noi
+TU_KHOA_CHINH: bác sĩ Doãn Minh Thành Tâm Anh
+TU_KHOA_PHU: Ultherapy Tâm Anh Hà Nội, Thermage Hà Nội, xử lý biến chứng filler Hà Nội, da liễu thẩm mỹ Long Biên
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si-phong-kham
+Y_KHOA: có
+MO_TA_SEO: ThS.BS Doãn Minh Thành, Khoa Da liễu BVĐK Tâm Anh Hà Nội: laser, Ultherapy, Thermage, botox, filler, xử lý biến chứng thẩm mỹ; 108 Hoàng Như Tiếp.
+NGAY_DANG: 2026-12-21
+DOAN_MO_DAU: Thiết bị năng lượng như Ultherapy hay Thermage ngày càng phổ biến, nhưng chọn đúng máy cho từng làn da cần bác sĩ có kinh nghiệm. ThS.BS Doãn Minh Thành là bác sĩ Khoa Da liễu, Bệnh viện Đa khoa Tâm Anh Hà Nội, theo hồ sơ có khoảng 10 năm làm da liễu thẩm mỹ.
+ANH_RIENG:
+anh-rieng/bac-si-doan-minh-thanh-da-lieu-tam-anh-ha-noi-1.jpg | ThS.BS Doãn Minh Thành – BVĐK Tâm Anh Hà Nội
+anh-rieng/bac-si-doan-minh-thanh-da-lieu-tam-anh-ha-noi-2.jpg | Khách hàng nhận kính tại EYEMEDI
+anh-rieng/bac-si-doan-minh-thanh-da-lieu-tam-anh-ha-noi-3.jpg | Tư vấn chọn kính tại EYEMEDI
+H2_1: Nơi khám và liên hệ
+NOI_DUNG_1: <p><b>Địa chỉ:</b> Bệnh viện Đa khoa Tâm Anh Hà Nội, 108 Phố Hoàng Như Tiếp, Phường Bồ Đề, Hà Nội. <b>Tổng đài:</b> 024 7106 6858 – 024 3872 3872. Nên đặt lịch trước để chọn khung giờ khám với bác sĩ. Xem hồ sơ và hình ảnh bác sĩ trên <a href="https://tamanhhospital.vn/chuyen-gia/doan-minh-thanh/" target="_blank" rel="noopener">trang chính thức của Bệnh viện Tâm Anh</a>.</p>
+H2_2: Dịch vụ thực hiện
+NOI_DUNG_2: <ul><li>Laser và thiết bị năng lượng: PicoSure Pro, Ultherapy, Thermage FLX, Ultraformer 3, Fotona Dynamis, laser CO2 fractional.</li><li>Tiêm mesotherapy, botox, filler, exosome.</li><li>Xử lý biến chứng thẩm mỹ: nhiễm trùng, sẹo, tăng sắc tố, mất cân xứng.</li></ul>
+<p>Với người từng tiêm filler ở nơi khác và có dấu hiệu bất thường, nên mang theo thông tin về sản phẩm đã tiêm. Đọc thêm <a href="/bac-si-dam-thi-thuy-hong-tham-my-tam-anh-ha-noi.html">BS.CKII Đàm Thị Thúy Hồng – Tâm Anh Hà Nội</a> và <a href="/bac-si-ba-thi-thuy-hang-tham-my-da-vinmec.html">ThS.BS Ba Thị Thúy Hằng – Vinmec Times City</a>.</p>
+H2_3: Chặng đường nghề nghiệp
+NOI_DUNG_3: <p>Bác sĩ học bác sĩ đa khoa tại Đại học Y Hà Nội (2010–2016), tốt nghiệp chuyên khoa định hướng Da liễu năm 2017 và thạc sĩ Da liễu năm 2020. Bác sĩ từng làm tại BVĐK Đông Đô, Phòng khám Da liễu Hà Nội, phụ trách khoa Thẩm mỹ tại Vinmec Central Park (2020–2021), làm tại hệ thống phòng khám Hasaki (2022–2025) rồi về Tâm Anh Hà Nội từ 2025. Bác sĩ dự khóa filler tại Đại học Mahidol (Thái Lan), hội nghị AMWC 2019 và tham gia đề tài về rám má trên dermoscopy.</p>
+<p>Thông tin chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sau các liệu trình laser vùng mặt, nên che chắn mắt kỹ khi ra ngoài. EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM có kính mát phân cực UV400 và tròng đổi màu.
+HOI_1: ThS.BS Doãn Minh Thành công tác ở đâu?
+DAP_1: Bác sĩ thuộc Khoa Da liễu, Bệnh viện Đa khoa Tâm Anh Hà Nội, 108 Phố Hoàng Như Tiếp, Phường Bồ Đề.
+HOI_2: Bác sĩ dùng những thiết bị nào?
+DAP_2: Hồ sơ nêu PicoSure Pro, Ultherapy, Thermage FLX, Ultraformer 3, Fotona Dynamis và laser CO2 fractional, cùng các kỹ thuật tiêm botox, filler, meso.
+HOI_3: Bác sĩ có xử lý biến chứng thẩm mỹ không?
+DAP_3: Có. Hồ sơ ghi bác sĩ xử lý biến chứng thẩm mỹ như nhiễm trùng, sẹo, tăng sắc tố, mất cân xứng; cần khám trực tiếp để đánh giá.
+SAN_PHAM: eyemedi-korea-metal-style, kinh-mat-nam-rb-deo, kinh-mat-nu-kmtt, kinh-xuyen-dem-night-view, p-rrolexr, p-sufiar-fc9885, p-sufiar-fc9909, swallow-s12019
+LIEN_QUAN: bac-si-dam-thi-thuy-hong-tham-my-tam-anh-ha-noi | BS.CKII Đàm Thị Thúy Hồng – Tâm Anh Hà Nội; bac-si-ba-thi-thuy-hang-tham-my-da-vinmec | ThS.BS Ba Thị Thúy Hằng – Vinmec Times City; bac-si-be-thu-thuy-tham-my-tam-anh-ha-noi | BS.CKI Bế Thu Thủy – Tâm Anh Hà Nội
+LINK_TRONG_BAI: BS.CKII Đàm Thị Thúy Hồng – Tâm Anh Hà Nội → bac-si-dam-thi-thuy-hong-tham-my-tam-anh-ha-noi; ThS.BS Ba Thị Thúy Hằng – Vinmec Times City → bac-si-ba-thi-thuy-hang-tham-my-da-vinmec
+LINK_VAO_TU: bac-si-be-thu-thuy-tham-my-tam-anh-ha-noi, bac-si-dam-thi-thuy-hong-tham-my-tam-anh-ha-noi
+KIEM_TRA_TRUNG: không trùng tiêu đề/từ khóa chính với danh-sach-trang.csv; bác sĩ chưa có bài riêng trên web
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh thư mục Google Drive của EYEMEDI (IMG_6107, IMG_9078)
+NGUON_THAM_KHAO: Bệnh viện Tâm Anh – ThS.BS Doãn Minh Thành (https://tamanhhospital.vn/chuyen-gia/doan-minh-thanh/)
