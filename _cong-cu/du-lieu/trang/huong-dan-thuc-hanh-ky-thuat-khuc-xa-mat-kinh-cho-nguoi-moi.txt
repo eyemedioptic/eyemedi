@@ -10,8 +10,8 @@ MO_TA_SEO: Hướng dẫn thực hành kỹ thuật khúc xạ cho người mớ
 NGAY_DANG: 2026-12-22
 DOAN_MO_DAU: Thực hành kỹ thuật khúc xạ là kỹ năng cốt lõi của người làm nghề mắt kính: đo đúng độ để cắt kính giúp khách nhìn rõ và đeo thoải mái. Người mới nên nắm chắc quy trình chuẩn theo thứ tự, luyện tập có người hướng dẫn và biết khi nào phải chuyển khách đến bác sĩ chuyên khoa mắt.
 ANH_RIENG:
-anh-rieng/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi-1.jpg | Kỹ thuật viên thực hành đo khúc xạ cho khách bằng máy thử kính phoropter
-anh-rieng/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi-2.jpg | Khách hàng nhìn qua máy thử kính trong bước khúc xạ chủ quan
+anh-rieng/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi-1.jpg | Khách hàng nhìn qua máy thử kính trong bước khúc xạ chủ quan
+anh-rieng/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi-2.jpg | Kỹ thuật viên thực hành đo khúc xạ cho khách bằng máy thử kính phoropter
 anh-rieng/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi-3.jpg | Bảng thị lực chữ cái dùng đo thị lực trước và sau khi chỉnh kính
 H2_1: Bước 1: Hỏi bệnh sử, đo thị lực và kiểm tra kính cũ
 NOI_DUNG_1: <p>Bắt đầu bằng việc hỏi nhu cầu nhìn (đọc sách, máy tính, lái xe), tiền sử bệnh mắt, bệnh toàn thân và thời điểm đổi kính gần nhất. Tiếp theo đo thị lực từng mắt khi không đeo kính bằng bảng thị lực ở đúng khoảng cách, thử thêm lỗ kính châm (pinhole) để ước lượng mức cải thiện. Nếu khách có kính cũ, đo độ bằng máy đo độ kính để có điểm so sánh.</p>
