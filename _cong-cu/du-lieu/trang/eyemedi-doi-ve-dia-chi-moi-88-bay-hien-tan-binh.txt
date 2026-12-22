@@ -1,0 +1,35 @@
+TIEU_DE: Thông báo: EYEMEDI dời về địa chỉ mới 88 Bảy Hiền, Tân Bình từ ngày 26/08/2018
+TITLE: EYEMEDI dời về 88 Bảy Hiền, Quận Tân Bình | EYEMEDI
+SLUG: eyemedi-doi-ve-dia-chi-moi-88-bay-hien-tan-binh
+TU_KHOA_CHINH: EYEMEDI 88 Bảy Hiền Tân Bình
+TU_KHOA_PHU: cửa hàng mắt kính Tân Bình, mắt kính Bảy Hiền, EYEMEDI địa chỉ mới, đo mắt cắt kính Tân Bình
+DANH_MUC: Tin tức EYEMEDI
+SLUG_DANH_MUC: chuyen-muc
+Y_KHOA: không
+MO_TA_SEO: Thông báo: EYEMEDI dời về địa chỉ mới 88 Đường Bảy Hiền, Phường 11, Quận Tân Bình từ ngày 26/08/2018, với nhiều ưu đãi và dịch vụ hậu mãi VIP.
+NGAY_DANG: 2018-07-16
+DOAN_MO_DAU: EYEMEDI trân trọng thông báo: kể từ ngày 26/08/2018, cửa hàng sẽ dời về địa chỉ mới tại 88 Đường Bảy Hiền, Phường 11, Quận Tân Bình, TPHCM. EYEMEDI rất hân hạnh được tiếp tục phục vụ quý khách hàng tại địa chỉ mới với nhiều ưu đãi và dịch vụ hậu mãi VIP.
+ANH_RIENG:
+anh-rieng/eyemedi-doi-ve-dia-chi-moi-88-bay-hien-tan-binh-1.jpg | Nhân viên EYEMEDI tư vấn gọng kính cho khách tại địa chỉ mới 88 Bảy Hiền Tân Bình
+anh-rieng/eyemedi-doi-ve-dia-chi-moi-88-bay-hien-tan-binh-2.jpg | Bộ phụ kiện vệ sinh kính trong dịch vụ hậu mãi VIP của EYEMEDI
+anh-rieng/eyemedi-doi-ve-dia-chi-moi-88-bay-hien-tan-binh-3.jpg | Gọng kính thời trang tại cửa hàng mắt kính EYEMEDI Tân Bình
+H2_1: Địa chỉ mới: 88 Đường Bảy Hiền, Phường 11, Quận Tân Bình
+NOI_DUNG_1: <p>Từ ngày 26/08/2018, EYEMEDI chính thức đón khách tại 88 Đường Bảy Hiền, Phường 11, Quận Tân Bình, TPHCM. Khu vực Bảy Hiền thuận tiện cho khách hàng ở Tân Bình, Tân Phú, Quận 10, Quận 11 và các quận lân cận. Quý khách vui lòng lưu lại địa chỉ mới để tiếp tục đo mắt, cắt kính, bảo hành và chăm sóc kính. Sự tin tưởng của quý khách trong suốt thời gian qua chính là động lực để EYEMEDI tiếp tục đầu tư cho không gian và chất lượng phục vụ ngày càng tốt hơn.</p>
+H2_2: Nhiều ưu đãi dành cho quý khách tại địa chỉ mới
+NOI_DUNG_2: <p>Nhân dịp chuyển về địa chỉ mới, EYEMEDI dành tặng quý khách nhiều chương trình ưu đãi khi mua gọng kính, tròng kính và kính áp tròng. Chi tiết từng chương trình sẽ được nhân viên cửa hàng tư vấn trực tiếp hoặc qua hotline.</p><ul><li>Đo mắt, kiểm tra thị lực trước khi cắt kính.</li><li>Nhiều mẫu gọng kính nam, nữ, trẻ em và tròng kính chính hãng.</li><li>Kính áp tròng trong suốt và có màu, kèm phụ kiện đi kèm.</li></ul>
+H2_3: Dịch vụ hậu mãi VIP
+NOI_DUNG_3: <p>Không chỉ bán kính, EYEMEDI chú trọng chăm sóc khách hàng sau khi mua với dịch vụ hậu mãi VIP: hỗ trợ chỉnh gọng, vệ sinh kính, kiểm tra độ kính định kỳ và tư vấn bảo hành theo chính sách của cửa hàng. EYEMEDI chân thành cảm ơn quý khách đã luôn tin tưởng, đồng hành và rất mong tiếp tục nhận được sự ủng hộ của quý khách tại địa chỉ mới.</p>
+LOI_KEU_GOI: Hẹn gặp quý khách tại EYEMEDI, 88 Đường Bảy Hiền, Phường 11, Quận Tân Bình, TPHCM từ ngày 26/08/2018.
+HOI_1: Địa chỉ mới của EYEMEDI ở đâu?
+DAP_1: 88 Đường Bảy Hiền, Phường 11, Quận Tân Bình, TPHCM.
+HOI_2: EYEMEDI bắt đầu phục vụ tại địa chỉ mới từ khi nào?
+DAP_2: Từ ngày 26/08/2018.
+HOI_3: Dịch vụ hậu mãi VIP gồm những gì?
+DAP_3: Hỗ trợ chỉnh gọng, vệ sinh kính, kiểm tra độ kính định kỳ và tư vấn bảo hành; chi tiết vui lòng liên hệ cửa hàng.
+SAN_PHAM: gold-optic-2231, eyemedi-korea-metal-style, p-sufiar-lv28018, shengdluo-62203, trong-160-as-blue-control, pk-combo-ve-sinh, pk-khan-lau-a03, lens-can-loan
+LIEN_QUAN: eyemedi-chuyen-mat-bang-moi-96-cao-thang-quan-3 | EYEMEDI chuẩn bị mặt bằng mới tại 96 Cao Thắng, Quận 3; eyemedi-dong-hanh-cung-chuyen-gia-khuc-xa-nhan-kinh-viet-nam | EYEMEDI đồng hành cùng chuyên gia khúc xạ nhãn kính; eyemedi-sap-khai-truong-cua-hang-dau-tien-166-nhat-tao-quan-10 | EYEMEDI sắp khai trương cửa hàng đầu tiên tại 166 Nhật Tảo
+LINK_TRONG_BAI: (không)
+LINK_VAO_TU: eyemedi-chuyen-mat-bang-moi-96-cao-thang-quan-3
+KIEM_TRA_TRUNG: không trùng slug; tin tức nội bộ chưa trang nào viết; ảnh đại diện không trùng (đã xóa nhãn hiệu in trên tròng kính mẫu); ưu đãi và hậu mãi viết chung, không nêu con số vì sếp chưa cung cấp; ngày đăng 16/07/2018 theo yêu cầu, hiển thị cuối bài
+NGUON_ANH: Unsplash (Unsplash License) – photo-1577410114274; ảnh sản phẩm EYEMEDI
+NGUON_THAM_KHAO: thông tin do EYEMEDI cung cấp.
