@@ -10,7 +10,7 @@ MO_TA_SEO: Thông báo: EYEMEDI dời về địa chỉ mới 88 Đường Bảy
 NGAY_DANG: 2018-07-16
 DOAN_MO_DAU: EYEMEDI trân trọng thông báo: kể từ ngày 26/08/2018, cửa hàng sẽ dời về địa chỉ mới tại 88 Đường Bảy Hiền, Phường 11, Quận Tân Bình, TPHCM. EYEMEDI rất hân hạnh được tiếp tục phục vụ quý khách hàng tại địa chỉ mới với nhiều ưu đãi và dịch vụ hậu mãi VIP.
 ANH_RIENG:
-anh-rieng/eyemedi-doi-ve-dia-chi-moi-88-bay-hien-tan-binh-1.jpg | Nhân viên EYEMEDI tư vấn gọng kính cho khách tại địa chỉ mới 88 Bảy Hiền Tân Bình
+anh-rieng/eyemedi-doi-ve-dia-chi-moi-88-bay-hien-tan-binh-1.jpg | Tư vấn chọn gọng kính cho khách tại cửa hàng mắt kính EYEMEDI Tân Bình
 anh-rieng/eyemedi-doi-ve-dia-chi-moi-88-bay-hien-tan-binh-2.jpg | Bộ phụ kiện vệ sinh kính trong dịch vụ hậu mãi VIP của EYEMEDI
 anh-rieng/eyemedi-doi-ve-dia-chi-moi-88-bay-hien-tan-binh-3.jpg | Gọng kính thời trang tại cửa hàng mắt kính EYEMEDI Tân Bình
 H2_1: Địa chỉ mới: 88 Đường Bảy Hiền, Phường 11, Quận Tân Bình
