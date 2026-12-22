@@ -1,0 +1,35 @@
+TIEU_DE: EYEMEDI chuẩn bị mặt bằng mới tại 96 Cao Thắng, Quận 3, phục vụ từ 16/08/2012
+TITLE: EYEMEDI mặt bằng mới 96 Cao Thắng, Quận 3 | EYEMEDI
+SLUG: eyemedi-chuyen-mat-bang-moi-96-cao-thang-quan-3
+TU_KHOA_CHINH: EYEMEDI 96 Cao Thắng Quận 3
+TU_KHOA_PHU: cửa hàng mắt kính Quận 3, mắt kính Cao Thắng, EYEMEDI chuyển địa điểm, đo mắt cắt kính Quận 3
+DANH_MUC: Tin tức EYEMEDI
+SLUG_DANH_MUC: chuyen-muc
+Y_KHOA: không
+MO_TA_SEO: EYEMEDI cảm ơn quý khách và thông báo mặt bằng mới rộng, đẹp, sang trọng hơn tại 96 Cao Thắng, Phường 4, Quận 3, TPHCM, phục vụ từ ngày 16/08/2012.
+NGAY_DANG: 2012-06-26
+DOAN_MO_DAU: EYEMEDI chân thành cảm ơn quý khách hàng đã dành sự tin tưởng và trải nghiệm các dịch vụ chăm sóc thị lực, gọng kính, tròng kính, kính áp tròng của chúng tôi. Để phục vụ quý khách tốt hơn, EYEMEDI đang chuẩn bị mặt bằng mới tại tòa nhà 96 Cao Thắng, Phường 4, Quận 3, TPHCM và sẽ chính thức đón khách từ ngày 16/08/2012.
+ANH_RIENG:
+anh-rieng/eyemedi-chuyen-mat-bang-moi-96-cao-thang-quan-3-1.jpg | Không gian chờ rộng rãi, sang trọng tại mặt bằng mới EYEMEDI 96 Cao Thắng Quận 3
+anh-rieng/eyemedi-chuyen-mat-bang-moi-96-cao-thang-quan-3-2.jpg | Nhiều mẫu gọng kính trưng bày tại cửa hàng mắt kính EYEMEDI Quận 3
+anh-rieng/eyemedi-chuyen-mat-bang-moi-96-cao-thang-quan-3-3.jpg | Gọng kính thời trang EYEMEDI phục vụ khách tại mặt bằng mới 96 Cao Thắng
+H2_1: Lời cảm ơn gửi đến quý khách hàng
+NOI_DUNG_1: <p>Trong suốt thời gian qua, sự tin tưởng của quý khách là động lực để EYEMEDI không ngừng nâng cao chất lượng dịch vụ: từ đo mắt, tư vấn chọn gọng kính, cắt lắp tròng kính đến tư vấn kính áp tròng phù hợp từng nhu cầu. Mỗi lời góp ý, mỗi lần quý khách quay lại đều giúp chúng tôi hoàn thiện hơn từng ngày. Chúng tôi trân trọng từng khách hàng đã gắn bó, giới thiệu người thân và bạn bè đến với EYEMEDI.</p>
+H2_2: Mặt bằng mới rộng hơn, đẹp hơn, sang trọng hơn
+NOI_DUNG_2: <p>Mặt bằng mới tại tòa nhà 96 Cao Thắng, Phường 4, Quận 3, TPHCM được chuẩn bị với không gian rộng rãi, đẹp và sang trọng hơn, giúp quý khách thoải mái khi đo mắt, thử kính và chọn sản phẩm. Đường Cao Thắng nằm ở khu trung tâm Quận 3, thuận tiện cho khách hàng từ Quận 1, Quận 10, Phú Nhuận và các quận lân cận.</p><ul><li>Khu đo mắt, kiểm tra thị lực riêng biệt, yên tĩnh.</li><li>Khu trưng bày nhiều mẫu gọng kính, tròng kính và kính áp tròng.</li><li>Khu chờ thoải mái, phục vụ chu đáo.</li></ul>
+H2_3: Chính thức phục vụ từ ngày 16/08/2012
+NOI_DUNG_3: <p>Từ ngày 16/08/2012, EYEMEDI sẽ chính thức phục vụ quý khách tại địa chỉ 96 Cao Thắng, Phường 4, Quận 3, TPHCM. Quý khách vui lòng ghi nhớ địa chỉ mới để tiếp tục được chăm sóc thị lực, bảo hành và hậu mãi sản phẩm. EYEMEDI rất mong tiếp tục nhận được sự ủng hộ lâu dài từ quý khách hàng.</p>
+LOI_KEU_GOI: Hẹn gặp quý khách tại EYEMEDI, tòa nhà 96 Cao Thắng, Phường 4, Quận 3, TPHCM từ ngày 16/08/2012.
+HOI_1: Địa chỉ mới của EYEMEDI ở đâu?
+DAP_1: Tòa nhà 96 Cao Thắng, Phường 4, Quận 3, TPHCM.
+HOI_2: Khi nào EYEMEDI bắt đầu phục vụ tại địa chỉ mới?
+DAP_2: Từ ngày 16/08/2012.
+HOI_3: Mặt bằng mới có những dịch vụ gì?
+DAP_3: Đo mắt, chăm sóc thị lực, gọng kính, tròng kính và kính áp tròng, cùng bảo hành, hậu mãi cho khách hàng.
+SAN_PHAM: eyemedi-korea-metal-style, gold-optic-2231, p-sufiar-2804, gala-21061, trong-160-as-blue-control, trong-156-uv420-blue-cut, lens-can-loan, pk-hop-kinh-eyemedi
+LIEN_QUAN: eyemedi-sap-khai-truong-cua-hang-dau-tien-166-nhat-tao-quan-10 | EYEMEDI sắp khai trương cửa hàng đầu tiên tại 166 Nhật Tảo; eyemedi-dong-hanh-cung-chuyen-gia-khuc-xa-nhan-kinh-viet-nam | EYEMEDI đồng hành cùng chuyên gia khúc xạ nhãn kính; chuong-trinh-qua-tang-tai-eyemedi | Chương trình quà tặng tại EYEMEDI
+LINK_TRONG_BAI: (không)
+LINK_VAO_TU: eyemedi-dong-hanh-cung-chuyen-gia-khuc-xa-nhan-kinh-viet-nam
+KIEM_TRA_TRUNG: không trùng slug; tin tức nội bộ chưa trang nào viết; ảnh đại diện không trùng (đã xóa chữ trên bảng treo tường); ngày đăng 26/06/2012 theo yêu cầu, hiển thị cuối bài
+NGUON_ANH: Unsplash (Unsplash License) – photo-1762625570087, photo-1486250944723; ảnh sản phẩm EYEMEDI
+NGUON_THAM_KHAO: thông tin do EYEMEDI cung cấp.
