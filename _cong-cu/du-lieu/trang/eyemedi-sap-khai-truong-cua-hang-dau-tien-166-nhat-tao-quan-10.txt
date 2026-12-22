@@ -1,0 +1,35 @@
+TIEU_DE: EYEMEDI sắp khai trương cửa hàng đầu tiên tại 166 Nhật Tảo, Quận 10, TPHCM
+TITLE: EYEMEDI khai trương cửa hàng 166 Nhật Tảo, Quận 10 | EYEMEDI
+SLUG: eyemedi-sap-khai-truong-cua-hang-dau-tien-166-nhat-tao-quan-10
+TU_KHOA_CHINH: EYEMEDI khai trương cửa hàng 166 Nhật Tảo
+TU_KHOA_PHU: cửa hàng mắt kính Quận 10, mắt kính Nhật Tảo, khai trương cửa hàng mắt kính, giảm giá gọng kính, cắt tròng kính Quận 10
+DANH_MUC: Tin tức EYEMEDI
+SLUG_DANH_MUC: chuyen-muc
+Y_KHOA: không
+MO_TA_SEO: EYEMEDI sắp khai trương cửa hàng đầu tiên tại 166 Nhật Tảo, Phường 8, Quận 10: tặng quà phụ kiện, giảm 25% khi mua gọng, thay cắt tròng kính.
+NGAY_DANG: 2007-07-07
+DOAN_MO_DAU: EYEMEDI sắp khai trương cửa hàng mắt kính đầu tiên tại 166 Nhật Tảo, Phường 8, Quận 10, TPHCM. Cửa hàng mang đến nhiều mẫu gọng kính và kính áp tròng, kèm chương trình khai trương: tặng quà phụ kiện mắt kính và giảm 25% trên hóa đơn khi mua gọng kính, thay cắt tròng kính.
+ANH_RIENG:
+anh-rieng/eyemedi-sap-khai-truong-cua-hang-dau-tien-166-nhat-tao-quan-10-1.jpg | Hộp kính EYEMEDI nhiều màu, quà tặng khai trương cửa hàng 166 Nhật Tảo Quận 10
+anh-rieng/eyemedi-sap-khai-truong-cua-hang-dau-tien-166-nhat-tao-quan-10-2.jpg | Bộ phụ kiện vệ sinh kính gồm nước lau kính và khăn lau tặng khách khai trương
+anh-rieng/eyemedi-sap-khai-truong-cua-hang-dau-tien-166-nhat-tao-quan-10-3.jpg | Gọng kính thời trang EYEMEDI giảm 25% trong chương trình khai trương
+H2_1: Cửa hàng mắt kính đầu tiên của EYEMEDI tại Quận 10
+NOI_DUNG_1: <p>Cửa hàng EYEMEDI tọa lạc tại 166 Nhật Tảo, Phường 8, Quận 10, TPHCM, gần các tuyến đường trung tâm, thuận tiện cho khách ở Quận 10, Quận 5, Quận 11 và các quận lân cận. Đây là cửa hàng đầu tiên, đánh dấu chặng đường EYEMEDI đồng hành cùng đôi mắt người Việt với tiêu chí sản phẩm chất lượng, giá hợp lý và tư vấn tận tâm.</p><p>Khách đến cửa hàng được đo mắt, chọn gọng, cắt tròng kính và chọn kính áp tròng ngay tại chỗ.</p>
+H2_2: Nhiều mẫu gọng kính và kính áp tròng
+NOI_DUNG_2: <ul><li><b>Gọng kính:</b> gọng nhựa, gọng kim loại, gọng kính cận nam nữ với nhiều kiểu dáng, màu sắc từ trẻ trung đến thanh lịch.</li><li><b>Tròng kính:</b> tròng cận, viễn, loạn, tròng chống ánh sáng xanh, được cắt lắp theo đúng độ mắt.</li><li><b>Kính áp tròng:</b> lens trong suốt và lens màu, kèm nước ngâm, khay đựng lens.</li></ul>
+H2_3: Quà tặng và ưu đãi giảm 25% dịp khai trương
+NOI_DUNG_3: <p>Trong chương trình khai trương, mọi khách đến cửa hàng đều được tặng quà phụ kiện mắt kính như hộp kính, nước ngâm lens, khăn lau kính. Khách mua gọng kính hoặc thay cắt tròng kính được <b>giảm 25% trên tổng hóa đơn</b>. Số lượng quà tặng có hạn, ưu đãi áp dụng trong thời gian khai trương, chi tiết vui lòng liên hệ cửa hàng.</p>
+LOI_KEU_GOI: Ghé EYEMEDI, 166 Nhật Tảo, Phường 8, Quận 10, TPHCM để nhận quà khai trương và ưu đãi giảm 25% khi mua gọng kính, thay cắt tròng kính.
+HOI_1: Cửa hàng EYEMEDI đầu tiên ở đâu?
+DAP_1: Cửa hàng đầu tiên của EYEMEDI tại 166 Nhật Tảo, Phường 8, Quận 10, TPHCM.
+HOI_2: Khai trương EYEMEDI có ưu đãi gì?
+DAP_2: Khách đến được tặng quà phụ kiện mắt kính (hộp kính, nước ngâm lens…); mua gọng kính, thay cắt tròng kính được giảm 25% trên hóa đơn.
+HOI_3: Cửa hàng có bán kính áp tròng không?
+DAP_3: Có. Cửa hàng có nhiều mẫu kính áp tròng trong suốt và có màu, cùng nước ngâm và phụ kiện đi kèm.
+SAN_PHAM: pk-hop-kinh-eyemedi, pk-combo-ve-sinh, pk-khan-lau-a03, eyemedi-korea-metal-style, p-sufiar-lv28018, gala-21061, trong-156-uv420-blue-cut, lens-can-loan
+LIEN_QUAN: chuong-trinh-qua-tang-tai-eyemedi | Chương trình quà tặng tại EYEMEDI; gong-kinh-hang-hieu-han-quoc-nhua-hay-kim-loai | Gọng kính hàng hiệu, Hàn Quốc, nhựa hay kim loại?; cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot | Cắt kính cận TPHCM: giá bao nhiêu, cắt ở đâu?
+LINK_TRONG_BAI: (không)
+LINK_VAO_TU: chuong-trinh-qua-tang-tai-eyemedi
+KIEM_TRA_TRUNG: không trùng slug; bài tin tức về cửa hàng 166 Nhật Tảo, chưa trang nào nhắc; ảnh đại diện không trùng; ngày đăng 07/07/2007 theo yêu cầu sếp, hiển thị ở cuối bài
+NGUON_ANH: ảnh sản phẩm EYEMEDI (images/sp)
+NGUON_THAM_KHAO: thông tin do EYEMEDI cung cấp.
