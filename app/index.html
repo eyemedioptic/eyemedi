@@ -970,6 +970,18 @@ function rxTranspose(e){const sph=dioNum(e.sph),cyl=dioNum(e.cyl);let ax=parseIn
   if(!isNaN(ax)){ax=ax%180||180;out.ax=String(ax>90?ax-90:ax+90)}return out}
 /* Kiến thức khúc xạ: tra cứu nhanh cho nhân viên */
 const KX=[
+['Quy trình kiểm tra thị lực tại Eyemedi',`<p><b>Kiểm tra thị lực không kính:</b> che 1 mắt, kiểm tra <b>mắt phải trước</b>.</p>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">1. KHÚC XẠ KHÁCH QUAN</div><p style="margin:0 0 8px">Kiểm tra thị lực bằng máy đo mắt, lấy kết quả từ tròng kính cũ.</p>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">2. KIỂM TRA THỊ LỰC KHÔNG KÍNH</div><ul style="margin:0 0 8px 18px;padding:0">
+<li>Thị lực không kính <b>10/10</b>: mắt bình thường.</li>
+<li>Thị lực không kính <b>&lt; 10/10</b>: cho nhìn qua <b>kính lỗ</b>.
+<ul style="margin:4px 0 0 16px;padding:0"><li>Thị lực tăng → <b>tật khúc xạ</b>, tiếp tục thử tròng kính.</li>
+<li>Thị lực không tăng hoặc mờ đi → <b>bệnh lý mắt</b>, khuyên khách hàng đi khám tại bệnh viện.</li></ul></li>
+<li>Thị lực <b>&lt; 1/10</b>: cho kính <b>+2.00</b>. Mờ hơn → <b>cận thị</b>; sáng hơn → <b>viễn thị</b>.</li></ul>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">3. KHÚC XẠ CHỦ QUAN</div><p style="margin:0 0 8px">Kiểm tra thị lực bằng khúc xạ chủ quan: sử dụng bộ tròng kính để xác định chính xác nhất thị lực từng mắt.</p>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">4. KÍNH TRỤ CHÉO J</div><p style="margin:0 0 8px">Sử dụng khi mắt có độ trụ (loạn thị).</p>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">5. KÍNH LƯỠNG SẮC (XANH – ĐỎ)</div><p style="margin:0 0 8px">Sử dụng để điều chỉnh độ phù hợp nhất với mắt.</p>
+<div style="font-weight:700;margin:10px 0 4px;color:var(--accent)">6. QUYẾT ĐỊNH TOA</div><p style="margin:0">Quyết định toa và lưu toa kính cho khách hàng.</p>`],
 ['Khúc xạ khách quan',`<p>Đo độ bằng máy hoặc dụng cụ, <b>không cần khách trả lời</b>. Kết quả là <b>điểm xuất phát</b> cho khúc xạ chủ quan, không ghi thẳng vào toa.</p>
 <p><b>Chuẩn bị:</b></p><ul style="margin:0 0 6px 18px;padding:0">
 <li>Hỏi bệnh: lý do đến, nhìn xa hay gần mờ, nghề nghiệp, tuổi, bệnh toàn thân (tiểu đường, huyết áp), tiền sử mổ mắt.</li>
