@@ -1,0 +1,35 @@
+TIEU_DE: Hộp đựng mắt kính: chọn hộp cứng, bao mềm hay hộp gấp?
+TITLE: Hộp đựng mắt kính: hộp cứng, bao mềm hay gấp? | EYEMEDI
+SLUG: hop-dung-mat-kinh-nen-chon-loai-nao
+TU_KHOA_CHINH: hộp đựng mắt kính
+TU_KHOA_PHU: hộp đựng kính cận, hộp kính cứng, bao da đựng kính, hộp kính gấp gọn, túi đựng mắt kính
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: không
+MO_TA_SEO: Hộp đựng mắt kính nào hợp với bạn? So sánh hộp cứng, bao mềm, hộp gấp theo độ bảo vệ và độ gọn, cách chọn đúng cỡ và cách cất kính để tròng không trầy.
+NGAY_DANG: 2026-12-22
+DOAN_MO_DAU: Hộp đựng mắt kính nên chọn theo nơi bạn cất kính: bỏ balo, cốp xe thì dùng hộp cứng; để túi xách nhỏ hoặc trên bàn thì bao mềm là đủ; hay di chuyển thì hộp gấp tiện hơn. Dù loại nào, lớp lót mềm và đúng cỡ mới là điểm quyết định.
+ANH_RIENG:
+anh-rieng/hop-dung-mat-kinh-nen-chon-loai-nao-1.jpg | Hộp đựng mắt kính cứng màu trắng đang mở, bên trong có kính
+anh-rieng/hop-dung-mat-kinh-nen-chon-loai-nao-2.jpg | Hộp kính cứng lót mềm nhìn từ trên xuống
+anh-rieng/hop-dung-mat-kinh-nen-chon-loai-nao-3.jpg | Kính đặt trong hộp cứng với lớp lót tối màu
+H2_1: So sánh ba loại hộp kính phổ biến
+NOI_DUNG_1: <ul><li><b>Hộp cứng:</b> vỏ kim loại hoặc nhựa dày, lót vải. Chịu va đập và lực đè tốt nhất, đổi lại nặng và chiếm chỗ.</li><li><b>Bao mềm:</b> da, sợi nhỏ hoặc cao su xốp. Nhẹ, mỏng, chống trầy khá, nhưng gần như không đỡ được khi bị ngồi đè.</li><li><b>Hộp gấp:</b> mở ra có khung đứng, gấp lại gần như phẳng. Hợp người đi công tác hoặc cần cất hộp lúc đang đeo kính.</li></ul><p>Túi vải rút chỉ nên xem như khăn bọc chống bụi, không thay được hộp.</p>
+H2_2: Chọn đúng cỡ và đúng chất lót
+NOI_DUNG_2: <p>Đặt kính vào, đóng nắp và lắc nhẹ. Kính xê dịch nhiều là hộp quá rộng; nắp phải ép mới đóng là quá chật, lâu ngày làm cong càng. Kính mát gọng ôm hoặc bản to cần hộp sâu hơn kính cận.</p><p>Lớp lót nên mềm, không xù, không có đường chỉ cứng cọ vào tròng. Bản lề và khóa đóng chắc nhưng mở được bằng một tay. Trẻ em nên dùng hộp cứng màu nổi, dễ thấy trong cặp.</p>
+H2_3: Cất kính sao cho tròng không trầy?
+NOI_DUNG_3: <ul><li>Gập càng trái trước hoặc theo chiều gọng tự khép, đặt mặt tròng hướng lên.</li><li>Lau bụi trên kính trước khi cất; hạt cát trong hộp cũng gây xước.</li><li>Không bỏ chung chìa khóa, bút, tai nghe vào hộp.</li><li>Hút bụi hoặc lau lớp lót mỗi tuần, phơi khô nơi thoáng.</li><li>Không để hộp trên táp-lô xe giữa trời nắng.</li></ul><p>EYEMEDI có <a href="/phu-kien-mat-kinh.html">hộp đựng và phụ kiện mắt kính</a>, hộp kính EYEMEDI giá 50.000đ. Để tròng bền hơn, xem thêm <a href="/cach-ve-sinh-kinh-mat-dung-cach.html">cách lau rửa kính đúng</a>.</p>
+LOI_KEU_GOI: Mang kính đến EYEMEDI để thử hộp vừa cỡ, được vệ sinh kính và siết ốc trước khi về. Mở cửa 08:30 – 21:30 hằng ngày.
+HOI_1: Có nên cất kính áp tròng trong hộp đựng mắt kính không?
+DAP_1: Không. Lens cần khay kín riêng chứa dung dịch khử khuẩn mới. Hộp kính gọng không vô trùng và không giữ ẩm được cho lens.
+HOI_2: Bao lâu nên thay hộp đựng kính?
+DAP_2: Không có hạn cố định. Hãy thay khi lớp lót bong, xù, bản lề lỏng, nắp không khép kín hoặc vỏ nứt.
+HOI_3: Một hộp đựng hai chiếc kính được không?
+DAP_3: Chỉ khi hộp có vách ngăn mềm ở giữa. Để hai kính chồng lên nhau, càng của chiếc này dễ cọ xước tròng của chiếc kia.
+SAN_PHAM: pk-hop-kinh-eyemedi, pk-khan-lau-a03, pk-combo-ve-sinh, tommy-gold-33029, p-sufiar-fc9909, kinh-mat-nam-rb-deo, kinh-xuyen-dem-night-view, kinh-mat-nu-oval
+LIEN_QUAN: phu-kien-mat-kinh | Phụ kiện mắt kính tại EYEMEDI; cach-ve-sinh-kinh-mat-dung-cach | Cách vệ sinh kính mắt đúng cách; che-do-bao-hanh | Chế độ bảo hành gọng và tròng kính
+LINK_TRONG_BAI: hộp đựng và phụ kiện mắt kính → phu-kien-mat-kinh; cách lau rửa kính đúng → cach-ve-sinh-kinh-mat-dung-cach
+LINK_VAO_TU: cach-ve-sinh-kinh-mat-dung-cach, che-do-bao-hanh, kinh-mat-nu-trendy
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và 9 bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/a-pair-of-glasses-in-a-case-on-a-table-x6BFZQ_2YEw; Unsplash (Unsplash License) https://unsplash.com/photos/eyeglasses-in-a-case-on-a-gray-surface-bdD0JVklJJ0; Unsplash (Unsplash License) https://unsplash.com/photos/a-pair-of-glasses-sitting-inside-of-a-white-case-jym62KnsByQ
+NGUON_THAM_KHAO: Warby Parker – Glasses case types (https://www.warbyparker.com/learn/glasses-case-types-eyeglass-case-guide-style-tips); giá: dữ liệu sản phẩm của EYEMEDI

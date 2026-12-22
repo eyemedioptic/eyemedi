@@ -1,0 +1,35 @@
+TIEU_DE: Bộ phụ kiện bảo quản lens cứng gồm những gì?
+TITLE: Bộ phụ kiện bảo quản lens cứng gồm những gì? | EYEMEDI
+SLUG: bo-phu-kien-bao-quan-lens-cung
+TU_KHOA_CHINH: bộ phụ kiện bảo quản lens cứng
+TU_KHOA_PHU: phụ kiện lens cứng, que hút lens cứng, khay ngâm lens cứng, phụ kiện Ortho-K, cây gắp lens cứng
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: có
+MO_TA_SEO: Bộ phụ kiện bảo quản lens cứng cần dung dịch riêng cho RGP, nước muối vô trùng, khay, que hút và nước nhỏ. Công dụng từng món, lịch thay và lỗi cần tránh.
+NGAY_DANG: 2026-12-22
+DOAN_MO_DAU: Bộ phụ kiện bảo quản lens cứng cơ bản gồm năm món: dung dịch làm sạch và ngâm dành cho lens cứng, nước muối sinh lý vô trùng để tráng, khay ngâm, que hút tháo lens và nước nhỏ bôi trơn. Nên mua đúng hệ sản phẩm mà bác sĩ hoặc người khám đã chỉ định.
+ANH_RIENG:
+anh-rieng/bo-phu-kien-bao-quan-lens-cung-1.jpg | Bộ phụ kiện bảo quản lens cứng gồm 5 món – minh họa do EYEMEDI thiết kế
+anh-rieng/bo-phu-kien-bao-quan-lens-cung-2.jpg | Tay cầm ống nước nhỏ bôi trơn mắt
+anh-rieng/bo-phu-kien-bao-quan-lens-cung-3.jpg | Cận cảnh mắt trước khi đeo lens cứng
+H2_1: Danh sách phụ kiện và công dụng
+NOI_DUNG_1: <ul><li><b>Dung dịch cho lens cứng:</b> loại rửa riêng, ngâm riêng hoặc đa năng ghi rõ dùng cho RGP. Không lấy nước ngâm lens mềm thay thế.</li><li><b>Nước muối vô trùng:</b> chỉ để tráng sạch chất rửa, không thay được dung dịch khử khuẩn.</li><li><b>Khay ngâm:</b> có ký hiệu trái, phải, nắp kín.</li><li><b>Que hút:</b> đầu mềm, giúp tháo lens khi khó dùng tay.</li><li><b>Nước nhỏ bôi trơn:</b> loại tương thích với lens cứng.</li></ul><p>Nên thêm gương nhỏ, khăn không xơ và hộp đựng để gom đủ bộ khi đi xa.</p>
+H2_2: Dùng que hút lens thế nào cho an toàn?
+NOI_DUNG_2: <p>Rửa tay, làm ướt đầu que bằng nước muối vô trùng. Soi gương để chắc lens đang nằm giữa lòng đen, chạm nhẹ que vào mặt lens rồi kéo ra từ từ. <b>Tuyệt đối không chạm que trực tiếp lên mắt</b>; không thấy lens thì không dùng que.</p><p>Hãy thao tác trên khăn trải bàn thay vì trên bồn rửa để tránh rơi mất lens. Lần đầu nên có nhân viên hướng dẫn trực tiếp.</p>
+H2_3: Vệ sinh và lịch thay từng món
+NOI_DUNG_3: <ul><li>Mỗi ngày: đổ bỏ dung dịch cũ, tráng khay bằng nước muối vô trùng hoặc dung dịch, để khô thoáng.</li><li>Mỗi tuần: chà khay bằng bàn chải riêng; tẩy protein nếu được dặn.</li><li>Mỗi 1–3 tháng: thay khay và que hút, sớm hơn nếu nứt, ố.</li><li>Theo nhãn: bỏ dung dịch khi quá hạn sau mở nắp.</li></ul><p>Không dùng nước máy, cồn hay xà phòng cho lens và phụ kiện. Chọn dung dịch chi tiết hơn ở bài <a href="/nuoc-ngam-kinh-ap-trong-cung.html">nước ngâm cho lens RGP, Ortho-K</a>; người chưa đeo, xem <a href="/kinh-ap-trong-cung-ortho-k-la-gi.html">Ortho-K là gì và ai phù hợp</a>. Đỏ, đau hoặc nhìn mờ thì tháo lens và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Gọi 0967 190 005 để hỏi phụ kiện lens cứng còn hàng trước khi ghé EYEMEDI, và mang theo tên dung dịch đang dùng để được tư vấn.
+HOI_1: Lens cứng có bắt buộc dùng que hút không?
+DAP_1: Không. Nhiều người tháo được bằng cách chớp mắt hoặc dùng ngón tay. Que hút hữu ích cho trẻ em, người mới tập hoặc khi khó tháo bằng tay.
+HOI_2: Có dùng chung phụ kiện lens cứng cho hai người được không?
+DAP_2: Không. Khay, que hút và chai dung dịch là đồ cá nhân; dùng chung dễ truyền vi khuẩn từ mắt người này sang người khác.
+HOI_3: Đi du lịch cần mang gì cho lens cứng?
+DAP_3: Mang chai dung dịch còn niêm hoặc cỡ du lịch chính hãng, khay sạch, que hút trong hộp kín, nước muối vô trùng và một kính gọng dự phòng.
+SAN_PHAM: lens-can-loan, eye-coffret-base-make, pk-dem-mui-silicon, pk-boc-cang-silicon, pk-nuoc-xit-ao, mayblass-24030, tommy-gold-33029, kinh-mat-nam-rb-tam
+LIEN_QUAN: nuoc-ngam-kinh-ap-trong-cung | Nước ngâm kính áp tròng cứng RGP, Ortho-K; kinh-ap-trong-cung-ortho-k-la-gi | Kính áp tròng cứng Ortho-K là gì; ortho-k-va-dia-chi-shop-lens-tphcm | Ortho-K ở đâu tại TP.HCM
+LINK_TRONG_BAI: nước ngâm cho lens RGP, Ortho-K → nuoc-ngam-kinh-ap-trong-cung; Ortho-K là gì và ai phù hợp → kinh-ap-trong-cung-ortho-k-la-gi
+LINK_VAO_TU: nuoc-ngam-kinh-ap-trong-cung, kinh-ap-trong-cung-ortho-k-la-gi, ortho-k-va-dia-chi-shop-lens-tphcm
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và 9 bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; Unsplash (Unsplash License) https://unsplash.com/photos/hand-holding-eye-drops-ready-to-administer-Gz5mxa6jE2c; Unsplash (Unsplash License) https://unsplash.com/photos/a-close-up-of-a-persons-brown-eye-sBTHZ7nbe38
+NGUON_THAM_KHAO: Moorfields Eye Hospital – RGP lens care (https://moorfields.nhs.uk/for-patients/visual-aids/contact-lenses/care-of-your-rigid-gas-permeable-contact-lenses); Gloucestershire Hospitals (https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/handling-and-care-rgp-contact-lenses-ghpi0588/); AOP (https://aop.org.uk/advice-and-support/for-patients/contact-lens-advice/rigid-lenses); Bệnh viện Tâm Anh – Kính áp tròng ban đêm (https://tamanhhospital.vn/kinh-ap-trong-ban-dem/)

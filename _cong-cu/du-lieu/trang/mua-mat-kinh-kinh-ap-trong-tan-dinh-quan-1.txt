@@ -1,0 +1,35 @@
+TIEU_DE: Mua mắt kính và kính áp tròng gần chợ Tân Định, Quận 1
+TITLE: Mua mắt kính, kính áp tròng gần chợ Tân Định Q1 | EYEMEDI
+SLUG: mua-mat-kinh-kinh-ap-trong-tan-dinh-quan-1
+TU_KHOA_CHINH: mua mắt kính và kính áp tròng Quận 1
+TU_KHOA_PHU: mắt kính Tân Định, mua lens Quận 1, tiệm kính Trần Khắc Chân, kính áp tròng gần chợ Tân Định, địa chỉ bán kính áp tròng Quận 1
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: có
+MO_TA_SEO: Mua mắt kính và kính áp tròng Quận 1 ở đâu? EYEMEDI 111 Trần Khắc Chân, gần chợ Tân Định: đo mắt miễn phí, giá tham khảo và thứ cần kiểm tra khi mua lens.
+NGAY_DANG: 2026-12-22
+DOAN_MO_DAU: Cần mua mắt kính và kính áp tròng Quận 1 trong một lần ghé, bạn có thể đến EYEMEDI tại 111 Trần Khắc Chân, Phường Tân Định, gần chợ Tân Định. Tại đây bạn được đo mắt miễn phí rồi mới chọn gọng, tròng hoặc lens theo đúng độ.
+ANH_RIENG:
+anh-rieng/mua-mat-kinh-kinh-ap-trong-tan-dinh-quan-1-1.jpg | Khách nữ thử gọng trong cửa hàng mắt kính – ảnh minh họa
+anh-rieng/mua-mat-kinh-kinh-ap-trong-tan-dinh-quan-1-2.jpg | Gọng kính trưng bày trên kệ kính – ảnh minh họa
+anh-rieng/mua-mat-kinh-kinh-ap-trong-tan-dinh-quan-1-3.jpg | Cận cảnh mắt trước khi chọn kính áp tròng
+H2_1: Tìm 111 Trần Khắc Chân thế nào?
+NOI_DUNG_1: <p>Trần Khắc Chân là con đường nhỏ giao với Trần Quang Khải, cách chợ Tân Định một quãng ngắn. Từ trung tâm, bạn đi theo hướng Hai Bà Trưng về phía chợ rồi vào Trần Quang Khải. Người đi từ phía kênh Nhiêu Lộc có thể lấy đường Hoàng Sa làm mốc.</p><p>Khu quanh chợ đông vào giờ tan tầm, nên ghé giữa buổi hoặc gọi trước <a href="tel:0967190005">0967 190 005</a> để hỏi chỗ gửi xe và mẫu còn hàng.</p>
+H2_2: Kính gọng hay lens: nên mua gì trước?
+NOI_DUNG_2: <p>Nếu mới có độ lần đầu, hãy ưu tiên kính gọng, vì ai đeo lens cũng cần một chiếc kính để thay khi mắt mệt. Lens hợp với người chơi thể thao, chụp ảnh, trang điểm hoặc không thích đeo gọng.</p><ul><li>Gọng kính cận: từ 450.000đ.</li><li>Tròng 1.56 tráng cứng: từ 150.000đ.</li><li>Lens trong suốt: 80.000đ; lens màu 24h: từ 120.000đ.</li></ul><p>Đây là giá tham khảo trên web, bạn hỏi lại cửa hàng trước khi mua. Người mới có thể đọc <a href="/cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau.html">cách đeo và tháo lens lần đầu</a>.</p>
+H2_3: Kiểm tra gì khi mua kính áp tròng?
+NOI_DUNG_3: <ul><li>Vỉ hoặc lọ còn nguyên niêm, còn hạn dùng.</li><li>Đúng độ, độ cong (BC), đường kính (DIA) đã được tư vấn.</li><li>Biết rõ chu kỳ thay: một ngày, một tháng hay lâu hơn.</li><li>Mua kèm dung dịch khử khuẩn và khay mới nếu lens dùng nhiều lần.</li></ul><p>EYEMEDI là đơn vị đăng bài; bạn vẫn nên so vài nơi theo <a href="/cach-chon-cua-hang-kinh-mat-uy-tin.html">các tiêu chí chọn cửa hàng kính</a>. Mắt đang đỏ, đau hoặc nhìn mờ thì khám trước, chưa mua lens. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Ghé EYEMEDI 111 Trần Khắc Chân, Phường Tân Định, TP.HCM để đo mắt miễn phí, thử gọng và chọn kính áp tròng đúng độ. Hotline 0967 190 005.
+HOI_1: Mua kính áp tròng có cần đo mắt trước không?
+DAP_1: Nên đo. Độ lens có thể khác độ kính gọng, nhất là khi cận cao; ngoài ra còn cần kiểm tra bề mặt mắt có phù hợp để đeo hay không.
+HOI_2: EYEMEDI Quận 1 nằm trên đường nào?
+DAP_2: EYEMEDI có địa chỉ tại 111 Trần Khắc Chân, Phường Tân Định, khu vực Quận 1 cũ, gần chợ Tân Định và đường Trần Quang Khải.
+HOI_3: Đo mắt xong có bắt buộc mua kính không?
+DAP_3: EYEMEDI đo thị lực miễn phí. Bạn có thể xem kết quả, hỏi giá rồi quyết định sau; nên giữ lại toa để tiện so sánh.
+SAN_PHAM: lens-can-loan, p-sufiar-lv28018, swallow-s12019, tomy-9555, da-trong-156-hsmc-asx, eye-coffret-first-make, eye-coffret-rich-make, pk-boc-cang-silicon
+LIEN_QUAN: kinh-ap-trong | Kính áp tròng cận, loạn tại EYEMEDI; dia-chi-mua-lens-1-ngay-hcm-uy-tin | Địa chỉ mua lens 1 ngày tại TP.HCM; tiem-kinh-mat-gan-day-tai-tphcm | Tiệm kính mắt gần đây
+LINK_TRONG_BAI: cách đeo và tháo lens lần đầu → cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau; các tiêu chí chọn cửa hàng kính → cach-chon-cua-hang-kinh-mat-uy-tin
+LINK_VAO_TU: dia-chi-mua-lens-1-ngay-hcm-uy-tin, cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và 9 bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/woman-in-blue-denim-jacket-wearing-eyeglasses-oQdpelfogoo; Unsplash (Unsplash License) https://unsplash.com/photos/silver-framed-eyeglasses-on-clear-glass-XbPhaw-x0i0; Unsplash (Unsplash License) https://unsplash.com/photos/human-eye-PkauYYJwdTQ
+NGUON_THAM_KHAO: Guland – khu vực đường Trần Khắc Chân, Quận 1 (https://guland.vn/mua-ban-bat-dong-san-duong-tran-khac-chan-quan-1-tp-ho-chi-minh); Wikipedia – Tân Định ward (https://en.wikipedia.org/wiki/T%C3%A2n_%C4%90%E1%BB%8Bnh_ward); địa chỉ, giá: dữ liệu của EYEMEDI

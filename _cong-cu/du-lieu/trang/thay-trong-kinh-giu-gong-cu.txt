@@ -1,0 +1,35 @@
+TIEU_DE: Thay tròng kính giữ gọng cũ được không? Khi nào nên đổi
+TITLE: Thay tròng kính giữ gọng cũ có được không? | EYEMEDI
+SLUG: thay-trong-kinh-giu-gong-cu
+TU_KHOA_CHINH: thay tròng kính giữ gọng cũ
+TU_KHOA_PHU: thay tròng kính cận gọng cũ, cắt tròng mới vào gọng cũ, thay kính cận uy tín, địa chỉ thay tròng kính, gọng cũ có thay tròng được không
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: không
+MO_TA_SEO: Thay tròng kính giữ gọng cũ được nếu gọng còn chắc, không nứt, không biến dạng. Cách tự kiểm tra gọng, rủi ro cần biết và các bước thay tròng tại cửa hàng.
+NGAY_DANG: 2026-12-22
+DOAN_MO_DAU: Thay tròng kính giữ gọng cũ hoàn toàn được nếu gọng còn chắc, không nứt và chưa biến dạng. Cửa hàng sẽ đo lại mắt, cắt tròng mới theo đúng khuôn gọng rồi lắp vào. Bạn chỉ trả tiền tròng, nhưng nên kiểm tra gọng thật kỹ trước khi quyết định.
+ANH_RIENG:
+anh-rieng/thay-trong-kinh-giu-gong-cu-1.jpg | Người phụ nữ cầm gọng kính trước bảng đo thị lực, minh họa thay tròng kính giữ gọng cũ
+anh-rieng/thay-trong-kinh-giu-gong-cu-2.jpg | Gọng kính nhựa đen còn chắc, phù hợp để thay tròng mới
+anh-rieng/thay-trong-kinh-giu-gong-cu-3.jpg | Gọng kính kim loại và phần càng kính nhìn gần
+H2_1: Tự kiểm tra gọng cũ trong 5 bước
+NOI_DUNG_1: <ul><li><b>Soi viền tròng và cầu kính:</b> vết nứt nhỏ là nguyên nhân hay làm gọng gãy khi tháo lắp.</li><li><b>Mở, gập càng:</b> bản lề không rơ, ốc còn bám ren.</li><li><b>Đặt gọng lên mặt bàn:</b> hai càng chạm đều, không vênh.</li><li><b>Nhìn chất liệu:</b> nhựa bạc trắng, giòn hoặc kim loại rộp sơn là dấu hiệu gọng đã yếu.</li><li><b>Đeo thử:</b> kính không tuột, mắt vẫn nằm giữa tròng.</li></ul><p>Đạt cả năm điểm thì giữ gọng là lựa chọn tiết kiệm. Đừng tự cạy tròng ở nhà vì dễ gãy gọng và trầy lớp phủ.</p>
+H2_2: Khi nào nên thay cả gọng?
+NOI_DUNG_2: <p>Nên đổi gọng khi gọng có vết nứt, đã hàn lại, trẻ lớn khiến kính chật, hoặc độ mới cao làm mép tròng quá dày so với gọng to. Chuyển sang đa tròng cũng cần gọng đủ chiều cao để đặt vùng nhìn gần.</p><p>Tháo lắp luôn có rủi ro với gọng đã dùng lâu. Hãy hỏi trước: nếu gọng gãy trong lúc làm thì xử lý ra sao? Nơi làm nghiêm túc sẽ báo rõ tình trạng gọng trước khi nhận.</p>
+H2_3: Quy trình thay tròng tại cửa hàng
+NOI_DUNG_3: <p>Đầu tiên là đo lại độ, vì toa cũ có thể không còn đúng. Kế đến đo khoảng cách đồng tử, chọn chiết suất và lớp phủ, mài tròng theo khuôn gọng, lắp và kiểm tra tâm. Trước khi về, bạn nên đeo thử vài phút, nhìn xa và nhìn gần.</p><p>Tại EYEMEDI, tròng 1.56 tráng cứng có giá 150.000đ, tròng 1.60 từ 650.000đ. Xem thêm <a href="/gia-thay-trong-kinh-can-vien-loan-chinh-hang.html">giá thay tròng kính cận, viễn, loạn</a> và <a href="/che-do-bao-hanh.html">quyền lợi bảo hành, chỉnh gọng</a>.</p>
+LOI_KEU_GOI: Mang gọng cũ đến EYEMEDI để được kiểm tra miễn phí, đo lại độ và báo giá tròng trước khi làm. Hotline 0967 190 005.
+HOI_1: Gọng mua ở nơi khác có mang đến thay tròng được không?
+DAP_1: Thường được nếu gọng còn tốt. Kỹ thuật viên cần xem trực tiếp để đánh giá độ chắc và khuôn gọng rồi mới xác nhận nhận làm.
+HOI_2: Thay tròng kính mất bao lâu?
+DAP_2: Tròng độ phổ thông có sẵn thường làm trong ngày. Tròng độ cao, loạn nhiều hoặc đa tròng phải đặt nên cần thêm vài ngày.
+HOI_3: Chỉ thay một bên tròng bị vỡ được không?
+DAP_3: Được nếu bên còn lại còn tốt và có tròng cùng loại, cùng lớp phủ. Nếu tròng cũ đã trầy hoặc độ đã đổi, nên thay cả cặp để hai mắt nhìn đều nhau.
+SAN_PHAM: pk-dem-mui-silicon, pk-khan-lau-a03, trong-160-x-drive, da-trong-156-hsmc-asx, trong-156-uv420-blue-cut, trong-perfect-uv-u6, da-trong-158-kts-can, tommy-gold-33029
+LIEN_QUAN: gia-thay-trong-kinh-can-vien-loan-chinh-hang | Thay tròng kính cận bao nhiêu tiền; top-5-dia-chi-cat-trong-kinh-can-vien-loan-uy-tin-tai-tp-hcm | Địa điểm cắt kính cận tại TP.HCM; chiet-suat-trong-kinh-nen-chon-loai-nao | Chiết suất tròng kính nên chọn loại nào
+LINK_TRONG_BAI: giá thay tròng kính cận, viễn, loạn → gia-thay-trong-kinh-can-vien-loan-chinh-hang; quyền lợi bảo hành, chỉnh gọng → che-do-bao-hanh
+LINK_VAO_TU: gia-thay-trong-kinh-can-vien-loan-chinh-hang, top-5-dia-chi-cat-trong-kinh-can-vien-loan-uy-tin-tai-tp-hcm
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và 9 bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-eyeglasses-tRIx_NfMNYA; Unsplash (Unsplash License) https://unsplash.com/photos/eyeglasses-with-black-frames-0R1ci4Rb9jU; Unsplash (Unsplash License) https://unsplash.com/photos/three-pairs-of-modern-eyeglasses-on-a-dark-background-PHRe-53FyRg
+NGUON_THAM_KHAO: All About Vision – Can you replace lenses in glasses (https://www.allaboutvision.com/eyewear/eyeglasses/lenses/replacement-lenses/); ZEISS – Old spectacle lenses, new frames (https://www.zeiss.com/vision-care/en/eye-health-and-care/understanding-vision/old-spectacle-lenses-new-spectacle-frames.html); giá: dữ liệu của EYEMEDI

@@ -1,0 +1,35 @@
+TIEU_DE: Đeo kính áp tròng đi bơi, đi tắm có được không?
+TITLE: Đeo kính áp tròng đi bơi, đi tắm được không? | EYEMEDI
+SLUG: deo-kinh-ap-trong-di-boi-di-tam
+TU_KHOA_CHINH: đeo kính áp tròng đi bơi
+TU_KHOA_PHU: đeo lens đi tắm, đeo lens đi biển, lens dính nước máy, kính bơi cận, viêm giác mạc do amip
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Đeo kính áp tròng đi bơi, đi tắm không được khuyến cáo vì nước có thể mang vi khuẩn, amip gây viêm giác mạc. Cách xử lý khi lens dính nước và lựa chọn thay thế.
+NGAY_DANG: 2026-12-22
+DOAN_MO_DAU: Đeo kính áp tròng đi bơi hay đi tắm đều không nên, kể cả hồ có khử clo. Nước máy, nước hồ và nước biển có thể đưa vi sinh vật vào giữa lens và giác mạc. Hãy tháo lens trước khi xuống nước và dùng kính bơi có độ nếu cần nhìn rõ.
+ANH_RIENG:
+anh-rieng/deo-kinh-ap-trong-di-boi-di-tam-1.jpg | Người dùng cầm vỉ kính áp tròng cạnh bồn rửa có vòi nước
+anh-rieng/deo-kinh-ap-trong-di-boi-di-tam-2.jpg | Cận cảnh mắt, vùng giác mạc cần được bảo vệ khi đeo kính áp tròng
+anh-rieng/deo-kinh-ap-trong-di-boi-di-tam-3.jpg | Mắt nhìn dưới ánh nắng, minh họa bài đeo lens đi bơi
+H2_1: Vì sao lens và nước không hợp nhau?
+NOI_DUNG_1: <p>Lens mềm hút nước nên có thể phồng, đổi dáng, bám chặt vào mắt và làm trầy giác mạc. Vết trầy nhỏ lại là cửa ngõ cho vi khuẩn.</p><p>Đáng lo nhất là Acanthamoeba, một loại amip có trong nước máy, ao hồ và nước giếng. Viêm giác mạc do amip hiếm gặp nhưng rất đau, có thể phải điều trị nhiều tháng đến hơn một năm và để lại sẹo, giảm thị lực. Clo trong hồ bơi không loại bỏ được hết mầm bệnh.</p>
+H2_2: Lỡ để lens dính nước thì làm gì?
+NOI_DUNG_2: <ul><li>Rửa tay bằng xà phòng, lau khô rồi tháo lens càng sớm càng tốt.</li><li>Lens một ngày: bỏ luôn, không đeo lại.</li><li>Lens dùng nhiều lần: bỏ, hoặc chà rửa và ngâm khử khuẩn qua đêm trong dung dịch mới trước khi đeo.</li><li>Không rửa lens bằng nước máy, nước đóng chai hay nước bọt.</li><li>Nghỉ lens và theo dõi mắt.</li></ul><p>Mắt đỏ, đau, chảy nước mắt, sợ ánh sáng hoặc nhìn mờ thì ngưng lens và đi khám ngay, nói rõ với bác sĩ là lens đã dính nước.</p>
+H2_3: Cận mà muốn bơi thì dùng gì?
+NOI_DUNG_3: <p>Kính bơi có độ là cách gọn nhất: bạn vẫn nhìn rõ mà không cần lens. Người loạn nên hỏi kỹ, vì nhiều mẫu làm sẵn chỉ có độ cận. Khi đi biển, hãy mang theo kính gọng và hộp đựng để thay ngay sau khi tháo lens.</p><p>Đi tắm, gội đầu, xông hơi cũng nên tháo lens trước. Nếu hay vội, chọn <a href="/nen-chon-lens-1-ngay-hay-lens-1-thang.html">lens dùng một ngày</a> để tháo bỏ dễ hơn, nhưng vẫn không đeo khi xuống nước. Mắt khô rát sau khi bơi, xem thêm <a href="/deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao.html">cách xử lý khô mắt ở người đeo lens</a>. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Cần kính gọng dự phòng cho ngày đi bơi, đi biển? Đến EYEMEDI đo mắt miễn phí và được hướng dẫn dùng lens an toàn.
+HOI_1: Đeo kính bơi bên ngoài lens có an toàn không?
+DAP_1: Kính bơi kín giúp giảm nước vào mắt nhưng không chặn tuyệt đối. Cách an toàn hơn vẫn là tháo lens và dùng kính bơi có độ.
+HOI_2: Bơi xong bao lâu thì đeo lens lại được?
+DAP_2: Không có mốc chung. Hãy chờ mắt hết đỏ, hết cộm, rửa tay sạch rồi đeo lens mới hoặc lens đã khử khuẩn đủ thời gian. Còn khó chịu thì chưa đeo.
+HOI_3: Rửa mặt khi đang đeo lens có sao không?
+DAP_3: Nên rửa mặt trước khi đeo hoặc sau khi tháo lens. Nếu buộc phải rửa, nhắm kín mắt và tránh để nước máy bắn vào.
+SAN_PHAM: lens-can-loan, pk-hop-kinh-eyemedi, eye-coffret-first-make, eye-coffret-base-make, eye-coffret-rich-make, kinh-mat-nu-350, razza-sports, vidic-ems
+LIEN_QUAN: deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao | Đeo kính áp tròng bị khô mắt phải làm sao; nen-chon-lens-1-ngay-hay-lens-1-thang | Nên chọn lens 1 ngày hay 1 tháng; cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau | Cách đeo kính áp tròng cho người mới
+LINK_TRONG_BAI: lens dùng một ngày → nen-chon-lens-1-ngay-hay-lens-1-thang; cách xử lý khô mắt ở người đeo lens → deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao
+LINK_VAO_TU: cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau, nen-chon-lens-1-ngay-hay-lens-1-thang
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và 9 bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/person-holding-blue-and-white-plastic-pack-KJOAin3cego; Unsplash (Unsplash License) https://unsplash.com/photos/persons-blue-and-black-eye-bLk6-GbpJkw; Unsplash (Unsplash License) https://unsplash.com/photos/persons-eye-in-close-up-photography-nzZ3brz0CkQ
+NGUON_THAM_KHAO: CDC – Keeping water away from contact lenses (https://www.cdc.gov/contact-lenses/about/healthy-habits-keeping-water-away-from-contact-lenses.html); Bệnh viện Tâm Anh – Viêm giác mạc do amip (https://tamanhhospital.vn/viem-giac-mac-do-amip/); Nhà thuốc Long Châu – Có nên đeo lens khi bơi (https://nhathuoclongchau.com.vn/bai-viet/co-nen-deo-lens-khi-boi-khong-nhung-chu-y-khi-su-dung-lens-duoi-nuoc.html)

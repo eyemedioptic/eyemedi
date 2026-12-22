@@ -1,0 +1,35 @@
+TIEU_DE: Đeo kính loạn thị bị chóng mặt: bao lâu thì quen?
+TITLE: Đeo kính loạn thị bị chóng mặt, bao lâu quen? | EYEMEDI
+SLUG: deo-kinh-loan-thi-bi-chong-mat
+TU_KHOA_CHINH: đeo kính loạn thị bị chóng mặt
+TU_KHOA_PHU: đeo kính loạn bao lâu thì quen, kính mới bị choáng, kính loạn nhìn nghiêng, tròng kính loạn thị, đeo kính mới nhức đầu
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Đeo kính loạn thị bị chóng mặt những ngày đầu thường do mắt chưa quen tròng trụ. Xem bao lâu thì hết, cách tập đeo và dấu hiệu cần mang kính đi kiểm tra.
+NGAY_DANG: 2026-12-22
+DOAN_MO_DAU: Đeo kính loạn thị bị chóng mặt trong vài ngày đầu là chuyện khá thường gặp, vì não cần thời gian làm quen hình ảnh mới. Đa số người đeo thấy dễ chịu sau vài ngày, một số cần đến khoảng hai tuần. Quá mốc đó vẫn choáng thì nên kiểm tra lại kính và độ.
+ANH_RIENG:
+anh-rieng/deo-kinh-loan-thi-bi-chong-mat-1.jpg | Người phụ nữ đeo kính, chạm tay lên sống mũi vì mỏi mắt khi đeo kính loạn thị
+anh-rieng/deo-kinh-loan-thi-bi-chong-mat-2.jpg | Bảng chữ đo thị lực dùng khi kiểm tra lại độ loạn
+anh-rieng/deo-kinh-loan-thi-bi-chong-mat-3.jpg | Đo khúc xạ bằng máy để kiểm tra độ cầu, độ loạn và trục
+H2_1: Vì sao kính loạn dễ gây choáng?
+NOI_DUNG_1: <p>Tròng kính loạn là tròng trụ: công suất thay đổi theo hướng, đi kèm một thông số gọi là trục. Nhờ vậy ảnh rõ hơn, nhưng lúc mới đeo bạn có thể thấy nền nhà nghiêng, mép bàn cong hay khoảng cách bị sai.</p><p>Cảm giác này rõ hơn ở người:</p><ul><li>lần đầu đeo kính;</li><li>có độ loạn cao hoặc vừa tăng độ nhiều;</li><li>đổi sang gọng to, cong hơn gọng cũ;</li><li>chuyển sang kính đa tròng.</li></ul>
+H2_2: Cách làm quen với kính loạn mới
+NOI_DUNG_2: <ul><li>Đeo kính đều mỗi ngày. Nếu quá khó chịu, bắt đầu 1–2 giờ rồi tăng dần.</li><li>Không đổi qua lại với kính độ cũ, vì mắt sẽ phải làm quen lại từ đầu.</li><li>Tập ở nhà trước. Khi còn choáng, chưa nên lái xe hay leo cầu thang vội.</li><li>Quay cả đầu khi nhìn sang bên thay vì chỉ liếc mắt qua mép tròng.</li><li>Giữ gọng ngay ngắn: gọng xệ hoặc lệch làm trục loạn xoay sai hướng.</li></ul>
+H2_3: Khi nào cần mang kính đi kiểm tra?
+NOI_DUNG_3: <p>Sau một đến hai tuần vẫn nhức đầu, nhìn mờ hoặc chóng mặt, hãy quay lại nơi cắt kính. Kỹ thuật viên sẽ so tròng với toa: độ cầu, độ loạn, trục, tâm quang học, rồi chỉnh gọng. Nếu kính đúng toa, bạn cần đo lại theo <a href="/quy-trinh-do-kham-mat-cat-kinh-chuan.html">quy trình đo khám mắt đầy đủ</a>.</p><p>Người không hợp kính gọng có thể hỏi thêm về <a href="/kinh-ap-trong-loan-thi-toric-la-gi.html">lens dành cho mắt loạn</a>. Chóng mặt dữ dội, nhìn đôi, đau mắt hoặc mờ đột ngột thì đi khám ngay, không chờ quen kính. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Kính loạn đeo lâu vẫn choáng? Mang kính và toa đến EYEMEDI để được kiểm tra độ, trục, chỉnh gọng và đo mắt miễn phí.
+HOI_1: Kính loạn chỉ đeo khi cần có được không?
+DAP_1: Tùy độ loạn và nhu cầu nhìn, bạn hãy theo tư vấn của người khám. Riêng giai đoạn mới nhận kính, đeo đều sẽ giúp quen nhanh hơn đeo ngắt quãng.
+HOI_2: Trục loạn lệch vài độ có ảnh hưởng không?
+DAP_2: Có thể ảnh hưởng, nhất là khi độ loạn cao: ảnh kém nét, mắt dễ mỏi. Vì vậy cần đo trục cẩn thận và giữ gọng cân khi đeo.
+HOI_3: Trẻ em mới đeo kính loạn kêu chóng mặt phải làm sao?
+DAP_3: Cho trẻ đeo tăng dần trong môi trường quen thuộc và theo dõi. Nếu sau một đến hai tuần trẻ vẫn khó chịu, né đeo kính hoặc nheo mắt, hãy đưa trẻ đi đo khám lại.
+SAN_PHAM: pk-dem-mui-silicon, trong-phu-vang-156, trong-perfect-uv-u6, da-trong-156-hsmc, trong-trang-cung-156, p-ormegar-2207, merriandy-29392, gold-optic-2231
+LIEN_QUAN: quy-trinh-do-kham-mat-cat-kinh-chuan | Quy trình đo khám mắt trước khi cắt kính; mat-bi-nhoe-mo-nguyen-nhan-do-dau-va-cach-dieu-tri | Mắt bị nhòe mờ do đâu; kinh-da-trong-la-gi-ai-nen-dung | Kính đa tròng là gì, ai nên dùng
+LINK_TRONG_BAI: quy trình đo khám mắt đầy đủ → quy-trinh-do-kham-mat-cat-kinh-chuan; lens dành cho mắt loạn → kinh-ap-trong-loan-thi-toric-la-gi
+LINK_VAO_TU: quy-trinh-do-kham-mat-cat-kinh-chuan, kinh-ap-trong-loan-thi-toric-la-gi
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và 9 bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/a-woman-wearing-glasses-looks-intently-at-something-QrE4gOMnV-M; Unsplash (Unsplash License) https://unsplash.com/photos/a-close-up-of-an-eye-chart-on-a-wall-jnRAF4U_V5A; Unsplash (Unsplash License) https://unsplash.com/photos/a-woman-using-a-machine-to-check-out-a-product-8RPMuGbU_Q8
+NGUON_THAM_KHAO: Cleveland Clinic – How long does it take to adjust to new glasses (https://health.clevelandclinic.org/how-long-does-it-take-to-adjust-to-new-glasses); Bệnh viện Tâm Anh – Loạn thị đeo kính gì (https://tamanhhospital.vn/loan-thi-deo-kinh-gi/)

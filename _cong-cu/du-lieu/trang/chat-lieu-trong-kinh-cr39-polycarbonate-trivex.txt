@@ -1,0 +1,35 @@
+TIEU_DE: Chất liệu tròng kính: CR-39, polycarbonate hay Trivex?
+TITLE: Chất liệu tròng kính: CR-39, poly hay Trivex? | EYEMEDI
+SLUG: chat-lieu-trong-kinh-cr39-polycarbonate-trivex
+TU_KHOA_CHINH: chất liệu tròng kính
+TU_KHOA_PHU: các loại tròng mắt kính, tròng CR-39 là gì, tròng polycarbonate, tròng Trivex, tròng kính chống va đập, tròng kính nhựa hay thủy tinh
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: không
+MO_TA_SEO: Chất liệu tròng kính khác nhau ở độ trong, trọng lượng và sức chịu va đập. So sánh CR-39, polycarbonate, Trivex, nhựa chiết suất cao và gợi ý chọn.
+NGAY_DANG: 2026-12-22
+DOAN_MO_DAU: Chất liệu tròng kính quyết định kính nặng hay nhẹ, dễ vỡ hay bền, ảnh có trong hay không. Nói gọn: CR-39 trong và kinh tế, polycarbonate chịu va đập, Trivex vừa nhẹ vừa trong, còn nhựa chiết suất cao dành cho người độ cao muốn tròng mỏng.
+ANH_RIENG:
+anh-rieng/chat-lieu-trong-kinh-cr39-polycarbonate-trivex-1.jpg | Kính gọng trong đặt trên bảng chữ, thấy rõ chất liệu tròng kính
+anh-rieng/chat-lieu-trong-kinh-cr39-polycarbonate-trivex-2.jpg | Kính gọng nhựa nâu với tròng trong suốt
+anh-rieng/chat-lieu-trong-kinh-cr39-polycarbonate-trivex-3.jpg | Hai chiếc kính gọng trong đặt cạnh tách trà
+H2_1: Bốn nhóm chất liệu thường gặp
+NOI_DUNG_1: <ul><li><b>CR-39:</b> nhựa cứng, chiết suất khoảng 1.50, nặng chừng một nửa thủy tinh, ảnh trong. Cần thêm lớp phủ để chống tia UV.</li><li><b>Polycarbonate:</b> chiết suất 1.586, chịu va đập tốt, tự chặn UV, nhưng bề mặt mềm nên cần phủ chống xước.</li><li><b>Trivex:</b> chiết suất 1.53, nhẹ nhất trong nhóm (tỷ trọng khoảng 1,11), cũng chịu va đập và chặn UV.</li><li><b>Nhựa chiết suất cao:</b> lên đến 1.74, mỏng hơn CR-39 ở cùng độ và nên có lớp chống phản quang.</li></ul><p>Thủy tinh rất trong nhưng nặng, dễ vỡ nên nay ít dùng.</p>
+H2_2: Chỉ số Abbe nói lên điều gì?
+NOI_DUNG_2: <p>Abbe cho biết tròng tán sắc nhiều hay ít. Số càng cao, viền màu quanh vật sáng càng ít khi nhìn qua mép tròng. Polycarbonate khoảng 30, Trivex khoảng 43–45, thủy tinh crown khoảng 59.</p><p>Với độ thấp, nhiều người không nhận ra khác biệt. Độ cao thì dễ thấy hơn, nên đừng chỉ nhìn vào độ mỏng. Muốn cân giữa mỏng và giá, xem <a href="/chiet-suat-trong-kinh-nen-chon-loai-nao.html">cách chọn chiết suất theo độ cận</a>.</p>
+H2_3: Chọn chất liệu theo nhu cầu
+NOI_DUNG_3: <ul><li><b>Độ nhẹ, đeo hằng ngày:</b> CR-39 hoặc nhựa 1.56 là đủ.</li><li><b>Trẻ em, chơi thể thao, gọng khoan:</b> hỏi polycarbonate hoặc Trivex.</li><li><b>Độ cao:</b> nhựa 1.67 hoặc 1.74, đi cùng gọng nhỏ.</li><li><b>Làm việc có mảnh bắn:</b> dùng kính bảo hộ đạt chuẩn, không dựa vào kính cận thường.</li></ul><p>EYEMEDI có tròng 1.56, 1.60, 1.67 và 1.74; loại khác nên gọi hỏi trước. Bạn có thể đối chiếu <a href="/trong-kinh-can-vien-loan.html">bảng giá tròng kính</a> để chọn vừa ngân sách.</p>
+LOI_KEU_GOI: Chưa biết chọn chất liệu nào? Đến EYEMEDI đo mắt miễn phí, cầm thử tròng mẫu và nghe tư vấn theo đúng độ của bạn.
+HOI_1: Tròng polycarbonate có vỡ không?
+DAP_1: Vật liệu này chịu va đập tốt hơn nhựa thường và thủy tinh, nhưng không phải không thể hỏng. Tròng vẫn có thể trầy, nứt nếu lực quá mạnh hoặc lắp sai.
+HOI_2: Làm sao biết tròng của mình bằng chất liệu gì?
+DAP_2: Xem bao bì hoặc thẻ bảo hành: thường ghi chiết suất, lớp phủ và tên vật liệu. Nhìn bằng mắt rất khó phân biệt, bạn nên hỏi nơi cắt kính.
+HOI_3: Tròng nhựa có chống tia UV sẵn không?
+DAP_3: Tùy loại. Polycarbonate và Trivex chặn UV từ vật liệu; CR-39 cần lớp phủ hoặc phụ gia. Hãy tìm thông tin UV400 trên bao tròng.
+SAN_PHAM: kinh-bao-ho-victor, da-trong-156-photo-gray, da-trong-158-kts-vien, da-trong-156-hsmc, trong-160-as-blue-control, trong-156-uv420-blue-cut, swallow-m2027, mayblass-s11890
+LIEN_QUAN: chiet-suat-trong-kinh-nen-chon-loai-nao | Chiết suất tròng kính 1.56, 1.60 hay 1.67; top-10-trong-kinh-can-tot-va-pho-bien-nhat-hien-nay | Top tròng kính cận phổ biến; trong-kinh-doi-mau-co-tot-khong | Tròng kính đổi màu có tốt không
+LINK_TRONG_BAI: cách chọn chiết suất theo độ cận → chiet-suat-trong-kinh-nen-chon-loai-nao; bảng giá tròng kính → trong-kinh-can-vien-loan
+LINK_VAO_TU: chiet-suat-trong-kinh-nen-chon-loai-nao, top-10-trong-kinh-can-tot-va-pho-bien-nhat-hien-nay
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và 9 bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/glasses-sit-on-an-eye-chart-LsVix48R7hs; Unsplash (Unsplash License) https://unsplash.com/photos/a-pair-of-glasses-sitting-on-top-of-a-table-EE7DRCzQDoc; Unsplash (Unsplash License) https://unsplash.com/photos/two-pairs-of-glasses-and-a-cup-on-fabric-YC6h3oEiLxc
+NGUON_THAM_KHAO: All About Vision – Cách chọn tròng kính (https://www.allaboutvision.com/vi/eyewear/eyeglasses/lenses/how-to-choose/); Vision Center – Trivex (https://www.visioncenter.org/eyeglasses/trivex); Zenni – Polycarbonate vs Trivex (https://www.zennioptical.com/blog/polycarbonate-vs-trivex-lenses/)

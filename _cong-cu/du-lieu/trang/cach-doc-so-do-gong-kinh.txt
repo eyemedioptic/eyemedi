@@ -1,0 +1,35 @@
+TIEU_DE: Cách đọc số đo gọng kính 52-18-140 và chọn đúng size
+TITLE: Cách đọc số đo gọng kính 52-18-140 chuẩn size | EYEMEDI
+SLUG: cach-doc-so-do-gong-kinh
+TU_KHOA_CHINH: cách đọc số đo gọng kính
+TU_KHOA_PHU: thông số gọng kính 52-18-140, size gọng kính, chiều dài càng kính, cầu kính là gì, gọng kính bao nhiêu mm là vừa
+DANH_MUC: Gọng kính cận
+SLUG_DANH_MUC: gong-kinh
+Y_KHOA: không
+MO_TA_SEO: Cách đọc số đo gọng kính in trong càng: 52-18-140 là rộng tròng, cầu kính và dài càng tính bằng mm. Mẹo chọn size vừa mặt, không tuột, không hằn mũi.
+NGAY_DANG: 2026-12-22
+DOAN_MO_DAU: Cách đọc số đo gọng kính rất đơn giản: dãy 52-18-140 in ở mặt trong càng nghĩa là tròng rộng 52 mm, cầu kính 18 mm và càng dài 140 mm. Nhìn đúng ba con số này, bạn có thể tìm gọng mới cùng cỡ với chiếc đang đeo vừa mà không phải đoán.
+ANH_RIENG:
+anh-rieng/cach-doc-so-do-gong-kinh-1.jpg | Mặt trong càng kính in dãy số đo gọng kính 50-19-145
+anh-rieng/cach-doc-so-do-gong-kinh-2.jpg | Gọng kính nhựa vân đồi mồi, ví dụ khi xem độ rộng tròng và cầu kính
+anh-rieng/cach-doc-so-do-gong-kinh-3.jpg | Gọng kính tròn càng kim loại đặt trên nền sáng
+H2_1: Ba con số trên gọng kính nghĩa là gì?
+NOI_DUNG_1: <ul><li><b>Số thứ nhất – độ rộng tròng:</b> thường trong khoảng 40–62 mm, đo theo chiều ngang của một bên tròng.</li><li><b>Số thứ hai – cầu kính:</b> khoảng cách giữa hai tròng, phần nằm trên sống mũi, phổ biến 14–24 mm.</li><li><b>Số thứ ba – chiều dài càng:</b> từ bản lề đến hết đuôi càng, thường 120–150 mm.</li></ul><p>Dãy số hay nằm ở mặt trong càng trái, càng phải hoặc sau cầu mũi. Có hãng chèn ô vuông nhỏ giữa hai số đầu, ví dụ 50□19-145, cách hiểu không đổi. Các chữ còn lại thường là mã mẫu và mã màu.</p>
+H2_2: Chọn size gọng kính vừa mặt thế nào?
+NOI_DUNG_2: <p>Hãy lấy chiếc kính đang đeo thoải mái làm chuẩn, ghi lại dãy số rồi tìm gọng có số đo gần giống. Khi thử, kiểm tra bốn điểm:</p><ul><li>Mắt nằm gần giữa tròng theo chiều ngang.</li><li>Bề ngang gọng xấp xỉ bề ngang khuôn mặt, càng không ép thái dương.</li><li>Cầu kính tựa đều hai bên mũi, không trượt khi cúi đầu.</li><li>Đuôi càng ôm sau tai, không cấn.</li></ul><p>Size chỉ là một nửa câu chuyện; về kiểu dáng, bạn xem thêm <a href="/cach-chon-gong-kinh-hop-khuon-mat.html">gọng nào hợp với từng khuôn mặt</a>.</p>
+H2_3: Vì sao cùng số đo mà đeo vẫn khác?
+NOI_DUNG_3: <p>Ba con số không cho biết độ cong của mặt gọng, chiều cao tròng, độ dày viền hay kiểu đệm mũi. Vì vậy hai gọng cùng ghi 52-18-140 vẫn có thể một chiếc vừa, một chiếc chật.</p><p>Người cận cao nên để ý thêm độ rộng tròng: tròng càng lớn, mép kính càng dày và nặng. Chọn cỡ nhỏ hơn kết hợp <a href="/chiet-suat-trong-kinh-nen-chon-loai-nao.html">tròng chiết suất cao</a> sẽ gọn hơn. Nếu gọng chỉ hơi rộng, kỹ thuật viên có thể nắn càng hoặc thay đệm mũi trước khi bạn nghĩ đến việc mua chiếc mới.</p>
+LOI_KEU_GOI: Mang chiếc kính đang đeo đến EYEMEDI để được đọc số đo, thử gọng cùng cỡ và đo mắt miễn phí, 08:30 – 21:30 hằng ngày.
+HOI_1: Không thấy số đo in trên gọng kính thì làm sao?
+DAP_1: Số có thể đã mờ hoặc hãng không in. Bạn dùng thước milimet đo bề ngang một bên tròng, khoảng cách giữa hai tròng và chiều dài càng, hoặc nhờ cửa hàng kính đo giúp.
+HOI_2: Số đo gọng kính có phải là khoảng cách đồng tử không?
+DAP_2: Không. Khoảng cách đồng tử (PD) là số đo của mắt, dùng để đặt đúng tâm tròng. Số in trên gọng chỉ mô tả kích thước chiếc gọng.
+HOI_3: Lệch vài milimet so với gọng cũ có sao không?
+DAP_3: Lệch 1–2 mm thường vẫn đeo được sau khi chỉnh gọng. Nếu lệch nhiều hơn, nhất là ở cầu kính, bạn nên đeo thử trực tiếp trước khi mua.
+SAN_PHAM: pk-dem-mui-silicon, pk-boc-cang-silicon, p-sufiar-2804, vidic-8840, mayblass-24030, tommy-gold-titanium-ip, gold-optic-2231, kingbraver-6413
+LIEN_QUAN: cach-chon-gong-kinh-hop-khuon-mat | Cách chọn gọng kính hợp khuôn mặt; gong-kinh-titan-co-tot-khong | Gọng kính titan có tốt không; gong-kinh-can-nu | Gọng kính cận nữ
+LINK_TRONG_BAI: gọng nào hợp với từng khuôn mặt → cach-chon-gong-kinh-hop-khuon-mat; tròng chiết suất cao → chiet-suat-trong-kinh-nen-chon-loai-nao
+LINK_VAO_TU: cach-chon-gong-kinh-hop-khuon-mat, gong-kinh-titan-co-tot-khong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và 9 bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/black-and-brown-framed-eyeglasses-s7gRHGEmX78; Unsplash (Unsplash License) https://unsplash.com/photos/tortoiseshell-eyeglasses-on-a-neutral-background-kQRtNeFxAcw; Unsplash (Unsplash License) https://unsplash.com/photos/brown-framed-eyeglasses-on-white-surface-PnsfHpDrY5o
+NGUON_THAM_KHAO: All About Vision – Các con số trên gọng kính (https://www.allaboutvision.com/vi-vn/eyeglasses/frames/eyeglass-frame-size/); ZEISS – Old spectacle lenses, new frames (https://www.zeiss.com/vision-care/en/eye-health-and-care/understanding-vision/old-spectacle-lenses-new-spectacle-frames.html)

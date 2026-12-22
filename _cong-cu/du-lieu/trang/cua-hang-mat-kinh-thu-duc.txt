@@ -1,0 +1,35 @@
+TIEU_DE: Cửa hàng mắt kính Thủ Đức gần Bến xe Miền Đông mới
+TITLE: Cửa hàng mắt kính Thủ Đức gần BX Miền Đông mới | EYEMEDI
+SLUG: cua-hang-mat-kinh-thu-duc
+TU_KHOA_CHINH: cửa hàng mắt kính Thủ Đức
+TU_KHOA_PHU: mắt kính Thủ Đức, tiệm kính Hoàng Hữu Nam, cắt kính cận Thủ Đức, mắt kính gần Suối Tiên, mắt kính Long Bình
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: không
+MO_TA_SEO: Cửa hàng mắt kính Thủ Đức của EYEMEDI tại 486 Hoàng Hữu Nam, P. Long Bình: đường đi từ metro, xe buýt, bến xe, đo mắt miễn phí và việc cần chuẩn bị.
+NGAY_DANG: 2026-12-22
+DOAN_MO_DAU: Cửa hàng mắt kính Thủ Đức của EYEMEDI nằm ở 486 Hoàng Hữu Nam, Phường Long Bình, cùng tuyến đường với Bến xe Miền Đông mới. Cửa hàng mở 08:30 – 21:30 hằng ngày, đo mắt miễn phí, hợp với người ở khu Long Bình, Suối Tiên hoặc khách chờ xe cần sửa, thay kính.
+ANH_RIENG:
+anh-rieng/cua-hang-mat-kinh-thu-duc-1.jpg | Nhiều mẫu gọng kính xếp hàng tại cửa hàng mắt kính – ảnh minh họa
+anh-rieng/cua-hang-mat-kinh-thu-duc-2.jpg | Kệ gọng kính dưới ánh đèn cửa hàng – ảnh minh họa
+anh-rieng/cua-hang-mat-kinh-thu-duc-3.jpg | Bảng chữ cái dùng khi đo thị lực
+H2_1: Đường đến 486 Hoàng Hữu Nam
+NOI_DUNG_1: <ul><li><b>Metro số 1:</b> đi đến ga cuối Bến xe Suối Tiên. Ga nằm cạnh Bến xe Miền Đông mới, từ đây gọi xe công nghệ hoặc đi tiếp theo đường Hoàng Hữu Nam.</li><li><b>Xe buýt:</b> các tuyến 55, 56, 76, 93, 150 có dừng ở bến xe theo thông tin đã công bố; nên xem lại lộ trình trước khi đi.</li><li><b>Xe máy, ô tô:</b> theo Xa lộ Hà Nội về hướng Suối Tiên rồi rẽ vào Hoàng Hữu Nam. Bến xe ở số 501, dễ lấy làm mốc.</li></ul><p>Chưa rõ đường, bạn gọi hotline <a href="tel:0967190005">0967 190 005</a> để được chỉ dẫn.</p>
+H2_2: Ai nên ghé chi nhánh này?
+NOI_DUNG_2: <p>Sinh viên và người đi làm quanh khu Suối Tiên có thể ghé sau giờ học, giờ làm vì cửa hàng mở đến tối. Khách đi xe đường dài nên đến sớm, vì kính gãy ốc, xệ càng thường xử lý nhanh, còn cắt tròng cần thời gian đo và mài lắp.</p><p>Gọng kính cận tại EYEMEDI có giá từ 450.000đ, tròng 1.56 tráng cứng từ 150.000đ. Muốn dự trù trước, bạn xem <a href="/cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot.html">chi phí cắt kính cận trọn bộ</a>.</p>
+H2_3: Chuẩn bị gì trước khi đến?
+NOI_DUNG_3: <ul><li>Mang kính đang đeo và toa cũ nếu còn.</li><li>Để mắt nghỉ một lúc sau khi dùng máy tính hoặc đi đường nắng.</li><li>Người đeo kính áp tròng nên báo trước để được dặn thời gian tháo lens trước khi đo.</li><li>Cần tròng độ cao, đa tròng hay một mẫu gọng cụ thể thì gọi hỏi hàng trước.</li></ul><p>EYEMEDI là đơn vị đăng bài này. Nếu ở xa Long Bình, bạn chọn <a href="/tiem-kinh-mat-gan-day-tai-tphcm.html">chi nhánh EYEMEDI gần nhà hơn</a> cho tiện quay lại chỉnh kính.</p>
+LOI_KEU_GOI: Đặt lịch đo mắt miễn phí tại EYEMEDI 486 Hoàng Hữu Nam, Phường Long Bình, TP.HCM. Hotline 0967 190 005, 08:30 – 21:30 hằng ngày.
+HOI_1: Mắt kính EYEMEDI Thủ Đức ở địa chỉ nào?
+DAP_1: Chi nhánh ở 486 Hoàng Hữu Nam, Phường Long Bình, TP.HCM, thuộc khu vực TP. Thủ Đức cũ, cùng đường với Bến xe Miền Đông mới.
+HOI_2: Buổi tối có đo mắt ở Long Bình được không?
+DAP_2: Được. Cửa hàng mở đến 21:30; bạn nên đến trước giờ đóng cửa ít nhất một tiếng để đủ thời gian đo, thử kính và chọn gọng.
+HOI_3: Đang chờ xe ở bến, kính bị gãy ốc có sửa kịp không?
+DAP_3: Siết ốc, chỉnh càng thường làm nhanh. Bạn nên gọi 0967 190 005 mô tả tình trạng kính trước để ước lượng thời gian, tránh trễ chuyến.
+SAN_PHAM: pk-hop-kinh-eyemedi, kingbraver-6413, p-sufiar-lv28018, mayblass-24030, trong-phu-vang-156, da-trong-156-hsmc, kinh-mat-nam-oxfrd, pk-dem-mui-silicon
+LIEN_QUAN: tiem-kinh-mat-gan-day-tai-tphcm | Tiệm kính mắt gần đây tại TP.HCM; cach-chon-cua-hang-kinh-mat-uy-tin | 6 tiêu chí chọn cửa hàng kính mắt; dat-lich-do-mat | Đặt lịch đo mắt miễn phí
+LINK_TRONG_BAI: chi phí cắt kính cận trọn bộ → cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot; chi nhánh EYEMEDI gần nhà hơn → tiem-kinh-mat-gan-day-tai-tphcm
+LINK_VAO_TU: tiem-kinh-mat-gan-day-tai-tphcm, cach-chon-cua-hang-kinh-mat-uy-tin
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và 9 bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/eyeglasses-lot-G8ioIHUDfNc; Unsplash (Unsplash License) https://unsplash.com/photos/close-up-photo-of-eyeglasses-rack-5hC2YalkXHw; Unsplash (Unsplash License) https://unsplash.com/photos/medical-eye-test-0are122T4ho
+NGUON_THAM_KHAO: MIA.vn – Bến xe Miền Đông mới (https://mia.vn/cam-nang-du-lich/ben-xe-mien-dong-lon-nhat-tphcm-16107); HCMC Metro – Ga Bến xe Suối Tiên (https://hochiminhcitymetro.com/line-1/suoi-tien/); địa chỉ, giờ làm việc, giá: dữ liệu của EYEMEDI
