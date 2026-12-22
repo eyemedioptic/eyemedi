@@ -1,0 +1,35 @@
+TIEU_DE: Hướng dẫn thực hành kỹ thuật khúc xạ mắt kính cho người mới vào ngành
+TITLE: Thực hành kỹ thuật khúc xạ cho người mới vào nghề | EYEMEDI
+SLUG: huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi
+TU_KHOA_CHINH: thực hành kỹ thuật khúc xạ
+TU_KHOA_PHU: kỹ thuật khúc xạ mắt kính, quy trình đo khúc xạ, khúc xạ chủ quan, soi bóng đồng tử, học nghề khúc xạ
+DANH_MUC: Kiến thức mắt
+SLUG_DANH_MUC: kien-thuc-mat
+Y_KHOA: có
+MO_TA_SEO: Hướng dẫn thực hành kỹ thuật khúc xạ cho người mới: quy trình đo thị lực, khúc xạ khách quan, chủ quan, cân bằng hai mắt và lỗi hay gặp. Học nghề tại EYEMEDI.
+NGAY_DANG: 2026-12-22
+DOAN_MO_DAU: Thực hành kỹ thuật khúc xạ là kỹ năng cốt lõi của người làm nghề mắt kính: đo đúng độ để cắt kính giúp khách nhìn rõ và đeo thoải mái. Người mới nên nắm chắc quy trình chuẩn theo thứ tự, luyện tập có người hướng dẫn và biết khi nào phải chuyển khách đến bác sĩ chuyên khoa mắt.
+ANH_RIENG:
+anh-rieng/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi-1.jpg | Kỹ thuật viên thực hành đo khúc xạ cho khách bằng máy thử kính phoropter
+anh-rieng/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi-2.jpg | Khách hàng nhìn qua máy thử kính trong bước khúc xạ chủ quan
+anh-rieng/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi-3.jpg | Bảng thị lực chữ cái dùng đo thị lực trước và sau khi chỉnh kính
+H2_1: Bước 1: Hỏi bệnh sử, đo thị lực và kiểm tra kính cũ
+NOI_DUNG_1: <p>Bắt đầu bằng việc hỏi nhu cầu nhìn (đọc sách, máy tính, lái xe), tiền sử bệnh mắt, bệnh toàn thân và thời điểm đổi kính gần nhất. Tiếp theo đo thị lực từng mắt khi không đeo kính bằng bảng thị lực ở đúng khoảng cách, thử thêm lỗ kính châm (pinhole) để ước lượng mức cải thiện. Nếu khách có kính cũ, đo độ bằng máy đo độ kính để có điểm so sánh.</p>
+H2_2: Bước 2: Khúc xạ khách quan và khúc xạ chủ quan
+NOI_DUNG_2: <p>Khúc xạ khách quan cho số đo ban đầu bằng máy đo khúc xạ tự động hoặc soi bóng đồng tử (retinoscopy). Sau đó làm khúc xạ chủ quan với máy thử kính hoặc gọng thử và hộp kính thử: tìm độ cầu theo nguyên tắc "độ cộng tối đa cho thị lực tốt nhất", tinh chỉnh trục và độ loạn bằng trụ chéo Jackson, kiểm tra lại độ cầu bằng test hai màu đỏ – xanh.</p><p>Cuối cùng cân bằng hai mắt, đo độ đọc gần cho người trên 40 tuổi, đo khoảng cách đồng tử và cho khách đeo thử, đi lại vài phút trước khi chốt đơn kính.</p>
+H2_3: Lỗi người mới hay gặp và khi nào cần chuyển bác sĩ
+NOI_DUNG_3: <ul><li>Cho độ cận quá tay, khiến khách mỏi mắt, nhức đầu.</li><li>Bỏ qua cân bằng hai mắt hoặc không cho khách đeo thử.</li><li>Ghi sai trục loạn thị khi chép đơn.</li></ul><p>Cần chuyển khách đến bác sĩ chuyên khoa mắt khi thị lực không lên dù đã chỉnh kính, mắt đỏ đau, nhìn đôi, chớp sáng hoặc giảm thị lực đột ngột. Kỹ thuật khúc xạ hỗ trợ cắt kính, không thay thế chẩn đoán của bác sĩ chuyên khoa mắt. Để luyện tay nghề bài bản, xem <a href="/dao-tao-ky-thuat-khuc-xa-mat-kinh-mai-lap.html">khóa đào tạo kỹ thuật khúc xạ, mài lắp</a> hoặc tìm hiểu <a href="/hoc-khuc-xa-mat-kinh-o-dau-chuan-nghe.html">nơi học khúc xạ chuẩn nghề</a>, kết hợp thực tập tại <a href="/co-so-thuc-hanh-mai-lap-kinh-mat-chuan-nghe-tphcm.html">cơ sở thực hành mài lắp kính</a>.</p>
+LOI_KEU_GOI: Muốn học và thực hành kỹ thuật khúc xạ có người kèm, đăng ký khóa đào tạo tại EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, TP.HCM, hoặc gọi/Zalo 0967 190 005.
+HOI_1: Người mới cần bao lâu để đo khúc xạ thành thạo?
+DAP_1: Thường cần vài tháng thực hành đều đặn có người hướng dẫn, đo trên nhiều trường hợp cận, viễn, loạn và lão thị khác nhau mới làm chắc tay.
+HOI_2: Có thể chỉ dùng máy đo khúc xạ tự động để cắt kính không?
+DAP_2: Không nên. Số đo máy chỉ là điểm khởi đầu; cần khúc xạ chủ quan và cho khách đeo thử để ra độ kính chính xác, dễ chịu.
+HOI_3: Khúc xạ chủ quan gồm những bước chính nào?
+DAP_3: Tìm độ cầu tốt nhất cho từng mắt, tinh chỉnh độ và trục loạn thị bằng trụ chéo Jackson, kiểm tra lại độ cầu, cân bằng hai mắt và đo độ đọc gần khi cần.
+SAN_PHAM: tb-may-do-khuc-xa-cam-tay, tb-may-do-nhan-ap-cam-tay, tb-may-dinh-tam-trong-kinh, tb-may-mai-trong-kinh, tb-may-mai-trong-kinh-tu-dong, tb-may-xe-ranh-trong-kinh, tb-may-khoan-trong-kinh, tb-may-danh-bong-trong-kinh-tu-dong
+LIEN_QUAN: hoc-khuc-xa-mat-kinh-o-dau-chuan-nghe | Học khúc xạ mắt kính ở đâu chuẩn nghề; dao-tao-chuyen-nganh-khuc-xa-mat-kinh-tai-viet-nam | Đào tạo khúc xạ, nhãn kính chuyên sâu; co-so-thuc-hanh-mai-lap-kinh-mat-chuan-nghe-tphcm | Cơ sở thực hành mài lắp kính mắt chuẩn nghề
+LINK_TRONG_BAI: khóa đào tạo kỹ thuật khúc xạ, mài lắp → dao-tao-ky-thuat-khuc-xa-mat-kinh-mai-lap; nơi học khúc xạ chuẩn nghề → hoc-khuc-xa-mat-kinh-o-dau-chuan-nghe; cơ sở thực hành mài lắp kính → co-so-thuc-hanh-mai-lap-kinh-mat-chuan-nghe-tphcm
+LINK_VAO_TU: hoc-khuc-xa-mat-kinh-o-dau-chuan-nghe, dao-tao-chuyen-nganh-khuc-xa-mat-kinh-tai-viet-nam, hoc-sinh-muon-lam-nganh-mat-kinh-nen-hoc-truong-nao
+KIEM_TRA_TRUNG: không trùng slug; Jaccard tiêu đề cao nhất 0,29 (co-so-thuc-hanh-mai-lap-kinh-mat-chuan-nghe-tphcm); từ khóa chính "thực hành kỹ thuật khúc xạ" chưa trang nào dùng; 8 sản phẩm thiết bị chưa gắn trang nào; ảnh đại diện không trùng (sai khác nhỏ nhất 56 bit)
+NGUON_ANH: Unsplash (Unsplash License) – photo-1758656321505, photo-1539036776273 (đã xóa nhãn hiệu trên máy), photo-1743183988213
+NGUON_THAM_KHAO: StatPearls – Subjective Refraction Techniques (ncbi/statpearls.com); EyeWiki (AAO) – Cross-Cylinder Technique for Subjective Refraction (eyewiki.aao.org); University of Iowa EyeRounds – Subjective Refraction Instruction (webeye.ophth.uiowa.edu).
