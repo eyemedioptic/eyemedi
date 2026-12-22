@@ -1,0 +1,35 @@
+TIEU_DE: EYEMEDI đồng hành cùng chuyên gia đầu ngành khúc xạ nhãn kính tại Việt Nam
+TITLE: EYEMEDI đồng hành chuyên gia khúc xạ nhãn kính | EYEMEDI
+SLUG: eyemedi-dong-hanh-cung-chuyen-gia-khuc-xa-nhan-kinh-viet-nam
+TU_KHOA_CHINH: chuyên gia khúc xạ nhãn kính
+TU_KHOA_PHU: chuyên gia nhãn kính Optometrist, trung tâm thị lực nhãn kính chuyên sâu, đội ngũ khúc xạ EYEMEDI, chăm sóc thị lực chuyên nghiệp
+DANH_MUC: Tin tức EYEMEDI
+SLUG_DANH_MUC: chuyen-muc
+Y_KHOA: không
+MO_TA_SEO: EYEMEDI đồng hành cùng chuyên gia đầu ngành khúc xạ nhãn kính Việt Nam, đào tạo đội ngũ chuyên sâu, hướng tới trung tâm thị lực nhãn kính chuyên sâu, tận tâm.
+NGAY_DANG: 2007-07-17
+DOAN_MO_DAU: EYEMEDI hân hạnh được đồng hành cùng các chuyên gia đầu ngành về khúc xạ nhãn kính tại Việt Nam. Đội ngũ nhân sự EYEMEDI được hướng dẫn nghiệp vụ chuyên sâu cùng chuyên gia nhãn kính (Optometrist), với mục tiêu mang đến cho khách hàng trải nghiệm chăm sóc thị lực chuyên nghiệp, minh bạch và tận tâm.
+ANH_RIENG:
+anh-rieng/eyemedi-dong-hanh-cung-chuyen-gia-khuc-xa-nhan-kinh-viet-nam-1.jpg | Khách hàng được đo khúc xạ bằng máy chuyên dụng theo hướng dẫn của chuyên gia nhãn kính
+anh-rieng/eyemedi-dong-hanh-cung-chuyen-gia-khuc-xa-nhan-kinh-viet-nam-2.jpg | Bảng đo thị lực dùng trong quy trình khúc xạ nhãn kính chuyên sâu
+anh-rieng/eyemedi-dong-hanh-cung-chuyen-gia-khuc-xa-nhan-kinh-viet-nam-3.jpg | Máy thử kính phoropter phục vụ đo khúc xạ chủ quan chính xác
+H2_1: Đội ngũ được hướng dẫn nghiệp vụ cùng chuyên gia nhãn kính
+NOI_DUNG_1: <p>Chuyên gia nhãn kính (Optometrist) là người chuyên về đo khúc xạ, chỉnh kính và chăm sóc thị lực ban đầu. Được làm việc và học hỏi cùng các chuyên gia đầu ngành giúp đội ngũ EYEMEDI nắm vững quy trình đo khúc xạ chuẩn: hỏi bệnh sử, đo thị lực, khúc xạ khách quan, khúc xạ chủ quan, cân bằng hai mắt và tư vấn tròng kính phù hợp nhu cầu từng người.</p><p>Nhờ đó, mỗi đơn kính được cắt đúng độ, đeo dễ chịu, hạn chế tình trạng mỏi mắt, nhức đầu do kính sai độ.</p>
+H2_2: Tầm nhìn: trung tâm thị lực nhãn kính chuyên sâu
+NOI_DUNG_2: <p>EYEMEDI định hướng trở thành Trung tâm thị lực nhãn kính chuyên sâu, nơi khách hàng không chỉ mua kính mà còn được kiểm tra thị lực, tư vấn giải pháp phù hợp cho cận thị, viễn thị, loạn thị, lão thị và chăm sóc mắt lâu dài. Khi phát hiện dấu hiệu bất thường, đội ngũ sẽ tư vấn khách đến khám bác sĩ chuyên khoa mắt.</p>
+H2_3: Phương châm: Tinh tế • Tận tâm • Trách nhiệm • Trung thực • Thấu hiểu
+NOI_DUNG_3: <ul><li><b>Tinh tế</b> trong từng chi tiết, từ đo mắt đến chọn gọng.</li><li><b>Tận tâm</b> tư vấn, đồng hành cùng khách sau khi cắt kính.</li><li><b>Trách nhiệm</b> với chất lượng sản phẩm và kết quả đo.</li><li><b>Trung thực</b> về độ mắt, giá cả và nguồn gốc sản phẩm.</li><li><b>Thấu hiểu</b> nhu cầu nhìn và thói quen sinh hoạt của từng khách hàng.</li></ul><p>EYEMEDI không ngừng nâng cao chuyên môn, nghiệp vụ để hướng đến trải nghiệm chăm sóc thị lực chuyên nghiệp, minh bạch và tận tâm.</p>
+LOI_KEU_GOI: Trải nghiệm dịch vụ đo khúc xạ và chăm sóc thị lực tại EYEMEDI. Gọi/Zalo 0967 190 005 để đặt lịch.
+HOI_1: Chuyên gia nhãn kính (Optometrist) là ai?
+DAP_1: Là người được đào tạo chuyên sâu về đo khúc xạ, chỉnh kính và chăm sóc thị lực ban đầu; không thay thế bác sĩ chuyên khoa mắt trong chẩn đoán và điều trị bệnh mắt.
+HOI_2: Tầm nhìn của EYEMEDI là gì?
+DAP_2: EYEMEDI định hướng trở thành Trung tâm thị lực nhãn kính chuyên sâu, chăm sóc thị lực chuyên nghiệp, minh bạch và tận tâm.
+HOI_3: Phương châm làm việc của EYEMEDI là gì?
+DAP_3: Tinh tế • Tận tâm • Trách nhiệm • Trung thực • Thấu hiểu.
+SAN_PHAM: tb-may-do-khuc-xa-cam-tay, trong-160-as-blue-control, trong-167-blue-protect, trong-156-uv420-blue-cut, gold-optic-2231, p-sufiar-2804, pk-hop-kinh-eyemedi, lens-can-loan
+LIEN_QUAN: eyemedi-sap-khai-truong-cua-hang-dau-tien-166-nhat-tao-quan-10 | EYEMEDI sắp khai trương cửa hàng đầu tiên tại 166 Nhật Tảo; chuong-trinh-qua-tang-tai-eyemedi | Chương trình quà tặng tại EYEMEDI; dao-tao-chuyen-nganh-khuc-xa-mat-kinh-tai-viet-nam | Đào tạo khúc xạ, nhãn kính chuyên sâu
+LINK_TRONG_BAI: (không)
+LINK_VAO_TU: eyemedi-sap-khai-truong-cua-hang-dau-tien-166-nhat-tao-quan-10
+KIEM_TRA_TRUNG: không trùng slug; tin tức nội bộ EYEMEDI chưa trang nào viết; ảnh đại diện không trùng (đã xóa nhãn hiệu trên máy thử kính ảnh 3); không nêu tên chuyên gia cụ thể vì sếp chưa cung cấp; ngày đăng 17/07/2007 theo yêu cầu, hiển thị cuối bài
+NGUON_ANH: Unsplash (Unsplash License) – photo-1757386320806, photo-1576210117723, photo-1677773382668
+NGUON_THAM_KHAO: thông tin do EYEMEDI cung cấp.
