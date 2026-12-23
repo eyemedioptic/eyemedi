@@ -1955,10 +1955,14 @@ function boxForm(p0){
   if(!boxOn()){toast('Máy chủ chưa cập nhật bản có giá cái / hộp');return}
   const P=boxPlan(p0),gw=gWord(P.all.filter(p=>!PACK_RE.test(p.vColor||''))),conv=P.rows.some(r=>!boxN(r.keep)||r.drop.length)||P.gone.length>0;
   const brs=BR().map(b=>b.id).filter(b=>P.rows.some(r=>r.src.some(x=>x.p.stocks&&b in x.p.stocks)));
+  const allOk=brs.length>0&&(conv||!SERVER||can('kho')),allBr=brs.includes(CUR_BR)?CUR_BR:brs[0],many=P.rows.length>1,each=gw==='độ'?'độ':'mã';
   modal(`<h2>Giá cái / hộp · ${esc(P.gName)}</h2>
     <div class="grid3"><label class="f">Giá / cái (₫) *<input id="bf_pc" inputmode="numeric" value="${P.pc||''}"></label><label class="f">Giá / hộp (₫) *<input id="bf_ph" inputmode="numeric" value="${P.ph||''}"></label><label class="f">1 hộp = ? cái *<input id="bf_n" inputmode="numeric" value="${P.n||''}" placeholder="VD: 32"></label></div>
     ${!P.done&&P.cap?`<div class="small muted">Giá đang bán: 1 cặp (2 cái) ${money(P.cap.price)}. Nhập giá của 1 cái.</div>`:''}
     <div class="small muted">Áp dụng cho ${P.rows.length>1?`cả ${P.rows.length} ${gw==='màu'?'mã':gw}`:'sản phẩm này'}. Tồn kho tính theo cái, bán 1 hộp tự trừ đủ số cái.</div>
+    ${allOk?`<div class="f"><div class="small" style="font-weight:600">${many?`Số lượng mỗi ${each}, áp dụng cho tất cả`:'Số lượng tồn kho'}${brs.length>1?'':' · '+esc(brName(allBr))}</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px"><input id="bf_ah" inputmode="numeric" placeholder="–" aria-label="Số hộp" style="width:72px;text-align:right"> hộp <input id="bf_ac" inputmode="numeric" placeholder="–" aria-label="Số cái" style="width:72px;text-align:right"> cái${brs.length>1?` <select id="bf_ab" aria-label="Chi nhánh" style="width:auto">${brs.map(b=>`<option value="${esc(b)}"${b===allBr?' selected':''}>${esc(brName(b))}</option>`).join('')}</select>`:''}</div>
+    <div class="small muted" id="bf_at" style="margin-top:4px"></div></div>`:''}
     ${conv?`${P.dup?`<label class="f">Một độ đang có 2 mã (mã giá hộp và mã giá cặp), tồn của 2 mã là<select id="bf_same"><option value="1">Cùng một số hàng, nhập 2 lần (lấy số đếm theo cái)</option><option value="0">Hàng khác nhau (cộng lại)</option></select></label>`:''}
     <div class="small" style="font-weight:600">Tồn sau khi đổi, kiểm tra và sửa nếu chưa đúng</div>
     <div class="tbl-wrap" style="max-height:40vh;overflow:auto"><table><thead><tr><th>${P.single?'Sản phẩm':gw==='độ'?'Độ':'Loại'}</th><th>Đang có</th>${brs.map(b=>`<th class="r">Tồn mới${brs.length>1?' · '+esc(brName(b)):''} (cái)</th>`).join('')}</tr></thead><tbody>${P.rows.map((w,i)=>`<tr><td><b>${esc(P.single?P.gName:w.keep.vColor||w.keep.name)}</b><div class="small muted">Giữ mã ${esc(w.keep.sku)}</div></td><td class="small">${w.src.map(x=>`${x.hop?'Mã hộp':x.cap?'Mã cặp':boxN(x.p)?'Đã đổi':'Mã cái'}: ${brs.map(b=>`<b>${(x.p.stocks||{})[b]||0}</b>`).join(' / ')}`).join('<br>')}</td>${brs.map(b=>`<td class="r">${w.src.some(x=>x.p.stocks&&b in x.p.stocks)?`<input data-bq="${i}|${esc(b)}" inputmode="numeric" style="width:80px;text-align:right"><div class="small muted" data-bt="${i}|${esc(b)}"></div>`:'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
@@ -1968,7 +1972,17 @@ function boxForm(p0){
     const tip=k=>{const t=$(`[data-bt="${k}"]`,m),q=parseNum($(`[data-bq="${k}"]`,m).value);t.textContent=N()>1&&Math.abs(q)>=N()?boxTxt(q,N()):''};
     const fill=()=>$$('[data-bq]',m).forEach(i=>{const k=i.dataset.bq,[ix,b]=k.split('|');if(!touched.has(k))i.value=N()>1||P.rows[ix].src.every(x=>!x.hop)?boxRowQty(P.rows[ix],b,N(),same()):'';tip(k)});
     $$('[data-bq]',m).forEach(i=>i.oninput=()=>{touched.add(i.dataset.bq);tip(i.dataset.bq)});
-    $('#bf_n',m).oninput=fill;const sm=$('#bf_same',m);sm&&(sm.onchange=()=>{touched.clear();fill()});fill();
+    $('#bf_n',m).oninput=fill;const sm=$('#bf_same',m);sm&&(sm.onchange=()=>{touched.clear();fill();allDraw()});fill();
+    /* số lượng nhập một lần cho mọi độ: để trống cả 2 ô là giữ nguyên tồn */
+    const aBr=()=>$('#bf_ab',m)?$('#bf_ab',m).value:allBr,aHas=()=>allOk&&['#bf_ah','#bf_ac'].some(k=>$(k,m).value.trim()!=='');
+    const aVal=()=>Math.max(0,parseNum($('#bf_ah',m).value))*N()+Math.max(0,parseNum($('#bf_ac',m).value)),aRows=()=>P.rows.map((w,i)=>({w,i})).filter(({w})=>w.src.some(x=>x.p.stocks&&aBr() in x.p.stocks));
+    const allDraw=()=>{if(!allOk)return;const t=$('#bf_at',m),R=aRows();
+      if(!aHas()){t.textContent='Để trống thì giữ nguyên tồn đang có.';return}
+      if(parseNum($('#bf_ah',m).value)>0&&N()<2){t.textContent='Nhập 1 hộp = ? cái trước.';return}
+      const q=aVal();t.textContent=conv?`Đã điền ${q} cái vào ${R.length} dòng bên dưới, vẫn sửa riêng từng dòng được.`:many?`${R.length} ${each}, mỗi ${each} ${q} cái, tổng ${q*R.length} cái. Bấm Lưu sẽ thay tồn đang có.`:`Tồn mới ${q} cái, đang ghi ${(P.rows[0].keep.stocks||{})[aBr()]||0}.`};
+    const allSet=()=>{if(conv)aRows().forEach(({i})=>{const k=i+'|'+aBr();if(aHas()){touched.add(k);const f=$(`[data-bq="${k}"]`,m);if(f){f.value=aVal();tip(k)}}else touched.delete(k)});if(conv&&!aHas())fill();allDraw()};
+    if(allOk){['#bf_ah','#bf_ac'].forEach(k=>$(k,m).oninput=allSet);const ab=$('#bf_ab',m);ab&&(ab.onchange=allSet);
+      $('#bf_n',m).oninput=()=>{fill();if(aHas()&&parseNum($('#bf_ah',m).value)>0)allSet();else allDraw()};allDraw()}
     const bk=$('#bf_bk',m);bk&&(bk.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.products,null,1)],{type:'application/json'}));a.download='eyemedi-san-pham-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
     $('#bf_ok',m).onclick=async()=>{
       const n=N(),pc=parseNum($('#bf_pc',m).value),ph=parseNum($('#bf_ph',m).value);
@@ -1980,15 +1994,18 @@ function boxForm(p0){
           else if(isPow(p.vColor)){x.vColor=powKey(p.vColor);x.name=P.gName+' – độ '+x.vColor}}
         return x});
       const remove=conv?[...P.gone,...P.rows.flatMap(w=>w.drop)].map(p=>({id:p.id,was:{...(p.stocks||{})}})):[];
+      const setAll=!conv&&aHas()?aRows().map(({w})=>({pid:w.keep.id,qty:aVal()})):[],abr=allOk?aBr():'',aNote='Đặt số lượng cho tất cả';
       const b=$('#bf_ok',m);b.disabled=true;b.textContent='Đang lưu…';
       try{
-        if(SERVER){const d=await api('posBoxApply',{items,remove});afterStock(d,'kiem','Quy đổi hộp ra cái')}
+        if(SERVER){const d=await api('posBoxApply',{items,remove});afterStock(d,'kiem','Quy đổi hộp ra cái');
+          if(setAll.length)afterStock(await api('posStock',{type:'kiem',branch:abr,lines:setAll,note:aNote}),'kiem',aNote)}
         else{const now=Date.now(),log=(p,q,br,note)=>q&&S.stockLog.push({id:uid(),date:now,pid:p.id,qty:q,type:'kiem',note,branch:br});
           items.forEach(x=>{const p=prod(x.id);Object.entries(x.stocks||{}).forEach(([br,q])=>{log(p,q-(Number((p.stocks||{})[br])||0),br,'Quy đổi hộp ra cái');p.stocks[br]=q});
             Object.assign(p,{price:x.price,boxPrice:x.boxPrice,boxQty:x.boxQty,pricePending:false});['name','vColor','group','gName','webRoot'].forEach(k=>{if(x[k]===undefined)return;if(x[k])p[k]=x[k];else delete p[k]})});
-          const rm=new Set(remove.map(x=>x.id));S.products=S.products.filter(p=>!rm.has(p.id));applyStockView();save()}
+          const rm=new Set(remove.map(x=>x.id));S.products=S.products.filter(p=>!rm.has(p.id));
+          setAll.forEach(l=>{const p=prod(l.pid);log(p,l.qty-(Number(p.stocks[abr])||0),abr,aNote);p.stocks[abr]=l.qty});applyStockView();save()}
         cart.items=cart.items.filter(i=>prod(i.pid));
-        close();route();toast(`Đã đặt giá cái / hộp cho ${P.gName}`+(remove.length?`, gộp ${remove.length} mã trùng`:''))}
+        close();route();toast(`Đã đặt giá cái / hộp${setAll.length?' và số lượng':''} cho ${P.gName}`+(remove.length?`, gộp ${remove.length} mã trùng`:''))}
       catch(e){b.disabled=false;b.textContent='Lưu';oldServerToast(e)}};
   }});
 }
