@@ -1,12 +1,16 @@
-/** Báo cáo tổng hợp cho app bán hàng: GET .../exec?bc=1&ngay=7  (ngay=0: tất cả; 1: hôm nay).
+/** Báo cáo tổng hợp cho app bán hàng: GET .../exec?bc=1&ngay=7  (ngay=0: tất cả; 1: hôm nay;
+ *  ngay=2026-12-01_2026-12-10: từ ngày đến ngày, ngay=2026-12-05: một ngày).
  *  Chỉ trả số đã cộng gộp, không trả mã khách. Gắn vào doGet:  if (e && e.parameter && e.parameter.bc) return out_(baoCao_(e.parameter.ngay)); */
 function baoCao_(ngay) {
-  var soNgay = Math.max(0, Math.min(366, Number(ngay) || 0));
-  var cache = CacheService.getScriptCache(), ck = 'bc_' + soNgay;
+  var kh = String(ngay || '').match(/^(\d{4}-\d{2}-\d{2})(?:_(\d{4}-\d{2}-\d{2}))?$/);
+  var soNgay = kh ? 0 : Math.max(0, Math.min(366, Number(ngay) || 0));
+  var cache = CacheService.getScriptCache(), ck = 'bc_' + (kh ? kh[0] : soNgay);
   var c = cache.get(ck);
   if (c) return JSON.parse(c);
   var homNay = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
   var tu = soNgay ? Utilities.formatDate(new Date(Date.now() - (soNgay - 1) * 864e5), TZ, 'yyyy-MM-dd') : '';
+  var den = '';
+  if (kh) { tu = kh[1]; den = kh[2] || kh[1]; if (den < tu) { var t0 = tu; tu = den; den = t0; } }
   function ngay_(tg, ng) {
     var s = String(ng || ''), m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (m) return m[0];
@@ -35,7 +39,7 @@ function baoCao_(ngay) {
   var khach = {}, phien = {}, moi = {}, tong = { luotXem: 0, khachMoi: 0, giay: 0, bamMua: 0, donGui: 0 };
   xem.forEach(function (r) {
     var d = ngay_(r['Thời gian'], r['Ngày']);
-    if (!d || (tu && d < tu)) return;
+    if (!d || (tu && d < tu) || (den && d > den)) return;
     var g = num_(r['Thời gian xem (giây)']), k = r['Mã khách'];
     tong.luotXem++; tong.giay += g; khach[k] = 1; phien[r['Phiên'] || k] = 1;
     if (num_(r['Khách mới']) === 1) moi[k] = 1;
@@ -57,7 +61,7 @@ function baoCao_(ngay) {
   });
   mua.forEach(function (r) {
     var d = ngay_(r['Thời gian'], r['Ngày']);
-    if (!d || (tu && d < tu)) return;
+    if (!d || (tu && d < tu) || (den && d > den)) return;
     var don = /đơn/i.test(r['Hành động'] || '');
     var n = nhom_(theoNgay, d, function () { return { ngay: d, xem: 0, kh: {}, giay: 0, bamMua: 0, don: 0 }; });
     var kb = kn_(kenhOf_(r['Nguồn vào'])), cb = cd_(r['Nguồn vào']);
@@ -75,7 +79,7 @@ function baoCao_(ngay) {
   var vals = function (o) { return Object.keys(o).map(function (k) { return o[k]; }); };
   var soKhach = dem(khach);
   var res = {
-    ok: true, tu: tu, homNay: homNay, soNgay: soNgay,
+    ok: true, tu: tu, den: den, homNay: homNay, soNgay: soNgay,
     tong: { luotXem: tong.luotXem, khach: soKhach, khachMoi: dem(moi), phien: dem(phien),
       tbGiay: tbg(tong.giay, tong.luotXem), tongPhut: Math.round(tong.giay / 60),
       bamMua: tong.bamMua, donGui: tong.donGui, tyLe: soKhach ? Math.round(tong.bamMua / soKhach * 1000) / 10 : 0 },

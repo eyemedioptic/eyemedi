@@ -5154,7 +5154,11 @@ function webStats(){
   const R=[[1,'Hôm nay'],[7,'7 ngày'],[30,'30 ngày'],[0,'Tất cả']];
   modal(`<h2>Thống kê truy cập web <span class="pill good" id="ws_on" style="vertical-align:middle">… đang xem</span></h2>
     <div class="small muted">Website eyemedi.vn (không tính phần mềm bán hàng). Số liệu lấy từ Google Sheet "Khách truy cập", chậm tối đa 1 phút.</div>
-    <div class="chips" id="ws_rg">${R.map(([v,l])=>`<button type="button" class="chip${v===ngay?' on':''}" data-n="${v}">${l}</button>`).join('')}</div>
+    <div class="chips" id="ws_rg">${R.map(([v,l])=>`<button type="button" class="chip${v===ngay?' on':''}" data-n="${v}">${l}</button>`).join('')}<button type="button" class="chip" id="ws_cn">Chọn ngày</button></div>
+    <div id="ws_ng" style="display:none;gap:8px;flex-wrap:wrap;align-items:end;margin:8px 0">
+      <label class="f" style="margin:0;flex:1;min-width:130px">Từ ngày<input type="date" id="ws_tu"></label>
+      <label class="f" style="margin:0;flex:1;min-width:130px">Đến ngày<input type="date" id="ws_den"></label>
+      <button type="button" class="btn pri" id="ws_xem">Xem</button></div>
     <div id="ws_body"><div class="small muted" style="padding:20px 0">Đang tải…</div></div>
     <div class="acts"><a class="btn" href="${WEB_STATS_SHEET}" target="_blank" rel="noopener">Mở Google Sheet</a><button class="btn pri" data-close>Đóng</button></div>`,
   {wide:true,onMount:(m)=>{
@@ -5172,7 +5176,7 @@ function webStats(){
         ${card('Tổng thời gian xem',fmt(T.tongPhut)+' phút','')}
         ${card('Lượt bấm mua',fmt(T.bamMua),(T.tyLe||0).toLocaleString('vi-VN')+' lượt / 100 khách')}
         ${card('Đơn hàng gửi',fmt(T.donGui),'Từ giỏ hàng trên web')}</div>
-        ${ngay!==1&&ng.length?sec('Theo ngày',bars(ng.slice(-31),x=>x.ngay.slice(8,10)+'/'+x.ngay.slice(5,7),x=>x.xem,x=>`${x.ngay.split('-').reverse().join('/')}: ${x.xem} lượt xem, ${x.khach} khách, TB ${x.tbGiay} giây, ${x.bamMua} bấm mua`)
+        ${ngay!==1&&!/^\d{4}-\d{2}-\d{2}$/.test(ngay)&&ng.length?sec('Theo ngày',bars(ng.slice(-31),x=>x.ngay.slice(8,10)+'/'+x.ngay.slice(5,7),x=>x.xem,x=>`${x.ngay.split('-').reverse().join('/')}: ${x.xem} lượt xem, ${x.khach} khách, TB ${x.tbGiay} giây, ${x.bamMua} bấm mua`)
           +tbl([['Ngày',x=>x.ngay.split('-').reverse().join('/')],['Lượt xem',x=>fmt(x.xem),1],['Khách',x=>fmt(x.khach),1],['TB giây',x=>fmt(x.tbGiay),1],['Bấm mua',x=>fmt(x.bamMua),1],['Đơn',x=>fmt(x.don),1]],ng.slice().reverse(),'')):''}
         ${sec('Kênh của Eyemedi',kenhHtml(d))}
         ${sec('Theo nền tảng (Facebook, Instagram, TikTok, Threads…)',tbl([['Nền tảng',x=>esc(x.kenh)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1],['Bấm mua',x=>fmt(x.bamMua),1],['Đơn',x=>fmt(x.don),1]],d.kenh||[],'Chưa có dữ liệu.')+'<div class="small muted" style="margin-top:6px">Khách mở web từ ứng dụng Facebook, Instagram, TikTok, Threads, Zalo được nhận ra tự động. Dùng link riêng của từng kênh ở trên để biết chính xác khách đến từ trang nào.</div>')}
@@ -5227,7 +5231,15 @@ function webStats(){
       fetch(WEB_STATS_API+'?bc=1&ngay='+ngay,{credentials:'omit'}).then(r=>r.json()).then(d=>{if(my!==lan||!document.body.contains(m))return;body.style.opacity='';if(!d||!d.ok)throw 0;draw(d)})
         .catch(()=>{if(my!==lan)return;body.style.opacity='';body.innerHTML='<div class="small" style="color:var(--bad);padding:12px 0">Chưa đọc được số liệu từ bộ đếm. Kiểm tra mạng rồi bấm lại khoảng thời gian.</div>'})};
     const live=()=>fetch(WEB_STATS_API,{credentials:'omit'}).then(r=>r.json()).then(d=>{const x=$('#ws_on',m);if(x)x.textContent=fmt(d.dangXem)+' đang xem'}).catch(()=>{});
-    $$('#ws_rg .chip',m).forEach(b=>b.onclick=()=>{ngay=+b.dataset.n;$$('#ws_rg .chip',m).forEach(x=>x.classList.toggle('on',x===b));load()});
+    const ngBox=$('#ws_ng',m),tuI=$('#ws_tu',m),denI=$('#ws_den',m),cn=$('#ws_cn',m);
+    const hn=new Date(Date.now()+7*36e5).toISOString().slice(0,10);
+    tuI.value=denI.value=hn;tuI.max=denI.max=hn;
+    $$('#ws_rg .chip',m).forEach(b=>b.onclick=()=>{$$('#ws_rg .chip',m).forEach(x=>x.classList.toggle('on',x===b));
+      if(b===cn){ngBox.style.display='flex';return}
+      ngBox.style.display='none';cn.textContent='Chọn ngày';ngay=+b.dataset.n;load()});
+    $('#ws_xem',m).onclick=()=>{let a=tuI.value,z=denI.value||a;if(!a){toast('Chọn ngày cần xem');return}if(z<a)[a,z]=[z,a];
+      ngay=a===z?a:a+'_'+z;cn.textContent=a===z?a.split('-').reverse().join('/'):a.slice(8,10)+'/'+a.slice(5,7)+' – '+z.split('-').reverse().join('/');load()};
+    tuI.onchange=()=>{if(!denI.value||denI.value<tuI.value)denI.value=tuI.value};
     const t=setInterval(()=>{if(!document.body.contains(m)){clearInterval(t);return}if(!document.hidden){live();load()}},60000);
     live();load();loadKenh();
   }});
