@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-20f';
+var POS_CODE_VERSION = '2026-12-23a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1259,6 +1259,7 @@ function posCleanItem_(kind, o) {
     o.price = Math.round(num_(o.price)); o.cost = Math.round(num_(o.cost));
     o.service = o.cat === 'Dịch vụ';
     o.stock = o.service ? null : Math.round(num_(o.stock));
+    posBoxClean_(o);
   }
   if (kind === 'customer') {
     o.phone = normPhone_(o.phone) || clean_(o.phone, 20);
@@ -1275,6 +1276,66 @@ function posCleanItem_(kind, o) {
   delete o.sample;
   return o;
 }
+/* Bán theo cái và hộp: price = giá 1 cái, boxPrice = giá 1 hộp, boxQty = số cái trong 1 hộp. Tồn kho và giá vốn luôn tính theo cái.
+   Dòng hàng trong đơn: u = 'cai' | 'hop', uq = số cái của 1 hộp lúc bán (giữ nguyên kể cả khi sau này đổi quy cách) */
+function posBoxClean_(p) {
+  var n = Math.round(num_(p.boxQty));
+  if (p.service || n < 2) { delete p.boxQty; delete p.boxPrice; return p; }
+  p.boxQty = n; p.boxPrice = Math.max(0, Math.round(num_(p.boxPrice)));
+  return p;
+}
+function posBaseQty_(i) { return Math.round(num_(i.qty)) * (i.u === 'hop' ? Math.max(1, Math.round(num_(i.uq))) : 1); }
+function posStockLines_(items) { return (items || []).map(function (i) { return { pid: i.pid, qty: posBaseQty_(i) }; }); }
+function posLine_(p, i, oldItems) {
+  var L = { pid: p.id, name: p.name, sku: p.sku, cat: p.cat || '', price: Math.round(num_(i.price)), cost: Math.round(num_(p.cost)), qty: Math.max(1, Math.round(num_(i.qty))) };
+  if (i.u === 'hop') {
+    var q = Math.round(num_(i.uq)), kept = (oldItems || []).some(function (x) { return x.pid === p.id && x.u === 'hop' && Math.round(num_(x.uq)) === q; });
+    if (!kept) q = Math.round(num_(p.boxQty));
+    if (q < 2) throw new Error('"' + p.name + '" chưa khai 1 hộp bằng bao nhiêu cái');
+    L.u = 'hop'; L.uq = q; L.cost = L.cost * q;
+  } else if (num_(p.boxQty) > 1) L.u = 'cai';
+  return posItemDisc_(i, L);
+}
+/* Đặt giá cái / giá hộp cho 1 sản phẩm hoặc cả nhóm độ, gộp các mã tách rời ("1 cặp", "1 hộp", độ nhập trùng) trong một lần ghi.
+   items: [{id, name, vColor, group, gName, webRoot, price, boxPrice, boxQty, stocks, was}] ; was = tồn lúc mở form, khác hiện tại thì dừng
+   remove: [{id, was}] mã bị gộp, xóa khỏi danh mục (đơn cũ giữ nguyên tên và giá) */
+API.posBoxApply = function (r) {
+  var nv = posAuth_(r, 'san_pham');
+  var by = {}, out = [], logs = [], brs = {};
+  posBranchesAll_().forEach(function (b) { brs[b.id] = 1; });
+  posData_('product').forEach(function (p) { by[p.id] = p; });
+  function load(x) {
+    var p = by[String(x.id || '')]; if (!p) throw new Error('Có mã đã bị xóa ở máy khác, tải lại trang rồi làm lại');
+    if (x.was) {
+      var ks = {}; Object.keys(x.was).concat(Object.keys(p.stocks || {})).forEach(function (k) { ks[k] = 1; });
+      Object.keys(ks).forEach(function (k) { if (num_(x.was[k]) !== num_((p.stocks || {})[k])) throw new Error('Tồn kho "' + p.name + '" vừa thay đổi, tải lại trang rồi làm lại'); });
+    }
+    return p;
+  }
+  var items = (r.items || []).slice(0, 400), rem = (r.remove || []).slice(0, 400), keep = {};
+  if (!items.length) throw new Error('Chưa có sản phẩm nào');
+  items.forEach(function (x) {
+    var p = load(x); keep[p.id] = 1;
+    if (p.service) throw new Error('Dịch vụ không bán theo hộp');
+    if (Math.round(num_(x.boxQty)) < 2 || !(num_(x.price) > 0) || !(num_(x.boxPrice) > 0)) throw new Error('Nhập đủ giá 1 cái, giá 1 hộp và số cái trong 1 hộp');
+    p.price = Math.round(num_(x.price)); p.boxPrice = x.boxPrice; p.boxQty = x.boxQty; p.pricePending = false; posBoxClean_(p);
+    if (x.name) p.name = clean_(x.name, 200);
+    ['vColor', 'group', 'gName', 'webRoot'].forEach(function (k) { if (x[k] === undefined) return; if (x[k]) p[k] = clean_(x[k], 200); else delete p[k]; });
+    if (x.stocks) Object.keys(x.stocks).forEach(function (b) {
+      if (!brs[b]) return;
+      var q = Math.round(num_(x.stocks[b])), d = q - num_(p.stocks[b]);
+      p.stocks[b] = q; if (d) logs.push({ pid: p.id, qty: d, type: 'kiem', note: 'Quy đổi hộp ra cái', br: b });
+    });
+    out.push(posNormStock_(p));
+  });
+  rem.forEach(function (x) {
+    var p = load(x); if (keep[p.id]) throw new Error('Mã vừa giữ vừa xóa');
+    Object.keys(p.stocks || {}).forEach(function (b) { var q = num_(p.stocks[b]); if (q) logs.push({ pid: p.id, qty: -q, type: 'kiem', note: 'Gộp mã ' + p.sku + ' (' + p.name + ')', br: b }); });
+  });
+  posPutMany_(out, nv); posLogMany_(nv, logs);
+  rem.forEach(function (x) { posDel_('product', String(x.id)); });
+  return { products: posData_('product'), removed: rem.length };
+};
 function posNextCode_() {
   var p = PropertiesService.getScriptProperties(), n = Number(p.getProperty('POS_SEQ') || 1000) + 1;
   p.setProperty('POS_SEQ', String(n));
@@ -1282,7 +1343,7 @@ function posNextCode_() {
 }
 
 /* ---------------- API ---------------- */
-API.posPing = function () { return { pos: true, perms: POS_PERMS, roles: Object.keys(POS_ROLES), branches: posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return { id: b.id, name: b.name }; }) }; };
+API.posPing = function () { return { pos: true, boxUnit: true, perms: POS_PERMS, roles: Object.keys(POS_ROLES), branches: posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return { id: b.id, name: b.name }; }) }; };
 
 API.posRegister = function (r) {
   var phone = normPhone_(r.phone);
@@ -1629,10 +1690,10 @@ API.posCreateOrder = function (r) {
   var prods = {}; posData_('product').forEach(function (p) { prods[p.id] = p; });
   o.items = o.items.map(function (i) {
     var p = prods[i.pid]; if (!p) throw new Error('Sản phẩm "' + clean_(i.name, 80) + '" không còn trong danh mục');
-    var q = Math.max(1, Math.round(num_(i.qty)));
+    var L = posLine_(p, i), q = posBaseQty_(L);
     var have = p.service ? 0 : num_((p.stocks || {})[br]);
     if (!p.service && !isDraft && !r.allowNegative && have < q) throw new Error('"' + p.name + '" chỉ còn ' + have + ' tại chi nhánh ' + posBranchName_(br));
-    return posItemDisc_(i, { pid: p.id, name: p.name, sku: p.sku, cat: p.cat || '', price: Math.round(num_(i.price)), cost: Math.round(num_(p.cost)), qty: q });
+    return L;
   });
   o.subtotal = o.items.reduce(function (a, i) { return a + i.price * i.qty; }, 0);
   o.discount = Math.max(0, Math.min(o.subtotal, Math.round(num_(o.discount))));
@@ -1657,7 +1718,7 @@ API.posCreateOrder = function (r) {
   if (o.status === 'draft') { o.paid = 0; o.cashed = false; }
   else if (paidNow) { o.paid = Math.max(o.total, Math.round(num_(o.paid))); o.paidAt = o.date; o.cashed = true; if (o.status === 'done') o.doneAt = o.date; }
   else { o.paid = 0; o.cashed = false; }
-  var updated = o.status === 'draft' ? [] : posStock_(nv, o.items.map(function (i) { return { pid: i.pid, qty: i.qty }; }), -1, 'ban', o.code, br);
+  var updated = o.status === 'draft' ? [] : posStock_(nv, posStockLines_(o.items), -1, 'ban', o.code, br);
   var rec = { code: o.code, id: o.id, staff_id: o.staffId, staff_name: o.staffName, channel: o.channel,
               status: o.status, customer_id: o.customerId || '', total: o.total, updated_at: now_(), json: JSON.stringify(o), branch: br };
   if (draftRow) dt.update(draftRow, rec); else { rec.created_at = now_(); dt.insert(rec); }
@@ -1750,11 +1811,11 @@ API.posOrderUpdate = function (r) {
     var prods = {}; posData_('product').forEach(function (p) { prods[p.id] = p; });
     var items = n.items.map(function (i) {
       var p = prods[i.pid]; if (!p) throw new Error('Sản phẩm "' + clean_(i.name, 80) + '" không còn trong danh mục');
-      return posItemDisc_(i, { pid: p.id, name: p.name, sku: p.sku, cat: p.cat || '', price: Math.round(num_(i.price)), cost: Math.round(num_(p.cost)), qty: Math.max(1, Math.round(num_(i.qty))) });
+      return posLine_(p, i, o.items);
     });
     var d = {};
-    o.items.forEach(function (i) { d[i.pid] = (d[i.pid] || 0) + i.qty; });
-    items.forEach(function (i) { d[i.pid] = (d[i.pid] || 0) - i.qty; });
+    o.items.forEach(function (i) { d[i.pid] = (d[i.pid] || 0) + posBaseQty_(i); });
+    items.forEach(function (i) { d[i.pid] = (d[i.pid] || 0) - posBaseQty_(i); });
     var back = [], take = [];
     Object.keys(d).forEach(function (pid) { if (d[pid] > 0) back.push({ pid: pid, qty: d[pid] }); if (d[pid] < 0) take.push({ pid: pid, qty: -d[pid] }); });
     updated = posStock_(nv, back, 1, 'huy', 'Sửa đơn ' + o.code, o.branchId).concat(posStock_(nv, take, -1, 'ban', 'Sửa đơn ' + o.code, o.branchId));
@@ -1810,7 +1871,7 @@ API.posOrderDelete = function (r) {
   if (o.status === 'draft') { if (!posCan_(nv, 'don_tat_ca') && !posOrderMine_(nv, row)) throw new Error('Đơn nháp này do nhân viên khác tạo'); }
   else if (!posCan_(nv, 'quan_tri')) throw new Error('Chỉ Admin được xóa đơn đã chốt. Nhân viên dùng Hủy đơn.');
   if (o.status !== 'draft' && o.status !== 'cancelled')
-    updated = posStock_(nv, o.items.map(function (i) { return { pid: i.pid, qty: i.qty }; }), 1, 'huy', 'Xóa đơn ' + o.code, o.branchId);
+    updated = posStock_(nv, posStockLines_(o.items), 1, 'huy', 'Xóa đơn ' + o.code, o.branchId);
   var q = posTable_('PosQuy'), removed = 0;
   q.all().slice().reverse().forEach(function (x) { if (x.ref === o.code && String(x.auto).toUpperCase() === 'TRUE') { q.remove(x); removed++; } });
   t.remove(row);
@@ -1901,7 +1962,7 @@ API.posOrderStatus = function (r) {
   if (r.status === 'draft') throw new Error('Không chuyển đơn về nháp được');
   if (prev === 'draft' && r.status !== 'cancelled') throw new Error('Mở đơn nháp ở màn Bán hàng để chốt đơn');
   var wasCashed = posCashed_(o);
-  if (r.status === 'cancelled' && prev !== 'draft') updated = posStock_(nv, o.items.map(function (i) { return { pid: i.pid, qty: i.qty }; }), 1, 'huy', 'Hủy ' + o.code, o.branchId);
+  if (r.status === 'cancelled' && prev !== 'draft') updated = posStock_(nv, posStockLines_(o.items), 1, 'huy', 'Hủy ' + o.code, o.branchId);
   o.status = r.status;
   var cashNow = false;
   if (r.status === 'done') { o.doneAt = Date.now(); if (!wasCashed) { o.paid = o.total; o.paidAt = o.doneAt; o.cashed = true; cashNow = true; } }
@@ -1921,7 +1982,7 @@ API.posStock = function (r) {
     var prods = {}; posData_('product').forEach(function (p) { prods[p.id] = p; });
     lines.forEach(function (l) { var p = prods[l.pid]; if (p && l.cost && Math.round(num_(l.cost)) !== p.cost) { p.cost = Math.round(num_(l.cost)); posPut_('product', p, nv); } });
     updated = posStock_(nv, lines, 1, 'nhap', r.note, br);
-    var pay = lines.reduce(function (a, l) { var p = prods[l.pid]; return a + Math.max(0, Math.round(num_(l.qty))) * Math.round(num_(l.cost || (p && p.cost))); }, 0);
+    var pay = lines.reduce(function (a, l) { var p = prods[l.pid]; return a + (num_(l.amt) > 0 ? Math.round(num_(l.amt)) : Math.max(0, Math.round(num_(l.qty))) * Math.round(num_(l.cost || (p && p.cost)))); }, 0);   // amt: thành tiền khi nhập theo hộp
     if (r.payFund && pay > 0) posCashInsert_(nv, { type: 'chi', fund: r.payFund, category: 'Nhập hàng', amount: pay, note: 'Tiền hàng nhập ' + posBranchName_(br) + (r.note ? ': ' + r.note : ''), auto: true, branch: br });
   } else if (r.type === 'kiem') {
     var cur = {}; posData_('product').forEach(function (p) { cur[p.id] = p; });
