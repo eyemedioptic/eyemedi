@@ -5169,14 +5169,14 @@ function webStats(){
     const sec=(t,h)=>`<div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px;font-size:14px">${t}</h3>${h}</div>`;
     let draw=d=>{
       lastD=d;const T=d.tong||{},ng=d.theoNgay||[];
-      body.innerHTML=`<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(105px,1fr));margin-top:12px">
+      body.innerHTML=`${d.cu?'<div class="small muted" style="margin-top:10px">Đang hiện số tổng theo từng ngày. Bảng trang, nguồn, kênh cho khoảng ngày tự chọn sẽ có sau khi máy chủ bộ đếm được cập nhật.</div>':''}<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(105px,1fr));margin-top:12px">
         ${card('Lượt xem trang',fmt(T.luotXem),fmt(T.phien)+' phiên truy cập')}
         ${card('Khách',fmt(T.khach),fmt(T.khachMoi)+' khách mới')}
         ${card('TB thời gian xem',thoiGian(T.tbGiay),'Mỗi lượt xem trang')}
         ${card('Tổng thời gian xem',fmt(T.tongPhut)+' phút','')}
         ${card('Lượt bấm mua',fmt(T.bamMua),(T.tyLe||0).toLocaleString('vi-VN')+' lượt / 100 khách')}
         ${card('Đơn hàng gửi',fmt(T.donGui),'Từ giỏ hàng trên web')}</div>
-        ${ngay!==1&&!/^\d{4}-\d{2}-\d{2}$/.test(ngay)&&ng.length?sec('Theo ngày',bars(ng.slice(-31),x=>x.ngay.slice(8,10)+'/'+x.ngay.slice(5,7),x=>x.xem,x=>`${x.ngay.split('-').reverse().join('/')}: ${x.xem} lượt xem, ${x.khach} khách, TB ${x.tbGiay} giây, ${x.bamMua} bấm mua`)
+        ${ngay!==1&&(ng.length>1||!/^\d{4}-\d{2}-\d{2}$/.test(ngay))&&ng.length?sec('Theo ngày',bars(ng.slice(-31),x=>x.ngay.slice(8,10)+'/'+x.ngay.slice(5,7),x=>x.xem,x=>`${x.ngay.split('-').reverse().join('/')}: ${x.xem} lượt xem, ${x.khach} khách, TB ${x.tbGiay} giây, ${x.bamMua} bấm mua`)
           +tbl([['Ngày',x=>x.ngay.split('-').reverse().join('/')],['Lượt xem',x=>fmt(x.xem),1],['Khách',x=>fmt(x.khach),1],['TB giây',x=>fmt(x.tbGiay),1],['Bấm mua',x=>fmt(x.bamMua),1],['Đơn',x=>fmt(x.don),1]],ng.slice().reverse(),'')):''}
         ${sec('Kênh của Eyemedi',kenhHtml(d))}
         ${sec('Theo nền tảng (Facebook, Instagram, TikTok, Threads…)',tbl([['Nền tảng',x=>esc(x.kenh)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1],['Bấm mua',x=>fmt(x.bamMua),1],['Đơn',x=>fmt(x.don),1]],d.kenh||[],'Chưa có dữ liệu.')+'<div class="small muted" style="margin-top:6px">Khách mở web từ ứng dụng Facebook, Instagram, TikTok, Threads, Zalo được nhận ra tự động. Dùng link riêng của từng kênh ở trên để biết chính xác khách đến từ trang nào.</div>')}
@@ -5228,7 +5228,16 @@ function webStats(){
     const loadKenh=()=>(SERVER?api('posWebKenhGet').then(r=>{KENH=r.list||[]}).catch(()=>{}):Promise.resolve().then(()=>{try{KENH=JSON.parse(localStorage.getItem('em-webkenh')||'[]')}catch(e){}})).then(()=>{if(lastD)draw(lastD)});
     let lan=0;
     const load=()=>{const my=++lan;body.style.opacity='.5';
-      fetch(WEB_STATS_API+'?bc=1&ngay='+ngay,{credentials:'omit'}).then(r=>r.json()).then(d=>{if(my!==lan||!document.body.contains(m))return;body.style.opacity='';if(!d||!d.ok)throw 0;draw(d)})
+      const get=n=>fetch(WEB_STATS_API+'?bc=1&ngay='+n,{credentials:'omit'}).then(r=>r.json());
+      /* Máy chủ cũ chưa hiểu "từ ngày đến ngày": lấy N ngày gần nhất rồi cắt theo ngày (chỉ có số tổng theo ngày) */
+      const rg=String(ngay).match(/^(\d{4}-\d{2}-\d{2})(?:_(\d{4}-\d{2}-\d{2}))?$/);
+      get(ngay).then(d=>{if(!rg||!d||!d.ok||'den' in d)return d;const a=rg[1],z=rg[2]||a;
+        const n=Math.min(366,Math.round((Date.parse(d.homNay||new Date().toISOString().slice(0,10))-Date.parse(a))/864e5)+1);
+        return get(Math.max(1,n)).then(x=>{if(!x||!x.ok)return x;const ng=(x.theoNgay||[]).filter(y=>y.ngay>=a&&y.ngay<=z);
+          const su=f=>ng.reduce((t,y)=>t+(+y[f]||0),0),xem=su('xem'),kh=su('khach'),bm=su('bamMua');
+          return {ok:true,cu:1,theoNgay:ng,tong:{luotXem:xem,khach:kh,khachMoi:kh,phien:kh,tbGiay:xem?Math.round(ng.reduce((t,y)=>t+y.xem*y.tbGiay,0)/xem):0,
+            tongPhut:Math.round(ng.reduce((t,y)=>t+y.xem*y.tbGiay,0)/60),bamMua:bm,donGui:su('don'),tyLe:kh?Math.round(bm/kh*1000)/10:0}}})})
+      .then(d=>{if(my!==lan||!document.body.contains(m))return;body.style.opacity='';if(!d||!d.ok)throw 0;draw(d)})
         .catch(()=>{if(my!==lan)return;body.style.opacity='';body.innerHTML='<div class="small" style="color:var(--bad);padding:12px 0">Chưa đọc được số liệu từ bộ đếm. Kiểm tra mạng rồi bấm lại khoảng thời gian.</div>'})};
     const live=()=>fetch(WEB_STATS_API,{credentials:'omit'}).then(r=>r.json()).then(d=>{const x=$('#ws_on',m);if(x)x.textContent=fmt(d.dangXem)+' đang xem'}).catch(()=>{});
     const ngBox=$('#ws_ng',m),tuI=$('#ws_tu',m),denI=$('#ws_den',m),cn=$('#ws_cn',m);
