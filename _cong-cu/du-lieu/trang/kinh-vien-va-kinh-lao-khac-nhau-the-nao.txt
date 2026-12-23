@@ -1,0 +1,35 @@
+TIEU_DE: Kính viễn và kính lão khác nhau thế nào, dùng chung được không?
+TITLE: Kính viễn và kính lão khác nhau thế nào? | EYEMEDI
+SLUG: kinh-vien-va-kinh-lao-khac-nhau-the-nao
+TU_KHOA_CHINH: kính viễn và kính lão khác nhau thế nào
+TU_KHOA_PHU: kính viễn thị, kính lão, viễn thị và lão thị, kính lão làm sẵn, vừa viễn vừa lão
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Kính viễn và kính lão khác nhau thế nào dù cùng là tròng hội tụ? So sánh nguyên nhân, lúc cần đeo, rủi ro khi mượn kính và cách chọn kính đúng độ.
+NGAY_DANG: 2026-12-23
+DOAN_MO_DAU: Kính viễn và kính lão đều dùng tròng hội tụ (độ cộng) nhưng sửa hai vấn đề khác nhau. Kính viễn bù cho mắt có trục ngắn hoặc giác mạc dẹt, còn kính lão bù phần điều tiết giảm dần theo tuổi, chủ yếu để nhìn gần.
+ANH_RIENG:
+anh-rieng/kinh-vien-va-kinh-lao-khac-nhau-the-nao-1.jpg | Kính gọng đen đặt trên sách, minh họa kính đọc sách cho người lão thị
+anh-rieng/kinh-vien-va-kinh-lao-khac-nhau-the-nao-2.jpg | Cặp kính trên trang sách mở
+anh-rieng/kinh-vien-va-kinh-lao-khac-nhau-the-nao-3.jpg | Kính đặt trên chồng sách
+H2_1: Phân biệt viễn thị và lão thị
+NOI_DUNG_1: <ul><li><b>Nguyên nhân:</b> viễn thị do ảnh hội tụ sau võng mạc, thường có từ nhỏ. Lão thị do thủy tinh thể kém đàn hồi, thường bắt đầu khoảng tuổi 40.</li><li><b>Khoảng nhìn khó:</b> viễn thị nhẹ có thể vẫn nhìn rõ nhờ điều tiết; viễn nặng mờ cả gần lẫn xa. Lão thị khó nhìn gần, phải đưa sách ra xa và cần nhiều ánh sáng hơn.</li><li><b>Lúc đeo:</b> kính viễn có thể phải đeo cả ngày theo chỉ định. Kính lão một độ chỉ đeo khi đọc, may vá, xem điện thoại.</li></ul>
+H2_2: Có dùng chung một cặp kính được không?
+NOI_DUNG_2: <p>Không nên mượn kính của nhau, dù số độ ghi trên tròng giống nhau. Độ kính lão được tính cho khoảng đọc gần, nên nhìn xa qua kính đó sẽ nhòe. Khoảng cách đồng tử và độ loạn của mỗi người cũng khác.</p><p>Kính lão làm sẵn có hai tròng bằng độ, chỉ phù hợp dùng tạm khi hai mắt đều nhau và không loạn. Nếu đeo thấy nhức đầu hoặc phải nghiêng đầu mới đọc được, bạn nên ngừng dùng và đi đo lại.</p>
+H2_3: Chọn kính khi vừa viễn vừa lão
+NOI_DUNG_3: <p>Người viễn thị từ nhỏ vẫn bị lão thị khi lớn tuổi. Lúc này độ nhìn xa và độ nhìn gần khác nhau, bạn có ba hướng:</p><ul><li>Hai cặp kính riêng, chi phí thấp, dễ quen.</li><li>Kính hai tròng, có đường chia trên mặt kính.</li><li><a href="/kinh-da-trong-la-gi-ai-nen-dung.html">Kính đa tròng</a>, chuyển vùng nhìn liền mạch nhưng cần thời gian làm quen.</li></ul><p>Trước khi cắt, hãy đo cả độ xa và độ gần; xem thêm <a href="/trong-kinh-can-vien-loan.html">bảng giá tròng cận, viễn, loạn</a>. Mờ đột ngột, đau mắt hay thấy quầng sáng thì cần khám ngay. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đặt lịch đo độ xa và độ gần miễn phí tại EYEMEDI trước khi cắt kính. Hotline 0967 190 005.
+HOI_1: Người cận thị có bị lão thị không?
+DAP_1: Có. Người cận vẫn lão thị khi lớn tuổi. Người cận nhẹ thường tháo kính là đọc được, nên dễ tưởng mình không bị lão.
+HOI_2: Đeo kính lão có làm mắt lão nhanh hơn không?
+DAP_2: Không. Độ lão tăng do thủy tinh thể thay đổi theo tuổi, không phải do đeo kính. Kính đúng độ giúp mắt đỡ mỏi khi nhìn gần.
+HOI_3: Trẻ bị viễn thị có cần đeo kính không?
+DAP_3: Tùy độ viễn và tuổi. Nhiều trẻ viễn nhẹ chỉ cần theo dõi, nhưng viễn cao, lác hoặc nhược thị cần bác sĩ mắt chỉ định kính sớm.
+SAN_PHAM: da-trong-156-hsmc, da-trong-158-kts-vien, trong-phu-vang-156, trong-156-uv420-blue-cut, p-ormegar-2207, vidic-p9602, gala-21061, pk-khan-lau-a03
+LIEN_QUAN: kinh-da-trong-la-gi-ai-nen-dung | Kính đa tròng: ai nên dùng; diem-tham-chieu-tren-trong-kinh-da-trong | Điểm tham chiếu trên tròng đa tròng; quy-trinh-do-kham-mat-cat-kinh-chuan | Quy trình đo mắt trước khi cắt kính
+LINK_TRONG_BAI: Kính đa tròng → kinh-da-trong-la-gi-ai-nen-dung; bảng giá tròng cận, viễn, loạn → trong-kinh-can-vien-loan
+LINK_VAO_TU: kinh-da-trong-la-gi-ai-nen-dung, diem-tham-chieu-tren-trong-kinh-da-trong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-eyeglasses-on-top-of-open-book-JZRzz_Sa5iY; Unsplash (Unsplash License) https://unsplash.com/photos/a-pair-of-glasses-on-a-book-fuRWbnuHTMg; Unsplash (Unsplash License) https://unsplash.com/photos/FY6-bWUun9Q
+NGUON_THAM_KHAO: Bệnh viện Tâm Anh – Viễn thị và lão thị (https://tamanhhospital.vn/vien-thi-va-lao-thi/); giá: dữ liệu của EYEMEDI

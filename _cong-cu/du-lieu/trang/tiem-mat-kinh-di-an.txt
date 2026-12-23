@@ -1,0 +1,35 @@
+TIEU_DE: Tiệm mắt kính Dĩ An gần KCN Sóng Thần, ngã tư 550
+TITLE: Tiệm mắt kính Dĩ An gần Sóng Thần, ngã tư 550 | EYEMEDI
+SLUG: tiem-mat-kinh-di-an
+TU_KHOA_CHINH: tiệm mắt kính Dĩ An
+TU_KHOA_PHU: mắt kính Dĩ An, cắt kính cận Dĩ An, tiệm kính Nguyễn Đức Thiệu, đo mắt gần Sóng Thần, kính cận ngã tư 550
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: không
+MO_TA_SEO: Tiệm mắt kính Dĩ An của EYEMEDI ở 169 Nguyễn Đức Thiệu, mở 08:30 – 21:30: mốc tìm đường, dịch vụ cho công nhân, học sinh và cách ghé sau giờ tan ca.
+NGAY_DANG: 2026-12-23
+DOAN_MO_DAU: Tiệm mắt kính Dĩ An của EYEMEDI ở 169 Nguyễn Đức Thiệu, Phường Dĩ An, mở 08:30 – 21:30 hằng ngày và đo mắt miễn phí. Giờ mở cửa buổi tối hợp với người làm ca ở Sóng Thần và học sinh quanh ngã tư 550.
+ANH_RIENG:
+anh-rieng/tiem-mat-kinh-di-an-1.jpg | Tiệm mắt kính Dĩ An, 169 Nguyễn Đức Thiệu – minh họa do EYEMEDI thiết kế
+anh-rieng/tiem-mat-kinh-di-an-2.jpg | Khu trưng bày gọng kính trong hệ thống cửa hàng EYEMEDI
+anh-rieng/tiem-mat-kinh-di-an-3.jpg | Đo khúc xạ bằng máy tự động tại EYEMEDI
+H2_1: Tìm 169 Nguyễn Đức Thiệu bằng mốc nào?
+NOI_DUNG_1: <p>Đường Nguyễn Đức Thiệu nằm sát khu vực Khu công nghiệp Sóng Thần. Các mốc quen thuộc xung quanh, khoảng cách chỉ là ước chừng:</p><ul><li><b>Chợ Xóm Nghèo:</b> ở ngay gần tuyến đường, dễ hỏi thăm nhất.</li><li><b>Vincom Dĩ An, ngã tư 550:</b> cách chừng 1 km.</li><li><b>Đường lớn gần đó:</b> ĐT.743 và Lý Thường Kiệt.</li></ul><p>Đi lần đầu, bạn nên mở bản đồ với địa chỉ trên hoặc gọi <a href="tel:0967190005">0967 190 005</a> để được chỉ đường.</p>
+H2_2: Kính cho người làm ca và làm xưởng
+NOI_DUNG_2: <p>Kính đi làm ở xưởng cần chắc, bám mặt và dễ rửa. Người đổ mồ hôi nhiều nên chọn gọng nhẹ, có đệm mũi chống trượt; người soi hàng, may hoặc lắp linh kiện nên nói rõ khoảng cách làm việc khi đo để tính độ cho đúng.</p><p>Kính cận thông thường không thay được kính bảo hộ. Nếu công đoạn có bụi, mảnh văng, bạn vẫn phải dùng kính bảo hộ đạt yêu cầu của nhà máy. Tham khảo <a href="/gong-kinh-tr90-la-gi.html">gọng nhựa dẻo TR90</a> nếu hay làm rơi kính.</p>
+H2_3: Ghé sau giờ tan ca cần lưu ý gì?
+NOI_DUNG_3: <ul><li>Để mắt nghỉ 15–20 phút sau ca làm rồi hãy đo.</li><li>Đến trước 20:30 để kịp đo, chọn gọng và thử kính.</li><li>Mang kính cũ, kể cả khi đã gãy, để kỹ thuật viên đối chiếu độ.</li><li>Tròng độ cao, loạn nhiều có thể phải đặt và hẹn ngày lấy.</li></ul><p>Gọng kính cận trên web có giá từ 450.000đ, tròng 1.56 tráng cứng từ 150.000đ. Xem <a href="/che-do-bao-hanh.html">quyền lợi siết ốc, chỉnh gọng</a> sau khi mua. EYEMEDI là đơn vị đăng bài này.</p>
+LOI_KEU_GOI: Đặt lịch đo mắt miễn phí tại EYEMEDI 169 Nguyễn Đức Thiệu, Phường Dĩ An. Hotline 0967 190 005.
+HOI_1: Địa chỉ mắt kính EYEMEDI ở Dĩ An là gì?
+DAP_1: Chi nhánh ở 169 Nguyễn Đức Thiệu, Phường Dĩ An, TP. Hồ Chí Minh (trước đây thuộc TP. Dĩ An, Bình Dương).
+HOI_2: Chủ nhật tiệm kính ở Dĩ An có mở cửa không?
+DAP_2: Có. EYEMEDI mở 08:30 – 21:30 hằng ngày, gồm cả Chủ nhật. Dịp lễ, Tết bạn nên gọi 0967 190 005 để hỏi lại giờ.
+HOI_3: Kính gãy càng khi đang làm việc có sửa được không?
+DAP_3: Tùy vị trí gãy. Lỏng ốc, mất ve mũi thường xử lý nhanh; gãy bản lề hoặc nứt vành có thể phải thay càng hay gọng. Bạn chụp ảnh gửi trước để được tư vấn.
+SAN_PHAM: miusen-tr88095, gold-optic-2231, vidic-ems, trong-trang-cung-156, kinh-bao-ho-victor, pk-dem-mui-silicon, razza-sports, pk-boc-cang-silicon
+LIEN_QUAN: tiem-kinh-mat-gan-day-tai-tphcm | Các tiệm kính EYEMEDI tại TP.HCM; cua-hang-mat-kinh-thu-duc | Cửa hàng mắt kính ở Thủ Đức; cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot | Cắt kính cận giá bao nhiêu?
+LINK_TRONG_BAI: gọng nhựa dẻo TR90 → gong-kinh-tr90-la-gi; quyền lợi siết ốc, chỉnh gọng → che-do-bao-hanh
+LINK_VAO_TU: tiem-kinh-mat-gan-day-tai-tphcm, cua-hang-mat-kinh-thu-duc
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh 2–3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: Guland – khu vực đường Nguyễn Đức Thiệu, Dĩ An (https://guland.vn/mua-ban-bat-dong-san-duong-nguyen-duc-thieu-thanh-pho-di-an-binh-duong); địa chỉ, giờ làm việc, giá: dữ liệu của EYEMEDI

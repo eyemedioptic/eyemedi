@@ -1,0 +1,35 @@
+TIEU_DE: Dấu hiệu kính bị lệch tâm sau khi thay tròng
+TITLE: Dấu hiệu kính bị lệch tâm sau khi thay tròng | EYEMEDI
+SLUG: dau-hieu-kinh-bi-lech-tam
+TU_KHOA_CHINH: dấu hiệu kính bị lệch tâm
+TU_KHOA_PHU: đeo kính lệch tâm, tâm quang học, khoảng cách đồng tử PD, kính mới bị nhức đầu, kiểm tra tâm kính
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Dấu hiệu kính bị lệch tâm: nhức đầu, mỏi mắt, nhìn méo dù đúng độ. Cách tự kiểm tra sơ bộ, nguyên nhân thường gặp và yêu cầu khi mang kính đi chỉnh.
+NGAY_DANG: 2026-12-23
+DOAN_MO_DAU: Dấu hiệu kính bị lệch tâm thường gặp là mỏi mắt, nhức đầu, nhìn méo hoặc hơi nhòe dù độ kính đúng toa. Nguyên nhân là tâm quang học của tròng không trùng vị trí đồng tử, do mài lắp sai hoặc do gọng bị xệ, vênh.
+ANH_RIENG:
+anh-rieng/dau-hieu-kinh-bi-lech-tam-1.jpg | So sánh kính đúng tâm và kính lệch tâm – minh họa do EYEMEDI thiết kế
+anh-rieng/dau-hieu-kinh-bi-lech-tam-2.jpg | Cận cảnh mắt nhìn qua tròng kính
+anh-rieng/dau-hieu-kinh-bi-lech-tam-3.jpg | Kiểm tra tròng kính với bảng chữ E
+H2_1: Lệch tâm gây khó chịu ra sao?
+NOI_DUNG_1: <p>Mỗi tròng có một điểm cho ảnh ít méo nhất, gọi là tâm quang học. Khi mắt nhìn qua điểm khác, tia sáng bị bẻ lệch và hai mắt phải gắng sức để chập hình. Độ càng cao, cảm giác càng rõ. Biểu hiện hay gặp:</p><ul><li>Nhức vùng trán, thái dương sau vài giờ đeo.</li><li>Mặt bàn, khung cửa trông cong hoặc nghiêng.</li><li>Che từng mắt thì rõ, mở cả hai lại khó chịu.</li><li>Phải đẩy gọng lên hoặc nghiêng đầu mới thấy rõ.</li></ul>
+H2_2: Tự kiểm tra sơ bộ tại nhà
+NOI_DUNG_2: <ol><li>Soi gương xem gọng có cân không, một bên có thấp hơn không.</li><li>Đặt kính lên mặt bàn, hai càng phải chạm đều.</li><li>Đeo kính, nhìn thẳng và nhờ người khác chụp chính diện: hai đồng tử nên ở vị trí tương đối đối xứng trong tròng.</li><li>Dùng tay giữ gọng cho ngay. Nếu nhìn dễ chịu hơn hẳn, nhiều khả năng do gọng lệch.</li></ol><p>Cách này chỉ để tham khảo. Đồng tử không cần nằm đúng giữa vành gọng, vì tâm tròng được mài theo số đo của từng người.</p>
+H2_3: Mang kính đi kiểm tra, cần hỏi gì?
+NOI_DUNG_3: <p>Bạn đề nghị cửa hàng làm ba việc: chấm tâm tròng trên máy đo độ, đo lại khoảng cách đồng tử (PD) từng mắt, rồi so hai số. Gọng cong vênh thì chỉnh được; tròng mài sai tâm thường phải làm lại.</p><p>Lần sau, bạn nên chọn nơi <a href="/quy-trinh-do-kham-mat-cat-kinh-chuan.html">đo PD trong quy trình đo mắt</a> và hỏi trước chính sách xử lý. Nếu kính đúng tâm mà vẫn choáng, đọc thêm về <a href="/deo-kinh-loan-thi-bi-chong-mat.html">giai đoạn làm quen kính loạn</a>. Nhìn đôi, đau mắt hoặc mờ đột ngột cần đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Nghi kính lệch tâm? Mang kính đến EYEMEDI để được kiểm tra gọng và đo mắt miễn phí. Hotline 0967 190 005.
+HOI_1: Kính mới bao lâu mà vẫn khó chịu thì nên kiểm tra tâm?
+DAP_1: Nếu sau khoảng một tuần đeo đều vẫn nhức đầu hoặc nhìn méo, bạn nên quay lại kiểm tra. Khó chịu nhiều ngay ngày đầu thì có thể kiểm tra luôn.
+HOI_2: Đeo kính lệch tâm có làm tăng độ cận không?
+DAP_2: Chưa nên kết luận như vậy. Kính lệch tâm chắc chắn dễ gây mỏi, nhức đầu và giảm chất lượng nhìn; trẻ em cần được chỉnh sớm vì thị giác còn đang phát triển.
+HOI_3: PD bao nhiêu là bình thường?
+DAP_3: Phần lớn người lớn nằm quanh 54–74 mm, mỗi người một số riêng. Quan trọng là tâm tròng khớp với PD của bạn, không phải con số lớn hay nhỏ.
+SAN_PHAM: trong-phu-vang-156, trong-160-as-blue-control, trong-167-blue-protect, swallow-m2027, p-sufiar-2804, vidic-8840, pk-dem-mui-silicon, pk-boc-cang-silicon
+LIEN_QUAN: quy-trinh-do-kham-mat-cat-kinh-chuan | Quy trình đo khám mắt chuẩn; thay-trong-kinh-giu-gong-cu | Khi nào thay tròng, giữ gọng; top-5-dia-chi-cat-trong-kinh-can-vien-loan-uy-tin-tai-tp-hcm | Địa điểm cắt kính tại TP.HCM
+LINK_TRONG_BAI: đo PD trong quy trình đo mắt → quy-trinh-do-kham-mat-cat-kinh-chuan; giai đoạn làm quen kính loạn → deo-kinh-loan-thi-bi-chong-mat
+LINK_VAO_TU: thay-trong-kinh-giu-gong-cu, deo-kinh-loan-thi-bi-chong-mat
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; Unsplash (Unsplash License) https://unsplash.com/photos/persons-eye-in-close-up-dAQlavAlnKg; ảnh 3 đã dùng ở bài cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot
+NGUON_THAM_KHAO: Nhà thuốc Long Châu – Dấu hiệu đeo kính lệch tâm (https://nhathuoclongchau.com.vn/bai-viet/dau-hieu-deo-kinh-lech-tam-va-nhung-dieu-can-luu-y-khi-su-dung-kinh.html)

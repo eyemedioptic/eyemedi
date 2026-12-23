@@ -1,0 +1,35 @@
+TIEU_DE: Tròng kính phi cầu là gì? Khác tròng cầu ở điểm nào
+TITLE: Tròng kính phi cầu là gì? So với tròng cầu | EYEMEDI
+SLUG: trong-kinh-phi-cau-la-gi
+TU_KHOA_CHINH: tròng kính phi cầu là gì
+TU_KHOA_PHU: tròng phi cầu ASP, tròng cầu, tròng kính mỏng cho cận nặng, tròng aspheric, kính viễn đỡ lồi
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Tròng kính phi cầu là gì, có mỏng và ít méo hơn tròng cầu không? So sánh dễ hiểu, độ nào nên chọn, nhược điểm và lưu ý khi lắp vào gọng của bạn.
+NGAY_DANG: 2026-12-23
+DOAN_MO_DAU: Tròng kính phi cầu là tròng có độ cong thay đổi từ tâm ra rìa, thay vì cong đều như tròng cầu. Nhờ đó mặt kính phẳng, mỏng hơn và ít méo ở rìa, lợi ích rõ nhất với người có độ cao.
+ANH_RIENG:
+anh-rieng/trong-kinh-phi-cau-la-gi-1.jpg | So sánh mặt cắt tròng cầu và tròng phi cầu – minh họa do EYEMEDI thiết kế
+anh-rieng/trong-kinh-phi-cau-la-gi-2.jpg | Kính gọng mảnh đặt trên sách mở
+anh-rieng/trong-kinh-phi-cau-la-gi-3.jpg | Người đeo kính gọng kim loại mảnh
+H2_1: Tròng phi cầu khác tròng cầu ra sao?
+NOI_DUNG_1: <ul><li><b>Bề mặt:</b> tròng cầu giống một phần quả bóng, tròng phi cầu phẳng dần về phía rìa.</li><li><b>Độ dày:</b> cùng độ và cùng vật liệu, tròng phi cầu thường mỏng, nhẹ hơn.</li><li><b>Vẻ ngoài:</b> mắt người viễn đỡ bị phóng to, mắt người cận đỡ bị thu nhỏ.</li><li><b>Vùng nhìn:</b> hình ở rìa ít cong hơn khi liếc mắt.</li></ul><p>Trên bao tròng, loại này thường ghi AS, ASP hoặc ASPH. Đừng nhầm với chiết suất: phi cầu nói về <b>hình dạng</b> mặt kính, còn 1.60 hay 1.67 nói về <b>vật liệu</b>. Một tròng có thể có cả hai.</p>
+H2_2: Độ nào nên chọn tròng phi cầu?
+NOI_DUNG_2: <p>Độ nhẹ khoảng dưới 2 độ thì khác biệt khó nhận ra, tròng cầu vẫn dùng tốt. Từ khoảng 3 độ trở lên, người viễn thị hoặc người thích gọng khoan, gọng mảnh sẽ thấy lợi ích rõ hơn. Các mốc này để tham khảo, vì kích thước gọng cũng quyết định độ dày.</p><p>Nếu ưu tiên mỏng tối đa, bạn kết hợp thêm vật liệu cao hơn; xem cách <a href="/chiet-suat-trong-kinh-nen-chon-loai-nao.html">chọn chiết suất theo độ</a>.</p>
+H2_3: Lưu ý khi mua và lắp tròng phi cầu
+NOI_DUNG_3: <ul><li>Giá thường cao hơn tròng cầu cùng chiết suất.</li><li>Mặt kính phẳng dễ thấy phản chiếu, nên chọn loại có phủ chống chói.</li><li>Cần đo tâm từng mắt chính xác, vì nhìn lệch tâm sẽ mất ưu điểm.</li><li>Người quen tròng cầu có thể thấy hơi lạ vài ngày đầu.</li></ul><p>Tại EYEMEDI, tròng 1.60 AS UV400 Blue Control giá 650.000đ, tròng 1.74 ASP Blue Protect giá 2.520.000đ. Bạn có thể đối chiếu thêm <a href="/chat-lieu-trong-kinh-cr39-polycarbonate-trivex.html">các chất liệu tròng kính</a>. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mang kính cũ đến EYEMEDI để so độ dày tròng cầu và phi cầu theo độ của bạn. Hotline 0967 190 005.
+HOI_1: Tròng phi cầu hai mặt là gì?
+DAP_1: Là tròng được thiết kế phi cầu ở cả mặt trước và mặt sau, giúp giảm méo thêm so với loại một mặt. Giá thường cao hơn, hợp với độ cao hoặc có loạn.
+HOI_2: Tròng phi cầu có chống ánh sáng xanh không?
+DAP_2: Không tự có. Lọc ánh sáng xanh đến từ vật liệu hoặc lớp phủ riêng. Bạn xem ký hiệu trên bao tròng như Blue Control, UV420 để biết.
+HOI_3: Kính áp tròng có loại phi cầu không?
+DAP_3: Có. Một số lens dùng thiết kế phi cầu để hình ảnh sắc nét hơn, nhưng lens phi cầu không thay được lens toric khi bạn loạn đáng kể.
+SAN_PHAM: trong-160-as-blue-control, trong-174-blue-protect, trong-160-x-drive, trong-167-blue-protect, tommy-gold-33029, swallow-s12019, p-rrolexr, pk-nuoc-xit-ao
+LIEN_QUAN: chiet-suat-trong-kinh-nen-chon-loai-nao | Chiết suất 1.56, 1.60 hay 1.67; trong-kinh-chemi-sieu-mong-chinh-hang-han-quoc | Tròng kính siêu mỏng Chemi; chat-lieu-trong-kinh-cr39-polycarbonate-trivex | Chất liệu CR-39, PC, Trivex
+LINK_TRONG_BAI: chọn chiết suất theo độ → chiet-suat-trong-kinh-nen-chon-loai-nao; các chất liệu tròng kính → chat-lieu-trong-kinh-cr39-polycarbonate-trivex
+LINK_VAO_TU: chiet-suat-trong-kinh-nen-chon-loai-nao, trong-kinh-chemi-sieu-mong-chinh-hang-han-quoc
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-eyeglasses-on-book-page-2fDLq1YJM_s; Unsplash (Unsplash License) https://unsplash.com/photos/man-in-black-framed-eyeglasses--xOp4YGF_OU
+NGUON_THAM_KHAO: WebMD – Aspherical lenses (https://www.webmd.com/eye-health/aspherical-lenses); giá: danh-sach-san-pham.csv

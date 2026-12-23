@@ -1,0 +1,35 @@
+TIEU_DE: Lens bị kẹt trong mắt phải làm sao? Cách lấy ra an toàn
+TITLE: Lens bị kẹt trong mắt phải làm sao để lấy ra? | EYEMEDI
+SLUG: lens-bi-ket-trong-mat-phai-lam-sao
+TU_KHOA_CHINH: lens bị kẹt trong mắt phải làm sao
+TU_KHOA_PHU: lens lạc trong mắt, lens dính mắt không tháo được, lens rách trong mắt, lens chạy lên mí trên, cách tháo lens bị khô
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Lens bị kẹt trong mắt phải làm sao? Cách làm ẩm, đưa lens mềm về lòng trắng rồi tháo, điều cần tránh với lens cứng và lúc phải đi khám mắt ngay.
+NGAY_DANG: 2026-12-23
+DOAN_MO_DAU: Lens bị kẹt trong mắt phải làm sao? Hãy bình tĩnh, rửa tay, nhỏ nước mắt nhân tạo dùng được với lens hoặc nước muối vô trùng, chớp mắt nhiều lần rồi mới tháo. Lens không thể trôi ra sau nhãn cầu vì có lớp kết mạc chặn lại.
+ANH_RIENG:
+anh-rieng/lens-bi-ket-trong-mat-phai-lam-sao-1.jpg | Cận cảnh mắt nhìn nghiêng, minh họa lens bị kẹt trong mắt
+anh-rieng/lens-bi-ket-trong-mat-phai-lam-sao-2.jpg | Rửa tay bằng xà phòng trước khi lấy lens
+anh-rieng/lens-bi-ket-trong-mat-phai-lam-sao-3.jpg | Tay cầm lọ nước nhỏ mắt
+H2_1: Các bước lấy lens mềm bị kẹt
+NOI_DUNG_1: <ol><li>Rửa tay bằng xà phòng, tráng sạch, lau khô bằng khăn không xơ.</li><li>Soi gương dưới đèn sáng để tìm vị trí lens.</li><li><b>Lens dính giữa mắt:</b> nhỏ vài giọt, chớp mắt, chờ một lúc và lặp lại đến khi lens di động. Kéo lens xuống lòng trắng rồi bóp nhẹ lấy ra.</li><li><b>Lens chạy lên mí trên:</b> nhìn xuống, nhắm mắt, vuốt mí thật nhẹ để lens trôi xuống.</li><li><b>Lens rách:</b> lấy từng mảnh, ghép lại xem đã đủ chưa.</li></ol>
+H2_2: Lens cứng: không day mí
+NOI_DUNG_2: <p>Lens cứng RGP hoặc Ortho-K có mép cứng, day mí có thể làm xước giác mạc. Bạn nhỏ dung dịch bôi trơn dành cho lens cứng, chờ lens nổi lên rồi tháo như thường ngày. Nếu lens nằm trên lòng trắng, có thể dùng que hút đúng loại đã được hướng dẫn. Không đặt que hút khi chưa nhìn thấy lens.</p><p>Người đeo Ortho-K nên hỏi trước nơi theo dõi về cách xử lý buổi sáng, vì lens hay bám chặt sau một đêm.</p>
+H2_3: Điều cần tránh và khi nào đi khám?
+NOI_DUNG_3: <ul><li>Không dùng nước máy, nước bọt, móng tay hay nhíp.</li><li>Không cố lấy nhiều lần khi mắt đã đỏ, đau.</li><li>Không ngủ khi lens còn trong mắt.</li></ul><p>Hãy đi khám trong ngày nếu thử khoảng hai đến ba giờ vẫn không lấy được, hoặc nghi còn mảnh vỡ. Đau dữ dội, nhìn mờ, sợ ánh sáng, chảy ghèn thì khám ngay. Sau khi tháo, để mắt nghỉ; bị kẹt nhiều lần thì xem lại <a href="/deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao.html">nguyên nhân khô mắt khi đeo lens</a> và <a href="/cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau.html">thao tác đeo, tháo cơ bản</a>. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Lens hay khô, khó tháo? Gọi EYEMEDI 0967 190 005 để được kiểm tra thông số lens và đo mắt miễn phí.
+HOI_1: Làm sao biết lens còn trong mắt hay đã rơi?
+DAP_1: Che từng mắt: nếu mắt đó nhìn mờ như lúc không đeo kính, lens có thể đã rơi hoặc lệch khỏi giữa mắt. Soi gương, kéo nhẹ mí và nhìn các hướng để tìm; không chắc thì nhờ bác sĩ kiểm tra.
+HOI_2: Lấy lens ra rồi mà vẫn cộm mắt là sao?
+DAP_2: Có thể giác mạc bị kích ứng hoặc xước nhẹ. Ngừng đeo lens, không dụi mắt. Nếu cộm, đỏ kéo dài hơn vài giờ hoặc nhìn mờ thì đi khám.
+HOI_3: Lens vừa bị kẹt có đeo lại được không?
+DAP_3: Không nên đeo lại ngay. Lens rách, khô cứng thì bỏ. Lens dùng nhiều lần còn nguyên phải được làm sạch và khử khuẩn đủ giờ, và chỉ đeo khi mắt hết khó chịu.
+SAN_PHAM: lens-can-loan, eye-coffret-sheer-make, kinh-mat-nu-g-style, pk-nuoc-xit-ao, vidic-p9602, kinh-mat-nu-oval, king-braver-61006-9670, pk-combo-ve-sinh
+LIEN_QUAN: deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao | Đeo lens bị khô mắt phải làm sao; cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau | Cách đeo kính áp tròng cho người mới; deo-kinh-ap-trong-di-boi-di-tam | Đeo lens đi bơi, đi tắm
+LINK_TRONG_BAI: nguyên nhân khô mắt khi đeo lens → deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao; thao tác đeo, tháo cơ bản → cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau
+LINK_VAO_TU: cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau, deo-kinh-ap-trong-di-boi-di-tam
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/persons-eye-in-close-up-photography-sPSf-BSQ-Q4; Unsplash (Unsplash License) https://unsplash.com/photos/person-washing-hand-on-sink-Rw2ORnKIeCI; ảnh 3 Unsplash đã dùng ở bài bo-phu-kien-bao-quan-lens-cung
+NGUON_THAM_KHAO: All About Vision – Contact lens stuck in eye (https://www.allaboutvision.com/eyewear/contact-lenses/fit/contact-lens-stuck-in-eye/); University of Michigan Health – Contact lens care (https://uofmhealth.org/health-library/sig58363)

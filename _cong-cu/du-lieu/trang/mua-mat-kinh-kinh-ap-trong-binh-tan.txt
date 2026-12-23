@@ -1,0 +1,35 @@
+TIEU_DE: Mua kính gọng và lens ở Bình Tân, gần Aeon Tân Phú
+TITLE: Mua mắt kính, kính áp tròng ở Bình Tân, gần Aeon | EYEMEDI
+SLUG: mua-mat-kinh-kinh-ap-trong-binh-tan
+TU_KHOA_CHINH: mua mắt kính kính áp tròng Bình Tân
+TU_KHOA_PHU: mắt kính Bình Tân, mua lens Bình Tân, tiệm kính Bình Hưng Hòa A, kính áp tròng gần Aeon Tân Phú, đo mắt Bình Tân
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: có
+MO_TA_SEO: Mua mắt kính, kính áp tròng Bình Tân tại EYEMEDI 19C Đường số 5D, Bình Hưng Hòa A: mốc đường đi, cách gộp mua kính và lens một lần, giá tham khảo.
+NGAY_DANG: 2026-12-23
+DOAN_MO_DAU: Bạn có thể mua mắt kính, kính áp tròng Bình Tân tại EYEMEDI, 19C Đường số 5D, Phường Bình Hưng Hòa A, mở 08:30 – 21:30 hằng ngày. Cửa hàng đo mắt miễn phí, nên bạn đo một lần rồi chọn cả kính gọng lẫn lens.
+ANH_RIENG:
+anh-rieng/mua-mat-kinh-kinh-ap-trong-binh-tan-1.jpg | Mua mắt kính và kính áp tròng tại Bình Tân, 19C Đường số 5D – minh họa do EYEMEDI thiết kế
+anh-rieng/mua-mat-kinh-kinh-ap-trong-binh-tan-2.jpg | Chuyên viên EYEMEDI tư vấn kính cho khách hàng
+anh-rieng/mua-mat-kinh-kinh-ap-trong-binh-tan-3.jpg | Quầy kính và khu đo mắt trong hệ thống cửa hàng EYEMEDI
+H2_1: Đường 5D nằm ở đâu?
+NOI_DUNG_1: <p>Đường số 5D ở khu giáp ranh Bình Tân và Tân Phú cũ, thông ra Kênh Nước Đen. Các mốc gần đó, khoảng cách ước chừng:</p><ul><li><b>Chợ Lê Văn Quới:</b> khoảng vài trăm mét.</li><li><b>Aeon Mall Tân Phú:</b> chừng 1 km.</li><li><b>Đường nối vào khu:</b> Lê Văn Quới, Gò Xoài, Tân Kỳ Tân Quý.</li></ul><p>Khu này nhiều đường đánh số gần giống nhau (5, 5A, 5D), nên bạn kiểm tra kỹ chữ “5D” khi đặt xe hoặc gọi <a href="tel:0967190005">0967 190 005</a>.</p>
+H2_2: Đo một lần, mua cả kính và lens
+NOI_DUNG_2: <p>Độ kính áp tròng không phải lúc nào cũng bằng độ kính gọng. Với độ cao, người tư vấn phải quy đổi vì lens nằm sát mắt. Do đó, bạn nên báo trước là muốn mua cả hai để được đo và thử trong một buổi.</p><ul><li>Gọng kính cận: từ 450.000đ.</li><li>Lens trong suốt: 80.000đ.</li><li>Lens màu 24h: từ 120.000đ.</li></ul><p>Giá tham khảo theo web, có thể thay đổi theo mẫu và độ.</p>
+H2_3: Lens nào hợp với lịch của bạn?
+NOI_DUNG_3: <p>Chỉ đeo lens vài buổi mỗi tháng thì loại một ngày tiện hơn vì không cần ngâm. Đeo gần như hằng ngày thì lens tháng tiết kiệm hơn nhưng phải khử khuẩn mỗi tối; xem <a href="/nen-chon-lens-1-ngay-hay-lens-1-thang.html">so sánh lens ngày và lens tháng</a>. Người mới nên nhờ hướng dẫn tháo lắp tại chỗ, đọc thêm <a href="/lens-bi-ket-trong-mat-phai-lam-sao.html">cách xử lý khi lens bị kẹt</a>.</p><p>Mắt đang đỏ, cộm hoặc nhìn mờ thì khám trước, chưa mua lens. EYEMEDI là đơn vị đăng bài. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đo mắt miễn phí, chọn kính và lens tại EYEMEDI 19C Đường số 5D, Bình Hưng Hòa A. Hotline 0967 190 005.
+HOI_1: EYEMEDI Bình Tân ở phường nào?
+DAP_1: Cửa hàng ở 19C Đường số 5D, Phường Bình Hưng Hòa A, TP. Hồ Chí Minh, thuộc khu vực Quận Bình Tân cũ.
+HOI_2: Học sinh có mua kính áp tròng được không?
+DAP_2: Nên có phụ huynh đi cùng và được đo khám trước. Trẻ phải tự rửa tay, tháo lens và giữ vệ sinh đúng thì mới nên đeo.
+HOI_3: Nên mua kính gọng ở tiệm hay mua online?
+DAP_3: Mua tại tiệm giúp đo độ, đo khoảng cách đồng tử và chỉnh gọng theo mặt. Mua online phù hợp hơn với phụ kiện hoặc lens bạn đã đeo quen, đúng thông số.
+SAN_PHAM: lens-can-loan, eye-coffret-natural-make, kinh-mat-nam-rb-deo, shengdluo-62203, tomy-9555, p-sufiar-fc9909, trong-156-uv420-blue-cut, pk-combo-ve-sinh
+LIEN_QUAN: cua-hang-kinh-ap-trong-uy-tin-tai-viet-nam | Các cửa hàng kính áp tròng tại Việt Nam; dia-chi-mua-lens-1-ngay-hcm-uy-tin | Địa chỉ mua lens 1 ngày tại TP.HCM; tiem-kinh-mat-gan-day-tai-tphcm | Tiệm kính EYEMEDI gần bạn
+LINK_TRONG_BAI: so sánh lens ngày và lens tháng → nen-chon-lens-1-ngay-hay-lens-1-thang; cách xử lý khi lens bị kẹt → lens-bi-ket-trong-mat-phai-lam-sao
+LINK_VAO_TU: dia-chi-do-mat-cat-kinh-can, top-10-dia-chi-shop-lens-mat-kinh-ap-trong-uy-tin-gia-tot-nhat-tai-tphcm
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Ảnh 1 do EYEMEDI thiết kế; ảnh 2–3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: Mốc đường: tin đăng khu Đường số 5D (https://bannhabinhtan.com.vn/ban-nha-mat-tien-duong-so-5d/); địa chỉ, giờ làm việc, giá: dữ liệu của EYEMEDI

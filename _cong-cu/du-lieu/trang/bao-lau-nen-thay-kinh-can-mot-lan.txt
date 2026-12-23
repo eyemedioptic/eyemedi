@@ -1,0 +1,35 @@
+TIEU_DE: Bao lâu nên thay kính cận một lần? 6 dấu hiệu cần đổi
+TITLE: Bao lâu nên thay kính cận một lần? 6 dấu hiệu | EYEMEDI
+SLUG: bao-lau-nen-thay-kinh-can-mot-lan
+TU_KHOA_CHINH: bao lâu nên thay kính cận một lần
+TU_KHOA_PHU: khi nào nên thay kính cận, tròng kính dùng được bao lâu, dấu hiệu cần thay kính, kính cận cũ, tăng độ cận
+DANH_MUC: Kiến thức mắt
+SLUG_DANH_MUC: kien-thuc-mat
+Y_KHOA: có
+MO_TA_SEO: Bao lâu nên thay kính cận một lần? Người lớn thường 1–2 năm, trẻ đang tăng độ cần kiểm tra khoảng 6 tháng. Xem 6 dấu hiệu nên đổi kính sớm hơn.
+NGAY_DANG: 2026-12-23
+DOAN_MO_DAU: Bao lâu nên thay kính cận một lần phụ thuộc vào độ mắt và tình trạng tròng, không có hạn cố định. Người lớn độ ổn định thường đổi sau 1–2 năm; trẻ đang tăng độ nên kiểm tra khoảng 6 tháng một lần và thay khi độ đổi.
+ANH_RIENG:
+anh-rieng/bao-lau-nen-thay-kinh-can-mot-lan-1.jpg | Kính cận gọng tròn đặt trên bàn làm việc màu trắng
+anh-rieng/bao-lau-nen-thay-kinh-can-mot-lan-2.jpg | Kính gọng mảnh đặt trên trang giấy cạnh nắng
+anh-rieng/bao-lau-nen-thay-kinh-can-mot-lan-3.jpg | Bảng thị lực dùng khi đo lại độ kính
+H2_1: Mốc thay kính theo từng người
+NOI_DUNG_1: <ul><li><b>Trẻ em, học sinh:</b> mắt còn phát triển, độ có thể tăng nhanh. Đo định kỳ quan trọng hơn chờ đến khi kính hỏng.</li><li><b>Người 20–39 tuổi:</b> độ thường ít biến động, kính có thể dùng lâu nếu tròng còn trong.</li><li><b>Từ khoảng 40 tuổi:</b> lão thị xuất hiện, kính cũ có thể đọc gần không còn thoải mái.</li></ul><p>Các mốc trên để tham khảo. Nếu bác sĩ hẹn lịch riêng, bạn theo lịch đó.</p>
+H2_2: 6 dấu hiệu nên đổi kính sớm hơn
+NOI_DUNG_2: <ul><li>Phải nheo mắt khi nhìn biển báo, bảng lớp.</li><li>Hay nhức đầu, mỏi mắt cuối ngày dù ngủ đủ.</li><li>Tròng có vết trầy ngay vùng nhìn chính.</li><li>Lớp phủ loang, bong hoặc rạn, lau mãi vẫn mờ.</li><li>Ban đêm nhìn đèn thấy lóa hơn trước.</li><li>Gọng vênh, tuột liên tục dù đã chỉnh.</li></ul><p>Nhìn mờ không phải lúc nào cũng do kính. Nếu một mắt mờ đột ngột, thấy chớp sáng, ruồi bay nhiều hoặc đau mắt, hãy đi khám chuyên khoa ngay thay vì đi cắt kính.</p>
+H2_3: Thay tròng, thay gọng hay thay cả hai?
+NOI_DUNG_3: <p>Độ không đổi, gọng còn chắc thì chỉ cần thay tròng. Bạn có thể tự kiểm tra theo bài <a href="/thay-trong-kinh-giu-gong-cu.html">điều kiện giữ lại gọng cũ</a>. Độ mới tăng nhiều hoặc trẻ lớn khiến gọng chật thì nên đổi cả hai.</p><p>Để kính bền hơn, hãy <a href="/cach-ve-sinh-kinh-mat-dung-cach.html">rửa và lau kính đúng cách</a>, cất trong hộp, tránh nhiệt cao. Nên giữ lại cặp cũ còn dùng được làm kính dự phòng. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Không chắc kính cũ còn đúng độ? Mang kính đến EYEMEDI để được đo mắt miễn phí. Hotline 0967 190 005.
+HOI_1: Tròng kính cận có hạn sử dụng không?
+DAP_1: Tròng không có hạn in sẵn như lens, nhưng lớp phủ mòn dần theo cách dùng. Khi tròng trầy, bong váng hoặc ngả màu, bạn nên thay dù độ chưa đổi.
+HOI_2: Tăng 0,25 độ có cần thay kính ngay không?
+DAP_2: Chưa chắc. Nếu bạn vẫn nhìn rõ và không mỏi mắt, có thể theo dõi thêm. Trẻ em hoặc người lái xe nên hỏi người đo khúc xạ trước khi quyết định.
+HOI_3: Đeo kính cận cũ thấp hơn độ thật có sao không?
+DAP_3: Bạn sẽ nhìn mờ, dễ nheo mắt và mỏi, kém an toàn khi lái xe. Nên đo lại thay vì cố đeo tiếp, nhất là với trẻ đang tăng độ.
+SAN_PHAM: trong-trang-cung-156, trong-160-as-blue-control, eyemedi-korea-metal-style, santino-one-0124, baby-2212, p-sufiar-fc9885, pk-nuoc-xit-ao, pk-hop-kinh-eyemedi
+LIEN_QUAN: thay-trong-kinh-giu-gong-cu | Thay tròng, giữ gọng cũ được không?; can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat | Cận thị ở trẻ em và cách kiểm soát; cach-ve-sinh-kinh-mat-dung-cach | Vệ sinh kính mắt đúng cách
+LINK_TRONG_BAI: điều kiện giữ lại gọng cũ → thay-trong-kinh-giu-gong-cu; rửa và lau kính đúng cách → cach-ve-sinh-kinh-mat-dung-cach
+LINK_VAO_TU: cach-ve-sinh-kinh-mat-dung-cach, can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/eyeglasses-on-white-table-WeCoLo0Rxp4; Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-eyeglasses-on-white-table-Lu_OVy61lzQ; ảnh 3 Unsplash đã dùng ở bài deo-kinh-loan-thi-bi-chong-mat
+NGUON_THAM_KHAO: Nhà thuốc Long Châu – Bao lâu thay kính cận 1 lần (https://nhathuoclongchau.com.vn/bai-viet/lieu-ban-co-biet-bao-lau-thay-kinh-can-1-lan.html); Warby Parker – How often should you get new glasses (https://www.warbyparker.com/learn/how-often-should-you-get-new-glasses); Warby Parker – How often should you get an eye exam (https://www.warbyparker.com/learn/how-often-should-you-get-an-eye-exam)

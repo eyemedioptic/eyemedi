@@ -1,0 +1,35 @@
+TIEU_DE: Gọng kính TR90 là gì? Vì sao nhẹ, dẻo và khó nắn chỉnh
+TITLE: Gọng kính TR90 là gì? Ưu điểm, nhược điểm | EYEMEDI
+SLUG: gong-kinh-tr90-la-gi
+TU_KHOA_CHINH: gọng kính TR90 là gì
+TU_KHOA_PHU: gọng kính nhựa dẻo, gọng TR90 có bền không, nhược điểm gọng TR90, gọng kính nhẹ cho học sinh, chỉnh gọng TR90
+DANH_MUC: Gọng kính cận
+SLUG_DANH_MUC: gong-kinh-can-nam
+Y_KHOA: không
+MO_TA_SEO: Gọng kính TR90 là gì, vì sao nhẹ và dẻo, có nhược điểm nào khi nắn chỉnh? Xem cách nhận biết, ai nên chọn và mẹo giữ gọng bền trước khi bạn mua kính.
+NGAY_DANG: 2026-12-23
+DOAN_MO_DAU: Gọng kính TR90 là gọng làm từ nhựa nhiệt dẻo có tính đàn hồi: uốn nhẹ rồi trở về dáng cũ, nên ít gãy khi va chạm. Đổi lại, gọng khó nắn chỉnh hơn nhựa acetate, vì vậy cần chọn đúng cỡ ngay từ đầu.
+ANH_RIENG:
+anh-rieng/gong-kinh-tr90-la-gi-1.jpg | Người đàn ông đeo gọng nhựa đen, minh họa gọng kính nhựa nhẹ
+anh-rieng/gong-kinh-tr90-la-gi-2.jpg | Gọng kính nhựa đen đặt trên trang sách dưới nắng
+anh-rieng/gong-kinh-tr90-la-gi-3.jpg | Cận cảnh gọng kính nhựa đen dáng tròn
+H2_1: Vì sao gọng TR90 nhẹ và dẻo?
+NOI_DUNG_1: <p>TR90 thuộc nhóm nhựa có tỷ trọng thấp, nhẹ hơn acetate cùng kiểu dáng. Vật liệu có độ bền uốn cao, chịu được mồ hôi, dầu trên da và mỹ phẩm. Vì thế gọng hay được dùng cho kính học sinh, kính thể thao và người phải đeo kính cả ngày.</p><p>Một số cửa hàng gọi đây là “nhựa dẻo” hay “nhựa nhớ dáng”. Dẻo không có nghĩa là không gãy: bẻ gập mạnh, giẫm lên hoặc để gần nguồn nhiệt cao vẫn làm hỏng gọng.</p>
+H2_2: Nhược điểm cần biết trước khi mua
+NOI_DUNG_2: <ul><li><b>Khó chỉnh dáng:</b> khi hơ nóng, nhựa có xu hướng bật về khuôn ban đầu. Nhiều mẫu chỉ chỉnh được chút ít ở đuôi càng.</li><li><b>Khó sửa khi gãy:</b> thân gọng không hàn lại như kim loại, thường phải thay càng hoặc cả gọng.</li><li><b>Dễ nhầm chất liệu:</b> nhiều loại nhựa thường cũng được gọi là nhựa dẻo.</li></ul><p>Khi xem hàng, bạn tìm chữ TR90 in ở mặt trong càng, cầm thử độ nhẹ và hỏi người bán chất liệu từng phần. Không nên bẻ mạnh gọng để thử.</p>
+H2_3: Ai hợp với gọng TR90 và giữ gọng ra sao?
+NOI_DUNG_3: <p>Gọng hợp với trẻ em, người hay vận động, người thấy gọng nặng gây hằn mũi. Nếu sống mũi thấp hoặc hai tai lệch nhau, bạn nên thử kỹ hoặc chọn mẫu có ve mũi rời. Thích dáng mảnh, dễ nắn thì cân nhắc <a href="/gong-kinh-titan-co-tot-khong.html">gọng titan</a>.</p><p>Tại EYEMEDI, mẫu Panda TR90 cho học sinh có giá 650.000đ, MIUSEN TR88095 giá 800.000đ. Trước khi chọn, bạn nên biết <a href="/cach-doc-so-do-gong-kinh.html">ý nghĩa ba con số trên càng kính</a>. Khi dùng, hãy tháo kính bằng hai tay, không để trong cốp xe nóng và ghé siết ốc khi càng bị rơ.</p>
+LOI_KEU_GOI: Ghé EYEMEDI thử gọng TR90 đúng cỡ mặt và đo mắt miễn phí. Hotline 0967 190 005, 08:30 – 21:30 hằng ngày.
+HOI_1: Gọng TR90 và gọng nhựa acetate khác nhau thế nào?
+DAP_1: TR90 nhẹ và đàn hồi hơn; acetate nhiều màu, vân đẹp hơn và dễ hơ nóng để nắn theo khuôn mặt. Người cần nhẹ, bền va chạm hợp TR90; người cần chỉnh dáng kỹ hợp acetate.
+HOI_2: Gọng TR90 có lắp được tròng cận nặng không?
+DAP_2: Lắp được nếu gọng nhỏ và vành đủ dày để giữ tròng. Với độ cao, bạn nên chọn tròng chiết suất cao và gọng có mắt kính vừa mặt để mép tròng đỡ lộ.
+HOI_3: Trẻ em đeo gọng TR90 có an toàn không?
+DAP_3: Gọng nhẹ và khó gãy thành mảnh khi va nhẹ nên hay được chọn cho trẻ. Phụ huynh vẫn cần chọn đúng cỡ, dùng tròng bền va đập và tháo kính khi chơi môn đối kháng.
+SAN_PHAM: panda-tr90, miusen-tr88095, mayblass-24030, baby-2212, vidic-8840, pk-dem-mui-silicon, pk-boc-cang-silicon, pk-hop-kinh-eyemedi
+LIEN_QUAN: gong-kinh-titan-co-tot-khong | Gọng kính titan: ưu và nhược điểm; gong-kinh-hang-hieu-han-quoc-nhua-hay-kim-loai | Chọn gọng nhựa hay kim loại?; cach-doc-so-do-gong-kinh | Cách đọc số đo gọng kính
+LINK_TRONG_BAI: gọng titan → gong-kinh-titan-co-tot-khong; ý nghĩa ba con số trên càng kính → cach-doc-so-do-gong-kinh
+LINK_VAO_TU: gong-kinh-titan-co-tot-khong, cach-chon-gong-kinh-hop-khuon-mat
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: Unsplash (Unsplash License) https://unsplash.com/photos/close-up-black-and-white-of-a-man-wearing-glasses-BPT4Niu0jvk; Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-eyeglasses-on-book-page-DePmol2kYdY; ảnh 3 Unsplash đã dùng ở bài thay-trong-kinh-giu-gong-cu
+NGUON_THAM_KHAO: Lens.com – What is TR-90 frame material (https://www.lens.com/what-is/what-is-tr-90-frame-material/); Warby Parker – Bendable eyeglass frames (https://www.warbyparker.com/learn/bendable-eyeglass-frames-flexible-durable-everyday-wear); AAO – Eyeglass frame materials (https://aao.org/salud-ocular/consejos/eyeglass-frame-materials); giá: danh-sach-san-pham.csv
