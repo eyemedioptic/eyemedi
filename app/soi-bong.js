@@ -107,7 +107,8 @@ const LESSONS=[
   q:'Có kết quả soi bóng rồi thì làm gì tiếp?',o:['Cắt kính theo số đó','Thử kính chủ quan','Cộng thêm 1.50'],a:1,w:'Toa cuối cùng dựa trên khúc xạ chủ quan và cảm nhận khi đeo thử.'}];
 
 /* ===== Lưu tiến độ trên máy, riêng từng tài khoản ===== */
-const KEY=()=>{let id='';try{id=(typeof ME!=='undefined'&&ME&&ME.id)||''}catch(e){}return 'eyemedi_soi_bong'+(id?'_'+id:'')};
+let WHO='';
+const KEY=()=>{let id=WHO;try{id=id||(typeof ME!=='undefined'&&ME&&ME.id)||''}catch(e){}return 'eyemedi_soi_bong'+(id?'_'+id:'')};
 const load=()=>{try{return Object.assign({les:{},done:{},best:null},JSON.parse(localStorage.getItem(KEY())||'{}'))}catch(e){return {les:{},done:{},best:null}}};
 const save=p=>{try{localStorage.setItem(KEY(),JSON.stringify(p))}catch(e){}};
 
@@ -240,7 +241,9 @@ function simulator(el,opt){
     if(u)h=`<div class="sb-box ${ok?'ok':'no'}"><b>${ok?'Đúng: ca này phải ghi không chắc':'Ca này cần ghi "không chắc"'}</b><div class="small">${c.why}</div><div class="small" style="margin-top:6px">Độ đặt sẵn của ca để tham khảo: <b class="num">${rxTxt(r.truth)}</b></div></div>`;
     else if(un)h=`<div class="sb-box no"><b>Bóng của ca này đọc được</b><div class="small">Đáp án: <b class="num">${rxTxt(r.truth)}</b></div>${solution()}</div>`;
     else h=`<div class="sb-box ${ok?'ok':'no'}"><b>${ok?'Đạt':'Chưa đạt'}</b><div class="small num">Anh/chị ghi ${rxTxt(r.ans)} · Đáp án <b>${rxTxt(r.truth)}</b></div>${r.tips.length?`<ul class="small" style="margin-top:6px">${r.tips.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${solution()}<div class="small muted" style="margin-top:6px">Đạt khi SPH và CYL lệch không quá 0.25${r.truth.c?`, trục lệch không quá ${r.tol}°`:''}.</div></div>`;
-    O('res').innerHTML=h;opt.onDone&&opt.onDone(ok);finish(ok)};
+    O('res').innerHTML=h;opt.onDone&&opt.onDone(ok);
+    el.dispatchEvent(new CustomEvent('soibong:nop',{bubbles:true,detail:{title:opt.title,ok,ans:un?'Không chắc':rxTxt(ans),truth:u?'Không chắc':rxTxt(r.truth)}}));
+    finish(ok)};
   if(X('show'))X('show').onclick=()=>{O('res').innerHTML=`<div class="sb-box"><b>Đáp án: <span class="num">${rxTxt(minusForm(c.eye))}</span></b>${solution()}</div>`;finish(false)};
   X('back').onclick=opt.back;
   paint();
@@ -249,7 +252,9 @@ function simulator(el,opt){
 }
 
 /* ===== Khung mục ===== */
-function mount(root){
+/* opt.who: mã người học trên trang web, để mỗi người có tiến độ riêng. Mỗi ca nộp phát sự kiện 'soibong:nop' lên root. */
+function mount(root,opt){
+  WHO=(opt&&opt.who)||'';
   if(!document.getElementById('sbCss')){const s=document.createElement('style');s.id='sbCss';s.textContent=CSS;document.head.appendChild(s)}
   root.innerHTML=`<div class="sb"><div class="sb-tabs" role="tablist">${[['ly','Lý thuyết'],['tap','Tập soi'],['ca','Luyện ca'],['kt','Kiểm tra']].map(([k,l])=>`<button type="button" role="tab" data-tab="${k}">${l}</button>`).join('')}</div><div data-body></div>
     <p class="small muted" style="margin-top:14px">Mô phỏng dùng để học, không thay cho soi trên mắt thật. Tiến độ lưu trên máy này.</p></div>`;
@@ -299,6 +304,8 @@ function mount(root){
       run(0)}}
   go('ly');
 }
-const API={mount,_t:{reflex,readReflex,grade,minusForm,powAt,randCase,BASIC,ADV,LESSONS,wdD}};
+/* Tiến độ hiện tại, dạng chữ để gửi kèm kết quả */
+const progress=()=>{const p=load(),all=BASIC.concat(ADV);return {lessons:`${LESSONS.filter((_,i)=>p.les[i]).length}/${LESSONS.length}`,passed:`${all.filter(c=>p.done[c.id]).length}/${all.length}`,test:p.best==null?'Chưa làm':`${p.best}/5`}};
+const API={mount,progress,_t:{reflex,readReflex,grade,minusForm,powAt,randCase,BASIC,ADV,LESSONS,wdD}};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else window.SoiBong=API;
 })();
