@@ -64,11 +64,11 @@ const ADV=[
   {id:'a6',t:'Hai vệt sáng khép mở như lưỡi kéo',d:'Khách tăng loạn nhanh trong một năm.',eye:{s:-3,c:-2.5,a:60},sci:1,unsure:1,why:'Bóng cắt kéo cho thấy giác mạc không đều, trong đó có giác mạc chóp. Ghi không chắc và mời khách khám bác sĩ, chụp bản đồ giác mạc.'}];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const rnd=(lo,hi,st)=>lo+st*Math.floor(Math.random()*(Math.round((hi-lo)/st)+1));
-const LV=[['de','Cơ bản','Chỉ độ cầu'],['vua','Trung bình','Loạn trục 90 hoặc 180'],['kho','Nâng cao','Loạn trục bất kỳ, có khi đồng tử nhỏ']];
+const LV=[['de','Cơ bản','Chỉ độ cầu'],['vua','Trung bình','Loạn trục 90 hoặc 180'],['kho','Nâng cao','Loạn trục bất kỳ từ 1 đến 180, có khi đồng tử nhỏ']];
 function randCase(lv){
   if(lv==='de')return {lv,eye:{s:rnd(-4,3,0.5),c:0,a:0}};
   if(lv==='vua')return {lv,eye:{s:rnd(-4,3,0.5),c:rnd(-2.5,-0.75,0.25),a:pick([90,180])}};
-  return {lv,eye:{s:rnd(-4,3,0.25),c:rnd(-3,-1,0.25),a:rnd(5,175,5)},pup:Math.random()<0.3?0.6:1};
+  return {lv,eye:{s:rnd(-4,3,0.25),c:rnd(-3,-1,0.25),a:rnd(1,180,1)},pup:Math.random()<0.3?0.6:1};
 }
 
 /* ===== Lý thuyết ===== */
@@ -123,7 +123,7 @@ const CSS=`.sb p{margin:0 0 8px}.sb ul,.sb ol{margin:0 0 8px 18px;padding:0}.sb 
 .sb-list{display:grid;gap:8px}.sb-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 12px;cursor:pointer}
 .sb-item:hover{border-color:var(--accent)}.sb-item .t{flex:1;min-width:0}.sb-no{width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}.sb-no.ok{background:var(--good-soft);color:var(--good)}
 .sb-opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 12px;margin-top:6px;cursor:pointer}.sb-opt.ok{border-color:var(--good);background:var(--good-soft)}.sb-opt.no{border-color:var(--bad);background:var(--bad-soft)}
-@media(max-width:700px){.sb-sim{grid-template-columns:minmax(0,1fr)}.sb-cv{max-width:300px}.sb-lens{flex-wrap:nowrap;gap:4px}.sb-lens .btn{flex:1;padding:9px 2px;min-width:0}.sb-lens .sb-val{min-width:62px}}`;
+@media(max-width:700px){.sb-sim{grid-template-columns:minmax(0,1fr)}.sb-lens{flex-wrap:nowrap;gap:4px}.sb-lens .btn{flex:1;padding:9px 2px;min-width:0}.sb-lens .sb-val{min-width:62px}}`;
 
 /* ===== Vẽ mắt, vệt sáng và bóng ===== */
 const PR=60,K=0.75,B=0.55;
@@ -138,8 +138,10 @@ function drawEye(g,o){
   // vòng gọng thử chia độ TABO
   g.strokeStyle='#4a5a60';g.lineWidth=1;g.beginPath();g.arc(0,0,146,0,z);g.stroke();
   g.font='600 11px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';
-  for(let a=0;a<360;a+=10){const x=Math.cos(a*RAD),y=-Math.sin(a*RAD),big=a%30===0;g.strokeStyle=big?'#9db0b6':'#4a5a60';g.beginPath();g.moveTo(x*146,y*146);g.lineTo(x*(big?154:150),y*(big?154:150));g.stroke();
-    if(big&&a<=180){g.fillStyle='#9db0b6';g.fillText(a===0?'0':String(a),x*166,y*166)}}
+  // vạch từng 1°, vạch dài hơn ở 5° và 10°, số mỗi 10° ở cả hai nửa (nửa dưới cùng trục với nửa trên)
+  for(let a=0;a<360;a++){const x=Math.cos(a*RAD),y=-Math.sin(a*RAD),ten=a%10===0,five=a%5===0,r=ten?156:five?153:150;
+    g.strokeStyle=ten?'#c3d2d6':five?'#8fa3a9':'#5f7278';g.lineWidth=ten?1.4:0.7;g.beginPath();g.moveTo(x*146,y*146);g.lineTo(x*r,y*r);g.stroke();
+    if(ten){g.fillStyle=a%30===0?'#ffffff':'#b4c4c9';g.fillText(String(a>180?a-180:a),x*167,y*167)}}
   // mắt trong vòng
   g.save();g.beginPath();g.arc(0,0,143,0,z);g.clip();
   g.fillStyle='#2a1d18';g.fillRect(-150,-150,300,300);
@@ -178,22 +180,22 @@ function simulator(el,opt){
   const sel=(id,from,to,step,fmt,cur)=>{let h='';for(let v=from;v<=to+1e-9;v+=step)h+=`<option value="${v}"${v===cur?' selected':''}>${fmt(v)}</option>`;return `<select id="${id}">${h}</select>`};
   el.innerHTML=`<div class="sb-row" style="margin-bottom:10px"><button type="button" class="btn sm" data-x="back">← Quay lại</button><div style="flex:1;min-width:160px"><b>${opt.title}</b>${opt.desc?`<div class="small muted">${opt.desc}</div>`:''}</div></div>
   <div class="sb-sim"><div><canvas class="sb-cv" width="720" height="720" role="img" aria-label="Mắt mô phỏng, kéo để lia vệt sáng"></canvas>
-    <div class="sb-row" style="justify-content:center;margin-top:8px"><span class="small muted">Kéo trên mắt để lia vệt sáng</span><button type="button" class="btn sm" data-x="auto" aria-pressed="false">Tự lia</button></div>
+    <div class="sb-row" style="justify-content:center;margin-top:8px"><span class="small muted">Kéo trong mắt để lia, kéo trên vòng số để xoay</span><button type="button" class="btn sm" data-x="auto" aria-pressed="false">Tự lia</button></div>
     <div data-o="hint"></div></div>
   <div>
     <div class="sb-lb" style="margin-top:0">Khoảng cách làm việc</div><div class="chips">${WD.map(([v])=>`<button type="button" class="chip" data-wd="${v}">${v} cm</button>`).join('')}</div>
     <div class="sb-lb">Hướng vệt sáng: <span class="num" data-o="beam" style="color:var(--fg)"></span></div>
-    <input type="range" min="5" max="180" step="5" data-x="beam" aria-label="Hướng vệt sáng">
-    <div class="sb-row"><button type="button" class="btn sm" data-tb="-5">−5°</button><button type="button" class="btn sm" data-tb="5">+5°</button><button type="button" class="btn sm" data-tb="90">Xoay 90°</button></div>
+    <input type="range" min="1" max="180" step="1" data-x="beam" aria-label="Hướng vệt sáng">
+    <div class="sb-row"><button type="button" class="btn" data-tb="-5">−5°</button><button type="button" class="btn" data-tb="-1">−1°</button><button type="button" class="btn" data-tb="1">+1°</button><button type="button" class="btn" data-tb="5">+5°</button><button type="button" class="btn" data-tb="90">Xoay 90°</button></div>
     <div class="sb-lb">Kính cầu đặt trước mắt</div>
     <div class="sb-row sb-lens"><button type="button" class="btn" data-ts="-1">−1.00</button><button type="button" class="btn" data-ts="-0.25">−0.25</button><span class="sb-val num" data-o="s"></span><button type="button" class="btn" data-ts="0.25">+0.25</button><button type="button" class="btn" data-ts="1">+1.00</button></div>
     <details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:600">Thêm kính trụ âm (không bắt buộc)</summary>
       <div class="sb-row" style="margin-top:6px"><button type="button" class="btn" data-tc="-0.25" aria-label="Tăng độ trụ âm">−0.25</button><span class="sb-val num" data-o="c"></span><button type="button" class="btn" data-tc="0.25" aria-label="Giảm độ trụ âm">+0.25</button></div>
-      <div class="sb-row" style="margin-top:6px"><button type="button" class="btn" data-ta="-5">Trục −5</button><span class="sb-val num" data-o="a"></span><button type="button" class="btn" data-ta="5">Trục +5</button></div></details>
+      <div class="sb-lb">Trục kính trụ</div><div class="sb-row sb-lens"><button type="button" class="btn" data-ta="-5">−5</button><button type="button" class="btn" data-ta="-1">−1</button><span class="sb-val num" data-o="a"></span><button type="button" class="btn" data-ta="1">+1</button><button type="button" class="btn" data-ta="5">+5</button></div></details>
     <button type="button" class="btn" data-x="rec" style="width:100%;margin-top:12px;white-space:normal"></button>
     <div data-o="rec"></div></div></div>
   <div class="card" style="margin-top:14px;padding:12px"><b>Kết quả của anh/chị</b><div class="small muted" style="margin-bottom:8px">Ghi độ thật của mắt, đã trừ khoảng cách làm việc.</div>
-    <div class="grid3" style="gap:8px"><label class="f">SPH${sel('sb_s',-10,10,0.25,fx,0)}</label><label class="f">CYL${sel('sb_c',-5,5,0.25,fx,0)}</label><label class="f">Trục${sel('sb_a',0,180,5,v=>v?String(v):'Không',0)}</label></div>
+    <div class="grid3" style="gap:8px"><label class="f">SPH${sel('sb_s',-10,10,0.25,fx,0)}</label><label class="f">CYL${sel('sb_c',-5,5,0.25,fx,0)}</label><label class="f">Trục<input id="sb_a" type="text" inputmode="numeric" maxlength="3" placeholder="1 đến 180"></label></div>
     <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" id="sb_u" style="width:18px;height:18px;flex:none;margin-top:1px"><span>Bóng không đáng tin, ghi <b>không chắc</b> và cần kiểm tra lại</span></label>
     <div class="sb-row" style="margin-top:10px"><button type="button" class="btn pri" data-x="send">Nộp kết quả</button>${opt.hint?'<button type="button" class="btn" data-x="show">Xem đáp án</button>':''}</div>
     <div data-o="res" aria-live="polite"></div></div>`;
@@ -220,8 +222,11 @@ function simulator(el,opt){
   X('auto').onclick=()=>setAuto(!st.auto);
   X('rec').onclick=()=>{const m=perp(st.beam);st.rec=st.rec.filter(r=>r.m!==m);st.rec.push({m,v:powAt(lens(),m),cm:st.cm});if(st.rec.length>2)st.rec.shift();paint()};
   const move=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*360-180,y=180-(e.clientY-b.top)/b.height*360,t=(st.beam+90)*RAD;st.sweep=clamp((x*Math.cos(t)+y*Math.sin(t))/PR,-2.2,2.2)};
-  cv.onpointerdown=e=>{setAuto(false);try{cv.setPointerCapture(e.pointerId)}catch(_){}st.drag=true;move(e)};
-  cv.onpointermove=e=>{if(st.drag)move(e)};cv.onpointerup=cv.onpointercancel=()=>{st.drag=false};
+  // kéo trong mắt: lia vệt sáng; kéo trên vòng chia độ: xoay vệt sáng
+  const pol=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*360-180,y=180-(e.clientY-b.top)/b.height*360;return {r:Math.hypot(x,y),a:Math.atan2(y,x)/RAD}};
+  const turn=e=>{st.beam=norm180(Math.round(pol(e).a));paint()};
+  cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}st.drag=pol(e).r>128?'turn':'move';if(st.drag==='turn')turn(e);else{setAuto(false);move(e)}};
+  cv.onpointermove=e=>{if(st.drag==='turn')turn(e);else if(st.drag)move(e)};cv.onpointerup=cv.onpointercancel=()=>{st.drag=''};
   const solution=()=>{const t=minusForm(c.eye),w=wdD(st.cm),ms=t.c?[t.a,perp(t.a)]:null;
     return `<div class="small" style="margin-top:8px"><b>Cách tính ở ${st.cm} cm (trừ ${w.toFixed(2)})</b>${ms?ms.map(m=>`<div class="num">Kinh tuyến ${m}: trung hòa ${fx(powAt(t,m)+w)}, trừ ${w.toFixed(2)} còn ${fx(powAt(t,m))}</div>`).join(''):`<div class="num">Mọi hướng trung hòa ${fx(t.s+w)}, trừ ${w.toFixed(2)} còn ${fx(t.s)}</div>`}</div>`};
   const finish=ok=>{st.sent=true;X('send').disabled=true;if(X('show'))X('show').disabled=true;
@@ -229,7 +234,7 @@ function simulator(el,opt){
     else if(!ok){const b=document.createElement('button');b.type='button';b.className='btn';b.style.marginTop='10px';b.textContent='Làm lại ca này';b.onclick=()=>simulator(el,opt);O('res').appendChild(b)}
     O('res').scrollIntoView({block:'nearest'})};
   X('send').onclick=()=>{if(st.sent)return;const ans={s:+$1('#sb_s').value,c:+$1('#sb_c').value,a:+$1('#sb_a').value},un=$1('#sb_u').checked;
-    if(!un&&ans.c&&!ans.a){O('res').innerHTML='<div class="sb-box un small">Có CYL thì cần chọn trục.</div>';return}
+    if(!un&&ans.c&&!(Number.isInteger(ans.a)&&ans.a>=1&&ans.a<=180)){O('res').innerHTML='<div class="sb-box un small">Có CYL thì cần nhập trục, số nguyên từ 1 đến 180.</div>';return}
     const r=grade(c.eye,ans,st.cm),u=!!c.unsure,ok=u?un:(!un&&r.ok);
     let h;
     if(u)h=`<div class="sb-box ${ok?'ok':'no'}"><b>${ok?'Đúng: ca này phải ghi không chắc':'Ca này cần ghi "không chắc"'}</b><div class="small">${c.why}</div><div class="small" style="margin-top:6px">Độ đặt sẵn của ca để tham khảo: <b class="num">${rxTxt(r.truth)}</b></div></div>`;
