@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-23a';
+var POS_CODE_VERSION = '2026-12-24a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2105,6 +2105,40 @@ API.posOrderSheet = function (r) {
   return { name: sh.getName(), rows: body.length, tsv: [head].concat(body).map(function (row) { return row.map(cell).join('\t'); }).join('\n') };
 };
 
+
+/* ---------- Kết quả thực hành soi bóng (trang web thuc-hanh-khuc-xa-mat-kinh-soi-bong-dong-tu) ----------
+   Người học bấm "Gửi kết quả thực hành": mỗi lần gửi thêm 1 dòng vào tab "Thực hành soi bóng" của Sheet này.
+   Không cần đăng nhập nên chỉ ghi thêm, không trả lại dữ liệu nào, và giới hạn số lần gửi mỗi giờ. */
+var TH_TAB = 'Thực hành soi bóng';
+var TH_HEAD = ['Thời gian', 'Họ và tên', 'Số điện thoại', 'Số ca đã nộp', 'Số ca đạt', 'Bài lý thuyết đã xong', 'Ca luyện đã đạt', 'Điểm kiểm tra', 'Chi tiết từng ca', 'Trang'];
+API.thucHanhGui = function (r) {
+  var name = clean_(r.name, 80), phone = normPhone_(r.phone);
+  if (name.length < 2) throw new Error('Vui lòng nhập họ tên');
+  if (!phone) throw new Error('Số điện thoại không hợp lệ');
+  var ca = (Array.isArray(r.cases) ? r.cases : []).slice(0, 100);
+  if (!ca.length) throw new Error('Chưa có ca nào để gửi');
+  var cache = CacheService.getScriptCache();
+  [['th_' + phone, 20, 'Bạn đã gửi nhiều lần, vui lòng thử lại sau 1 giờ'], ['th_tat_ca', 200, 'Hệ thống đang bận, vui lòng thử lại sau']].forEach(function (x) {
+    var n = Number(cache.get(x[0]) || 0);
+    if (n >= x[1]) throw new Error(x[2]);
+    cache.put(x[0], String(n + 1), 3600);
+  });
+  var dat = ca.filter(function (c) { return c && c.ok === true; }).length;
+  var chiTiet = ca.map(function (c, i) {
+    c = c || {};
+    return (i + 1) + '. ' + clean_(c.title, 80) + ': ' + (c.ok === true ? 'Đạt' : 'Chưa đạt') + ' (ghi ' + String(c.ans || '').replace(/[\u0000-\u001f]/g, ' ').slice(0, 40) + ', đáp án ' + String(c.truth || '').replace(/[\u0000-\u001f]/g, ' ').slice(0, 40) + ')';
+  }).join('\n').slice(0, 20000);
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(TH_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(TH_TAB, ss.getSheets().length);
+    sh.getRange(1, 1, 1, TH_HEAD.length).setValues([TH_HEAD]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  var chu = function (v) { return "'" + v; };   // dấu ' đầu ô: giữ nguyên chữ (SĐT không mất số 0, "3/12" không thành ngày, không chạy công thức)
+  sh.appendRow([chu(now_()), chu(name), chu(phone), ca.length, dat,
+    chu(clean_(r.lessons, 20)), chu(clean_(r.passed, 20)), chu(clean_(r.test, 20)), chu(chiTiet), chu(clean_(r.page, 120))]);
+  return { cases: ca.length, passed: dat };
+};
 
 /* ---------- Đơn đặt lịch đo mắt (Sheet đặt lịch của trang web) ----------
    Form đặt lịch trên eyemedi.vn và chatbot ghi vào Google Sheet (cột Họ và Tên, Số điện thoại, Loại = "Đặt lịch đo mắt",
