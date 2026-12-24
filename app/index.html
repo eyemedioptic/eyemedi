@@ -1140,11 +1140,11 @@ Tuổi chỉ là điểm bắt đầu. Để chính xác:
 ];
 function refractionGuide(){if(SERVER&&!can('kien_thuc')){toast('Bạn chưa được cấp quyền xem Kiến thức khúc xạ');return}
   modal(`<h2>Kiến thức khúc xạ</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['rt','Kết quả soi bóng'],['pd','Tính PD nhìn gần'],['ad','ADD theo tuổi']].map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['sb','Luyện soi bóng'],['rt','Kết quả soi bóng'],['pd','Tính PD nhìn gần'],['ad','ADD theo tuổi']].map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
 
     <div id="kx_l">${KX.map(([t,h],k)=>`<details class="kx" data-k="${k}"${k?'':' open'} style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">${t}</summary><div class="small kxb" style="margin-top:8px;line-height:1.6">${h}</div></details>`).join('')}</div>
     <div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
-    const T={tr:rxConvertForm,rt:retinoForm,pd:pdNearForm,ad:addAgeForm};$$('[data-kxt]',m).forEach(b=>b.onclick=()=>{close();T[b.dataset.kxt]();
+    const T={tr:rxConvertForm,sb:retinoTrain,rt:retinoForm,pd:pdNearForm,ad:addAgeForm};$$('[data-kxt]',m).forEach(b=>b.onclick=()=>{close();T[b.dataset.kxt]();
       /* đóng công cụ (kể cả khi chuyển tiếp sang công cụ khác rồi đóng) thì quay lại Kiến thức khúc xạ */
       const ob=new MutationObserver(()=>{if(!document.querySelector('.ov')){ob.disconnect();refractionGuide()}});ob.observe(document.body,{childList:true})})}});
 }
@@ -1202,6 +1202,13 @@ function addAgeForm(){
         <div class="small muted" style="margin-top:6px">Người viễn thường cần ADD cao hơn một chút, người cận nhẹ thì thấp hơn.</div></div>`};
     m.addEventListener('input',draw);$$('[data-d]',m).forEach(b=>b.onclick=()=>{$('#aa_d',m).value=b.dataset.d;draw()});draw();
   }});
+}
+/* Luyện soi bóng đồng tử (lý thuyết, mô phỏng, ca luyện, kiểm tra): nội dung ở soi-bong.js, tải khi mở */
+let SB_LIB=null;
+function loadSoiBong(){return SB_LIB||(SB_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='soi-bong.js?v=1';s.onload=()=>ok(window.SoiBong);s.onerror=()=>{SB_LIB=null;s.remove();no(new Error('Không tải được mục Luyện soi bóng, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
+function retinoTrain(){if(SERVER&&!can('kien_thuc')){toast('Bạn chưa được cấp quyền xem Kiến thức khúc xạ');return}
+  modal(`<h2>Luyện soi bóng đồng tử</h2><div data-sb><div class="empty">Đang tải…</div></div><div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
+    const el=$('[data-sb]',m);loadSoiBong().then(x=>x.mount(el)).catch(e=>{el.innerHTML=`<div class="empty">${esc(e.message)}</div>`})}});
 }
 /* Soi bóng đồng tử: độ trung hòa 2 kinh tuyến chính − 1/d (m) → toa trụ âm */
 function retinoCalc(n1,a1,n2,wd){const q=x=>Math.round(x*4)/4,w=100/wd;
@@ -5258,7 +5265,8 @@ function viewMore(el){
       ['users','Khách tiềm năng',()=>{custTab='tn';goTo('khach-hang')},can('tiem_nang')],
       ['users','Cộng tác viên',()=>{custTab='ctv';goTo('khach-hang')},canCtv()],
       ['chat','Chát đa kênh',()=>goTo('hop-thu'),SERVER&&can('hop_thu'),(NOTICE&&NOTICE.inbox&&NOTICE.inbox.n)||0],
-      ['list','Kiến thức khúc xạ',refractionGuide,!SERVER||can('kien_thuc')]]],
+      ['list','Kiến thức khúc xạ',refractionGuide,!SERVER||can('kien_thuc')],
+      ['glasses','Luyện soi bóng đồng tử',retinoTrain,!SERVER||can('kien_thuc')]]],
     ['Quản lý sản phẩm',[
       ['glasses','Sản phẩm',()=>goTo('san-pham'),1],
       ['home','Tồn kho',()=>{stockTab='ton';goTo('kho')},can('kho')],
