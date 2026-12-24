@@ -1205,7 +1205,7 @@ function addAgeForm(){
 }
 /* Luyện soi bóng đồng tử (lý thuyết, mô phỏng, ca luyện, kiểm tra): nội dung ở soi-bong.js, tải khi mở */
 let SB_LIB=null;
-function loadSoiBong(){return SB_LIB||(SB_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='soi-bong.js?v=2';s.onload=()=>ok(window.SoiBong);s.onerror=()=>{SB_LIB=null;s.remove();no(new Error('Không tải được mục Luyện soi bóng, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
+function loadSoiBong(){return SB_LIB||(SB_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='soi-bong.js?v=3';s.onload=()=>ok(window.SoiBong);s.onerror=()=>{SB_LIB=null;s.remove();no(new Error('Không tải được mục Luyện soi bóng, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
 function retinoTrain(){if(SERVER&&!can('kien_thuc')){toast('Bạn chưa được cấp quyền xem Kiến thức khúc xạ');return}
   modal(`<h2>Luyện soi bóng đồng tử</h2><div data-sb><div class="empty">Đang tải…</div></div><div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
     const el=$('[data-sb]',m);loadSoiBong().then(x=>x.mount(el)).catch(e=>{el.innerHTML=`<div class="empty">${esc(e.message)}</div>`})}});
