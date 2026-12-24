@@ -16,7 +16,7 @@
 <meta property="og:title" content="Kiểm tra thị lực toàn phần chính xác 6 bước | EYEMEDI">
 <meta property="og:description" content="Kiểm tra thị lực toàn phần chính xác tại EYEMEDI qua 6 bước: khúc xạ khách quan, thử kính lỗ, khúc xạ chủ quan, trụ chéo Jackson, test xanh đỏ. Đặt lịch ngay.">
 <meta property="og:url" content="https://eyemedi.vn/kiem-tra-thi-luc.html">
-<meta property="og:image" content="https://eyemedi.vn/images/kiem-tra-thi-luc-toan-phan-chinh-xac.webp">
+<meta property="og:image" content="https://eyemedi.vn/images/kiem-tra-thi-luc.webp">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -136,6 +136,7 @@ footer .slogan{color:#fff;font-weight:600;letter-spacing:.02em}
 /* Form đặt lịch / đăng ký (tùy trang) */
 .form-box{margin:24px 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#f7fcfe}
 .form-box h2{margin-top:0}
+.form-box .ey-hang{display:flex;gap:10px}.form-box .ey-hang>*{flex:1;min-width:0}.form-box select{width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid #c7e0e7;border-radius:10px;font:inherit;background:#fff;color:inherit}
 .form-box input{width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid #c7e0e7;border-radius:10px;font:inherit}
 .form-box button{width:100%;padding:13px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .form-box .ghi-chu{font-size:13px;color:var(--muted);margin:4px 0 10px}
@@ -194,13 +195,11 @@ a.the:hover{box-shadow:0 8px 24px rgba(7,58,60,.12);transform:translateY(-2px)}
   {"@type":"Optician","name":"EYEMEDI Cách Mạng Tháng 8","parentOrganization":{"@id":"https://eyemedi.vn/#org"},"telephone":"+84967190005","openingHours":"Mo-Su 08:30-21:30","address":{"@type":"PostalAddress","streetAddress":"486 Hoàng Hữu Nam","addressLocality":"Phường Long Bình","addressRegion":"TP. Hồ Chí Minh","addressCountry":"VN"}},
   {"@type":"Optician","name":"EYEMEDI Nghĩa Lộ","parentOrganization":{"@id":"https://eyemedi.vn/#org"},"telephone":"+84967190005","openingHours":"Mo-Su 08:30-21:30","address":{"@type":"PostalAddress","streetAddress":"169 Nghĩa Lộ","addressLocality":"Phường Yên Nghĩa","addressRegion":"TP. Hà Nội","addressCountry":"VN"}},
   {"@type":"Article","headline":"Kiểm tra thị lực toàn phần chính xác: quy trình 6 bước tại EYEMEDI","description":"Kiểm tra thị lực toàn phần chính xác tại EYEMEDI qua 6 bước: khúc xạ khách quan, thử kính lỗ, khúc xạ chủ quan, trụ chéo Jackson, test xanh đỏ. Đặt lịch ngay.",
-   "image":["https://eyemedi.vn/images/kiem-tra-thi-luc-toan-phan-chinh-xac.webp","https://eyemedi.vn/images/kiem-tra-thi-luc-toan-phan-chinh-xac-1.webp"],
+   "image":["https://eyemedi.vn/images/kiem-tra-thi-luc.webp","https://eyemedi.vn/images/kiem-tra-thi-luc-bang-do-thi-luc.webp"],
    "datePublished":"2026-12-24","dateModified":"2026-12-24",
    "author":{"@id":"https://eyemedi.vn/#org"},"publisher":{"@id":"https://eyemedi.vn/#org"},
    "mainEntityOfPage":"https://eyemedi.vn/kiem-tra-thi-luc.html"},
-   {"@type":"ImageObject","contentUrl":"https://eyemedi.vn/images/kiem-tra-thi-luc-toan-phan-chinh-xac-1.webp","name":"Kiểm tra thị lực toàn phần chính xác: quy trình 6 bước tại EYEMEDI - ảnh 1","description":"Khách hàng che một mắt đọc bảng thị lực khi kiểm tra thị lực không kính","width":1200,"height":800},
-   {"@type":"ImageObject","contentUrl":"https://eyemedi.vn/images/kiem-tra-thi-luc-toan-phan-chinh-xac-2.webp","name":"Kiểm tra thị lực toàn phần chính xác: quy trình 6 bước tại EYEMEDI - ảnh 2","description":"Kỹ thuật viên dùng máy thử kính phoropter trong bước khúc xạ chủ quan","width":1200,"height":800},
-   {"@type":"ImageObject","contentUrl":"https://eyemedi.vn/images/kiem-tra-thi-luc-toan-phan-chinh-xac-3.webp","name":"Kiểm tra thị lực toàn phần chính xác: quy trình 6 bước tại EYEMEDI - ảnh 3","description":"Bảng thị lực chữ cái dùng để đo thị lực từng mắt","width":1200,"height":800},
+   {"@type":"ImageObject","contentUrl":"https://eyemedi.vn/images/kiem-tra-thi-luc-bang-do-thi-luc.webp","name":"Bảng kiểm tra thị lực toàn phần tại EYEMEDI","description":"Bảng đo thị lực vòng hở Landolt C, bảng chữ Snellen và bảng chữ E dùng kiểm tra thị lực","width":1024,"height":550},
   {"@type":"BreadcrumbList","itemListElement":[
    {"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://eyemedi.vn/"},
    {"@type":"ListItem","position":2,"name":"Kiến thức mắt"},
@@ -270,26 +269,16 @@ a.the:hover{box-shadow:0 8px 24px rgba(7,58,60,.12);transform:translateY(-2px)}
 <article class="wrap">
   <p class="eyebrow">Danh mục: Kiến thức mắt</p>
   <!-- H1 = TIÊU ĐỀ TRANG (chỉ 1 thẻ H1) -->
-  <h1>Kiểm tra thị lực toàn phần chính xác: quy trình 6 bước tại EYEMEDI</h1>
+  <h1>Kiểm tra thị lực toàn phần chính xác</h1>
   <p class="meta">
     <span>Tác giả: EYEMEDI</span>
     <span>Cập nhật: <time datetime="2026-12-24">24/12/2026</time></span>
   </p>
 
   <!-- ĐOẠN MỞ ĐẦU: 2–3 câu tóm tắt, trả lời ngay câu hỏi chính -->
-  <p class="sapo">Kiểm tra thị lực toàn phần là quy trình đo mắt chuyên sâu, kết hợp máy đo và thử kính trực tiếp để tìm ra độ kính chính xác nhất cho từng mắt. Tại EYEMEDI, mỗi khách hàng được kiểm tra theo 6 bước chuẩn, từ khúc xạ khách quan đến khi chốt toa kính và lưu trên hệ thống.</p>
+  <p class="sapo"><b>Quy trình kiểm tra thị lực chuyên sâu tại EYEMEDI</b></p>
 
-  <!-- KHỐI ẢNH CHÍNH: slide 5 ảnh, tự chuyển sau 3 giây.
-       Máy chọn ngẫu nhiên 5 ảnh trong kho EYEMEDI-1 … EYEMEDI-50,
-       rồi đổi tên theo tên trang: kiem-tra-thi-luc-toan-phan-chinh-xac-1.webp … kiem-tra-thi-luc-toan-phan-chinh-xac-5.webp -->
-  <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Ảnh Kiểm tra thị lực toàn phần chính xác: quy trình 6 bước tại EYEMEDI">
-    <div class="slides">
-      <figure class="slide"><img src="images/kiem-tra-thi-luc-toan-phan-chinh-xac-1.webp" width="1200" height="800" alt="Khách hàng che một mắt đọc bảng thị lực khi kiểm tra thị lực không kính" title="Kiểm tra thị lực toàn phần chính xác: quy trình 6 bước tại EYEMEDI - ảnh 1" fetchpriority="high"><figcaption>Khách hàng che một mắt đọc bảng thị lực khi kiểm tra thị lực không kính</figcaption></figure>
-      <figure class="slide"><img src="images/kiem-tra-thi-luc-toan-phan-chinh-xac-2.webp" width="1200" height="800" alt="Kỹ thuật viên dùng máy thử kính phoropter trong bước khúc xạ chủ quan" title="Kiểm tra thị lực toàn phần chính xác: quy trình 6 bước tại EYEMEDI - ảnh 2" loading="lazy"><figcaption>Kỹ thuật viên dùng máy thử kính phoropter trong bước khúc xạ chủ quan</figcaption></figure>
-      <figure class="slide"><img src="images/kiem-tra-thi-luc-toan-phan-chinh-xac-3.webp" width="1200" height="800" alt="Bảng thị lực chữ cái dùng để đo thị lực từng mắt" title="Kiểm tra thị lực toàn phần chính xác: quy trình 6 bước tại EYEMEDI - ảnh 3" loading="lazy"><figcaption>Bảng thị lực chữ cái dùng để đo thị lực từng mắt</figcaption></figure>
-    </div>
-    <div class="dots"></div>
-  </div>
+  <figure><img src="images/kiem-tra-thi-luc-bang-do-thi-luc.webp" width="1024" height="550" alt="Bảng đo thị lực vòng hở Landolt C, bảng chữ Snellen và bảng chữ E dùng kiểm tra thị lực" title="Bảng kiểm tra thị lực toàn phần tại EYEMEDI" fetchpriority="high"><figcaption>Các loại bảng đo thị lực: vòng hở Landolt C, bảng chữ Snellen và bảng chữ E</figcaption></figure>
 
 
   <!-- SẢN PHẨM THAM KHẢO: 8 sản phẩm từ danh-sach-san-pham.csv, bộ sản phẩm không trùng giữa các trang.
@@ -309,17 +298,22 @@ a.the:hover{box-shadow:0 8px 24px rgba(7,58,60,.12);transform:translateY(-2px)}
   </section>
 
   <!-- THÂN BÀI: máy tự dựng từ các cặp H2_n / NOI_DUNG_n trong file .txt (số phần tùy bài) -->
-  <h2>Bước 1–2: Khúc xạ khách quan và kiểm tra thị lực không kính</h2>
-  <p><b>Khúc xạ khách quan:</b> kỹ thuật viên đo mắt bằng máy đo khúc xạ tự động và đo độ trên tròng kính cũ (nếu có) để có số đo ban đầu.</p><p><b>Thị lực không kính:</b> che một mắt, đo mắt phải trước rồi đến mắt trái. Đạt 10/10 là thị lực bình thường. Dưới 10/10, khách nhìn qua kính lỗ: thị lực tăng là tật khúc xạ, tiếp tục thử tròng kính; thị lực không tăng hoặc mờ hơn có thể do bệnh lý mắt, EYEMEDI sẽ khuyên khách đi khám tại bệnh viện. Nếu thị lực dưới 1/10, khách được thử kính +2.00: nhìn mờ hơn gợi ý cận thị, sáng hơn gợi ý viễn thị.</p>
+  <h2>1. KHÚC XẠ KHÁCH QUAN</h2>
+  <p>Kiểm tra thị lực bằng máy đo mắt, lấy kết quả từ tròng kính cũ để có cơ sở khách quan so sánh và hiểu được quá trình.</p>
+  <h2>2. KIỂM TRA THỊ LỰC KHÔNG KÍNH</h2>
+  <p>Xác định chính xác tật khúc xạ hay bệnh lý để loại trừ.</p>
+  <h2>3. KHÚC XẠ CHỦ QUAN</h2>
+  <p>Kiểm tra thị lực bằng khúc xạ chủ quan: sử dụng bộ tròng kính để xác định chính xác nhất đối với thị lực từng mắt.</p>
 
   <section class="th-khung" aria-label="Thương hiệu liên kết"><div class="th-dau"><h2>Thương hiệu liên kết</h2></div>
 <div class="th-ray"><div class="th-track" id="thTrack"><a class="th-o" href="https://hoanvubacdan.com/" target="_blank" rel="noopener" aria-label="Bạc đạn C&amp;U 6206-2RS – Hoàn Vũ"><img src="/images/thuong-hieu/hv-bac-dan-6206.gif" alt="Bạc đạn C&amp;U 6206-2RS chính hãng – Hoàn Vũ" width="500" height="400" loading="lazy"><span class="th-cap">Bạc đạn C&amp;U chính hãng</span></a><a class="th-o" href="https://hoanvubacdan.com/" target="_blank" rel="noopener" aria-label="Motor REM 1 pha, 3 pha – Hoàn Vũ"><img src="/images/thuong-hieu/hv-motor-rem.gif" alt="Motor REM 1 pha và 3 pha – Hoàn Vũ" width="500" height="400" loading="lazy"><span class="th-cap">Motor REM chất lượng Châu Âu</span></a><a class="th-o" href="https://eyemedi.vn/" aria-label="Thay tròng kính cận loạn 0đ – EYEMEDI"><img src="/images/thuong-hieu/lap-trong-kinh.webp" alt="Thay tròng kính cận loạn 0đ tại EYEMEDI" width="800" height="640" loading="lazy"><span class="th-cap">Thay tròng kính cận loạn <b>0đ</b></span></a><a class="th-o" href="https://eyemedi.vn/" aria-label="Thay đệm mũi silicon 0đ – EYEMEDI"><img src="/images/thuong-hieu/dem-mui-silicon.webp" alt="Thay đệm mũi silicon 0đ tại EYEMEDI" width="800" height="640" loading="lazy"><span class="th-cap">Thay đệm mũi silicon <b>0đ</b></span></a><a class="th-o" href="https://eyemedi.vn/" aria-label="Ưu đãi mua tròng tặng gọng 0đ – EYEMEDI"><img src="/images/thuong-hieu/uu-dai-mua-trong-tang-gong.webp" alt="Ưu đãi mua tròng tặng gọng 0đ tại EYEMEDI" width="800" height="640" loading="lazy"></a><a class="th-o" href="https://eyemedi.vn/" aria-label="Thay càng gọng kính 0đ – EYEMEDI"><img src="/images/thuong-hieu/boc-cang-kinh.webp" alt="Thay càng gọng kính 0đ tại EYEMEDI" width="800" height="640" loading="lazy"><span class="th-cap">Thay càng gọng kính <b>0đ</b></span></a><a class="th-o" href="https://eyemedi.vn/" aria-label="Xiết ốc nắn chỉnh gọng 0đ – EYEMEDI"><img src="/images/thuong-hieu/sua-gong-kinh.webp" alt="Xiết ốc nắn chỉnh gọng 0đ tại EYEMEDI" width="800" height="640" loading="lazy"><span class="th-cap">Xiết ốc nắn chỉnh gọng <b>0đ</b></span></a><a class="th-o" href="https://namkhungtranh.com/" target="_blank" rel="noopener" aria-label="Nam Khung Tranh – tranh treo tường cao cấp"><img src="/images/thuong-hieu/nam-khung-tranh.webp" alt="Logo Nam Khung Tranh – tranh treo tường canvas, tráng gương TP.HCM" width="800" height="640" loading="lazy"><span class="th-cap">Tranh treo tường Nam Khung Tranh</span></a><a class="th-o" href="https://duongdenbinhyen.com/" target="_blank" rel="noopener" aria-label="Sách Đường đến bình yên – tác giả Thiện Nhân"><img src="/images/thuong-hieu/duong-den-binh-yen.webp" alt="Bộ sách Thiện Nhân: Đường đến bình yên, Lời thì thầm từ cuộc đời, Miền bình yên" width="800" height="640" loading="lazy"></a><a class="th-o" href="https://eyemedi.vn/" aria-label="Thay tròng kính cận loạn 0đ – EYEMEDI"><img src="/images/thuong-hieu/lap-trong-kinh.webp" alt="Thay tròng kính cận loạn 0đ tại EYEMEDI" width="800" height="640" loading="lazy" aria-hidden="true" tabindex="-1"><span class="th-cap">Thay tròng kính cận loạn <b>0đ</b></span></a><a class="th-o" href="https://eyemedi.vn/" aria-label="Thay đệm mũi silicon 0đ – EYEMEDI"><img src="/images/thuong-hieu/dem-mui-silicon.webp" alt="Thay đệm mũi silicon 0đ tại EYEMEDI" width="800" height="640" loading="lazy" aria-hidden="true" tabindex="-1"><span class="th-cap">Thay đệm mũi silicon <b>0đ</b></span></a><a class="th-o" href="https://eyemedi.vn/" aria-label="Ưu đãi mua tròng tặng gọng 0đ – EYEMEDI"><img src="/images/thuong-hieu/uu-dai-mua-trong-tang-gong.webp" alt="Ưu đãi mua tròng tặng gọng 0đ tại EYEMEDI" width="800" height="640" loading="lazy" aria-hidden="true" tabindex="-1"></a><a class="th-o" href="https://eyemedi.vn/" aria-label="Thay càng gọng kính 0đ – EYEMEDI"><img src="/images/thuong-hieu/boc-cang-kinh.webp" alt="Thay càng gọng kính 0đ tại EYEMEDI" width="800" height="640" loading="lazy" aria-hidden="true" tabindex="-1"><span class="th-cap">Thay càng gọng kính <b>0đ</b></span></a><a class="th-o" href="https://eyemedi.vn/" aria-label="Xiết ốc nắn chỉnh gọng 0đ – EYEMEDI"><img src="/images/thuong-hieu/sua-gong-kinh.webp" alt="Xiết ốc nắn chỉnh gọng 0đ tại EYEMEDI" width="800" height="640" loading="lazy" aria-hidden="true" tabindex="-1"><span class="th-cap">Xiết ốc nắn chỉnh gọng <b>0đ</b></span></a><a class="th-o" href="https://hoanvubacdan.com/" target="_blank" rel="noopener" aria-label="Bạc đạn C&amp;U 6206-2RS – Hoàn Vũ" aria-hidden="true" tabindex="-1"><img src="/images/thuong-hieu/hv-bac-dan-6206.gif" alt="Bạc đạn C&amp;U 6206-2RS chính hãng – Hoàn Vũ" width="500" height="400" loading="lazy"><span class="th-cap">Bạc đạn C&amp;U chính hãng</span></a><a class="th-o" href="https://hoanvubacdan.com/" target="_blank" rel="noopener" aria-label="Motor REM 1 pha, 3 pha – Hoàn Vũ" aria-hidden="true" tabindex="-1"><img src="/images/thuong-hieu/hv-motor-rem.gif" alt="Motor REM 1 pha và 3 pha – Hoàn Vũ" width="500" height="400" loading="lazy"><span class="th-cap">Motor REM chất lượng Châu Âu</span></a><a class="th-o" href="https://namkhungtranh.com/" target="_blank" rel="noopener" aria-label="Nam Khung Tranh – tranh treo tường cao cấp" aria-hidden="true" tabindex="-1"><img src="/images/thuong-hieu/nam-khung-tranh.webp" alt="Logo Nam Khung Tranh – tranh treo tường canvas, tráng gương TP.HCM" width="800" height="640" loading="lazy" aria-hidden="true" tabindex="-1"><span class="th-cap">Tranh treo tường Nam Khung Tranh</span></a><a class="th-o" href="https://duongdenbinhyen.com/" target="_blank" rel="noopener" aria-label="Sách Đường đến bình yên – tác giả Thiện Nhân" aria-hidden="true" tabindex="-1"><img src="/images/thuong-hieu/duong-den-binh-yen.webp" alt="Bộ sách Thiện Nhân: Đường đến bình yên, Lời thì thầm từ cuộc đời, Miền bình yên" width="800" height="640" loading="lazy" aria-hidden="true" tabindex="-1"></a></div></div></section>
 
-  <h2>Bước 3–5: Khúc xạ chủ quan, kính trụ chéo Jackson và test lưỡng sắc</h2>
-  <p><b>Khúc xạ chủ quan:</b> dùng bộ tròng kính thử để khách so sánh và chọn mức nhìn rõ nhất, xác định chính xác độ từng mắt.</p><p><b>Kính trụ chéo Jackson (JCC):</b> dùng khi mắt có độ trụ (Cyl), tức loạn thị, để tinh chỉnh trục và độ loạn. <b>Kính lưỡng sắc xanh – đỏ:</b> giúp kiểm tra lại độ cầu, tránh cho độ cận quá tay hoặc thiếu độ, để kính đeo vừa mắt và dễ chịu.</p>
-
-  <h2>Bước 6: Quyết định toa kính và lưu trên hệ thống</h2>
-  <p>Sau khi cho khách đeo thử, kỹ thuật viên quyết định toa kính và lưu toa trên hệ thống EYEMEDI, làm cơ sở so sánh khi khách quay lại đo mắt định kỳ. Nếu thấy dấu hiệu bất thường như thị lực không lên dù đã chỉnh kính, đau mắt hay nhìn đôi, khách sẽ được khuyên đi khám chuyên khoa. Kiểm tra thị lực tại cửa hàng không thay thế chẩn đoán của bác sĩ chuyên khoa mắt. Xem thêm <a href="/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi.html">kỹ thuật khúc xạ mắt kính</a>, cách <a href="/dau-hieu-kinh-bi-lech-tam.html">nhận biết kính bị lệch tâm</a> và <a href="/cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot.html">giá cắt kính cận tại TP.HCM</a>.</p>
+  <h2>4. KÍNH TRỤ CHÉO J (JACKSON)</h2>
+  <p>Sử dụng kính J (Jackson) khi mắt có độ trụ Cyl (loạn thị).</p>
+  <h2>5. KÍNH LƯỠNG SẮC (XANH – ĐỎ)</h2>
+  <p>Sử dụng để điều chỉnh độ khúc xạ phù hợp nhất với mắt.</p>
+  <h2>6. QUYẾT ĐỊNH TOA KÍNH</h2>
+  <p>Quyết định toa kính và lưu toa kính trên hệ thống.</p>
 
   <div class="box">
     <strong>Đo thị lực miễn phí tại EYEMEDI</strong>
@@ -328,25 +322,31 @@ a.the:hover{box-shadow:0 8px 24px rgba(7,58,60,.12);transform:translateY(-2px)}
   </div>
 
 <section class="form-box" id="dat-lich">
-  <h2>Đặt lịch kiểm tra thị lực miễn phí</h2>
-  <form id="eyForm">
-<input type="hidden" name="Loại" value="Đặt lịch đo mắt">
-<input type="hidden" name="Sản phẩm" value="Đặt lịch đo mắt | Kiểm tra thị lực toàn phần">
-<input type="hidden" name="Trang" value="/kiem-tra-thi-luc.html">
-<input type="text" name="Họ và Tên" placeholder="Họ và tên" required>
-<input type="tel" name="Số điện thoại" placeholder="Số điện thoại" required onfocus="window.fbq&&fbq('track','InitiateCheckout')">
+  <h2>Đặt lịch kiểm tra thị lực</h2>
+  <form id="eyForm" novalidate>
+  <input type="text" name="Họ và Tên" placeholder="Họ và tên *" autocomplete="name">
+  <input type="tel" name="Số điện thoại" placeholder="Số điện thoại *" inputmode="tel" autocomplete="tel">
+  <div class="ey-hang"><input type="date" name="Ngày" aria-label="Ngày hẹn"><select name="Giờ" aria-label="Khung giờ"><option value="">Chọn giờ *</option></select></div>
   <p class="ghi-chu">Miễn phí · 08:30 – 21:30 hằng ngày · Hotline 0967 190 005</p>
   <button type="submit" id="eyBtn">ĐẶT LỊCH NGAY</button>
   </form>
-  <p class="ok" id="eyOk">Đặt lịch thành công! EYEMEDI sẽ gọi lại xác nhận lịch hẹn.</p>
+  <p class="ok" id="eyOk"></p>
 </section>
 <script>
-(function(){var f=document.getElementById('eyForm'),b=document.getElementById('eyBtn'),ok=document.getElementById('eyOk'),t=b.textContent;
- f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;b.textContent='Đang gửi...';
-  if(window.fbq)fbq('track','Lead');
-  fetch('https://script.google.com/macros/s/AKfycbzH09BIb6hqDNC4rrf_dAWyANwMfC21IVy41EA3w9cqNdV43aNQfWpQtPZ3RB4Uqp8/exec',{method:'POST',mode:'no-cors',body:new FormData(f)})
-  .then(function(){ok.style.display='block';f.reset();b.disabled=false;b.textContent=t;})
-  .catch(function(){b.disabled=false;b.textContent='THỬ LẠI';});});})();
+(function(){var f=document.getElementById('eyForm'),b=document.getElementById('eyBtn'),ok=document.getElementById('eyOk'),N=f.elements['Ngày'],G=f.elements['Giờ'];
+function td(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function gio(){var now=new Date(),h='<option value="">Chọn giờ *</option>',c=0;for(var t=510;t<=1260;t+=30){if(N.value===td()&&t<now.getHours()*60+now.getMinutes()+30)continue;var x=('0'+Math.floor(t/60)).slice(-2)+':'+('0'+t%60).slice(-2);h+='<option>'+x+'</option>';c++}if(!c)h='<option value="">Hôm nay đã hết giờ – chọn ngày khác</option>';G.innerHTML=h}
+N.min=td();N.value=td();gio();N.addEventListener('change',gio);
+f.addEventListener('submit',function(e){e.preventDefault();
+ var v=function(n){return (f.elements[n].value||'').trim()},sdt=v('Số điện thoại').replace(/[\s.]/g,''),bad=0;
+ [['Họ và Tên',!!v('Họ và Tên')],['Số điện thoại',/^0\d{9}$/.test(sdt)],['Ngày',!!v('Ngày')],['Giờ',!!v('Giờ')]].forEach(function(x){f.elements[x[0]].style.borderColor=x[1]?'':'#d9534f';if(!x[1])bad++});
+ if(bad)return;b.disabled=true;b.textContent='Đang gửi...';
+ var ngay=v('Ngày').split('-').reverse().join('/'),d=new FormData();
+ d.append('Họ và Tên',v('Họ và Tên'));d.append('Số điện thoại',sdt);d.append('Loại','Đặt lịch đo mắt');
+ d.append('Sản phẩm','Đặt lịch đo mắt | '+ngay+' | '+v('Giờ'));d.append('Ngày hẹn',ngay);d.append('Khung giờ',v('Giờ'));d.append('Ghi chú','Kiểm tra thị lực toàn phần');d.append('Trang',location.pathname);
+ fetch('https://script.google.com/macros/s/AKfycbzH09BIb6hqDNC4rrf_dAWyANwMfC21IVy41EA3w9cqNdV43aNQfWpQtPZ3RB4Uqp8/exec',{method:'POST',mode:'no-cors',body:d})
+ .then(function(){if(window.fbq)fbq('track','Lead');ok.textContent='✅ Đặt lịch thành công: '+ngay+', '+v('Giờ')+'. EYEMEDI sẽ gọi xác nhận lịch hẹn sớm nhất.';ok.style.display='block';f.style.display='none';})
+ .catch(function(){b.disabled=false;b.textContent='THỬ LẠI';});});})();
 </script>
   <section class="faq">
     <h2>Câu hỏi thường gặp</h2>
@@ -410,12 +410,6 @@ a.the:hover{box-shadow:0 8px 24px rgba(7,58,60,.12);transform:translateY(-2px)}
 
 
 <script>
-/* Slide ảnh chính: 3 giây */
-(function(){var w=document.querySelector('#slider .slides'),n=w.children.length,i=0,d=document.querySelector('#slider .dots'),t;
- for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Ảnh '+(k+1));b.onclick=(function(k){return function(){go(k);run()}})(k);d.appendChild(b)}
- function go(k){i=(k+n)%n;w.style.transform='translateX(-'+i*100+'%)';[].forEach.call(d.children,function(b,j){b.className=j==i?'on':''})}
- function run(){clearInterval(t);t=setInterval(function(){go(i+1)},3000)}
- go(0);run();})();
 /* Sản phẩm tham khảo: tự lướt sang trái 3 giây */
 (function(){var r=document.getElementById('spRow'),t;
  function step(){var c=r.querySelector('.sp-card');if(!c)return;var x=c.offsetWidth+12;
