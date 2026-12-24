@@ -1,0 +1,35 @@
+TIEU_DE: Hộp đựng kính cho học sinh: chọn sao để con không quên, không gãy
+TITLE: Hộp đựng kính cho học sinh: chọn sao cho bền? | EYEMEDI
+SLUG: hop-dung-kinh-cho-hoc-sinh
+TU_KHOA_CHINH: hộp đựng kính cho học sinh
+TU_KHOA_PHU: hộp kính trẻ em, hộp kính cận cho bé, dây đeo kính cho trẻ, giữ kính ở trường, hộp kính chống sốc
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: không
+MO_TA_SEO: Hộp đựng kính cho học sinh nên cứng, dễ mở, có ghi tên và chỗ cất cố định trong cặp. Xem tiêu chí theo cấp học và 4 thói quen giúp con bớt gãy, mất kính.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Hộp đựng kính cho học sinh nên là hộp vỏ cứng, trẻ tự mở được bằng tay không, màu dễ thấy và có ghi tên, lớp. Quan trọng không kém là quy ước rõ lúc nào tháo kính và cất vào ngăn nào trong cặp.
+ANH_RIENG:
+anh-rieng/hop-dung-kinh-cho-hoc-sinh-1.jpg | Bé gái đeo kính cận gọng hồng đang cười
+anh-rieng/hop-dung-kinh-cho-hoc-sinh-2.jpg | Hộp cứng màu trắng đang mở, bên trong có kính
+anh-rieng/hop-dung-kinh-cho-hoc-sinh-3.jpg | Trẻ em đeo kính gọng đen
+H2_1: Tiêu chí chọn hộp theo cấp học
+NOI_DUNG_1: <ul><li><b>Mẫu giáo, lớp 1–2:</b> nắp mở nhẹ, không kẹp ngón tay, không có chi tiết nhỏ dễ rời. Nên gửi thêm một hộp cho cô giáo.</li><li><b>Lớp 3–5:</b> hộp cứng chịu được sách vở đè, màu nổi, có chỗ dán tên.</li><li><b>Cấp 2, cấp 3:</b> hộp gọn, bản lề chắc, vừa ngăn trước balo; tránh hộp quá to vì các em hay bỏ ở nhà.</li></ul><p>Cho con tự đóng mở vài lần trước khi mua. Nếu phải nhờ người lớn, hộp đó chưa hợp. Hộp cũng cần đủ sâu để gọng nằm gọn, không bị nắp ép xuống.</p>
+H2_2: Bốn thói quen giúp con giữ kính ở trường
+NOI_DUNG_2: <ol><li><b>Kính chỉ có hai chỗ:</b> trên mặt hoặc trong hộp, không đặt trên bàn, ghế, trong hộc.</li><li><b>Tháo bằng hai tay,</b> gập càng rồi mới bỏ vào hộp.</li><li><b>Có giờ tháo cố định:</b> giờ bơi, giờ ngủ trưa, môn dễ va chạm nếu giáo viên yêu cầu.</li><li><b>Kiểm tra trước khi về:</b> sờ ngăn đựng hộp cùng lúc với bình nước.</li></ol><p>Trẻ hay chạy nhảy có thể dùng thêm móc tai silicon. Dây đeo cổ cần loại có khớp tự bung để tránh vướng.</p>
+H2_3: Phụ huynh nên kiểm tra gì mỗi tuần?
+NOI_DUNG_3: <ul><li>Lót hộp có cát, vụn tẩy hay không; đổ sạch và lau khô.</li><li>Khăn lau đã giặt chưa.</li><li>Ốc, ve mũi có lỏng, gọng có vênh không.</li><li>Con có hay nheo mắt, ngồi sát bảng dù đang đeo kính không.</li></ul><p>Dấu hiệu cuối là lúc nên đo lại độ; phụ huynh xem thêm <a href="/can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat.html">cách theo dõi cận thị ở trẻ</a>. Nếu gọng hay gãy dù đã có hộp, thử đổi sang <a href="/gong-kinh-tr90-la-gi.html">gọng nhựa đàn hồi</a>. Hộp kính EYEMEDI giá 50.000đ, khăn lau 25.000đ.</p>
+LOI_KEU_GOI: Đưa con đến EYEMEDI để siết ốc, chỉnh gọng và thử hộp vừa cỡ kính. Mở cửa 08:30 – 21:30, hotline 0967 190 005.
+HOI_1: Trẻ có nên mang hai cặp kính đến trường không?
+DAP_1: Không bắt buộc. Nếu con cận cao hoặc hay làm hỏng kính, để một cặp dự phòng còn đúng độ ở nhà hoặc gửi giáo viên sẽ giúp con không phải nghỉ học.
+HOI_2: Nên ghi tên lên hộp hay lên gọng kính?
+DAP_2: Ghi lên hộp là chính: tên, lớp, số điện thoại phụ huynh. Trên gọng chỉ dán nhãn nhỏ ở mặt trong càng, tránh khắc hoặc viết lên tròng.
+HOI_3: Con không chịu dùng hộp kính thì làm sao?
+DAP_3: Cho con tự chọn màu, dán hình yêu thích và để hộp ở ngăn dễ với nhất. Nhắc theo một thời điểm cố định dễ thành thói quen hơn nhắc cả ngày.
+SAN_PHAM: pk-hop-kinh-eyemedi, panda-tr90, baby-2212, pk-khan-lau-a03, merriandy-29392, kinh-xuyen-dem-night-view, tomy-9555, gold-optic-2231
+LIEN_QUAN: hop-dung-mat-kinh-nen-chon-loai-nao | So sánh các loại hộp đựng mắt kính; can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat | Cận thị ở trẻ em; phu-kien-mat-kinh | Phụ kiện mắt kính
+LINK_TRONG_BAI: cách theo dõi cận thị ở trẻ → can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat; gọng nhựa đàn hồi → gong-kinh-tr90-la-gi
+LINK_VAO_TU: can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat, hop-dung-mat-kinh-nen-chon-loai-nao
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/a-cute-little-girl-is-smiling-wearing-glasses-ug1QWVcr38Y; ảnh 2 Unsplash đã dùng ở bài hop-dung-mat-kinh-nen-chon-loai-nao; ảnh 3 Unsplash đã dùng ở bài can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat
+NGUON_THAM_KHAO: All About Vision – Cách vệ sinh kính (https://www.allaboutvision.com/vi-vn/eyeglasses/maintenance/how-to-clean-glasses/); Warby Parker – Glasses case types (https://www.warbyparker.com/learn/glasses-case-types-eyeglass-case-guide-style-tips); giá: dữ liệu sản phẩm của EYEMEDI

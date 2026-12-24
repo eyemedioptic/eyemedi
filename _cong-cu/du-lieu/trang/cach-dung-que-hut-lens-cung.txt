@@ -1,0 +1,35 @@
+TIEU_DE: Cách dùng que hút lens cứng khi tháo Ortho-K cho trẻ
+TITLE: Cách dùng que hút lens cứng cho trẻ đeo Ortho-K | EYEMEDI
+SLUG: cach-dung-que-hut-lens-cung
+TU_KHOA_CHINH: cách dùng que hút lens cứng
+TU_KHOA_PHU: que hút lens Ortho-K, que tháo lens cứng, dụng cụ hút lens, vệ sinh que hút lens, tháo lens Ortho-K cho bé
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: có
+MO_TA_SEO: Cách dùng que hút lens cứng khi tháo Ortho-K cho trẻ: kiểm tra lens trước, đặt que đúng chỗ, nhả lực hút, vệ sinh que và lúc nào phải dừng để đi khám.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Cách dùng que hút lens cứng an toàn là làm ẩm đầu hút, chắc chắn lens đang nằm trên lòng đen, đặt que lên phần dưới của lens rồi kéo ra nhẹ theo hướng thẳng. Với trẻ nhỏ, người lớn nên làm hoặc đứng cạnh giám sát.
+ANH_RIENG:
+anh-rieng/cach-dung-que-hut-lens-cung-1.jpg | Bốn bước dùng que hút lens cứng – minh họa do EYEMEDI thiết kế
+anh-rieng/cach-dung-que-hut-lens-cung-2.jpg | Rửa tay bằng xà phòng trước khi chạm vào lens
+anh-rieng/cach-dung-que-hut-lens-cung-3.jpg | Cận cảnh lòng đen, vị trí lens cứng nằm khi đeo
+H2_1: Kiểm tra gì trước khi đưa que vào mắt?
+NOI_DUNG_1: <ul><li>Rửa tay bằng xà phòng, lau khô bằng khăn không xơ.</li><li>Soi gương dưới đèn sáng, thấy rõ viền lens trên lòng đen. <b>Không thấy lens thì không dùng que</b>, vì đầu hút có thể dính thẳng vào giác mạc.</li><li>Buổi sáng lens Ortho-K hay bám chặt. Nhỏ loại nước nhỏ mắt được bác sĩ chỉ định, chớp mắt vài phút cho lens di chuyển rồi mới tháo.</li></ul><p>Đúng loại que cũng quan trọng: que cho lens cứng không dùng cho lens mềm.</p>
+H2_2: Các bước tháo lens bằng que hút
+NOI_DUNG_2: <ol><li>Cho trẻ ngồi, lưng tựa ghế, mắt nhìn thẳng. Trải khăn sạch phía dưới.</li><li>Làm ẩm đầu hút bằng nước muối sinh lý vô trùng hoặc dung dịch được chỉ định.</li><li>Một tay giữ hai mi, tay kia bóp nhẹ que rồi chạm vào phần dưới của lens, tránh chính giữa.</li><li>Nới lực bóp để que bám, kéo lens ra nhẹ, không giật.</li><li>Bóp que lần nữa để nhả, trượt lens ra và cho vào khay đúng bên trái, phải.</li></ol><p>Que lỡ dính vào mắt thì bóp thân que cho hết lực hút, không kéo mạnh.</p>
+H2_3: Vệ sinh que và lúc phải dừng lại
+NOI_DUNG_3: <p>Sau mỗi lần dùng, làm sạch đầu hút theo hướng dẫn của hãng, để khô hẳn rồi cất hộp kín, xa tầm tay trẻ nhỏ. Có hãng khuyên thay que sau 6 tháng; thay sớm hơn khi đầu cao su cứng, rách hoặc đổi màu. Không rửa bằng nước máy rồi dùng ngay. Xem danh sách đồ đi kèm ở bài <a href="/bo-phu-kien-bao-quan-lens-cung.html">bộ đồ chăm sóc lens cứng</a>.</p><p>Dừng lại và liên hệ nơi theo dõi nếu thử hai ba lần không được, trẻ đau, đỏ mắt hoặc nhìn mờ. Gia đình mới tìm hiểu nên đọc <a href="/kinh-ap-trong-cung-ortho-k-la-gi.html">ai phù hợp đeo Ortho-K</a>. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Cần hỏi về phụ kiện lens cứng? Gọi EYEMEDI 0967 190 005 hoặc ghé cửa hàng, 08:30 – 21:30 hằng ngày.
+HOI_1: Trẻ mấy tuổi có thể tự dùng que hút lens?
+DAP_1: Không có mốc tuổi chung. Nơi theo dõi sẽ đánh giá trẻ có làm đủ bước, bình tĩnh và biết dừng khi đau hay không. Trong lúc tập, cha mẹ luôn ở cạnh.
+HOI_2: Có tháo lens cứng bằng tay thay que được không?
+DAP_2: Có. Nhiều người được dạy tháo bằng cách ép nhẹ hai bờ mi để đẩy lens ra. Nên học trực tiếp với chuyên viên và xem que hút là cách hỗ trợ.
+HOI_3: Dùng một que cho cả hai mắt được không?
+DAP_3: Thường được khi mắt khỏe và đầu hút sạch. Nếu một mắt đang đỏ, có ghèn thì không đeo lens, không dùng chung que và đưa trẻ đi khám.
+SAN_PHAM: pk-combo-ve-sinh, lens-can-loan, baby-2212, panda-tr90, trong-160-as-blue-control, kinh-mat-nam-rb-tam, kinh-mat-nam-g-style, da-trong-156-hsmc-asx
+LIEN_QUAN: bo-phu-kien-bao-quan-lens-cung | Bộ phụ kiện bảo quản lens cứng; cach-tay-protein-lens-cung | Cách tẩy protein lens cứng; kinh-ap-trong-cung-ortho-k-la-gi | Ortho-K là gì, ai nên đeo?
+LINK_TRONG_BAI: bộ đồ chăm sóc lens cứng → bo-phu-kien-bao-quan-lens-cung; ai phù hợp đeo Ortho-K → kinh-ap-trong-cung-ortho-k-la-gi
+LINK_VAO_TU: bo-phu-kien-bao-quan-lens-cung, ortho-k-va-dia-chi-shop-lens-tphcm, nuoc-ngam-kinh-ap-trong-cung
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash đã dùng ở bài lens-bi-ket-trong-mat-phai-lam-sao; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/human-eye-xbKPY1l4zIo
+NGUON_THAM_KHAO: Moorfields Eye Hospital – Care of RGP lenses (https://moorfields.nhs.uk/for-patients/visual-aids/contact-lenses/care-of-your-rigid-gas-permeable-contact-lenses); Optometrists.org – Insert and remove hard lenses (https://www.optometrists.org/general-practice-optometry/optical/guide-to-contact-lenses/guide-to-hard-contact-lenses/how-to-insert-and-remove-hard-contact-lenses/); DryEyeShop – DMV Classic (https://dryeyeshop.com/products/dmv-classic)

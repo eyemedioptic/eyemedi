@@ -1,0 +1,35 @@
+TIEU_DE: Mang nước ngâm lens lên máy bay được không? Quy định 100 ml
+TITLE: Mang nước ngâm lens lên máy bay được không? | EYEMEDI
+SLUG: mang-nuoc-ngam-lens-len-may-bay
+TU_KHOA_CHINH: mang nước ngâm lens lên máy bay
+TU_KHOA_PHU: nước ngâm lens hành lý xách tay, chai nước ngâm lens 100ml, nước ngâm lens ký gửi, đeo lens đi máy bay, đồ lens khi du lịch
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: có
+MO_TA_SEO: Mang nước ngâm lens lên máy bay được: bay quốc tế, chai xách tay tối đa 100 ml; bay nội địa thoáng hơn. Xem cách xếp đồ lens và lỗi sang chiết nên tránh.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Bạn được mang nước ngâm lens lên máy bay. Với chuyến quốc tế, chai trong hành lý xách tay không quá 100 ml và phải đóng kín; chai lớn hơn thì ký gửi. Chuyến nội địa của Vietnam Airlines hiện không giới hạn dung tích chất lỏng thông thường.
+ANH_RIENG:
+anh-rieng/mang-nuoc-ngam-lens-len-may-bay-1.jpg | Hành khách kéo vali đứng trong nhà ga sân bay
+anh-rieng/mang-nuoc-ngam-lens-len-may-bay-2.jpg | Vali bạc trong hành lang sân bay
+anh-rieng/mang-nuoc-ngam-lens-len-may-bay-3.jpg | Vali xanh và ba lô chuẩn bị cho chuyến đi
+H2_1: Xách tay hay ký gửi: xếp thế nào?
+NOI_DUNG_1: <ul><li><b>Quốc tế, xách tay:</b> mỗi chai tối đa 100 ml, tổng chất lỏng không quá 1 lít mỗi khách. Soi chiếu tính theo dung tích ghi trên vỏ, nên chai 300 ml còn một ít vẫn có thể bị giữ lại.</li><li><b>Quốc tế, ký gửi:</b> để được chai lớn, siết nắp và bọc túi kín phòng đổ.</li><li><b>Nội địa:</b> quy định thoáng hơn, nhưng vẫn phải đúng số kiện, cân nặng.</li></ul><p>Chai phải bỏ ra khay khi được yêu cầu. Mỗi hãng, mỗi sân bay có thể khác, bạn nên xem lại trang của hãng trước ngày bay, nhất là khi mang dung dịch oxy già.</p>
+H2_2: Đồ lens nên để trong túi xách tay
+NOI_DUNG_2: <ol><li>Một chai nhỏ nguyên nhãn của chính loại đang dùng.</li><li>Khay ngâm mới, còn khô.</li><li>Một cặp lens dự phòng.</li><li>Kính gọng đúng độ, để ở ngăn dễ lấy.</li><li>Nước nhỏ mắt có ghi dùng được với kính áp tròng.</li></ol><p>Đừng rót nước ngâm từ chai lớn sang lọ mỹ phẩm: lọ không vô trùng, mất nhãn và hạn dùng. Đi ngắn ngày, <a href="/nen-chon-lens-1-ngay-hay-lens-1-thang.html">lens một ngày</a> giúp bạn khỏi mang nước ngâm.</p>
+H2_3: Đeo lens trên máy bay cần lưu ý gì?
+NOI_DUNG_3: <p>Không khí trong khoang rất khô nên lens dễ cộm. Chuyến dài hoặc bay đêm, tốt nhất đeo kính gọng, vì ngủ quên khi đang đeo lens làm tăng nguy cơ nhiễm trùng giác mạc.</p><p>Muốn tháo lens trên máy bay, hãy rửa tay bằng xà phòng, lau khô hẳn; không tráng lens bằng nước ở bồn rửa. Lỡ hết dung dịch khi đến nơi, xem <a href="/het-nuoc-ngam-lens-thi-lam-gi.html">cách xử lý khi không còn nước ngâm</a>. Mắt đỏ, đau hoặc nhìn mờ thì ngừng đeo và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Sắp đi xa? Gọi EYEMEDI 0967 190 005 để hỏi chai nước ngâm nhỏ, khay mới và lens dự phòng trước chuyến bay.
+HOI_1: Có phải tháo lens khi qua cổng an ninh không?
+DAP_1: Không. Kính áp tròng đang đeo không ảnh hưởng đến máy soi, bạn cứ đeo bình thường khi qua cửa kiểm tra.
+HOI_2: Lens còn nguyên vỉ có bị tính là chất lỏng không?
+DAP_2: Lượng nước trong mỗi vỉ rất ít và thường được mang theo xách tay. Nên để nguyên hộp có nhãn để nhân viên dễ nhận biết khi soi chiếu.
+HOI_3: Khay đang ngâm lens có mang lên máy bay được không?
+DAP_3: Được, vì lượng dung dịch rất nhỏ. Hãy vặn chặt nắp, để khay trong túi zip và thay dung dịch mới khi đến nơi.
+SAN_PHAM: lens-can-loan, eye-coffret-sheer-make, pk-hop-kinh-eyemedi, kinh-mat-nu-oval, p-ormegar-2207, kinh-mat-retro-y2k, kinh-bao-ho-victor, pk-khan-lau-a03
+LIEN_QUAN: het-nuoc-ngam-lens-thi-lam-gi | Hết nước ngâm lens thì làm gì?; nuoc-ngam-lens-mo-nap-dung-bao-lau | Nước ngâm lens mở nắp dùng bao lâu?; nuoc-ngam-kinh-ap-trong | Nước ngâm kính áp tròng
+LINK_TRONG_BAI: lens một ngày → nen-chon-lens-1-ngay-hay-lens-1-thang; cách xử lý khi không còn nước ngâm → het-nuoc-ngam-lens-thi-lam-gi
+LINK_VAO_TU: nuoc-ngam-kinh-ap-trong, nuoc-ngam-lens-mo-nap-dung-bao-lau, het-nuoc-ngam-lens-thi-lam-gi
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/silhouette-of-man-holding-luggage-inside-airport-xPEnDaek7AA; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/a-silver-suitcase-with-extended-handle-in-a-modern-airport-7MLLF7aKkaA; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/a-couple-of-luggage-bags-on-a-table-IMwlLIHwUks
+NGUON_THAM_KHAO: Vietnam Airlines – Quy định chất lỏng (https://www.vietnamairlines.com/vi/travel-information/baggage/restricted-baggage/Liquids)

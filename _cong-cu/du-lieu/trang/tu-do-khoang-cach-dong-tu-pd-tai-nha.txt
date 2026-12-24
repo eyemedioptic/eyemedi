@@ -1,0 +1,35 @@
+TIEU_DE: Cách tự đo khoảng cách đồng tử (PD) tại nhà bằng thước
+TITLE: Cách tự đo khoảng cách đồng tử PD tại nhà | EYEMEDI
+SLUG: tu-do-khoang-cach-dong-tu-pd-tai-nha
+TU_KHOA_CHINH: cách đo khoảng cách đồng tử tại nhà
+TU_KHOA_PHU: đo PD bằng thước, PD là gì, khoảng cách đồng tử bao nhiêu là chuẩn, PD nhìn xa nhìn gần, đo PD khi mua kính online
+DANH_MUC: Kiến thức mắt
+SLUG_DANH_MUC: kien-thuc-mat
+Y_KHOA: có
+MO_TA_SEO: Cách đo khoảng cách đồng tử PD tại nhà với gương và thước mm: 5 bước, cách đọc PD đơn, PD đôi, sai số cần biết và trường hợp phải đo bằng máy ở tiệm.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Cách đo khoảng cách đồng tử tại nhà đơn giản nhất là đứng trước gương, đặt thước milimét ngang chân mày rồi đọc khoảng cách giữa hai tâm đồng tử. Kết quả đủ để tham khảo; khi cắt kính độ cao hoặc đa tròng vẫn cần đo tại cửa hàng.
+ANH_RIENG:
+anh-rieng/tu-do-khoang-cach-dong-tu-pd-tai-nha-1.jpg | Cách đo khoảng cách đồng tử PD bằng thước – minh họa do EYEMEDI thiết kế
+anh-rieng/tu-do-khoang-cach-dong-tu-pd-tai-nha-2.jpg | Cận cảnh đồng tử, điểm dùng để đo PD
+anh-rieng/tu-do-khoang-cach-dong-tu-pd-tai-nha-3.jpg | Kiểm tra thị lực bằng tròng kính thử tại EYEMEDI
+H2_1: PD là gì, ghi trên toa kính thế nào?
+NOI_DUNG_1: <p>PD (pupillary distance) là khoảng cách giữa tâm hai đồng tử, tính bằng milimét. Thợ kính dựa vào số này để đặt tâm tròng trước mắt. Trên toa có thể gặp:</p><ul><li><b>PD đơn:</b> một số, ví dụ 63.</li><li><b>PD đôi:</b> hai số, ví dụ 31/32, tính từ giữa sống mũi đến từng mắt.</li><li><b>PD nhìn gần:</b> nhỏ hơn PD nhìn xa khoảng 3–4 mm, dùng cho kính đọc sách.</li></ul>
+H2_2: 5 bước đo PD với gương và thước
+NOI_DUNG_2: <ol><li>Đứng cách gương khoảng 45 cm, nơi đủ sáng, đầu giữ thẳng.</li><li>Áp thước milimét ngang chân mày.</li><li>Nhắm mắt trái, chỉnh vạch 0 trùng tâm đồng tử phải.</li><li>Giữ nguyên thước, mở mắt trái và nhắm mắt phải, đọc vạch ở tâm đồng tử trái.</li><li>Lặp lại ít nhất ba lần rồi lấy số xuất hiện nhiều nhất.</li></ol><p>Thước xê dịch hoặc đầu nghiêng là hai lỗi hay gặp nhất. Nếu các lần đo lệch nhau trên 2 mm, bạn nên đo lại từ đầu.</p>
+H2_3: Khi nào số tự đo chưa đủ dùng?
+NOI_DUNG_3: <p>Số đo tay có thể lệch vài milimét. Với tròng độ thấp, bạn có thể không nhận ra; với các trường hợp sau, hãy đo bằng máy:</p><ul><li>Độ cận, viễn hoặc loạn cao.</li><li>Kính đa tròng, vì cần số riêng từng mắt và chiều cao tâm.</li><li>Trẻ em, vì khó giữ yên và PD tăng theo tuổi.</li><li>Người bị lác hoặc hai bên mặt lệch rõ.</li></ul><p>PD là một phần trong <a href="/quy-trinh-do-kham-mat-cat-kinh-chuan.html">các bước đo trước khi cắt kính</a>. Kính đang đeo gây nhức đầu, bạn có thể đối chiếu <a href="/dau-hieu-kinh-bi-lech-tam.html">biểu hiện tròng sai tâm</a>. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Cần số PD chính xác để cắt kính? Đặt lịch đo mắt miễn phí tại EYEMEDI, hotline 0967 190 005.
+HOI_1: Người lớn có cần đo lại PD mỗi lần cắt kính không?
+DAP_1: PD người trưởng thành gần như ổn định, nhưng nên đo lại khi làm kính mới để loại sai số của lần trước, nhất là khi đổi sang tròng độ cao hoặc đa tròng.
+HOI_2: Đo PD bằng ứng dụng điện thoại có tin được không?
+DAP_2: Ứng dụng có thể cho số tham khảo nếu làm đúng hướng dẫn, nhưng góc chụp và khoảng cách dễ gây lệch. Hãy so với một lần đo tại cửa hàng trước khi đặt kính.
+HOI_3: Có thể lấy PD từ kính cũ không?
+DAP_3: Gọng không ghi PD; ba số trên càng là cỡ gọng. Cửa hàng có thể chấm tâm tròng cũ để suy ra số, nhưng cách này lặp lại cả sai sót nếu kính cũ lắp lệch.
+SAN_PHAM: trong-160-as-blue-control, gold-optic-2231, trong-156-uv420-blue-cut, vidic-p9602, kingbraver-6413, kinh-mat-nu-oval, kinh-mat-nu-350, p-sufiar-2804
+LIEN_QUAN: dau-hieu-kinh-bi-lech-tam | Dấu hiệu kính bị lệch tâm; quy-trinh-do-kham-mat-cat-kinh-chuan | Quy trình đo mắt trước khi cắt kính; cach-doc-so-do-gong-kinh | Cách đọc số đo gọng kính
+LINK_TRONG_BAI: các bước đo trước khi cắt kính → quy-trinh-do-kham-mat-cat-kinh-chuan; biểu hiện tròng sai tâm → dau-hieu-kinh-bi-lech-tam
+LINK_VAO_TU: dau-hieu-kinh-bi-lech-tam, cach-doc-so-do-gong-kinh
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/person-opening-his-right-eye-with-blue-iris-fuBj4vkp4-g; ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: Cleveland Clinic – Pupillary distance (https://my.clevelandclinic.org/health/body/pupillary-distance); Healthline – How to measure PD (https://www.healthline.com/health/how-to-measure-pd)

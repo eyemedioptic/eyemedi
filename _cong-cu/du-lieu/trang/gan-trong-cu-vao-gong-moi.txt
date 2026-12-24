@@ -1,0 +1,35 @@
+TIEU_DE: Gắn tròng cũ vào gọng mới được không? 4 điều kiện cần có
+TITLE: Gắn tròng cũ vào gọng mới được không? 4 điều kiện | EYEMEDI
+SLUG: gan-trong-cu-vao-gong-moi
+TU_KHOA_CHINH: gắn tròng cũ vào gọng mới
+TU_KHOA_PHU: lắp lại tròng kính cũ, tận dụng tròng kính, đổi gọng giữ tròng, mài lại tròng kính, chuyển tròng sang gọng khác
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: không
+MO_TA_SEO: Gắn tròng cũ vào gọng mới được nếu gọng mới nhỏ hơn, tâm tròng vẫn khớp mắt, độ còn đúng và tròng còn tốt. Xem 4 điều kiện, rủi ro và câu cần hỏi thợ.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Gắn tròng cũ vào gọng mới được trong một số trường hợp: gọng mới có vành nhỏ hơn, tâm tròng vẫn trùng đồng tử, độ còn đúng và tròng chưa trầy nứt. Thiếu một điều kiện, cắt tròng mới thường an toàn hơn.
+ANH_RIENG:
+anh-rieng/gan-trong-cu-vao-gong-moi-1.jpg | Nhiều mẫu gọng kính khác hình dáng đặt trên nền trắng
+anh-rieng/gan-trong-cu-vao-gong-moi-2.jpg | Kính gọng đen chữ nhật trên nền sáng
+anh-rieng/gan-trong-cu-vao-gong-moi-3.jpg | Khu trưng bày gọng kính và bàn tư vấn tại EYEMEDI
+H2_1: Bốn điều kiện để chuyển tròng sang gọng khác
+NOI_DUNG_1: <ol><li><b>Kích thước:</b> tròng chỉ mài nhỏ đi được. Vành mới phải nằm gọn trong viền tròng cũ ở mọi phía.</li><li><b>Tâm tròng:</b> sau khi mài, tâm vẫn phải đúng khoảng cách đồng tử của bạn.</li><li><b>Độ kính:</b> toa còn phù hợp. Nhìn đã mờ thì không nên tốn công chuyển.</li><li><b>Tình trạng:</b> không trầy vùng giữa, không nứt mép, lớp phủ chưa rạn.</li></ol><p>Dễ nhất là mua lại đúng mẫu gọng cũ, cùng cỡ, vì tròng có thể lắp vào mà gần như không cần mài.</p>
+H2_2: Loại tròng nào khó tận dụng?
+NOI_DUNG_2: <ul><li><b>Đa tròng, hai tròng:</b> vùng nhìn gần nằm ở độ cao tính riêng cho gọng cũ, đổi gọng là lệch.</li><li><b>Độ cao hoặc loạn:</b> sai tâm, xoay trục vài độ đã khó chịu.</li><li><b>Tròng gọng khoan, xẻ cước:</b> lỗ và rãnh sẵn có thường không khớp kiểu gọng khác.</li><li><b>Tròng rất mỏng, đã dùng lâu:</b> dễ mẻ mép khi kẹp lên máy mài.</li></ul><p>Tròng đơn, độ thấp, lắp gọng kín vành là nhóm có khả năng chuyển được cao nhất.</p>
+H2_3: Rủi ro khi mài lại và cách hỏi thợ
+NOI_DUNG_3: <p>Tròng cũ có thể nứt hoặc bong lớp phủ lúc mài, và nhiều nơi không bảo hành tròng khách mang đến. Trước khi đồng ý, bạn hỏi ba câu: gọng này có phủ kín tròng không, tâm sau khi mài lệch bao nhiêu, nếu tròng vỡ thì xử lý ra sao.</p><p>So công mài với tròng mới cũng nên làm: tròng 1.56 tráng cứng tại EYEMEDI từ 150.000đ. Trường hợp ngược lại, gọng còn tốt mà tròng hỏng, hãy xem <a href="/thay-trong-kinh-giu-gong-cu.html">thay tròng trên gọng đang dùng</a>. Chưa rõ tròng còn hợp không, đọc <a href="/bao-lau-nen-thay-kinh-can-mot-lan.html">các dấu hiệu cần đổi kính</a>.</p>
+LOI_KEU_GOI: Mang kính cũ đến EYEMEDI để kỹ thuật viên ướm thử tròng với gọng mới trước khi bạn quyết định. Hotline 0967 190 005.
+HOI_1: Tròng to hơn gọng một chút thì mài lại mất bao lâu?
+DAP_1: Tùy loại tròng, kiểu gọng và lượng khách. Tròng đơn, gọng kín vành thường làm nhanh; bạn nên hỏi thời gian cụ thể khi thợ đã ướm tròng.
+HOI_2: Gãy gọng, tròng còn mới thì nên làm gì trước?
+DAP_2: Giữ lại đủ các mảnh gọng và gói hai tròng riêng bằng khăn mềm. Mang đến cửa hàng để tìm gọng cùng mẫu hoặc gọng có vành nhỏ hơn.
+HOI_3: Có tự tháo tròng để lắp sang gọng khác tại nhà không?
+DAP_3: Không nên. Bẻ gọng dễ làm mẻ tròng, và bạn không kiểm tra được tâm cùng trục loạn sau khi lắp.
+SAN_PHAM: trong-trang-cung-156, santino-one-0124, tomy-9555, shengdluo-62203, gold-optic-2231, vision-one, vidic-8840, pk-boc-cang-silicon
+LIEN_QUAN: thay-trong-kinh-giu-gong-cu | Thay tròng kính giữ gọng cũ; bao-lau-nen-thay-kinh-can-mot-lan | Bao lâu nên thay kính cận?; gia-thay-trong-kinh-can-vien-loan-chinh-hang | Thay tròng kính bao nhiêu tiền?
+LINK_TRONG_BAI: thay tròng trên gọng đang dùng → thay-trong-kinh-giu-gong-cu; các dấu hiệu cần đổi kính → bao-lau-nen-thay-kinh-can-mot-lan
+LINK_VAO_TU: thay-trong-kinh-giu-gong-cu, gia-thay-trong-kinh-can-vien-loan-chinh-hang, gong-kinh-can-hoc-sinh
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/six-pairs-of-glasses-sitting-on-top-of-a-white-surface-ogav-IaToZI; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-eyeglasses-e8TtkC5xyv4; ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: ZEISS – Old spectacle lenses in new frames (https://www.zeiss.com/vision-care/en/eye-health-and-care/understanding-vision/old-spectacle-lenses-new-spectacle-frames.html); giá: danh-sach-san-pham.csv

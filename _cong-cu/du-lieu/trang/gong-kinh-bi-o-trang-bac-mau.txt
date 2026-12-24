@@ -1,0 +1,35 @@
+TIEU_DE: Gọng kính bị ố trắng, bạc màu: nguyên nhân và cách làm sạch
+TITLE: Gọng kính bị ố trắng, bạc màu: xử lý ra sao? | EYEMEDI
+SLUG: gong-kinh-bi-o-trang-bac-mau
+TU_KHOA_CHINH: gọng kính bị ố trắng
+TU_KHOA_PHU: gọng kính bạc màu, gọng kính bị mốc trắng, gọng kim loại bị xanh, làm sạch gọng acetate, ve mũi kính ngả vàng
+DANH_MUC: Gọng kính cận
+SLUG_DANH_MUC: gong-kinh-can-nam
+Y_KHOA: không
+MO_TA_SEO: Gọng kính bị ố trắng do mồ hôi, ẩm hoặc lớp phủ xuống cấp. Xem cách phân biệt vết bám với hư hại thật, bước làm sạch an toàn và khi nào nên thay gọng.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Gọng kính bị ố trắng thường do mồ hôi, bã nhờn khô lại, do kim loại bị oxy hóa hoặc do bề mặt nhựa khô và mất bóng. Vết bám thì rửa được bằng nước ấm pha chút xà phòng dịu; lớp phủ đã bong hoặc nhựa đã bạc sâu thì phải nhờ thợ đánh bóng hay thay gọng.
+ANH_RIENG:
+anh-rieng/gong-kinh-bi-o-trang-bac-mau-1.jpg | Ba chiếc gọng kính nhựa nhiều màu trên nền vàng cam
+anh-rieng/gong-kinh-bi-o-trang-bac-mau-2.jpg | Gọng kính nhựa màu và gọng kim loại đặt cạnh nhau
+anh-rieng/gong-kinh-bi-o-trang-bac-mau-3.jpg | Gọng kính tròn màu đen trên nền sáng
+H2_1: Ba kiểu ố trắng thường gặp
+NOI_DUNG_1: <ul><li><b>Màng trắng lau được:</b> mồ hôi, dầu da, kem chống nắng khô lại, hay nằm ở ve mũi, bản lề và đuôi càng.</li><li><b>Bột trắng hoặc xanh trên kim loại:</b> kim loại phản ứng với ẩm và mồ hôi. Hộp kính ẩm hay túi đồ tập làm hiện tượng này nặng hơn.</li><li><b>Nhựa trắng đục, ráp tay:</b> bề mặt đã khô, mất bóng do nắng, nhiệt hoặc cồn. Lau không hết vì đây là hư hại của vật liệu.</li></ul><p>Thử nhanh: lau một góc nhỏ bằng khăn ẩm. Vết mờ đi rồi không hiện lại khi khô là vết bám.</p>
+H2_2: Làm sạch gọng tại nhà theo từng bước
+NOI_DUNG_2: <ol><li>Xả nước mát hoặc hơi ấm cho trôi bụi cát.</li><li>Nhỏ một giọt nước rửa chén loại dịu, xoa nhẹ hai mặt gọng.</li><li>Dùng tăm bông hoặc bàn chải lông mềm làm sạch ve mũi, bản lề, không chà lên mặt tròng.</li><li>Xả kỹ, thấm khô bằng khăn mềm, mở càng để bản lề khô hẳn.</li></ol><p>Tránh cồn, nước tẩy sơn móng, kem đánh răng và giấy nhám vì dễ làm mờ tròng và bong lớp phủ. Phần tròng nên rửa theo <a href="/cach-ve-sinh-kinh-mat-dung-cach.html">hướng dẫn vệ sinh kính hằng ngày</a>.</p>
+H2_3: Khi nào nên mang gọng ra tiệm?
+NOI_DUNG_3: <p>Bạn nên nhờ kỹ thuật viên xem khi:</p><ul><li>Lớp sơn, lớp xi bong thành mảng.</li><li>Bản lề kẹt, ốc gỉ hoặc càng lỏng.</li><li>Nhựa có vết nứt nhỏ quanh vành tròng.</li><li>Da vùng mũi, tai ngứa đỏ ở chỗ chạm gọng.</li></ul><p>Gọng acetate còn dày có thể đánh bóng lại; gọng sơn hoặc xi mạ thì khó phục hồi như mới. Riêng ve mũi ngả vàng chỉ cần thay, EYEMEDI có đệm mũi silicon giá 25.000đ. Nếu phải đổi gọng và ra nhiều mồ hôi, bạn có thể cân nhắc <a href="/gong-kinh-titan-co-tot-khong.html">gọng titan ít bị ăn mòn</a>.</p>
+LOI_KEU_GOI: Mang gọng bị ố đến EYEMEDI để được xem chất liệu và tư vấn nên vệ sinh, thay ve mũi hay đổi gọng. Hotline 0967 190 005.
+HOI_1: Dùng giấm lau gọng kính bị ố trắng được không?
+DAP_1: Chỉ nên cân nhắc với vết oxy hóa nhỏ trên kim loại: chấm giấm trắng bằng tăm bông, lau lại bằng nước sạch rồi làm khô ngay. Không ngâm cả kính và không để giấm dính vào tròng.
+HOI_2: Làm sao để gọng kính lâu bị ố?
+DAP_2: Lau khô mồ hôi trên gọng cuối ngày, rửa kính bằng nước sạch đều đặn, cất trong hộp khô. Đợi kem chống nắng, keo xịt tóc khô rồi mới đeo kính.
+HOI_3: Gọng kính ố trắng có gây hại cho da không?
+DAP_3: Vết bám bẩn hoặc lớp phủ bong có thể làm vùng da nhạy cảm bị kích ứng. Nếu da đỏ, ngứa kéo dài ở chỗ gọng chạm vào, bạn nên ngừng đeo gọng đó và hỏi bác sĩ da liễu.
+SAN_PHAM: pk-dem-mui-silicon, mayblass-s11890, pk-combo-ve-sinh, pk-nuoc-xit-ao, trong-156-uv420-blue-cut, gala-21061, da-trong-158-kts-vien, kingbraver-6413
+LIEN_QUAN: cach-ve-sinh-kinh-mat-dung-cach | Cách vệ sinh kính mắt đúng cách; gong-kinh-titan-co-tot-khong | Gọng kính titan có tốt không?; gong-kinh-tr90-la-gi | Gọng kính TR90 là gì?
+LINK_TRONG_BAI: hướng dẫn vệ sinh kính hằng ngày → cach-ve-sinh-kinh-mat-dung-cach; gọng titan ít bị ăn mòn → gong-kinh-titan-co-tot-khong
+LINK_VAO_TU: gong-kinh-hang-hieu-han-quoc-nhua-hay-kim-loai, cach-ve-sinh-kinh-mat-dung-cach
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/three-pairs-of-glasses-sitting-next-to-each-other-tyo8ibpCbhs; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/three-stylish-glasses-frames-on-concrete-shapes-jQWsP5wH9l8; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/a-pair-of-glasses-sitting-on-top-of-a-table-MNb1ROebylg
+NGUON_THAM_KHAO: Amevista – Oxidation on sunglasses (https://www.amevista.com/uk/magazine/?p=1881); All About Vision – Cách vệ sinh kính (https://www.allaboutvision.com/vi-vn/eyeglasses/maintenance/how-to-clean-glasses/); giá: danh-sach-san-pham.csv

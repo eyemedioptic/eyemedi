@@ -1,0 +1,35 @@
+TIEU_DE: Cửa hàng mắt kính Hà Đông: đường đến, dịch vụ ở Yên Nghĩa
+TITLE: Cửa hàng mắt kính Hà Đông gần bến xe Yên Nghĩa | EYEMEDI
+SLUG: cua-hang-mat-kinh-ha-dong-yen-nghia
+TU_KHOA_CHINH: cửa hàng mắt kính Hà Đông
+TU_KHOA_PHU: mắt kính Yên Nghĩa, cắt kính cận Hà Đông, đo mắt Hà Đông, kính cận gần Đại học Phenikaa, mua kính Hà Nội
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: không
+MO_TA_SEO: Cửa hàng mắt kính Hà Đông của EYEMEDI ở 169 Nghĩa Lộ, Yên Nghĩa, mở 08:30 – 21:30: cách đi từ bến xe, tàu điện, dịch vụ và lưu ý cho sinh viên, khách xa.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Cửa hàng mắt kính Hà Đông của EYEMEDI ở 169 Nghĩa Lộ, Phường Yên Nghĩa, TP. Hà Nội, mở 08:30 – 21:30 hằng ngày. Đây là chi nhánh EYEMEDI tại Hà Nội, thuận đường cho người qua bến xe Yên Nghĩa và sinh viên khu vực này.
+ANH_RIENG:
+anh-rieng/cua-hang-mat-kinh-ha-dong-yen-nghia-1.jpg | Cửa hàng mắt kính Hà Đông, 169 Nghĩa Lộ, Yên Nghĩa – minh họa do EYEMEDI thiết kế
+anh-rieng/cua-hang-mat-kinh-ha-dong-yen-nghia-2.jpg | Quầy kính và khu đo mắt trong hệ thống cửa hàng EYEMEDI
+anh-rieng/cua-hang-mat-kinh-ha-dong-yen-nghia-3.jpg | Chuyên viên EYEMEDI tư vấn kính cho khách hàng
+H2_1: Đến 169 Nghĩa Lộ bằng cách nào?
+NOI_DUNG_1: <ul><li><b>Tàu điện:</b> đi tuyến Cát Linh – Hà Đông đến ga cuối Yên Nghĩa, rồi gọi xe thêm một đoạn ngắn.</li><li><b>Xe khách, xe buýt:</b> xuống bến xe Yên Nghĩa trên Quốc lộ 6. Khu Nghĩa Lộ nằm phía sau bến xe.</li><li><b>Xe máy từ trung tâm Hà Đông:</b> theo Quang Trung ra Quốc lộ 6, hướng về bến xe.</li></ul><p>Khu dân cư có nhiều ngõ nhỏ, bạn nên mở bản đồ với đúng số nhà hoặc gọi <a href="tel:0967190005">0967 190 005</a> để được chỉ đường.</p>
+H2_2: Sinh viên và người đi làm xa nên chuẩn bị gì?
+NOI_DUNG_2: <p>Khách ở khu này thường là sinh viên Phenikaa, Đại Nam hoặc người về quê cuối tuần, thời gian gấp. Để đỡ phải quay lại:</p><ul><li>Gọi trước, đọc độ kính cũ để cửa hàng kiểm tra tròng có sẵn.</li><li>Đến sớm trước giờ xe chạy, tránh đo mắt khi vừa thức đêm hoặc say xe.</li><li>Đeo kính áp tròng thì mang theo kính gọng và khay ngâm để tháo ra khi đo.</li><li>Ở xa, hãy hỏi trước ngày lấy kính với tròng phải đặt.</li></ul>
+H2_3: Có thể làm gì trong một lần ghé?
+NOI_DUNG_3: <p>Bạn có thể đo mắt miễn phí, chọn gọng, thay tròng, chỉnh gọng lệch và hỏi về kính áp tròng. Giá tham khảo trên web: gọng kính cận từ 450.000đ, tròng 1.56 tráng cứng từ 150.000đ, lens trong suốt từ 80.000đ. Mẫu có sẵn tại từng chi nhánh có thể khác nhau, nên hỏi trước nếu bạn đã chọn mẫu cụ thể.</p><p>Trước khi mua ở bất kỳ đâu, hãy đối chiếu <a href="/cach-chon-cua-hang-kinh-mat-uy-tin.html">sáu tiêu chí chọn nơi làm kính</a> và đọc <a href="/che-do-bao-hanh.html">điều kiện bảo hành gọng, tròng</a>. EYEMEDI là đơn vị đăng bài này.</p>
+LOI_KEU_GOI: Đặt lịch đo mắt miễn phí tại EYEMEDI 169 Nghĩa Lộ, Phường Yên Nghĩa, Hà Nội. Hotline 0967 190 005.
+HOI_1: EYEMEDI có chi nhánh nào ở Hà Nội?
+DAP_1: EYEMEDI có chi nhánh tại 169 Nghĩa Lộ, Phường Yên Nghĩa, TP. Hà Nội, thuộc khu vực quận Hà Đông trước đây.
+HOI_2: Chờ xe ở bến Yên Nghĩa có kịp làm kính rồi về quê không?
+DAP_2: Tùy độ kính và tròng có sẵn. Tròng phổ thông thường xong nhanh hơn tròng phải đặt. Bạn gọi trước, báo độ cũ và giờ xe chạy để được trả lời có kịp hay không.
+HOI_3: Mua kính ở TP.HCM có chỉnh gọng tại Hà Nội được không?
+DAP_3: Bạn nên gọi 0967 190 005, đọc tên và ngày mua để cửa hàng kiểm tra thông tin và hẹn trước khi đến.
+SAN_PHAM: eyemedi-korea-metal-style, lens-can-loan, p-ormegar-2207, trong-156-uv420-blue-cut, vidic-luxury-sun-p28220, p-sufiar-fc9885, pk-nuoc-xit-ao, kingbraver-6413
+LIEN_QUAN: cach-chon-cua-hang-kinh-mat-uy-tin | Cách chọn cửa hàng kính mắt; tiem-mat-kinh-di-an | Tiệm mắt kính EYEMEDI Dĩ An; che-do-bao-hanh | Chế độ bảo hành
+LINK_TRONG_BAI: sáu tiêu chí chọn nơi làm kính → cach-chon-cua-hang-kinh-mat-uy-tin; điều kiện bảo hành gọng, tròng → che-do-bao-hanh
+LINK_VAO_TU: cach-chon-cua-hang-kinh-mat-uy-tin, dat-lich-do-mat
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 kho ảnh cửa hàng EYEMEDI; ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: MIA.vn – Bến xe Yên Nghĩa (https://mia.vn/cam-nang-du-lich/ben-xe-yen-nghia-ha-noi-17744); Guland – khu vực đường Nghĩa Lộ, phường Yên Nghĩa (https://guland.vn/bat-dong-san/phuong-yen-nghia-quan-ha-dong-ha-noi); Muaban.net – khu Yên Nghĩa (https://muaban.net/blog/khu-do-thi-yen-nghia-612522/); địa chỉ, giờ, giá: dữ liệu của EYEMEDI

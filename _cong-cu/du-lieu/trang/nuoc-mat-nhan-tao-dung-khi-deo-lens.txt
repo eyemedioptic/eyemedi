@@ -1,0 +1,35 @@
+TIEU_DE: Nước mắt nhân tạo nào dùng được khi đang đeo lens?
+TITLE: Nước mắt nhân tạo nào dùng được khi đeo lens? | EYEMEDI
+SLUG: nuoc-mat-nhan-tao-dung-khi-deo-lens
+TU_KHOA_CHINH: nước mắt nhân tạo dùng khi đeo lens
+TU_KHOA_PHU: nước nhỏ mắt cho người đeo lens, thuốc nhỏ mắt khi đeo kính áp tròng, nhỏ mắt có cần tháo lens, nước mắt nhân tạo không chất bảo quản
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Nước mắt nhân tạo dùng khi đeo lens phải có dòng ghi dùng được với kính áp tròng. Xem cách đọc nhãn, loại phải tháo lens trước và cách nhỏ mắt cho đúng.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Nước mắt nhân tạo dùng khi đeo lens chỉ nên là loại có ghi rõ trên nhãn “dùng được với kính áp tròng”. Thuốc nhỏ làm trắng mắt, dạng gel và thuốc kê đơn thường phải tháo lens trước khi nhỏ.
+ANH_RIENG:
+anh-rieng/nuoc-mat-nhan-tao-dung-khi-deo-lens-1.jpg | Đọc nhãn nước nhỏ mắt khi đeo lens – minh họa do EYEMEDI thiết kế
+anh-rieng/nuoc-mat-nhan-tao-dung-khi-deo-lens-2.jpg | Cận cảnh mắt nhìn nghiêng, ảnh đen trắng
+anh-rieng/nuoc-mat-nhan-tao-dung-khi-deo-lens-3.jpg | Chai nhỏ mắt màu trắng đặt cạnh kính gọng tròn
+H2_1: Đọc nhãn chai nhỏ mắt thế nào?
+NOI_DUNG_1: <ul><li><b>Tìm dòng chỉ định:</b> “dùng khi đang đeo kính áp tròng”, “contact lens” hoặc “rewetting drops”.</li><li><b>Xem chất bảo quản:</b> benzalkonium chloride có thể bám vào lens mềm và gây rát. Mắt nhạy cảm nên hỏi loại không chất bảo quản.</li><li><b>Xem loại lens:</b> có sản phẩm ghi riêng cho lens mềm hoặc lens cứng.</li><li><b>Xem hạn sau mở nắp:</b> tép đơn liều dùng xong phải bỏ, không để dành.</li></ul><p>Nhãn không nhắc gì đến kính áp tròng thì coi như phải tháo lens.</p>
+H2_2: Loại nào phải tháo lens trước khi nhỏ?
+NOI_DUNG_2: <ul><li><b>Thuốc làm trắng, giảm đỏ mắt:</b> có chất co mạch, che mất dấu hiệu bất thường.</li><li><b>Gel, thuốc mỡ:</b> làm mờ và bám lên mặt lens.</li><li><b>Thuốc dị ứng, kháng sinh, thuốc hạ nhãn áp:</b> theo đúng lời dặn của bác sĩ. Thông thường phải tháo lens, nhỏ thuốc và chờ khoảng 15 phút mới đeo lại, nếu bác sĩ cho phép đeo.</li></ul><p>Lỡ nhỏ nhầm, hãy rửa tay và tháo lens ngay. Lens một ngày thì bỏ, lens dùng nhiều lần cần hỏi nơi bán hoặc bác sĩ trước khi đeo lại.</p>
+H2_3: Nhỏ mắt khi đang đeo lens đúng cách
+NOI_DUNG_3: <ol><li>Rửa tay bằng xà phòng, lau khô.</li><li>Ngửa đầu, kéo nhẹ mi dưới, nhỏ một giọt.</li><li>Không để đầu chai chạm mắt, lông mi hay lens.</li><li>Nhắm mắt nhẹ khoảng một phút rồi chớp đều.</li></ol><p>Phải nhỏ liên tục mới chịu được là lens hoặc giờ đeo chưa phù hợp; xem <a href="/deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao.html">nguyên nhân khô mắt khi đeo lens</a> hoặc hỏi về <a href="/nen-chon-lens-1-ngay-hay-lens-1-thang.html">lens thay mỗi ngày</a>. Mắt đỏ, đau, sợ ánh sáng, nhìn mờ thì tháo lens và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mang chai nhỏ mắt và vỏ lens đang dùng đến EYEMEDI để được đọc nhãn cùng bạn. Hotline 0967 190 005.
+HOI_1: Trước khi đeo lens có nên nhỏ nước mắt nhân tạo không?
+DAP_1: Có thể, nếu nhãn ghi dùng được với kính áp tròng. Với loại không ghi, hãy nhỏ khi chưa đeo và chờ theo hướng dẫn trên nhãn hoặc lời dặn của bác sĩ.
+HOI_2: Một ngày được nhỏ nước mắt nhân tạo mấy lần?
+DAP_2: Theo nhãn sản phẩm hoặc lời dặn của bác sĩ. Nếu cần nhỏ rất thường xuyên, bạn nên đi khám để tìm nguyên nhân khô mắt thay vì tăng số lần.
+HOI_3: Chai nước mắt nhân tạo mở nắp để được bao lâu?
+DAP_3: Mỗi sản phẩm một khác, hãy xem hạn sau mở nắp trên nhãn và ghi ngày mở lên chai. Dung dịch đổi màu, vẩn đục hoặc đầu chai bị chạm bẩn thì bỏ.
+SAN_PHAM: lens-can-loan, eye-coffret-base-make, eye-coffret-natural-make, pk-combo-ve-sinh, da-trong-156-photo-gray, p-sufiar-fc9909, vidic-8840, kingbraver-6413
+LIEN_QUAN: deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao | Đeo kính áp tròng bị khô mắt; nen-chon-lens-1-ngay-hay-lens-1-thang | Chọn lens 1 ngày hay 1 tháng?; lens-bi-ket-trong-mat-phai-lam-sao | Lens bị kẹt trong mắt
+LINK_TRONG_BAI: nguyên nhân khô mắt khi đeo lens → deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao; lens thay mỗi ngày → nen-chon-lens-1-ngay-hay-lens-1-thang
+LINK_VAO_TU: deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao, cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/a-close-up-of-a-persons-eye-with-water-on-it-62EpkY0qMUc; ảnh 3 Unsplash đã dùng ở bài nuoc-ngam-lens-oxy-gia-cach-dung
+NGUON_THAM_KHAO: ACUVUE – Eye drops and contacts (https://www.acuvue.com/en-us/blog/eye-drops-and-contacts/); Review of Optometry – Artificial tears, rewetting drops (https://www.reviewofoptometry.com/news/article/review-highlights-safety-of-artificial-tears-rewetting-drops); AAO – Preservative-free drops with contacts (https://aao.org/eye-health/ask-ophthalmologist-q/can-i-use-preservative-free-drops-contact-lenses)

@@ -1,0 +1,35 @@
+TIEU_DE: Kính lão làm sẵn có nên mua không? Ai dùng được, ai nên tránh
+TITLE: Kính lão làm sẵn có nên mua không? Ai dùng được? | EYEMEDI
+SLUG: kinh-lao-lam-san-co-nen-mua-khong
+TU_KHOA_CHINH: kính lão làm sẵn
+TU_KHOA_PHU: kính lão bán sẵn ngoài chợ, chọn độ kính lão, kính lão +1.00, kính đọc sách có sẵn, kính lão cắt theo độ
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Kính lão làm sẵn hợp để dùng tạm khi hai mắt bằng độ, không loạn. Xem cách thử độ, nhóm người không nên tự mua và lúc nào cần cắt kính lão theo số đo riêng.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Kính lão làm sẵn có thể mua để đọc trong thời gian ngắn nếu hai mắt bằng độ, không loạn thị và không có bệnh mắt. Người lệch độ, có loạn, đeo vào bị nhức đầu hoặc nhìn đôi nên đo mắt và cắt kính riêng.
+ANH_RIENG:
+anh-rieng/kinh-lao-lam-san-co-nen-mua-khong-1.jpg | Người đàn ông lớn tuổi đeo kính đọc sách
+anh-rieng/kinh-lao-lam-san-co-nen-mua-khong-2.jpg | Người lớn tuổi đeo kính đọc báo
+anh-rieng/kinh-lao-lam-san-co-nen-mua-khong-3.jpg | Người lớn tuổi ngồi đọc sách trên ghế sofa
+H2_1: Kính làm sẵn khác kính cắt theo đo ở đâu?
+NOI_DUNG_1: <p>Kính bán sẵn được sản xuất hàng loạt nên có ba giới hạn:</p><ul><li>Hai tròng luôn cùng một độ, thường từ +1.00 đến +4.00.</li><li>Không có độ loạn.</li><li>Tâm tròng đặt theo một khoảng cách đồng tử chung, có thể không khớp với mắt bạn.</li></ul><p>Độ càng cao thì sai lệch tâm càng dễ gây mỏi. Vì vậy loại này hợp để đọc nhanh nhãn thuốc, hóa đơn, không thay được kính dùng nhiều giờ mỗi ngày.</p>
+H2_2: Cách thử độ trước khi mua kính bán sẵn
+NOI_DUNG_2: <ol><li>Mang theo trang chữ nhỏ bạn hay đọc.</li><li>Giữ trang giấy cách mắt chừng 35–45 cm, đúng tư thế thường ngày.</li><li>Thử từ độ thấp nhất rồi tăng dần; phân vân giữa hai mức thì lấy mức thấp hơn.</li><li>Che từng mắt để chắc hai bên rõ như nhau.</li><li>Đọc liên tục vài phút xem có nhức hay nhòe không.</li></ol><p>Phải kéo giấy lại quá gần là kính đang thừa độ. Ngoài ra, nên bỏ qua chiếc nào có tròng gợn sóng, xước hoặc gọng vênh.</p>
+H2_3: Ai không nên tự mua kính lão?
+NOI_DUNG_3: <ul><li>Hai mắt lệch độ, có loạn thị hoặc đang đeo kính cận, viễn.</li><li>Người mắc tiểu đường, gia đình có người bị glôcôm hoặc thoái hóa hoàng điểm.</li><li>Người làm việc gần nhiều giờ: may, sửa đồ điện tử, kế toán.</li></ul><p>Các nhóm này nên đo mắt trước. Bạn có thể xem <a href="/kinh-vien-va-kinh-lao-khac-nhau-the-nao.html">điểm khác nhau giữa kính viễn và kính lão</a>, hoặc chọn <a href="/kinh-da-trong-la-gi-ai-nen-dung.html">một cặp nhìn được cả xa lẫn gần</a>. Mờ đột ngột, thấy chớp sáng, nhiều đốm đen hay đường thẳng bị cong thì cần khám mắt ngay, không mua kính thử. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đo độ nhìn gần miễn phí tại EYEMEDI trước khi chọn kính lão. Mở cửa 08:30 – 21:30 hằng ngày, hotline 0967 190 005.
+HOI_1: Đeo kính lão bán sẵn có hại mắt không?
+DAP_1: Kính không làm hỏng mắt, nhưng sai độ hoặc lệch tâm có thể gây mỏi, nhức đầu, nhìn đôi. Điều đáng lo hơn là đọc được chữ rồi bỏ qua việc khám mắt định kỳ.
+HOI_2: Mới lão thị thì chọn kính bao nhiêu độ?
+DAP_2: Không có số chung cho mọi người. Nếu chưa đo, người mới bắt đầu thường thử từ +1.00 và lấy mức thấp nhất đọc thoải mái. Đo mắt vẫn cho kết quả chắc hơn.
+HOI_3: Có thể đeo kính lão làm sẵn để lái xe không?
+DAP_3: Không. Kính này tính cho khoảng nhìn gần nên cảnh ở xa sẽ nhòe. Khi lái xe, bạn cần kính đúng độ nhìn xa hoặc kính đa tròng đã quen.
+SAN_PHAM: trong-trang-cung-156, da-trong-156-hsmc, trong-phu-vang-156, gala-21061, vidic-p9602, kinh-bao-ho-victor, p-sufiar-fc9909, da-trong-156-photo-gray
+LIEN_QUAN: kinh-vien-va-kinh-lao-khac-nhau-the-nao | Kính viễn và kính lão khác nhau thế nào?; kinh-da-trong-la-gi-ai-nen-dung | Kính đa tròng là gì, ai nên dùng?; diem-tham-chieu-tren-trong-kinh-da-trong | Các điểm tham chiếu trên tròng đa tròng
+LINK_TRONG_BAI: điểm khác nhau giữa kính viễn và kính lão → kinh-vien-va-kinh-lao-khac-nhau-the-nao; một cặp nhìn được cả xa lẫn gần → kinh-da-trong-la-gi-ai-nen-dung
+LINK_VAO_TU: kinh-vien-va-kinh-lao-khac-nhau-the-nao, trong-kinh-can-vien-loan-da-trong-chinh-hang-tot-nhat-hien-nay-tren-thi-truong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/senior-man-with-glasses-reading-documents-in-bed-D1ZgUx9r39A; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/a-man-reading-a-newspaper-while-wearing-glasses-GU3BNpkdQlA; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/elderly-man-reading-a-book-on-a-couch-hKtiiidaPmg
+NGUON_THAM_KHAO: Cleveland Clinic – Drugstore readers (https://health.clevelandclinic.org/are-drugstore-cheaters-as-good-as-prescription-reading-glasses); UCLA Health – Over-the-counter glasses (https://www.uclahealth.org/news/article/age-and-vision-is-it-ok-to-use-over-the-counter-glasses)

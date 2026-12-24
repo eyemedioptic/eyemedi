@@ -1,0 +1,35 @@
+TIEU_DE: Tròng kính tráng gương là gì? Có chống tia UV không
+TITLE: Tròng kính tráng gương là gì? Có chống UV không? | EYEMEDI
+SLUG: trong-kinh-trang-guong-la-gi
+TU_KHOA_CHINH: tròng kính tráng gương là gì
+TU_KHOA_PHU: kính mát tráng gương, kính tráng thủy, tròng phản quang, kính tráng gương có độ, kính tráng gương và phân cực
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: không
+MO_TA_SEO: Tròng kính tráng gương là gì, giảm chói ra sao, có tự chống tia UV không? So sánh với tròng phân cực, xem ưu nhược điểm và cách giữ lớp gương ít trầy.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Tròng kính tráng gương là tròng có lớp phủ kim loại rất mỏng ở mặt ngoài, phản xạ bớt ánh sáng nên người đối diện thấy như soi gương. Lớp này giúp giảm chói, còn khả năng chống tia UV phải xem thông số UV400 của tròng.
+ANH_RIENG:
+anh-rieng/trong-kinh-trang-guong-la-gi-1.jpg | Người phụ nữ đeo kính mát tròng phản chiếu ánh đèn
+anh-rieng/trong-kinh-trang-guong-la-gi-2.jpg | Tay cầm kính mát trước nền trời xanh
+anh-rieng/trong-kinh-trang-guong-la-gi-3.jpg | Kính mát tròng nâu đặt ngoài nắng bên bờ nước
+H2_1: Lớp gương hoạt động thế nào?
+NOI_DUNG_1: <p>Tròng thường được nhuộm xám, nâu hoặc xanh trước, sau đó phủ gương lên mặt ngoài. Phần ánh sáng bị phản xạ không đi vào mắt, nên cảnh nhìn dịu hơn ở biển, sân bóng, đường nhựa buổi trưa.</p><p>Màu người khác nhìn thấy (bạc, xanh, cam) là màu lớp gương. Màu bạn nhìn ra lại do lớp nhuộm quyết định. Vì vậy khi thử, hãy đeo lên và nhìn ra ngoài trời, đừng chỉ chọn theo vẻ ngoài.</p>
+H2_2: Tráng gương, nhuộm màu, phân cực: chọn loại nào?
+NOI_DUNG_2: <ul><li><b>Nhuộm màu:</b> giảm độ sáng chung, giá dễ chịu, hợp dạo phố.</li><li><b>Tráng gương:</b> giảm thêm ánh sáng mạnh, che kín mắt, hợp nơi nắng gắt.</li><li><b>Phân cực:</b> cắt lóa phản chiếu từ mặt nước, mặt đường, hợp câu cá, lái xe ban ngày.</li></ul><p>Một tròng có thể vừa phân cực vừa tráng gương. Dù chọn loại nào, hãy tìm nhãn UV400 hoặc chống 100% tia UV, vì tròng tối hay bóng không chứng minh được khả năng chống UV.</p>
+H2_3: Nhược điểm và cách giữ lớp gương
+NOI_DUNG_3: <ul><li>Lớp gương nằm ngoài cùng nên lộ vết trầy, vết tay rõ hơn.</li><li>Quá tối khi trời râm, trong hầm và ban đêm; không đeo để lái xe lúc trời tối.</li><li>Khi trầy không tráng lại tại nhà được, thường phải thay tròng.</li></ul><p>Bạn xả nước trước khi lau, dùng khăn sợi mịn, tránh cồn và không úp mặt tròng xuống bàn. Người cận có thể đặt tròng có độ, hoặc cân nhắc <a href="/trong-kinh-doi-mau-co-tot-khong.html">tròng tự đổi màu ngoài nắng</a>. Tham khảo thêm <a href="/kinh-mat-nam.html">các mẫu kính mát nam</a> tại EYEMEDI và hỏi rõ thông số từng mẫu.</p>
+LOI_KEU_GOI: Đeo thử kính mát ngoài trời và hỏi thông số UV tại EYEMEDI. Hotline 0967 190 005, mở cửa 08:30 – 21:30 hằng ngày.
+HOI_1: Kính cận có tráng gương được không?
+DAP_1: Được nếu hãng tròng nhận phủ gương cho độ và chất liệu bạn chọn. Tròng này nên dùng làm kính đi nắng riêng, không thay kính cận đeo trong nhà.
+HOI_2: Trẻ em đeo kính mát tráng gương được không?
+DAP_2: Được khi kính có UV400, vừa mặt và tròng chịu va đập. Không nên mua kính đồ chơi chỉ có lớp bóng bên ngoài mà không rõ khả năng chống UV.
+HOI_3: Làm sao biết lớp tráng gương bị hỏng?
+DAP_3: Nhìn nghiêng dưới đèn: nếu có đốm loang, mảng mất bóng hoặc vết xước lộ màu tròng bên dưới là lớp gương đã bong. Vết bẩn thì rửa sẽ hết.
+SAN_PHAM: kinh-mat-nam-rb-tam, sun-luxury, kinh-mat-noi8, ventor-g, lens-can-loan, pk-hop-kinh-eyemedi, p-sufiar-fc7721, tommy-gold-33029
+LIEN_QUAN: trong-kinh-doi-mau-co-tot-khong | Tròng kính đổi màu có tốt không?; trong-kinh-phi-cau-la-gi | Tròng kính phi cầu là gì?; kinh-mat-nam | Kính mát nam chống tia UV
+LINK_TRONG_BAI: tròng tự đổi màu ngoài nắng → trong-kinh-doi-mau-co-tot-khong; các mẫu kính mát nam → kinh-mat-nam
+LINK_VAO_TU: trong-kinh-doi-mau-co-tot-khong, kinh-gia-can-thoi-trang-co-hai-mat-khong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/a-woman-wears-sunglasses-with-reflections-sXeunMHF20M; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/hand-holding-sunglasses-against-a-clear-blue-sky-uNbRqEa-IBI; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/white-framed-brown-lens-sunglasses-dtOTQYmTEs0
+NGUON_THAM_KHAO: All About Vision – Mirrored sunglasses (https://www.allaboutvision.com/eyewear/sunglasses/lenses/mirrored-sunglasses/)
