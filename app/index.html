@@ -5339,14 +5339,14 @@ function webStats(){
         ${card('Đơn hàng gửi',fmt(T.donGui),'Từ giỏ hàng trên web')}</div>
         ${ngay!==1&&(ng.length>1||!/^\d{4}-\d{2}-\d{2}$/.test(ngay))&&ng.length?sec('Theo ngày',bars(ng.slice(-31),x=>x.ngay.slice(8,10)+'/'+x.ngay.slice(5,7),x=>x.xem,x=>`${x.ngay.split('-').reverse().join('/')}: ${x.xem} lượt xem, ${x.khach} khách, TB ${x.tbGiay} giây, ${x.bamMua} bấm mua`)
           +tbl([['Ngày',x=>x.ngay.split('-').reverse().join('/')],['Lượt xem',x=>fmt(x.xem),1],['Khách',x=>fmt(x.khach),1],['TB giây',x=>fmt(x.tbGiay),1],['Bấm mua',x=>fmt(x.bamMua),1],['Đơn',x=>fmt(x.don),1]],ng.slice().reverse(),'')):''}
-        ${sec('Kênh của Eyemedi',kenhHtml(d))}
         ${sec('Theo nền tảng (Facebook, Instagram, TikTok, Threads…)',tbl([['Nền tảng',x=>esc(x.kenh)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1],['Bấm mua',x=>fmt(x.bamMua),1],['Đơn',x=>fmt(x.don),1]],d.kenh||[],'Chưa có dữ liệu.')+'<div class="small muted" style="margin-top:6px">Khách mở web từ ứng dụng Facebook, Instagram, TikTok, Threads, Zalo được nhận ra tự động. Dùng link riêng của từng kênh ở trên để biết chính xác khách đến từ trang nào.</div>')}
         ${sec('Lượt xem theo giờ trong ngày',bars((d.gio||[]).map((v,h)=>({h,v})),x=>x.h%3?'':x.h+'h',x=>x.v,x=>`${x.h}h–${x.h+1}h: ${x.v} lượt xem`))}
         ${sec('Sản phẩm được bấm mua',tbl([['Sản phẩm',x=>esc(x.ten)],['Lượt bấm',x=>fmt(x.bam),1],['Giá',x=>money(x.gia),1]],d.sanPham||[],'Chưa có lượt bấm mua trong khoảng này.'))}
         ${sec('Trang xem nhiều nhất',tbl([['Trang',x=>`<a href="https://eyemedi.vn${esc(x.trang)}" target="_blank" rel="noopener">${esc(x.tieuDe||x.trang)}</a><div class="small muted">${esc(x.trang)}</div>`],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1],['Cuộn TB',x=>fmt(x.cuon)+'%',1]],d.trang||[],'Chưa có lượt xem.'))}
         <div class="grid2" style="gap:12px">
         ${sec('Khách đến từ đâu',tbl([['Nguồn',x=>esc(x.nguon)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['Bấm mua',x=>fmt(x.bamMua),1]],d.nguon||[],'Chưa có dữ liệu.'))}
-        ${sec('Thiết bị',tbl([['Thiết bị',x=>esc(x.thietBi)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1]],d.thietBi||[],'Chưa có dữ liệu.'))}</div>`;
+        ${sec('Thiết bị',tbl([['Thiết bị',x=>esc(x.thietBi)],['Khách',x=>fmt(x.khach),1],['Lượt xem',x=>fmt(x.xem),1],['TB giây',x=>fmt(x.tbGiay),1]],d.thietBi||[],'Chưa có dữ liệu.'))}</div>
+        ${sec('Kênh của Eyemedi',kenhHtml(d))}`;
     };
     let KENH=[],lastD=null;
     const isAdmin=!SERVER||can('quan_tri');
