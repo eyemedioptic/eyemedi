@@ -1,0 +1,42 @@
+TIEU_DE: Kiểm tra thị lực toàn phần chính xác: quy trình 6 bước tại EYEMEDI
+TITLE: Kiểm tra thị lực toàn phần chính xác 6 bước | EYEMEDI
+SLUG: kiem-tra-thi-luc-toan-phan-chinh-xac
+TU_KHOA_CHINH: kiểm tra thị lực toàn phần
+TU_KHOA_PHU: quy trình kiểm tra thị lực, đo thị lực chính xác, khúc xạ chủ quan, kính trụ chéo Jackson, test lưỡng sắc xanh đỏ
+DANH_MUC: Kiến thức mắt
+SLUG_DANH_MUC: kien-thuc-mat
+Y_KHOA: có
+MO_TA_SEO: Kiểm tra thị lực toàn phần chính xác tại EYEMEDI qua 6 bước: khúc xạ khách quan, thử kính lỗ, khúc xạ chủ quan, trụ chéo Jackson, test xanh đỏ. Đặt lịch ngay.
+NGAY_DANG: 2026-12-24
+DOAN_MO_DAU: Kiểm tra thị lực toàn phần là quy trình đo mắt chuyên sâu, kết hợp máy đo và thử kính trực tiếp để tìm ra độ kính chính xác nhất cho từng mắt. Tại EYEMEDI, mỗi khách hàng được kiểm tra theo 6 bước chuẩn, từ khúc xạ khách quan đến khi chốt toa kính và lưu trên hệ thống.
+ANH_RIENG:
+anh-rieng/kiem-tra-thi-luc-toan-phan-chinh-xac-1.jpg | Khách hàng che một mắt đọc bảng thị lực khi kiểm tra thị lực không kính
+anh-rieng/kiem-tra-thi-luc-toan-phan-chinh-xac-2.jpg | Kỹ thuật viên dùng máy thử kính phoropter trong bước khúc xạ chủ quan
+anh-rieng/kiem-tra-thi-luc-toan-phan-chinh-xac-3.jpg | Bảng thị lực chữ cái dùng để đo thị lực từng mắt
+H2_1: Bước 1–2: Khúc xạ khách quan và kiểm tra thị lực không kính
+NOI_DUNG_1: <p><b>Khúc xạ khách quan:</b> kỹ thuật viên đo mắt bằng máy đo khúc xạ tự động và đo độ trên tròng kính cũ (nếu có) để có số đo ban đầu.</p><p><b>Thị lực không kính:</b> che một mắt, đo mắt phải trước rồi đến mắt trái. Đạt 10/10 là thị lực bình thường. Dưới 10/10, khách nhìn qua kính lỗ: thị lực tăng là tật khúc xạ, tiếp tục thử tròng kính; thị lực không tăng hoặc mờ hơn có thể do bệnh lý mắt, EYEMEDI sẽ khuyên khách đi khám tại bệnh viện. Nếu thị lực dưới 1/10, khách được thử kính +2.00: nhìn mờ hơn gợi ý cận thị, sáng hơn gợi ý viễn thị.</p>
+H2_2: Bước 3–5: Khúc xạ chủ quan, kính trụ chéo Jackson và test lưỡng sắc
+NOI_DUNG_2: <p><b>Khúc xạ chủ quan:</b> dùng bộ tròng kính thử để khách so sánh và chọn mức nhìn rõ nhất, xác định chính xác độ từng mắt.</p><p><b>Kính trụ chéo Jackson (JCC):</b> dùng khi mắt có độ trụ (Cyl), tức loạn thị, để tinh chỉnh trục và độ loạn. <b>Kính lưỡng sắc xanh – đỏ:</b> giúp kiểm tra lại độ cầu, tránh cho độ cận quá tay hoặc thiếu độ, để kính đeo vừa mắt và dễ chịu.</p>
+H2_3: Bước 6: Quyết định toa kính và lưu trên hệ thống
+NOI_DUNG_3: <p>Sau khi cho khách đeo thử, kỹ thuật viên quyết định toa kính và lưu toa trên hệ thống EYEMEDI, làm cơ sở so sánh khi khách quay lại đo mắt định kỳ. Nếu thấy dấu hiệu bất thường như thị lực không lên dù đã chỉnh kính, đau mắt hay nhìn đôi, khách sẽ được khuyên đi khám chuyên khoa. Kiểm tra thị lực tại cửa hàng không thay thế chẩn đoán của bác sĩ chuyên khoa mắt. Xem thêm <a href="/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi.html">kỹ thuật khúc xạ mắt kính</a>, cách <a href="/dau-hieu-kinh-bi-lech-tam.html">nhận biết kính bị lệch tâm</a> và <a href="/cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot.html">giá cắt kính cận tại TP.HCM</a>.</p>
+LOI_KEU_GOI: Kiểm tra thị lực toàn phần miễn phí tại EYEMEDI, mở cửa 08:30 – 21:30 hằng ngày. Đặt lịch nhanh tại eyemedi.vn/dat-lich hoặc gọi/Zalo 0967 190 005.
+FORM_URL: https://script.google.com/macros/s/AKfycbzH09BIb6hqDNC4rrf_dAWyANwMfC21IVy41EA3w9cqNdV43aNQfWpQtPZ3RB4Uqp8/exec
+FORM_TIEU_DE: Đặt lịch kiểm tra thị lực miễn phí
+FORM_TRUONG: Họ và Tên | Họ và tên
+Số điện thoại | Số điện thoại | tel
+FORM_NUT: ĐẶT LỊCH NGAY
+FORM_CAM_ON: Đặt lịch thành công! EYEMEDI sẽ gọi lại xác nhận lịch hẹn.
+FORM_GHI_CHU: Miễn phí · 08:30 – 21:30 hằng ngày · Hotline 0967 190 005
+HOI_1: Kiểm tra thị lực toàn phần mất bao lâu?
+DAP_1: Thường khoảng 15–30 phút cho cả hai mắt, tùy độ phức tạp như loạn thị hay lão thị.
+HOI_2: Vì sao không chỉ dùng máy đo mắt tự động?
+DAP_2: Máy cho số đo ban đầu; khúc xạ chủ quan, trụ chéo Jackson và test xanh đỏ mới giúp ra độ kính chính xác, đeo dễ chịu.
+HOI_3: Thử kính lỗ để làm gì?
+DAP_3: Kính lỗ giúp phân biệt nhanh: thị lực tăng là do tật khúc xạ; không tăng có thể do bệnh lý mắt và cần đi khám bác sĩ.
+SAN_PHAM: trong-156-uv420-blue-cut, trong-160-as-blue-control, trong-167-blue-protect, trong-160-x-drive, shengdluo-62203, santino-one-0124, swallow-m2027, lens-can-loan
+LIEN_QUAN: huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi | Hướng dẫn thực hành kỹ thuật khúc xạ mắt kính; dau-hieu-kinh-bi-lech-tam | Dấu hiệu kính bị lệch tâm; cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot | Cắt kính cận TPHCM giá bao nhiêu
+LINK_TRONG_BAI: kỹ thuật khúc xạ mắt kính → huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi; nhận biết kính bị lệch tâm → dau-hieu-kinh-bi-lech-tam; giá cắt kính cận tại TP.HCM → cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot
+LINK_VAO_TU: dat-lich-do-mat, huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi, cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot
+KIEM_TRA_TRUNG: không trùng slug; Jaccard tiêu đề cao nhất 0,29 (dat-lich-do-mat); từ khóa chính "kiểm tra thị lực toàn phần" chưa trang nào dùng; ảnh đại diện không trùng ảnh nào trên web
+NGUON_ANH: Unsplash (Unsplash License) – photo-1632054225741, photo-1770217757395, photo-1705357311681
+NGUON_THAM_KHAO: Quy trình nội bộ EYEMEDI; EyeWiki (AAO) – Visual Acuity Testing in Adults; Cleveland Clinic – Visual Acuity Test.
