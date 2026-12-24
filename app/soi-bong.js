@@ -1,5 +1,5 @@
 /* Luyện soi bóng đồng tử: lý thuyết, mô phỏng vệt sáng, ca luyện tập, kiểm tra.
-   Phần mềm tải tệp này khi mở mục (retinoTrain trong index.html). Tiến độ chỉ lưu trên máy đang dùng.
+   Dùng ở hai nơi: phần mềm (retinoTrain trong index.html) và trang web thuc-hanh-khuc-xa-mat-kinh-soi-bong-dong-tu.html. Sửa tệp này thì tăng ?v= ở cả hai. Tiến độ chỉ lưu trên máy đang dùng.
 
    Quang học: độ mắt ở kinh tuyến m là P(m) = S + C·sin²(m − trục).
    Độ còn lại trước kính thử L ở khoảng cách làm việc d: M = P + 1/d − L.
@@ -254,7 +254,8 @@ function mount(root){
   root.innerHTML=`<div class="sb"><div class="sb-tabs" role="tablist">${[['ly','Lý thuyết'],['tap','Tập soi'],['ca','Luyện ca'],['kt','Kiểm tra']].map(([k,l])=>`<button type="button" role="tab" data-tab="${k}">${l}</button>`).join('')}</div><div data-body></div>
     <p class="small muted" style="margin-top:14px">Mô phỏng dùng để học, không thay cho soi trên mắt thật. Tiến độ lưu trên máy này.</p></div>`;
   const body=root.querySelector('[data-body]'),P=load();
-  const top=()=>{const ov=root.closest('.ov');if(ov)ov.scrollTop=0};
+  /* trong phần mềm: cuộn hộp thoại lên đầu; trên trang web: cuộn về đầu công cụ nếu đã trôi qua */
+  const top=()=>{const ov=root.closest('.ov');if(ov)ov.scrollTop=0;else if(root.getBoundingClientRect().top<0)root.scrollIntoView()};
   const T={ly:lessons,tap:free,ca:cases,kt:test};
   const go=k=>{root.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});T[k]();top()};
   root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
