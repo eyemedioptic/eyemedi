@@ -1,0 +1,35 @@
+TIEU_DE: Kính phân cực là gì? Khác UV400 thế nào, cách thử nhanh
+TITLE: Kính phân cực là gì? Khác UV400, cách thử nhanh | EYEMEDI
+SLUG: trong-kinh-phan-cuc-la-gi
+TU_KHOA_CHINH: kính phân cực là gì
+TU_KHOA_PHU: tròng kính phân cực, kính polarized, kính râm phân cực, cách thử kính phân cực, kính phân cực lái xe
+DANH_MUC: Tròng kính & gọng kính
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Kính phân cực là gì, khác kính râm thường và UV400 ra sao? Xem ai nên đeo, khi nào không nên dùng và cách thử tròng phân cực bằng điện thoại trước khi mua.
+NGAY_DANG: 2026-12-25
+DOAN_MO_DAU: Kính phân cực là kính có lớp lọc chặn bớt ánh sáng chói phản xạ từ mặt nước, mặt đường hay kính xe. Lớp này giúp nhìn dịu và rõ nét hơn ngoài trời, nhưng không đồng nghĩa với khả năng chống tia UV.
+ANH_RIENG:
+anh-rieng/trong-kinh-phan-cuc-la-gi-1.jpg | Nhìn mặt biển lúc hoàng hôn qua tròng kính mát
+anh-rieng/trong-kinh-phan-cuc-la-gi-2.jpg | Kính mát tròng xanh đặt trên mặt cát ướt
+anh-rieng/trong-kinh-phan-cuc-la-gi-3.jpg | Kính mát đặt trên cát cạnh vỏ ốc
+H2_1: Phân cực khác tròng râm thường ở điểm nào?
+NOI_DUNG_1: <p>Ánh sáng dội từ bề mặt phẳng thường dao động theo phương ngang và gây lóa. Tròng râm thường làm tối mọi thứ như nhau. Tròng phân cực chặn riêng phần chói này, nên màu sắc và độ tương phản dễ chịu hơn.</p><p>Chống UV là việc khác. Một chiếc kính có thể phân cực mà không ghi UV, hoặc ngược lại. Hãy tìm nhãn <b>UV400</b> hoặc “chặn 100% UVA/UVB”.</p>
+H2_2: Ai nên và không nên đeo?
+NOI_DUNG_2: <ul><li><b>Hợp:</b> chạy xe ban ngày trời nắng, câu cá, đi biển, người dễ chói.</li><li><b>Cân nhắc:</b> người hay nhìn màn hình LCD, bảng đồng hồ xe, máy POS. Ở một số góc, màn hình sẽ tối hoặc mất chữ.</li><li><b>Không nên:</b> lái xe ban đêm hay lúc thiếu sáng, vì tròng sẫm làm giảm lượng sáng vào mắt. Phi công cũng được khuyến cáo không dùng.</li></ul>
+H2_3: Cách thử tròng phân cực trước khi mua
+NOI_DUNG_3: <ol><li>Bật màn hình trắng trên điện thoại hoặc máy tính.</li><li>Nhìn màn hình qua tròng kính, xoay kính từ từ 90 độ.</li><li>Màn hình tối hẳn đi ở một góc thì tròng có phân cực.</li></ol><p>Phép thử này không cho biết kính có chống UV hay không, và một số màn hình đời mới ít đổi sáng. Khi mua, bạn nên hỏi rõ mẫu nào phân cực và xin thử tại chỗ.</p><p>Muốn chọn thêm lớp phủ bên ngoài, xem <a href="/trong-kinh-trang-guong-la-gi.html">tròng tráng gương khác gì tròng râm</a>. Người có độ đi nắng nhiều có thể so với <a href="/trong-kinh-doi-mau-co-tot-khong.html">tròng đổi màu theo ánh nắng</a>. Chói mắt kéo dài kèm đau, đỏ hoặc nhìn mờ thì cần đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đến EYEMEDI để thử kính mát trực tiếp và hỏi mẫu có lớp phân cực, chống UV. Hotline 0967 190 005.
+HOI_1: Kính phân cực có làm được tròng cận không?
+DAP_1: Có loại tròng phân cực đặt theo độ cận, viễn, loạn. Loại này thường phải đặt trước, bạn nên hỏi tiệm về dải độ và thời gian chờ.
+HOI_2: Kính phân cực dùng lâu có mất tác dụng không?
+DAP_2: Lớp lọc có thể xuống cấp khi tròng trầy, bong lớp hoặc hay để nơi nóng như táp-lô xe. Thử lại với màn hình, nếu không còn tối đi thì nên thay.
+HOI_3: Trẻ em có đeo kính phân cực được không?
+DAP_3: Được, khi ra nắng nhiều. Hãy ưu tiên tròng khó vỡ, ôm vừa mặt và có nhãn UV400; phân cực là điểm cộng, không bắt buộc.
+SAN_PHAM: ventor-g, kinh-mat-nu-350, razza-sports, vidic-sun-luxury-p29037, da-trong-156-hsmc, kinh-bao-ho-victor, kinh-mat-nam-oxfrd, p-rrolexr
+LIEN_QUAN: trong-kinh-trang-guong-la-gi | Tròng kính tráng gương là gì?; trong-kinh-doi-mau-co-tot-khong | Tròng đổi màu có tốt không?; chat-lieu-trong-kinh-cr39-polycarbonate-trivex | So sánh chất liệu tròng kính
+LINK_TRONG_BAI: tròng tráng gương khác gì tròng râm → trong-kinh-trang-guong-la-gi; tròng đổi màu theo ánh nắng → trong-kinh-doi-mau-co-tot-khong
+LINK_VAO_TU: trong-kinh-trang-guong-la-gi, trong-kinh-doi-mau-co-tot-khong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/brown-framed-sunglasses-m_T5fWmYSWw; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-teal-lens-sunglasses-during-daytime-SttmdhoyRlk; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/stylish-sunglasses-resting-on-a-sandy-beach-with-shells-U-QIr2E1gPk
+NGUON_THAM_KHAO: Cleveland Clinic – Polarized vs non-polarized (https://health.clevelandclinic.org/polarized-vs-non-polarized-sunglasses); All About Vision – Polarized sunglasses (https://www.allaboutvision.com/eyewear/sunglasses/what-are-polarized-sunglasses/)

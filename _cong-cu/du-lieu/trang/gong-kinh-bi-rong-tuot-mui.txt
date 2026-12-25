@@ -1,0 +1,35 @@
+TIEU_DE: Kính cứ tuột xuống mũi vì gọng rộng: cách chỉnh lại
+TITLE: Kính tuột xuống mũi do gọng rộng: cách chỉnh | EYEMEDI
+SLUG: gong-kinh-bi-rong-tuot-mui
+TU_KHOA_CHINH: gọng kính bị rộng tuột mũi
+TU_KHOA_PHU: kính bị tuột xuống mũi, chỉnh gọng kính bị rộng, đệm mũi kính, bọc đuôi càng kính, kính trượt khi ra mồ hôi
+DANH_MUC: Tròng kính & gọng kính
+SLUG_DANH_MUC: gong-kinh
+Y_KHOA: không
+MO_TA_SEO: Gọng kính bị rộng tuột mũi thường do ve mũi bè hoặc đuôi càng duỗi. Xem cách tìm nguyên nhân, việc tự làm được và lúc nên mang ra tiệm chỉnh miễn phí.
+NGAY_DANG: 2026-12-25
+DOAN_MO_DAU: Gọng kính bị rộng tuột mũi thường do hai chỗ: ve mũi bè ra hoặc đuôi càng không còn ôm vành tai. Chỉnh lại đúng chỗ đó là kính đứng yên, phần lớn trường hợp không cần mua gọng mới.
+ANH_RIENG:
+anh-rieng/gong-kinh-bi-rong-tuot-mui-1.jpg | Cô gái chỉnh lại gọng kính đang đeo bằng hai tay
+anh-rieng/gong-kinh-bi-rong-tuot-mui-2.jpg | Gọng kính trong suốt với ve mũi và cầu kính nhìn rõ
+anh-rieng/gong-kinh-bi-rong-tuot-mui-3.jpg | Gọng kính đồi mồi đặt nghiêng trên nền be
+H2_1: Kính tuột vì đâu? Thử trong một phút
+NOI_DUNG_1: <p>Đeo kính trước gương, cúi đầu rồi lắc nhẹ:</p><ul><li><b>Kính trượt thẳng xuống:</b> ve mũi quá rộng, hoặc cầu kính của gọng nhựa lớn hơn sống mũi.</li><li><b>Kính bật ra phía trước:</b> đuôi càng duỗi thẳng, không móc được sau tai.</li><li><b>Kính nghiêng một bên:</b> một càng cong hoặc ốc bản lề lỏng.</li><li><b>Chỉ tuột khi nóng:</b> dầu và mồ hôi làm ve trơn, gọng chưa chắc đã rộng.</li></ul><p>Biết đúng kiểu tuột rồi mới chỉnh, tránh bóp ve khi lỗi nằm ở càng.</p>
+H2_2: Việc nào tự làm được ở nhà?
+NOI_DUNG_2: <ul><li>Rửa ve mũi và đuôi càng bằng nước ấm với một giọt nước rửa chén, lau khô.</li><li>Siết ốc bản lề vừa tay, thấy nặng thì dừng.</li><li>Gọng kim loại có ve rời: giữ chắc một bên, bóp nhẹ từng ve vào trong, mỗi lần một chút rồi đeo thử.</li><li>Gọng nhựa: dán đệm silicon ở cầu mũi hoặc lồng bọc đuôi càng.</li></ul><p>Đừng hơ lửa hay dùng máy sấy để uốn càng, vì nhiệt cao có thể làm hỏng tròng và lớp phủ.</p>
+H2_3: Khi nào nên mang kính ra tiệm?
+NOI_DUNG_3: <p>Hãy nhờ kỹ thuật viên khi gọng titan, gọng khoan không viền, ve bị gãy chân, hoặc kính có độ cao, độ loạn, đa tròng. Với các loại tròng này, kính tụt vài milimét đã làm mắt nhìn lệch khỏi tâm tròng, dễ mỏi và nhòe.</p><p>Khách mua kính tại EYEMEDI được siết ốc, chỉnh form và thay ve theo <a href="/che-do-bao-hanh.html">chính sách bảo hành gọng</a>. Đệm mũi silicon giá 25.000đ, bọc đuôi càng 35.000đ. Nếu chỉnh rồi vẫn tuột, gọng có thể sai cỡ; hãy xem <a href="/cach-doc-so-do-gong-kinh.html">ý nghĩa ba con số in trên càng</a> trước khi chọn gọng khác.</p>
+LOI_KEU_GOI: Mang kính đang bị tuột đến EYEMEDI để được kiểm tra ve mũi, càng và form gọng. Hotline 0967 190 005.
+HOI_1: Người mũi thấp nên chọn gọng nào để kính không tuột?
+DAP_1: Nên ưu tiên gọng có ve mũi rời chỉnh được, hoặc gọng nhựa có phần đệm mũi cao và cầu kính hẹp. Khi thử, hãy cúi đầu và cười xem kính có trượt hoặc chạm má không.
+HOI_2: Kính bị tuột mũi có làm tăng độ cận không?
+DAP_2: Chưa có cơ sở để nói kính tuột làm tăng độ. Tuy vậy, nhìn lệch tâm tròng có thể gây mỏi mắt, nhức đầu, nên vẫn cần chỉnh sớm.
+HOI_3: Đệm mũi silicon dán có làm hỏng gọng không?
+DAP_3: Thường là không, nếu dán đúng cỡ trên bề mặt sạch. Khi đệm ngả vàng hoặc bong mép, hãy gỡ nhẹ, lau sạch keo rồi thay miếng mới.
+SAN_PHAM: pk-dem-mui-silicon, pk-boc-cang-silicon, mayblass-s11890, tommy-gold-titanium-ip, kinh-bao-ho-victor, kinh-mat-nam-rb-deo, swallow-s12019, vidic-night-view-p8602
+LIEN_QUAN: cach-doc-so-do-gong-kinh | Đọc số đo để chọn size gọng; gong-kinh-titan-co-tot-khong | Gọng kính titan có tốt không?; cach-chon-gong-kinh-hop-khuon-mat | Chọn gọng hợp khuôn mặt
+LINK_TRONG_BAI: chính sách bảo hành gọng → che-do-bao-hanh; ý nghĩa ba con số in trên càng → cach-doc-so-do-gong-kinh
+LINK_VAO_TU: cach-doc-so-do-gong-kinh, gong-kinh-tr90-la-gi
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/woman-wearing-eyeglasses-with-black-frame-LHaqQkG_mgQ; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/a-pair-of-glasses-sitting-on-top-of-a-table-LaXCHG-yCJg; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/tortoiseshell-eyeglasses-on-a-neutral-background-kQRtNeFxAcw
+NGUON_THAM_KHAO: Healthline – How to adjust glasses (https://www.healthline.com/health/eye-health/how-to-adjust-glasses); giá, bảo hành: dữ liệu của EYEMEDI

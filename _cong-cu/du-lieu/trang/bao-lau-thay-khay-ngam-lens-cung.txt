@@ -1,0 +1,35 @@
+TIEU_DE: Bao lâu thay khay ngâm lens cứng một lần?
+TITLE: Bao lâu thay khay ngâm lens cứng một lần? | EYEMEDI
+SLUG: bao-lau-thay-khay-ngam-lens-cung
+TU_KHOA_CHINH: bao lâu thay khay ngâm lens cứng
+TU_KHOA_PHU: thay khay đựng lens, vệ sinh khay ngâm lens, khay lens Ortho-K, khay lens bị ố mốc, cốc ngâm oxy già
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Bao lâu thay khay ngâm lens cứng? Tối đa 3 tháng, sớm hơn nếu nứt, ố, có mùi. Xem cách rửa khay mỗi ngày, lưu ý với cốc oxy già và mẹo nhớ lịch thay.
+NGAY_DANG: 2026-12-25
+DOAN_MO_DAU: Bao lâu thay khay ngâm lens cứng? Chậm nhất là 3 tháng một lần, và thay ngay khi khay nứt, ố, có mùi hoặc nắp vặn không kín. Khay đi kèm dung dịch oxy già thì thay theo từng chai mới, đúng như nhãn hướng dẫn.
+ANH_RIENG:
+anh-rieng/bao-lau-thay-khay-ngam-lens-cung-1.jpg | Nhiều khay ngâm lens nắp màu trên nền hồng
+anh-rieng/bao-lau-thay-khay-ngam-lens-cung-2.jpg | Khay ngâm lens có ký hiệu L và R trên nắp
+anh-rieng/bao-lau-thay-khay-ngam-lens-cung-3.jpg | Rửa tay với xà phòng trước khi chạm vào lens và khay
+H2_1: Vì sao khay sạch mắt thường vẫn phải thay?
+NOI_DUNG_1: <p>Vi khuẩn bám vào thành nhựa và tạo một lớp màng mỏng khó thấy. Lớp màng này che chắn cho chúng, nên dung dịch ngâm kém tác dụng dần. Vết trầy li ti trong lòng khay là chỗ màng bám chắc nhất.</p><p>Lens cứng dùng được nhiều tháng, thậm chí vài năm, nên nhiều người quên mất chiếc khay. Lens còn mới mà khay đã cũ thì vẫn có nguy cơ nhiễm khuẩn.</p>
+H2_2: Rửa khay mỗi ngày trong một phút
+NOI_DUNG_2: <ol><li>Đeo lens xong, đổ bỏ hết dung dịch cũ, không châm thêm.</li><li>Tráng khay và nắp bằng dung dịch mới dành cho lens cứng.</li><li>Dùng ngón tay sạch chà lòng khay.</li><li>Đổ hết, úp khay và nắp lên khăn giấy sạch, để khô tự nhiên.</li></ol><p>Không rửa bằng nước máy, nước đun sôi hay xà phòng. Không để khay trong phòng tắm, gần bồn cầu.</p>
+H2_3: Dấu hiệu phải thay sớm và cách nhớ lịch
+NOI_DUNG_3: <ul><li>Nứt, trầy sâu, ren nắp mòn, rỉ nước.</li><li>Có vệt ố, cặn không chà được, có mùi.</li><li>Khay rơi xuống sàn hoặc từng dính nước máy.</li><li>Vừa bị viêm, nhiễm trùng mắt: bỏ khay cũ, hỏi bác sĩ về lens.</li></ul><p>Mẹo dễ nhớ: ghi ngày bắt đầu dưới đáy khay, hoặc thay khay mỗi lần mở chai dung dịch mới. <b>Cốc oxy già</b> có bộ phận trung hòa riêng, không thay bằng khay thường.</p><p>Que hút cũng cần thay định kỳ; xem <a href="/cach-dung-que-hut-lens-cung.html">giữ que hút lens sạch và dùng đúng</a>. Danh sách đủ món có ở <a href="/bo-phu-kien-bao-quan-lens-cung.html">bộ đồ dùng cho người đeo lens cứng</a>. Mắt đỏ, đau, nhìn mờ thì tháo lens và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mang khay và lens cứng đến EYEMEDI để được kiểm tra và hướng dẫn vệ sinh. Hotline 0967 190 005.
+HOI_1: Khay lens mềm có dùng cho lens cứng được không?
+DAP_1: Khay phẳng sạch, chưa từng dùng thường chứa được, nhưng nên dùng loại hãng lens cứng khuyên. Đừng dùng lại khay từng đựng dung dịch khác hoặc của người khác.
+HOI_2: Có nên luộc hoặc hấp khay để dùng lâu hơn không?
+DAP_2: Không, trừ khi hãng ghi rõ là được. Nhiệt cao dễ làm nhựa cong, nắp hở. Khay mới rẻ hơn nhiều so với một đợt điều trị viêm giác mạc.
+HOI_3: Lens cứng ngâm lâu không đeo có cần thay nước trong khay không?
+DAP_3: Có. Mỗi dung dịch có thời hạn bảo quản riêng trên nhãn. Quá hạn thì rửa và ngâm lại bằng dung dịch mới trước khi đeo.
+SAN_PHAM: lens-can-loan, pk-hop-kinh-eyemedi, eye-coffret-first-make, merriandy-29392, da-trong-156-hsmc, da-trong-156-photo-gray, p-sufiar-fc9885, vidic-sun-luxury-p29037
+LIEN_QUAN: bo-phu-kien-bao-quan-lens-cung | Bộ phụ kiện lens cứng gồm gì?; cach-dung-que-hut-lens-cung | Cách dùng que hút lens cứng; nuoc-ngam-lens-mo-nap-dung-bao-lau | Nước ngâm mở nắp dùng bao lâu?
+LINK_TRONG_BAI: giữ que hút lens sạch và dùng đúng → cach-dung-que-hut-lens-cung; bộ đồ dùng cho người đeo lens cứng → bo-phu-kien-bao-quan-lens-cung
+LINK_VAO_TU: bo-phu-kien-bao-quan-lens-cung, cach-dung-que-hut-lens-cung
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/a-group-of-different-colored-buttons-on-a-pink-surface-gW7RY0R8f2M; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/a-close-up-of-a-group-of-pills-on-a-pink-surface-xWVKGejiYxE; ảnh 3 đã dùng ở bài lens-bi-ket-trong-mat-phai-lam-sao (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: ACUVUE – Your guide to using and cleaning contact lens cases (https://www.acuvue.com/en-us/eye-health/contact-lens-case/); FDA – Contact lens solutions and products (https://www.fda.gov/medical-devices/contact-lenses/contact-lens-solutions-and-products)

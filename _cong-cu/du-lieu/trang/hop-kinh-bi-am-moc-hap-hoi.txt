@@ -1,0 +1,35 @@
+TIEU_DE: Hộp kính bị ẩm mốc, hấp hơi: làm sạch thế nào?
+TITLE: Hộp kính bị ẩm mốc, hấp hơi: cách làm sạch | EYEMEDI
+SLUG: hop-kinh-bi-am-moc-hap-hoi
+TU_KHOA_CHINH: hộp kính bị ẩm mốc
+TU_KHOA_PHU: hộp kính cận bị mốc, hộp đựng kính có mùi, tròng kính bị mốc, bảo quản kính mùa mưa, gói hút ẩm hộp kính
+DANH_MUC: Tròng kính & gọng kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: không
+MO_TA_SEO: Hộp kính bị ẩm mốc, có mùi hoặc hấp hơi? Hướng dẫn làm sạch lớp lót, xử lý kính đã dính mốc, dùng gói hút ẩm và khi nào nên bỏ hộp cũ để thay hộp mới.
+NGAY_DANG: 2026-12-25
+DOAN_MO_DAU: Hộp kính bị ẩm mốc thường do cất kính còn ướt rồi đóng kín. Hãy lấy kính ra rửa riêng, làm sạch và phơi khô hẳn lớp lót trước khi dùng lại; mốc ăn sâu vào vải lót thì nên thay hộp.
+ANH_RIENG:
+anh-rieng/hop-kinh-bi-am-moc-hap-hoi-1.jpg | Làm sạch hộp kính bị ẩm mốc – minh họa do EYEMEDI thiết kế
+anh-rieng/hop-kinh-bi-am-moc-hap-hoi-2.jpg | Kính gọng đặt trong hộp cứng màu trắng đang mở
+anh-rieng/hop-kinh-bi-am-moc-hap-hoi-3.jpg | Kính gọng đen sạch, khô đặt trên nền sáng
+H2_1: Vì sao hộp kính dễ mốc?
+NOI_DUNG_1: <p>Nấm mốc phát triển mạnh khi độ ẩm không khí lên khoảng 60–70% trở lên, trong chỗ tối và kín gió. Hộp kính có đủ các điều kiện đó khi:</p><ul><li>Kính dính nước mưa, mồ hôi được cất ngay.</li><li>Khăn lau ẩm gấp chung trong hộp.</li><li>Hộp nằm lâu trong cốp xe, balo ướt.</li></ul><p>Bụi, dầu da và vụn vải là thức ăn của mốc, nên lớp lót bẩn sẽ mốc nhanh hơn.</p>
+H2_2: Xử lý hộp và kính theo thứ tự
+NOI_DUNG_2: <ol><li>Mở hộp ở nơi thoáng, đeo khẩu trang nếu mốc nhiều.</li><li>Rửa kính bằng nước sạch và một giọt nước rửa chén, chú ý ve mũi, khe càng, rồi lau khô.</li><li>Hút bụi hoặc chải lớp lót ra ngoài trời.</li><li>Lau lót bằng khăn vắt kiệt với xà phòng loãng, lau lại bằng khăn sạch.</li><li>Mở nắp phơi nơi thoáng gió đến khi khô hẳn, thường qua đêm.</li></ol><p>Không đổ cồn, giấm hay thuốc tẩy lên tròng, vì có thể làm hỏng lớp phủ. Tròng còn đốm mờ sau khi rửa thì mang đến tiệm kiểm tra.</p>
+H2_3: Giữ hộp khô trong mùa mưa
+NOI_DUNG_3: <ul><li>Lau khô kính trước khi cất, để riêng khăn ẩm.</li><li>Đặt một gói hút ẩm nhỏ dưới lớp lót, thay khi hạt đổi màu hoặc theo ghi chú trên gói. Để xa trẻ nhỏ.</li><li>Mỗi tuần mở hộp cho thoáng vài giờ.</li><li>Không để hộp trong phòng tắm, cốp xe.</li></ul><p>Nên thay hộp khi giặt rồi vẫn còn mùi, vết đen lan lại hoặc lót bong. Hộp EYEMEDI giá 50.000đ; xem <a href="/hop-dung-mat-kinh-nen-chon-loai-nao.html">ưu nhược điểm hộp cứng, bao mềm</a> trước khi mua. Đừng quên khăn lau: giặt và phơi theo <a href="/cach-ve-sinh-kinh-mat-dung-cach.html">hướng dẫn vệ sinh kính tại nhà</a>.</p>
+LOI_KEU_GOI: Ghé EYEMEDI để vệ sinh kính, kiểm tra tròng và chọn hộp mới phù hợp. Hotline 0967 190 005.
+HOI_1: Hộp kính mốc có hại cho mắt không?
+DAP_1: Mốc và bụi bám lên ve, càng kính rồi chạm vào da, có thể gây khó chịu ở người dễ dị ứng. Nên rửa kính sạch trước khi đeo lại; mắt ngứa đỏ kéo dài thì đi khám.
+HOI_2: Có nên phơi hộp kính ngoài nắng gắt không?
+DAP_2: Chỉ nên phơi hộp rỗng nơi thoáng, nắng nhẹ. Nắng gắt lâu dễ làm bong keo, phai màu da. Tuyệt đối không phơi cả kính bên trong.
+HOI_3: Hộp kính bị ướt mưa phải làm gì ngay?
+DAP_3: Lấy kính ra, thấm khô hộp bằng khăn, mở hết cỡ và để trước quạt. Chỉ cất kính lại khi lớp lót khô hoàn toàn.
+SAN_PHAM: pk-hop-kinh-eyemedi, pk-khan-lau-a03, pk-nuoc-xit-ao, pk-combo-ve-sinh, baby-2212, kinh-mat-retro-y2k, p-sufiar-fc9885, tommy-gold-33029
+LIEN_QUAN: hop-dung-mat-kinh-nen-chon-loai-nao | Hộp cứng, bao mềm hay hộp gấp?; hop-dung-kinh-cho-hoc-sinh | Hộp đựng kính cho học sinh; gong-kinh-bi-o-trang-bac-mau | Gọng kính bị ố trắng
+LINK_TRONG_BAI: ưu nhược điểm hộp cứng, bao mềm → hop-dung-mat-kinh-nen-chon-loai-nao; hướng dẫn vệ sinh kính tại nhà → cach-ve-sinh-kinh-mat-dung-cach
+LINK_VAO_TU: cach-ve-sinh-kinh-mat-dung-cach, hop-dung-mat-kinh-nen-chon-loai-nao
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài hop-dung-mat-kinh-nen-chon-loai-nao (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài gan-trong-cu-vao-gong-moi (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Wikipedia – Lens fungus (https://en.wikipedia.org/wiki/Lens_fungus); PetaPixel – Lens fungus (https://petapixel.com/2025/07/02/lens-fungus-what-it-is-and-how-to-deal-with-it/); All About Vision – Cách vệ sinh kính (https://www.allaboutvision.com/vi-vn/eyeglasses/maintenance/how-to-clean-glasses/)

@@ -1,0 +1,35 @@
+TIEU_DE: Tiệm kính mở buổi tối, Chủ nhật ở TP.HCM: mua kính, lens
+TITLE: Tiệm kính mở buổi tối, Chủ nhật TP.HCM đến 21:30 | EYEMEDI
+SLUG: mua-mat-kinh-kinh-ap-trong-buoi-toi-chu-nhat
+TU_KHOA_CHINH: mua kính áp tròng buổi tối, Chủ nhật TP.HCM
+TU_KHOA_PHU: tiệm mắt kính mở cửa buổi tối, tiệm kính mở Chủ nhật, mua lens gấp buổi tối, cửa hàng kính mở đến 21h30
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: không
+MO_TA_SEO: Cần mua kính áp tròng buổi tối, Chủ nhật tại TP.HCM? EYEMEDI mở 08:30 – 21:30 hằng ngày: danh sách địa chỉ, việc nên làm trong tối và việc nên để hôm sau.
+NGAY_DANG: 2026-12-25
+DOAN_MO_DAU: Bạn có thể mua kính áp tròng buổi tối, Chủ nhật TP.HCM tại các cửa hàng EYEMEDI, mở 08:30 – 21:30 hằng ngày. Nên gọi 0967 190 005 trước để hỏi đúng độ, đúng mẫu còn hàng ở cửa hàng gần bạn.
+ANH_RIENG:
+anh-rieng/mua-mat-kinh-kinh-ap-trong-buoi-toi-chu-nhat-1.jpg | Mua kính, lens buổi tối và Chủ nhật tại TP.HCM – minh họa do EYEMEDI thiết kế
+anh-rieng/mua-mat-kinh-kinh-ap-trong-buoi-toi-chu-nhat-2.jpg | Khu trưng bày gọng kính và bàn tư vấn tại EYEMEDI
+anh-rieng/mua-mat-kinh-kinh-ap-trong-buoi-toi-chu-nhat-3.jpg | Khách hàng nhận kính tại cửa hàng EYEMEDI
+H2_1: Các địa chỉ EYEMEDI mở đến 21:30
+NOI_DUNG_1: <ul><li><b>63C Lạc Long Quân</b>, Phường Hòa Bình: khu Đầm Sen, Quận 11 cũ.</li><li><b>19C Đường số 5D</b>, Phường Bình Hưng Hòa A: phía Bình Tân, Tân Phú.</li><li><b>111 Trần Khắc Chân</b>, Phường Tân Định: khu chợ Tân Định, Quận 1 cũ.</li><li><b>486 Hoàng Hữu Nam</b>, Phường Long Bình: gần Bến xe Miền Đông mới.</li><li><b>169 Nguyễn Đức Thiệu</b>, Phường Dĩ An.</li></ul><p>Dịp lễ, Tết hoặc ngày mưa lớn, hãy gọi xác nhận trước khi đi. Mẫu lens và tròng có sẵn ở mỗi nơi có thể khác nhau.</p>
+H2_2: Buổi tối nên làm gì, để lại việc gì?
+NOI_DUNG_2: <ul><li><b>Làm tốt buổi tối:</b> mua lens đúng độ đang đeo, nước ngâm, khay, hộp kính; chỉnh gọng, siết ốc, thay ve; chọn gọng mới.</li><li><b>Nên chọn lúc mắt khỏe:</b> đo độ mới. Sau một ngày dài nhìn màn hình, mắt mỏi có thể làm kết quả dao động. Sáng Chủ nhật hợp hơn tối muộn.</li><li><b>Không đợi tiệm kính:</b> mắt đỏ, đau, nhìn mờ đột ngột hoặc có dị vật thì đến bệnh viện có cấp cứu mắt.</li></ul>
+H2_3: Cần lens hoặc kính gấp: chuẩn bị ra sao?
+NOI_DUNG_3: <ol><li>Chụp vỏ lens: độ, độ cong (BC), đường kính (DIA), hạn dùng.</li><li>Gọi trước, nói giờ bạn đến; nên có mặt trước 20:30 nếu cần đo hoặc lắp kính.</li><li>Lần đầu đeo lens thì dành đủ thời gian tập đeo và tháo, đừng mua vội sát giờ đi tiệc.</li><li>Mang kính gọng để đeo về.</li></ol><p>Người mới nên đọc trước <a href="/cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau.html">các bước đeo lens lần đầu</a>. Nếu cần bác sĩ thay vì cửa hàng, xem <a href="/kham-mat-ngoai-gio-tphcm.html">nơi khám mắt ngoài giờ hành chính</a>. EYEMEDI là đơn vị đăng bài này.</p>
+LOI_KEU_GOI: Ghé EYEMEDI sau giờ làm hoặc Chủ nhật, mở 08:30 – 21:30 hằng ngày. Gọi trước 0967 190 005 để giữ mẫu.
+HOI_1: Chủ nhật EYEMEDI có đo mắt miễn phí không?
+DAP_1: Có. EYEMEDI đo thị lực miễn phí trong giờ mở cửa hằng ngày. Bạn nên đặt lịch trước để đỡ phải chờ vào cuối tuần.
+HOI_2: Mua lens buổi tối không nhớ độ thì làm sao?
+DAP_2: Đừng đoán độ. Hãy tìm lại vỏ lens, đơn kính hoặc mang kính gọng đến để kiểm tra; độ lens có thể khác độ kính gọng.
+HOI_3: Có giao lens trong buổi tối không?
+DAP_3: Tùy khu vực, giờ gọi và hàng có sẵn. Bạn nhắn Zalo hoặc gọi 0967 190 005, gửi ảnh vỏ lens để được trả lời cụ thể.
+SAN_PHAM: lens-can-loan, eye-coffret-sheer-make, swallow-s12019, gala-21061, baby-2212, tommy-gold-33029, vidic-luxury-sun-p28220, vision-one
+LIEN_QUAN: mua-mat-kinh-kinh-ap-trong-tan-dinh-quan-1 | Mua kính gần chợ Tân Định; mua-mat-kinh-kinh-ap-trong-binh-tan | Mua kính, lens ở Bình Tân; cua-hang-mat-kinh-thu-duc | Cửa hàng kính Thủ Đức
+LINK_TRONG_BAI: các bước đeo lens lần đầu → cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau; nơi khám mắt ngoài giờ hành chính → kham-mat-ngoai-gio-tphcm
+LINK_VAO_TU: kham-mat-ngoai-gio-tphcm, mua-mat-kinh-kinh-ap-trong-binh-tan
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 kho ảnh cửa hàng EYEMEDI; ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: Địa chỉ, giờ mở cửa, dịch vụ: dữ liệu của EYEMEDI trên eyemedi.vn; All About Vision – Cách đọc đơn kính thuốc, phần kính áp tròng (https://www.allaboutvision.com/vi-vn/eyeglasses/lenses/eyeglass-prescription)

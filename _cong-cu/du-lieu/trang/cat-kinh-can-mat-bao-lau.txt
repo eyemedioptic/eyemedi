@@ -1,0 +1,35 @@
+TIEU_DE: Thời gian cắt kính cận: loại nào lấy ngay, loại nào chờ?
+TITLE: Thời gian cắt kính cận: khi nào lấy trong ngày? | EYEMEDI
+SLUG: cat-kinh-can-mat-bao-lau
+TU_KHOA_CHINH: thời gian cắt kính cận mất bao lâu
+TU_KHOA_PHU: cắt kính cận lấy ngay, cắt kính cận bao lâu thì xong, tròng kính đặt mấy ngày, thay tròng kính chờ bao lâu
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: không
+MO_TA_SEO: Thời gian cắt kính cận mất bao lâu tùy tròng có sẵn hay phải đặt. Xem loại nào thường lấy trong ngày, loại nào chờ nhiều ngày và cách để khỏi đi hai lần.
+NGAY_DANG: 2026-12-25
+DOAN_MO_DAU: Thời gian cắt kính cận mất bao lâu phụ thuộc chủ yếu vào việc tròng có sẵn hay phải đặt. Độ phổ thông, tròng có sẵn thường xong trong ngày; tròng phải đặt có thể chờ từ vài ngày đến khoảng hai tuần.
+ANH_RIENG:
+anh-rieng/cat-kinh-can-mat-bao-lau-1.jpg | Nhiều phôi tròng kính trong suốt chưa cắt xếp chồng
+anh-rieng/cat-kinh-can-mat-bao-lau-2.jpg | Kính gọng đen trong suốt vừa hoàn thiện trên nền sáng
+anh-rieng/cat-kinh-can-mat-bao-lau-3.jpg | Đo khúc xạ bằng máy tự động tại EYEMEDI
+H2_1: Thời gian nằm ở những khâu nào?
+NOI_DUNG_1: <ol><li><b>Đo và thử kính:</b> phần này không nên rút ngắn, nhất là khi độ thay đổi hoặc có loạn.</li><li><b>Chọn gọng, chọn tròng:</b> tùy bạn đã có ý định trước hay chưa.</li><li><b>Mài và lắp:</b> cắt tròng theo khuôn gọng, canh tâm theo mắt. Gọng khoan, gọng cước cần nhiều thao tác hơn gọng viền kín.</li><li><b>Kiểm tra lại độ, tâm và form</b> khi bạn đeo thử.</li></ol>
+H2_2: Loại tròng nào lấy nhanh, loại nào phải chờ?
+NOI_DUNG_2: <ul><li><b>Thường nhanh:</b> tròng đơn, cận nhẹ đến vừa, loạn thấp, lớp phủ thông dụng.</li><li><b>Thường phải đặt:</b> cận hoặc loạn cao, chiết suất cao, tròng đổi màu, tròng nhuộm màu có độ.</li><li><b>Lâu nhất:</b> đa tròng làm riêng theo số đo. Ví dụ, đa tròng đặt theo yêu cầu tại EYEMEDI ghi thời gian đặt là 10 ngày.</li></ul><p>Hai mắt lệch độ nhiều cũng dễ phải chờ, vì chỉ cần một bên hết hàng là chưa lắp được. Các mốc trên là mức thường gặp, giờ hẹn cụ thể do cửa hàng xác nhận.</p>
+H2_3: Làm gì để không phải đi hai lần?
+NOI_DUNG_3: <ul><li>Chụp đơn kính hoặc tem tròng cũ, gọi 0967 190 005 hỏi tròng có sẵn trước khi đi.</li><li>Nói rõ ngày cần lấy, chẳng hạn trước kỳ thi hay chuyến bay.</li><li>Thay tròng cho gọng đang đeo thì mang theo kính dự phòng.</li><li>Ghi giờ hẹn và loại tròng lên hóa đơn.</li></ul><p>Nếu định dùng lại gọng, xem <a href="/thay-trong-kinh-giu-gong-cu.html">gọng cũ còn lắp tròng mới được không</a>. Khi nhận kính, hãy đi lại và nhìn xa gần vài phút; thấy méo hoặc nhức thì đối chiếu <a href="/dau-hieu-kinh-bi-lech-tam.html">biểu hiện kính lắp lệch tâm</a> và báo ngay cho nơi làm. Đừng chọn tròng sai nhu cầu chỉ vì muốn lấy liền.</p>
+LOI_KEU_GOI: Gọi EYEMEDI báo độ kính để hỏi tròng có sẵn và giờ lấy kính trước khi đến. Hotline 0967 190 005.
+HOI_1: Có thể gửi kính rồi nhận sau qua giao hàng không?
+DAP_1: Bạn nên hỏi trước khi đặt. Dù nhận qua giao hàng, vẫn cần đeo thử và ghé tiệm chỉnh form nếu kính lệch, tuột hoặc nhìn không thoải mái.
+HOI_2: Cắt kính buổi tối có lấy trong ngày được không?
+DAP_2: Tùy giờ đến và tròng có sẵn. Đến sát giờ đóng cửa thì khó kịp; nên có mặt sớm và gọi hỏi trước khi đi.
+HOI_3: Tròng đặt lâu quá thì có kính đeo tạm không?
+DAP_3: Hãy giữ kính cũ còn dùng được để đeo tạm và không bỏ gọng khi chưa có hàng. Bạn cũng có thể hỏi về một cặp tròng phổ thông để dự phòng.
+SAN_PHAM: trong-156-uv420-blue-cut, trong-174-blue-protect, da-trong-dat-theo-yeu-cau, p-rrolexr, kinh-mat-nu-g-style, sun-luxury, tommy-gold-titanium-ip, vision-one
+LIEN_QUAN: thay-trong-kinh-giu-gong-cu | Thay tròng giữ gọng cũ; gan-trong-cu-vao-gong-moi | Gắn tròng cũ vào gọng mới; cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot | Giá cắt kính cận TP.HCM
+LINK_TRONG_BAI: gọng cũ còn lắp tròng mới được không → thay-trong-kinh-giu-gong-cu; biểu hiện kính lắp lệch tâm → dau-hieu-kinh-bi-lech-tam
+LINK_VAO_TU: thay-trong-kinh-giu-gong-cu, quy-trinh-do-kham-mat-cat-kinh-chuan
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/clear-glass-round-ornament-on-white-surface-C6sxSzPUjss; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/a-pair-of-black-and-clear-eyeglasses-floating-UFIFO7CBg68; ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: All About Vision – How long does it take to get new glasses (https://www.allaboutvision.com/eyewear/eyeglasses/how-long-does-it-take-to-make-glasses/); thời gian đặt đa tròng: dữ liệu sản phẩm của EYEMEDI

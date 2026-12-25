@@ -1,0 +1,35 @@
+TIEU_DE: Cách đọc đơn kính cận: SPH, CYL, AXIS, ADD là gì?
+TITLE: Cách đọc đơn kính cận: SPH, CYL, AXIS là gì? | EYEMEDI
+SLUG: cach-doc-don-kinh-can-sph-cyl-axis
+TU_KHOA_CHINH: cách đọc đơn kính cận
+TU_KHOA_PHU: đơn kính SPH CYL AXIS, OD OS là mắt nào, ký hiệu trên phiếu đo mắt, ADD trong đơn kính, độ loạn và trục
+DANH_MUC: Tròng kính & gọng kính
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Cách đọc đơn kính cận trong hai phút: OD, OS là mắt nào, SPH, CYL, AXIS, ADD, PD nghĩa là gì, kèm ví dụ thật dễ hiểu và lỗi hay gặp khi đọc độ để cắt kính.
+NGAY_DANG: 2026-12-25
+DOAN_MO_DAU: Cách đọc đơn kính cận khá đơn giản: tìm dòng mắt phải (OD) và mắt trái (OS), rồi đọc lần lượt SPH là độ cận hoặc viễn, CYL là độ loạn, AXIS là trục loạn. Dấu trừ nghĩa là cận, dấu cộng nghĩa là viễn.
+ANH_RIENG:
+anh-rieng/cach-doc-don-kinh-can-sph-cyl-axis-1.jpg | Cách đọc đơn kính: SPH, CYL, AXIS – minh họa do EYEMEDI thiết kế
+anh-rieng/cach-doc-don-kinh-can-sph-cyl-axis-2.jpg | Tay cầm chiếc kính gọng tròn, nhìn rõ cảnh qua tròng
+anh-rieng/cach-doc-don-kinh-can-sph-cyl-axis-3.jpg | Kính gọng đồi mồi đặt trên nền sáng
+H2_1: Từng ký hiệu trên phiếu nghĩa là gì?
+NOI_DUNG_1: <ul><li><b>OD / OS / OU:</b> mắt phải / mắt trái / hai mắt. Có nơi ghi R/L hoặc MP/MT.</li><li><b>SPH:</b> độ cầu, tính bằng đi-ốp (D).</li><li><b>CYL:</b> độ trụ để chỉnh loạn. Để trống nghĩa là không cần chỉnh loạn.</li><li><b>AXIS:</b> hướng đặt độ loạn, từ 1 đến 180 độ, chỉ có khi có CYL.</li><li><b>ADD:</b> độ cộng thêm để nhìn gần ở kính hai tròng, đa tròng, thường từ +0.75 đến +3.00.</li><li><b>PD:</b> khoảng cách hai đồng tử, tính bằng milimét.</li></ul>
+H2_2: Ví dụ đọc một dòng đơn kính
+NOI_DUNG_2: <p><b>OD −2.50 / −0.75 × 180</b> đọc là: mắt phải cận 2,5 độ, loạn 0,75 độ, trục 180.</p><p><b>OS −3.00 DS</b> đọc là: mắt trái cận 3 độ, không loạn. Chữ DS hoặc SPH đứng sau báo rằng chỉ có độ cầu.</p><p>Có phiếu ghi độ loạn bằng dấu cộng. Đó là một cách viết khác, tiệm sẽ quy đổi cả SPH, CYL và AXIS cùng lúc. Bạn không nên tự đổi dấu một ô.</p>
+H2_3: Ba lỗi hay gặp khi dùng đơn để cắt kính
+NOI_DUNG_3: <ul><li><b>Bỏ sót dấu:</b> −2.00 và +2.00 là hai loại tròng ngược nhau.</li><li><b>Lấy phiếu máy tự động làm đơn:</b> số in ra từ máy chỉ là điểm bắt đầu, cần thử kính lại trước khi cắt.</li><li><b>Dùng đơn kính gọng để mua lens:</b> kính áp tròng cần thêm độ cong, đường kính và độ có thể khác.</li></ul><p>Phiếu thiếu PD thì tham khảo <a href="/tu-do-khoang-cach-dong-tu-pd-tai-nha.html">cách đo khoảng cách đồng tử bằng thước</a>, nhưng nên để tiệm đo lại. Nếu đơn đã cũ hoặc nhìn không còn rõ, hãy đo mới theo <a href="/quy-trinh-do-kham-mat-cat-kinh-chuan.html">các bước khám khúc xạ trước khi cắt kính</a>. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mang đơn kính đến EYEMEDI để được giải thích từng con số và đo lại miễn phí trước khi cắt. Hotline 0967 190 005.
+HOI_1: PL hoặc Plano trong đơn kính là gì?
+DAP_1: Plano nghĩa là độ cầu bằng 0, mắt đó không cần chỉnh cận hay viễn. Ô CYL bên cạnh vẫn có thể có số nếu mắt bị loạn.
+HOI_2: SE trong phiếu đo mắt là gì?
+DAP_2: SE là độ cầu tương đương, bằng SPH cộng một nửa CYL. Số này để ước tính, không dùng thay cho đơn đầy đủ khi cắt kính loạn.
+HOI_3: Số 10/10 trên phiếu có phải là độ kính không?
+DAP_3: Không. 10/10 là thị lực, tức khả năng nhìn rõ trên bảng chữ. Độ kính nằm ở các ô SPH, CYL và AXIS.
+SAN_PHAM: trong-trang-cung-156, trong-160-as-blue-control, trong-167-blue-protect, da-trong-156-hsmc, kinh-xuyen-dem-night-view, p-rrolexr, tommy-gold-33029, vidic-sun-luxury-p29037
+LIEN_QUAN: tu-do-khoang-cach-dong-tu-pd-tai-nha | Tự đo khoảng cách đồng tử PD; chiet-suat-trong-kinh-nen-chon-loai-nao | Chọn chiết suất theo độ; deo-kinh-loan-thi-bi-chong-mat | Kính loạn đeo bị chóng mặt
+LINK_TRONG_BAI: cách đo khoảng cách đồng tử bằng thước → tu-do-khoang-cach-dong-tu-pd-tai-nha; các bước khám khúc xạ trước khi cắt kính → quy-trinh-do-kham-mat-cat-kinh-chuan
+LINK_VAO_TU: tu-do-khoang-cach-dong-tu-pd-tai-nha, kinh-vien-va-kinh-lao-khac-nhau-the-nao
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/person-holding-eyeglasses-qmnpqDwla_E; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/black-and-brown-framed-eyeglasses-s7gRHGEmX78
+NGUON_THAM_KHAO: All About Vision – Cách đọc đơn kính thuốc (https://www.allaboutvision.com/vi-vn/eyeglasses/lenses/eyeglass-prescription)

@@ -1,0 +1,35 @@
+TIEU_DE: Lens cứng khác lens mềm thế nào? Nên đeo loại nào
+TITLE: Lens cứng khác lens mềm thế nào? Bảng so sánh | EYEMEDI
+SLUG: lens-cung-khac-lens-mem-the-nao
+TU_KHOA_CHINH: lens cứng khác lens mềm thế nào
+TU_KHOA_PHU: so sánh lens cứng và lens mềm, kính áp tròng cứng RGP, kính áp tròng mềm, nên đeo lens cứng hay mềm
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Lens cứng khác lens mềm thế nào về độ êm, độ nét, thời gian làm quen, tuổi thọ và cách ngâm? Xem bảng so sánh ngắn và gợi ý loại hợp với từng nhu cầu.
+NGAY_DANG: 2026-12-25
+DOAN_MO_DAU: Lens cứng khác lens mềm ở chất liệu và độ ôm mắt: lens mềm êm ngay từ đầu, còn lens cứng thấm khí (RGP) cần thời gian làm quen nhưng thường cho hình ảnh sắc nét hơn. Loại phù hợp phải được chọn sau khi khám và thử lens.
+ANH_RIENG:
+anh-rieng/lens-cung-khac-lens-mem-the-nao-1.jpg | So sánh lens cứng và lens mềm – minh họa do EYEMEDI thiết kế
+anh-rieng/lens-cung-khac-lens-mem-the-nao-2.jpg | Chuyên viên EYEMEDI hướng dẫn khách đeo kính áp tròng
+anh-rieng/lens-cung-khac-lens-mem-the-nao-3.jpg | Cận cảnh bề mặt giác mạc nhìn nghiêng
+H2_1: So sánh lens cứng và lens mềm
+NOI_DUNG_1: <table style='width:100%;border-collapse:collapse;font-size:.95em'><thead><tr><th style='border:1px solid #cfe3e4;padding:8px;background:#eef6f7;text-align:left'>Tiêu chí</th><th style='border:1px solid #cfe3e4;padding:8px;background:#eef6f7;text-align:left'>Lens mềm</th><th style='border:1px solid #cfe3e4;padding:8px;background:#eef6f7;text-align:left'>Lens cứng RGP</th></tr></thead><tbody><tr><td style='border:1px solid #cfe3e4;padding:8px'>Cảm giác lúc đầu</td><td style='border:1px solid #cfe3e4;padding:8px'>Êm, dễ quen</td><td style='border:1px solid #cfe3e4;padding:8px'>Cộm hơn, quen dần</td></tr><tr><td style='border:1px solid #cfe3e4;padding:8px'>Độ nét</td><td style='border:1px solid #cfe3e4;padding:8px'>Tốt</td><td style='border:1px solid #cfe3e4;padding:8px'>Thường nét hơn</td></tr><tr><td style='border:1px solid #cfe3e4;padding:8px'>Độ bám</td><td style='border:1px solid #cfe3e4;padding:8px'>Ôm mắt, ít lệch</td><td style='border:1px solid #cfe3e4;padding:8px'>Nhỏ hơn, dễ xê dịch</td></tr><tr><td style='border:1px solid #cfe3e4;padding:8px'>Độ bền</td><td style='border:1px solid #cfe3e4;padding:8px'>Bỏ sau 1 ngày đến vài tháng tùy loại</td><td style='border:1px solid #cfe3e4;padding:8px'>Có thể 2–3 năm nếu giữ tốt</td></tr><tr><td style='border:1px solid #cfe3e4;padding:8px'>Bụi lọt dưới lens</td><td style='border:1px solid #cfe3e4;padding:8px'>Ít hơn</td><td style='border:1px solid #cfe3e4;padding:8px'>Dễ gặp hơn</td></tr></tbody></table>
+H2_2: Ai thường hợp với loại nào?
+NOI_DUNG_2: <ul><li><b>Lens mềm:</b> người mới, người chơi thể thao, chỉ đeo vài ngày mỗi tuần, thích lens màu.</li><li><b>Lens cứng:</b> loạn thị cao, giác mạc không đều hoặc nhìn chưa rõ với lens mềm, theo chỉ định của người khám.</li><li><b>Ortho-K:</b> là một dạng lens cứng đeo lúc ngủ, dùng cho mục đích khác; xem <a href="/kinh-ap-trong-cung-ortho-k-la-gi.html">Ortho-K hoạt động ra sao</a>.</li></ul><p>Mắt hay khô chưa hẳn đã phải bỏ lens. Hãy để người khám kiểm tra nước mắt và giác mạc trước khi đổi loại.</p>
+H2_3: Khác nhau khi chăm sóc hằng ngày
+NOI_DUNG_3: <ul><li>Hai loại dùng dung dịch khác nhau, không tự ý đổi cho nhau; đọc kỹ dòng “soft” hoặc “RGP” trên nhãn.</li><li>Lens mềm dễ rách, lens cứng dễ trầy hoặc nứt khi rơi.</li><li>Ngưng đeo lens cứng nhiều ngày, bạn có thể phải tập quen lại.</li><li>Cả hai đều không được chạm nước máy, nước bọt; không đeo khi ngủ nếu không có chỉ định.</li></ul><p>Bị loạn nhưng vẫn thích sự êm ái, bạn nên hỏi thêm về <a href="/kinh-ap-trong-loan-thi-toric-la-gi.html">lens mềm toric cho mắt loạn</a>. Mắt đỏ, đau, nhìn mờ thì tháo lens và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đến EYEMEDI để đo mắt và được tư vấn loại lens nên thử trước khi mua. Hotline 0967 190 005.
+HOI_1: Lens cứng có làm trầy mắt không?
+DAP_1: Có thể, nếu lens nứt, có bụi kẹt bên dưới hoặc đeo sai thông số. Thấy cộm nhói thì tháo ra ngay, đừng cố chịu cho quen.
+HOI_2: Đang đeo lens mềm chuyển sang lens cứng được không?
+DAP_2: Được nếu người khám thấy phù hợp. Bạn cần ngưng lens mềm theo thời gian được dặn, đo lại giác mạc rồi thử lens cứng.
+HOI_3: Lens cứng có dễ rơi khỏi mắt không?
+DAP_3: Dễ xê dịch hơn lens mềm vì đường kính nhỏ, nhất là khi va chạm. Nếu rơi thường xuyên, thông số lens có thể cần chỉnh lại.
+SAN_PHAM: lens-can-loan, eye-coffret-first-make, eye-coffret-natural-make, kinh-bao-ho-victor, da-trong-156-hsmc-asx, ventor-g, vidic-sun-luxury-p29037, vision-one
+LIEN_QUAN: kinh-ap-trong-cung-ortho-k-la-gi | Ortho-K là gì?; nen-chon-lens-1-ngay-hay-lens-1-thang | Lens 1 ngày hay 1 tháng?; kinh-ap-trong-loan-thi-toric-la-gi | Lens loạn thị toric
+LINK_TRONG_BAI: Ortho-K hoạt động ra sao → kinh-ap-trong-cung-ortho-k-la-gi; lens mềm toric cho mắt loạn → kinh-ap-trong-loan-thi-toric-la-gi
+LINK_VAO_TU: kinh-ap-trong-loan-thi-toric-la-gi, kinh-ap-trong-cung-ortho-k-la-gi
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài kinh-ap-trong-loan-thi-toric-la-gi (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài lens-bi-ket-trong-mat-phai-lam-sao (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: University of Iowa Health Care – Soft vs rigid contact lenses (https://uihc.org/health-topics/soft-vs-rigid-contact-lenses); Healthline – Hard contact lenses (https://www.healthline.com/health/eye-health/hard-contact-lenses)

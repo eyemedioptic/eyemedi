@@ -1,0 +1,35 @@
+TIEU_DE: Có nên dùng nước cất tráng lens cứng Ortho-K không?
+TITLE: Có nên dùng nước cất tráng lens cứng Ortho-K? | EYEMEDI
+SLUG: nuoc-cat-trang-lens-cung-duoc-khong
+TU_KHOA_CHINH: có nên dùng nước cất tráng lens cứng
+TU_KHOA_PHU: nước cất rửa lens cứng, tráng lens Ortho-K bằng gì, nước muối vô trùng tráng lens, rửa lens cứng bằng nước máy
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Có nên dùng nước cất tráng lens cứng Ortho-K, RGP không? Không, vì nước cất thường không vô trùng. Xem nên tráng bằng gì và phải làm sao nếu đã lỡ dùng.
+NGAY_DANG: 2026-12-25
+DOAN_MO_DAU: Có nên dùng nước cất tráng lens cứng không? Không nên. Cục Quản lý Thực phẩm và Dược phẩm Hoa Kỳ (FDA) xếp nước cất cùng nhóm nước không vô trùng, không được cho tiếp xúc với kính áp tròng. Hãy tráng bằng nước muối vô trùng hoặc dung dịch mà hãng chỉ định.
+ANH_RIENG:
+anh-rieng/nuoc-cat-trang-lens-cung-duoc-khong-1.jpg | Không tráng lens cứng bằng nước cất – minh họa do EYEMEDI thiết kế
+anh-rieng/nuoc-cat-trang-lens-cung-duoc-khong-2.jpg | Thao tác với lens bên bồn rửa cần tránh để lens dính nước máy
+anh-rieng/nuoc-cat-trang-lens-cung-duoc-khong-3.jpg | Cận cảnh mắt xanh và giác mạc trong suốt
+H2_1: Nước cất sạch, sao vẫn không an toàn?
+NOI_DUNG_1: <p>Nước cất đã loại khoáng, nhưng “tinh khiết” không có nghĩa là vô trùng. Sau khi mở nắp, chai nước dễ nhiễm khuẩn. Nước cũng có thể mang Acanthamoeba, loại ký sinh gây viêm giác mạc rất khó chữa.</p><p>Lens Ortho-K đeo qua đêm, mắt nhắm nhiều giờ, nên càng phải tránh mọi loại nước không vô trùng: nước máy, nước đóng chai, nước đun sôi để nguội, nước muối tự pha.</p>
+H2_2: Tráng lens cứng bằng gì cho đúng?
+NOI_DUNG_2: <ul><li><b>Nước muối sinh lý vô trùng</b> dùng được cho kính áp tròng: chỉ để tráng, không thay bước ngâm khử khuẩn.</li><li><b>Dung dịch đa năng cho lens cứng:</b> một số loại vừa ngâm vừa tráng được, theo nhãn.</li><li><b>Hệ oxy già:</b> không tráng rồi đeo ngay; phải trung hòa đủ giờ trong đúng cốc.</li></ul><p>Chà lens với nước rửa chuyên dụng rồi tráng cho đến khi hết nhờn. Một nghiên cứu năm 2023 thấy dòng tráng yếu để lại nhiều cặn nước rửa hơn. Vì vậy hãy tráng kỹ cả hai mặt, đừng chỉ nhỏ vài giọt.</p>
+H2_3: Đã lỡ tráng bằng nước cất thì sao?
+NOI_DUNG_3: <ul><li><b>Chưa đeo:</b> chà, tráng lại bằng dung dịch đúng loại, ngâm khử khuẩn đủ giờ rồi mới đeo.</li><li><b>Đang đeo:</b> rửa tay, tháo lens, khử khuẩn lại và theo dõi mắt.</li><li><b>Có đau, đỏ, chói, chảy nước mắt, nhìn mờ:</b> ngưng đeo, đi khám ngay, mang theo lens, khay và chai nước đã dùng.</li></ul><p>Bạn nên mua sẵn một chai dự phòng để không phải tìm thứ thay thế; xem <a href="/nuoc-ngam-kinh-ap-trong-cung.html">các loại dung dịch cho RGP, Ortho-K</a> và <a href="/cach-tay-protein-lens-cung.html">lịch tẩy cặn protein cho lens cứng</a>. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mang chai dung dịch lens cứng đang dùng đến EYEMEDI để được đọc nhãn và hướng dẫn tráng đúng. Hotline 0967 190 005.
+HOI_1: Nước cất pha tiêm có tráng lens cứng được không?
+DAP_1: Không nên tự dùng. Ống mới mở là vô trùng nhưng sản phẩm không được chỉ định cho kính áp tròng. Hãy theo dung dịch mà hãng lens và người khám đã chọn.
+HOI_2: Nước muối sinh lý chai lớn mở nhiều ngày còn tráng lens được không?
+DAP_2: Không nên. Chai không có chất bảo quản dễ nhiễm khuẩn sau khi mở. Ưu tiên ống nhỏ dùng một lần hoặc bỏ đúng hạn ghi trên nhãn.
+HOI_3: Vì sao có nơi từng hướng dẫn rửa lens cứng bằng nước máy?
+DAP_3: Nước máy cuốn nước rửa đi khá tốt, nên từng là thói quen phổ biến. Hiện các khuyến cáo không ủng hộ, vì nguy cơ viêm và nhiễm trùng giác mạc.
+SAN_PHAM: lens-can-loan, pk-nuoc-xit-ao, panda-tr90, baby-2212, kinh-mat-nam-rb-deo, kinh-mat-nu-g-style, ventor-g, vidic-sun-luxury-p29037
+LIEN_QUAN: nuoc-ngam-kinh-ap-trong-cung | Nước ngâm cho RGP, Ortho-K; cach-tay-protein-lens-cung | Tẩy protein lens cứng; het-nuoc-ngam-lens-thi-lam-gi | Hết nước ngâm lens thì làm gì?
+LINK_TRONG_BAI: các loại dung dịch cho RGP, Ortho-K → nuoc-ngam-kinh-ap-trong-cung; lịch tẩy cặn protein cho lens cứng → cach-tay-protein-lens-cung
+LINK_VAO_TU: cach-tay-protein-lens-cung, nuoc-ngam-kinh-ap-trong-cung
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài deo-kinh-ap-trong-di-boi-di-tam (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài tu-do-khoang-cach-dong-tu-pd-tai-nha (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: FDA – Contact lens solutions and products (https://www.fda.gov/medical-devices/contact-lenses/contact-lens-solutions-and-products); AAO – RGP lenses and saline (https://aao.org/eye-health/ask-ophthalmologist-q/can-i-make-my-own-rewetting-drops-rpg-lenses); PubMed 37471254 – Rinsing options for RGP lenses (https://pubmed.ncbi.nlm.nih.gov/37471254/)
