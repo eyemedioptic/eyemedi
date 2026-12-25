@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-25b';
+var POS_CODE_VERSION = '2026-12-25c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1344,7 +1344,7 @@ function posNextCode_() {
 }
 
 /* ---------------- API ---------------- */
-API.posPing = function () { return { pos: true, boxUnit: true, perms: POS_PERMS, roles: Object.keys(POS_ROLES), branches: posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return { id: b.id, name: b.name }; }) }; };
+API.posPing = function () { return { pos: true, boxUnit: true, dataTools: true, perms: POS_PERMS, roles: Object.keys(POS_ROLES), branches: posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return { id: b.id, name: b.name }; }) }; };
 
 API.posRegister = function (r) {
   var phone = normPhone_(r.phone);
@@ -1454,6 +1454,7 @@ API.posLoad = function (r) {
               ctvs: posData_('ctv'), orders: posOrders_(nv), contracts: posCan_(nv, 'quan_tri') ? posData_('contract') : [],
               wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, shifts: posShifts_(nv), shiftCa: posShiftCa_(), staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String), lich: x.role !== 'admin' && posPerms_(x).indexOf('lich_lam') >= 0 }; }), stockLog: [], branches: posBranches_(), oldBranches: posBranchesAll_().filter(function (b) { return b.deleted; }).map(function (b) { return { id: b.id, name: b.name }; }), myBranches: posMyBranches_(nv), bank: posBank_(), banks: posBanks_() };
   try { out.att = posAttState_(nv); } catch (e) {}
+  if (PropertiesService.getScriptProperties().getProperty('POS_NO_AUTOWEB')) out.noAutoWeb = true;   // Admin đã xóa toàn bộ: không tự nạp sản phẩm từ trang web
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
     var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
     if (kn > 0) { var kst = Math.max(2, ksh.getLastRow() - 499); k = ksh.getRange(kst, 1, ksh.getLastRow() - kst + 1, kh.length).getValues().map(function (v) { var o = {}; kh.forEach(function (h, j) { o[h] = v[j] === null ? '' : String(v[j]); }); return o; }); }
@@ -3778,4 +3779,183 @@ function posIbxThRefresh_(c) {
     if (j.access_token) { c.thToken = j.access_token; c.thAt = Date.now(); c.thExp = Date.now() + (Number(j.expires_in) || 5184000) * 1000; posIbxCfgPut_(c); }
   } catch (e) {}
   return c;
+}
+
+/* ==========================================================================
+ * DỮ LIỆU PHẦN MỀM (trang Tổng quan, CHỈ Admin): tải toàn bộ, tải lên, xóa toàn bộ.
+ * Trước khi xóa hoặc ghi đè, phần mềm luôn chép các tab dữ liệu sang một Google Sheet mới (posDataBackup_).
+ * Không đụng tới: tài khoản nhân viên (NhanVien), phiên đăng nhập, Script Properties, các Sheet bên ngoài.
+ * ========================================================================== */
+var POS_DATA_TABS = ['PosData', 'PosDon', 'PosKho', 'PosQuy', 'ChamCong', 'LuongNV', 'LuongThang'];
+var POS_DATA_WIPE = ['PosData', 'PosDon', 'PosKho', 'PosQuy', 'ChamCong', 'LuongThang'];   // LuongNV (mức lương) đi theo tài khoản nhân viên nên giữ
+// Loại dữ liệu trong PosData được phép tải lên
+var POS_DATA_KINDS = ['product', 'customer', 'lead', 'ctv', 'contract', 'wkc', 'shift', 'fund', 'branch', 'shiftca', 'paydoc', 'wkcfg', 'webkenh', 'booking', 'inbox'];
+// Giữ lại khi xóa toàn bộ: chi nhánh, cài đặt, dấu "đã xử lý" của đơn web / lịch hẹn / tin nhắn (nguồn nằm ở Sheet khác, xóa dấu thì mọi tin cũ hiện lại)
+var POS_DATA_KEEP = ['branch', 'shiftca', 'paydoc', 'wkcfg', 'webkenh', 'booking', 'inbox'];
+
+function posDataAdmin_(r) {
+  var nv = posAuth_(r, 'quan_tri');
+  if (nv.role !== 'admin') throw new Error('Chỉ Admin được dùng mục Dữ liệu phần mềm');
+  return nv;
+}
+function posDataRows_(tab) {
+  var sh = posSheet_(tab), head = SHEETS[tab], n = sh.getLastRow() - 1;
+  return n > 0 ? sh.getRange(2, 1, n, head.length).getValues().map(function (v) { return v.map(function (x) { return x === null || x === undefined ? '' : String(x); }); }) : [];
+}
+function posDataBackups_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('POS_BACKUPS') || '[]'); } catch (e) { return []; } }
+/* Chép các tab dữ liệu sang Google Sheet mới (chỉ tài khoản chủ mở được). Thiếu dòng nào là báo lỗi, bước xóa / ghi đè sau đó không chạy. */
+function posDataBackup_(nv, why) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), at = now_(), name = 'EYEMEDI POS - sao lưu ' + at.slice(0, 16) + ' (' + why + ')';
+  var to = SpreadsheetApp.create(name), first = to.getSheets()[0], rows = 0;
+  POS_DATA_TABS.forEach(function (t) {
+    var sh = ss.getSheetByName(t); if (!sh) return;
+    var c = sh.copyTo(to); c.setName(t);
+    if (c.getLastRow() !== sh.getLastRow()) throw new Error('Sao lưu chưa đủ tab ' + t + ', đã dừng, chưa thay đổi dữ liệu');
+    rows += Math.max(0, sh.getLastRow() - 1);
+  });
+  if (to.getSheets().length > 1) to.deleteSheet(first);
+  SpreadsheetApp.flush();
+  var b = { at: at, by: nv.full_name, why: why, rows: rows, name: name, url: to.getUrl() };
+  PropertiesService.getScriptProperties().setProperty('POS_BACKUPS', JSON.stringify([b].concat(posDataBackups_()).slice(0, 10)));
+  return b;
+}
+API.posDataBackup = function (r) { return posDataBackup_(posDataAdmin_(r), clean_(r.why, 40) || 'tự lưu'); };
+
+API.posDataInfo = function (r) {
+  posDataAdmin_(r);
+  var out = { tabs: {}, kinds: {}, keep: POS_DATA_KEEP, wipe: POS_DATA_WIPE, backups: posDataBackups_(), branches: posBranchesAll_().map(function (b) { return { id: b.id, name: b.name, deleted: !!b.deleted }; }) };
+  POS_DATA_TABS.forEach(function (t) { out.tabs[t] = Math.max(0, posSheet_(t).getLastRow() - 1); });
+  var n = out.tabs.PosData;
+  if (n) posSheet_('PosData').getRange(2, SHEETS.PosData.indexOf('kind') + 1, n, 1).getValues().forEach(function (v) { out.kinds[v[0]] = (out.kinds[v[0]] || 0) + 1; });
+  out.staff = posTable_('NhanVien').all().filter(function (x) { return !x.ctv_id; }).map(posPublic_);   // không có mật khẩu
+  return out;
+};
+// Đọc nguyên 1 tab theo trang 2.000 dòng. Ảnh nhỏ chấm công không đưa ra file (vẫn có trong bản sao lưu)
+API.posDataExport = function (r) {
+  posDataAdmin_(r);
+  var tab = String(r.tab || ''); if (POS_DATA_TABS.indexOf(tab) < 0) throw new Error('Không có dữ liệu này');
+  var sh = posSheet_(tab), head = SHEETS[tab], lr = sh.getLastRow(), from = Math.max(2, Number(r.from) || 2), n = Math.max(0, Math.min(2000, lr - from + 1)), th = head.indexOf('thumb');
+  var rows = n ? sh.getRange(from, 1, n, head.length).getValues().map(function (v) { return v.map(function (x, j) { return x === null || j === th ? '' : String(x); }); }) : [];
+  return { head: head, rows: rows, next: from + n <= lr ? from + n : 0 };
+};
+
+API.posDataWipe = function (r) {
+  var nv = posDataAdmin_(r);
+  if (String(r.confirm || '').trim().toUpperCase() !== 'XOA') throw new Error('Gõ XOA để xác nhận');
+  var cache = CacheService.getScriptCache(), key = 'wipe_' + nv.id, fails = Number(cache.get(key) || 0);
+  if (fails >= 5) throw new Error('Bạn nhập sai mật khẩu quá nhiều lần. Vui lòng thử lại sau 15 phút');
+  if (!pwOk_(nv, r.password)) { cache.put(key, String(fails + 1), 900); throw new Error('Mật khẩu không đúng, chưa xóa gì'); }
+  cache.remove(key);
+  var b = posDataBackup_(nv, 'trước khi xóa toàn bộ'), removed = 0;
+  // Đặt trước khi xóa: máy khác mở lúc này không tự nạp lại sản phẩm từ trang web
+  PropertiesService.getScriptProperties().setProperty('POS_NO_AUTOWEB', '1');
+  POS_DATA_WIPE.forEach(function (t) {
+    var sh = posSheet_(t), head = SHEETS[t], rows = posDataRows_(t); if (!rows.length) return;
+    var keep = t === 'PosData' ? rows.filter(function (v) { return POS_DATA_KEEP.indexOf(v[head.indexOf('kind')]) >= 0; }) : [];
+    if (keep.length) sh.getRange(2, 1, keep.length, head.length).setValues(keep);
+    if (rows.length > keep.length) sh.getRange(2 + keep.length, 1, rows.length - keep.length, head.length).clearContent();
+    removed += rows.length - keep.length;
+  });
+  SpreadsheetApp.flush();
+  return { removed: removed, backup: b };
+};
+
+// Khóa phụ để nhận ra bản ghi trùng khi khác id: SKU, số điện thoại, mã đơn, mã phiếu
+function posDataNk_(tab, kind, o) {
+  if (tab === 'PosDon' || tab === 'PosQuy') return String(o.code || '').trim();
+  if (tab !== 'PosData') return '';
+  if (kind === 'product') return String(o.sku || '').trim().toLowerCase();
+  if (kind === 'customer' || kind === 'ctv') return normPhone_(o.phone) || String(o.phone || '').trim();
+  if (kind === 'lead') return normPhone_(o.phone) || String(o.email || '').trim().toLowerCase();
+  return '';
+}
+/* Tải lên theo lô. r.rows: [{cột: giá trị}] theo đúng cột của tab r.tab.
+   mode 'add' chỉ thêm dòng chưa có; 'over' cập nhật cả dòng đã có. dry = chỉ đếm (dòng gồm kind, id, nk).
+   Tồn kho của sản phẩm đã có giữ nguyên, trừ khi r.stock. Không trừ kho, không tự ghi sổ quỹ.
+   map: id trong file → id đang có trên phần mềm (trùng SKU / số điện thoại) để phần mềm nối lại đơn, phiếu kho. */
+API.posDataPut = function (r) {
+  var nv = posDataAdmin_(r), tab = String(r.tab || ''), over = r.mode === 'over', dry = !!r.dry;
+  if (POS_DATA_TABS.indexOf(tab) < 0) throw new Error('Không nhận loại dữ liệu này');
+  var list = r.rows || [];
+  if (!list.length || list.length > (dry ? 20000 : 1000)) throw new Error('Danh sách tải lên không hợp lệ');
+  var head = SHEETS[tab], isD = tab === 'PosData', idc = tab === 'LuongNV' ? 'staff_id' : 'id', ii = head.indexOf(idc), ij = head.indexOf('json'), now = now_();
+  // Chưa lưu chi nhánh nào thì phần mềm đang dùng danh sách mặc định: ghi ra trước để không bị danh sách trong file thay mất
+  if (isD && list.some(function (x) { return x.kind === 'branch'; }) && !posData0_('branch').length) {
+    if (!dry) DEFAULT_BRANCHES.forEach(function (b) { posPut_('branch', b, nv); });
+  }
+  var rows = posDataRows_(tab), byId = {}, byNk = {}, cnt = {}, map = {}, add = [], lo = -1, hi = -1;
+  function put(k, id, nk, e) { byId[k + '|' + id] = e; if (nk) byNk[k + '|' + nk] = e; }
+  rows.forEach(function (v, i) {
+    var k = isD ? v[0] : tab, o = {};
+    if (isD) { if (['product', 'customer', 'ctv', 'lead'].indexOf(k) >= 0) try { o = JSON.parse(v[ij]) || {}; } catch (e) {} }
+    else if (tab !== 'PosKho') head.forEach(function (h, j) { o[h] = v[j]; });
+    put(k, v[ii], posDataNk_(tab, k, o), { v: v, i: i });
+  });
+  if (isD && dry && !rows.some(function (v) { return v[0] === 'branch'; })) DEFAULT_BRANCHES.forEach(function (b) { put('branch', b.id, '', {}); });
+  list.forEach(function (x) {
+    var k = isD ? String(x.kind || '') : tab, c = cnt[k] = cnt[k] || { add: 0, upd: 0, same: 0, old: 0, bad: 0 };
+    var id = String(x[idc] || '').trim(), o = null, nk;
+    if (!id || (isD && POS_DATA_KINDS.indexOf(k) < 0)) { c.bad++; return; }
+    if (dry) nk = String(x.nk || '');
+    else {
+      if (ij >= 0) { try { o = JSON.parse(x.json); } catch (e) {} if (!o || typeof o !== 'object' || Array.isArray(o)) { c.bad++; return; } }
+      if (k === 'product' && (!o.name || !o.sku) || k === 'customer' && (!o.name || !o.phone) || k === 'lead' && !o.phone && !o.email || tab === 'PosDon' && (!o.code || !Array.isArray(o.items))) { c.bad++; return; }
+      nk = posDataNk_(tab, k, tab === 'PosDon' ? o : o || x);
+    }
+    var hId = byId[k + '|' + id], hNk = nk ? byNk[k + '|' + nk] : null, hit = hId || hNk;
+    if (hId && hNk && hId !== hNk) { c.bad++; return; }        // id của dòng này nhưng SKU / SĐT của dòng khác
+    if (dry) { if (hit) c.old++; else { c.add++; put(k, id, nk, {}); } return; }
+    var oid = hit ? hit.v[ii] : id;
+    if (oid !== id) (map[k] = map[k] || {})[id] = oid;
+    if (hit && !over) { c.old++; return; }
+    if (o) {
+      o.id = oid;
+      if (isD && hit && ['product', 'customer', 'ctv', 'lead'].indexOf(k) >= 0) {   // file có thể thiếu cột: phần không có trong file giữ nguyên
+        var was = {}; try { was = JSON.parse(hit.v[ij]) || {}; } catch (e) {}
+        if (k === 'product') {
+          posNormStock_(was);
+          var st = {}; Object.keys(was.stocks || {}).forEach(function (b) { st[b] = was.stocks[b]; });
+          if (r.stock) Object.keys(o.stocks || {}).forEach(function (b) { st[b] = o.stocks[b]; });
+          o.stocks = st; delete o.stock;
+        }
+        Object.keys(o).forEach(function (f) { was[f] = o[f]; }); o = was;
+      }
+      if (!hit && (k === 'customer' || k === 'lead')) {      // dòng mới từ bảng tự làm: bổ sung ngày tạo, chi nhánh
+        if (!o.createdAt) o.createdAt = Date.now();
+        if (!o.branchId && x.fresh) o.branchId = posLeadPickBr_(nv, r.branch);
+        if (k === 'lead' && !o.status) o.status = 'moi';
+      }
+      if (!hit && k === 'product') { o.brand = o.brand || ''; o.barcode = o.barcode || ''; o.cat = o.cat || 'Khác'; }
+      if (k === 'product') { o.price = Math.round(num_(o.price)); o.cost = Math.round(num_(o.cost)); posNormStock_(o); }
+      var js = JSON.stringify(o);
+      if (js.length > 49000) { c.bad++; return; }
+      if (hit && js === hit.v[ij]) { c.same++; return; }
+      x.json = js;
+    }
+    x[idc] = oid;
+    if (isD) { x.updated_at = now; x.updated_by = nv.full_name; }
+    var v = head.map(function (h) { return x[h] === undefined || x[h] === null ? '' : String(x[h]).replace(/^=+/, ''); });
+    if (hit) {
+      var th = head.indexOf('thumb'); if (th >= 0 && !v[th]) v[th] = hit.v[th];
+      if (v.join('\u0001') === hit.v.join('\u0001')) { c.same++; return; }
+      for (var j = 0; j < v.length; j++) hit.v[j] = v[j];
+      if (hit.i >= 0) { if (lo < 0 || hit.i < lo) lo = hit.i; if (hit.i > hi) hi = hit.i; }
+      c.upd++;
+    } else { add.push(v); put(k, id, nk, { v: v, i: -1 }); c.add++; }
+  });
+  if (!dry) {
+    var sh = posSheet_(tab);
+    if (lo >= 0) sh.getRange(lo + 2, 1, hi - lo + 1, head.length).setValues(rows.slice(lo, hi + 1));
+    if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, head.length).setValues(add);
+    if (tab === 'PosDon') posDataSeq_('POS_SEQ', /^DH(\d+)$/, list, 1000);
+    if (tab === 'PosQuy') { posDataSeq_('POS_PT', /^PT(\d+)$/, list, 0); posDataSeq_('POS_PC', /^PC(\d+)$/, list, 0); }
+    _posBr = null;
+  }
+  return { count: cnt, map: map };
+};
+// Số thứ tự đơn / phiếu phải lớn hơn mọi mã vừa tải lên, để đơn mới không trùng mã
+function posDataSeq_(key, re, list, base) {
+  var p = PropertiesService.getScriptProperties(), cur = Number(p.getProperty(key) || base), n = cur;
+  list.forEach(function (x) { var m = String(x.code || '').match(re); if (m && +m[1] > n && +m[1] < 1e9) n = +m[1]; });
+  if (n > cur) p.setProperty(key, String(n));
 }

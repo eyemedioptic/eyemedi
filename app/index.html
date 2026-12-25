@@ -241,7 +241,7 @@ a.btn{color:var(--fg)}a.btn.pri{color:var(--accent-fg)}
 .toast.st{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-left:5px solid var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 16px;max-width:min(360px,calc(100vw - 40px));line-height:1.5;font-weight:400}
 .toast.st-good{border-left-color:var(--good)}.toast.st-warn{border-left-color:var(--warn)}.toast.st-bad{border-left-color:var(--bad)}
 .toast .st-h{font-weight:600;margin-bottom:2px}.toast .pill{margin-left:2px}
-.toast .spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:8px;vertical-align:-1px;animation:tspin .8s linear infinite}@keyframes tspin{to{transform:rotate(360deg)}}
+.toast .spin,#du_prev .spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:8px;vertical-align:-1px;animation:tspin .8s linear infinite}@keyframes tspin{to{transform:rotate(360deg)}}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
 .login .tabs{flex-wrap:wrap;overflow:visible}
 .tabs button{border:0;background:none;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;font-weight:500;color:var(--muted);white-space:nowrap}
@@ -724,9 +724,228 @@ function viewDashboard(el){
   <div class="two">
     <div class="card"><h2>Đơn gần đây</h2><div class="tbl-wrap">${ordersTable(recent)}</div></div>
     <div class="card"><h2>Cần nhập thêm</h2>${low.length?`<div class="tbl-wrap"><table><tbody>${low.map(p=>`<tr><td>${esc(p.name)}<div class="small muted">${esc(p.sku)}</div></td><td class="r">${stockPill(p)}</td></tr>`).join('')}</tbody></table></div><div style="margin-top:12px"><a class="btn sm" href="#kho">Nhập hàng</a></div>`:'<div class="empty">Tồn kho đều ổn.</div>'}</div>
-  </div>`;
-  bindOrderRows(el);
+  </div>${dataCard()}`;
+  bindOrderRows(el);bindDataCard(el);
   $('#goPend',el).onclick=()=>{ordFilter={q:'',range:'all',status:'pending',ch:'all'}};
+}
+
+/* ============ Dữ liệu phần mềm (Tổng quan, CHỈ Admin): tải toàn bộ ra Excel, tải lên từ Excel / Google Sheet, xóa toàn bộ ============
+   Máy chủ: posDataInfo / posDataExport / posDataPut / posDataBackup / posDataWipe (Code.gs 2026-12-25c).
+   File tải về có 2 phần: các tab tiếng Việt để xem và sửa, và các tab gốc PosData, PosDon… (cùng dạng với Sheet máy chủ và bản sao lưu) để tải lên lại không mất gì. */
+let DATA_SRV=false;
+const dataAdmin=()=>SERVER&&DATA_SRV&&!!ME&&ME.role==='admin';
+const dataCard=()=>dataAdmin()?`<div class="card" id="dataCard" style="margin-top:16px"><h2>Dữ liệu phần mềm</h2><div class="small muted" style="margin:2px 0 12px">Chỉ Admin thấy mục này. Áp dụng cho dữ liệu của mọi chi nhánh.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="dt_down">Tải toàn bộ dữ liệu (Excel)</button><button class="btn" id="dt_up">Tải lên từ Excel / Google Sheet</button><button class="btn danger" id="dt_wipe">Xóa toàn bộ dữ liệu</button></div></div>`:'';
+function bindDataCard(el){const c=$('#dataCard',el);if(!c)return;$('#dt_down',c).onclick=e=>dataDownload(e.currentTarget);$('#dt_up',c).onclick=dataUpload;$('#dt_wipe',c).onclick=dataWipe}
+const DT_TABS=['PosData','PosDon','PosKho','PosQuy','ChamCong','LuongNV','LuongThang'];
+/* Nhóm hiện cho người dùng: [khóa, tên, các loại dữ liệu bên trong] */
+const DT_GROUPS=[['product','Sản phẩm và tồn kho',['product']],['customer','Khách hàng',['customer']],['lead','Khách tiềm năng',['lead']],['ctv','Cộng tác viên',['ctv']],['order','Đơn hàng',['PosDon']],['stock','Lịch sử kho',['PosKho']],['cash','Sổ quỹ',['PosQuy','fund']],['contract','Hợp đồng',['contract','wkc']],['work','Lịch làm việc, chấm công, bảng lương',['shift','ChamCong','LuongNV','LuongThang']],['config','Chi nhánh và cài đặt',['branch','shiftca','paydoc','wkcfg','webkenh','booking','inbox']]];
+const dtJson=s=>{try{return JSON.parse(s)}catch(e){return null}};
+const dtDate=t=>{const n=Number(t);if(!n)return '';const d=new Date(n),z=x=>('0'+x).slice(-2);return isNaN(d)?'':`${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`};
+const dtNum=v=>typeof v==='number'?Math.round(v):parseNum(v);
+const DT_ID='ID (không sửa)';
+/* Cột của các tab sửa được: [tiêu đề, đọc, ghi, nhận tiêu đề khác]. brs = [{id,name}] */
+function dtCols(kind,brs){
+  const t=(h,k,re)=>[h,o=>o[k]==null?'':String(o[k]),(o,v)=>{o[k]=String(v).trim()},re],n=(h,k,re)=>[h,o=>o[k]==null||o[k]===''?'':Number(o[k])||0,(o,v)=>{o[k]=dtNum(v)},re];
+  const br=['Chi nhánh',o=>{const b=brs.find(x=>x.id===o.branchId);return b?b.name:o.branchId||''},(o,v)=>{const b=brs.find(x=>norm(x.name).trim()===norm(v).trim());if(b)o.branchId=b.id},/chi nhanh/];
+  const id=[DT_ID,o=>o.id||'',null];
+  if(kind==='product')return [t('Tên sản phẩm','name',/^ten( san pham| hang( hoa)?)?$|^san pham$/),t('Mã SKU','sku',/sku|^ma( san pham| hang| sp)?$/),t('Mã vạch','barcode',/ma vach|barcode/),t('Nhóm hàng','cat',/^nhom|danh muc|loai hang/),t('Thương hiệu','brand',/thuong hieu|nhan hieu|^hang$/),n('Giá bán','price',/^gia( ban.*| le)?$|don gia/),n('Giá 1 hộp','boxPrice',/gia.*hop/),n('Số cái 1 hộp','boxQty',/so cai|quy cach/),n('Giá vốn','cost',/gia von|gia nhap/),
+    ...brs.map((b,i)=>['Tồn: '+b.name,o=>o.stocks&&b.id in o.stocks?Number(o.stocks[b.id])||0:'',(o,v)=>{o.stocks=Object.assign({},o.stocks,{[b.id]:dtNum(v)})},i?null:/^(ton|ton kho|so luong|so luong ton)$/]),id];
+  if(kind==='customer')return [t('Họ tên','name'),t('Số điện thoại','phone'),t('Ghi chú','note'),...RX_KEYS.map(([e,k],i)=>[CUST_COLS[3+i],o=>String(((o.rx||{})[e]||{})[k]||''),(o,v)=>{o.rx=Object.assign({od:{},os:{}},o.rx);o.rx[e]=Object.assign({},o.rx[e],{[k]:String(v).trim()})}]),['PD',o=>String((o.rx||{}).pd||''),(o,v)=>{o.rx=Object.assign({od:{},os:{}},o.rx,{pd:String(v).trim()})}],br,['Ngày tạo',o=>dtDate(o.createdAt),null],id];
+  if(kind==='lead')return [t('Họ tên','name'),t('Số điện thoại','phone'),t('Email','email'),t('Địa chỉ','addr'),t('Nguồn','source'),t('Quan tâm','interest'),t('Sản phẩm quan tâm','product'),t('Độ MP','odPow'),t('Độ MT','osPow'),t('Ghi chú','note'),t('Ngày sinh','birth'),['Trạng thái',o=>(LD_ST[o.status]||LD_ST.moi)[0],(o,v)=>{const k=Object.keys(LD_ST).find(x=>norm(LD_ST[x][0])===norm(v).trim());if(k)o.status=k}],br,['Ngày thêm',o=>dtDate(o.createdAt),null],id];
+  if(kind==='ctv')return [t('Họ tên','name'),t('Số điện thoại','phone'),['Hoa hồng %',o=>Number(o.rate)||0,(o,v)=>{o.rate=Math.max(0,Math.min(100,Number(String(v).replace(',','.'))||0))}],t('Mã giới thiệu','ref'),t('Link bán hàng','link'),id];
+}
+/* Tab chỉ để xem trong file tải về: không đọc khi tải lên */
+const DT_VIEW=['Đọc trước','Đơn hàng','Chi tiết đơn','Lịch sử kho','Sổ quỹ','Lịch làm việc','Chấm công','Nhân viên'];
+const DT_EDIT={product:'Sản phẩm',customer:'Khách hàng',lead:'Khách tiềm năng',ctv:'Cộng tác viên'};
+
+/* ---- Tải về ---- */
+async function dtFetchAll(say){
+  const info=await api('posDataInfo'),tabs={};
+  const total=DT_TABS.reduce((a,t)=>a+(info.tabs[t]||0),0);let got=0;
+  for(const t of DT_TABS){let from=2;tabs[t]={head:[],rows:[]};
+    do{const d=await api('posDataExport',{tab:t,from});tabs[t].head=d.head;tabs[t].rows.push(...d.rows);got+=d.rows.length;from=d.next;say(`Đang lấy dữ liệu ${got.toLocaleString('vi-VN')} / ${total.toLocaleString('vi-VN')} dòng…`)}while(from)}
+  return {info,tabs};
+}
+function dtWorkbook(X,info,tabs){
+  const wb=X.utils.book_new(),brs=info.branches,live=brs.filter(b=>!b.deleted),bn=id=>(brs.find(b=>b.id===id)||{name:id||''}).name;
+  const add=(name,rows,w)=>{const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=(rows[0]||[]).map((h,i)=>({wch:w&&w[i]||Math.min(32,Math.max(10,String(h).length+2))}));if(rows.length>1)ws['!autofilter']={ref:ws['!ref']};X.utils.book_append_sheet(wb,ws,name)};
+  const cut=s=>String(s==null?'':s).slice(0,32000);
+  const by={};tabs.PosData.rows.forEach(r=>{const o=dtJson(r[4]);if(o)(by[r[0]]=by[r[0]]||[]).push(o)});
+  const obj=t=>tabs[t].rows.map(r=>{const o={};tabs[t].head.forEach((h,i)=>o[h]=r[i]);return o});
+  const orders=obj('PosDon').map(r=>dtJson(r.json)).filter(Boolean),custs=new Map((by.customer||[]).map(c=>[c.id,c])),prods=new Map((by.product||[]).map(p=>[p.id,p])),staff=new Map(info.staff.map(s=>[s.id,s]));
+  const cnt=[['Sản phẩm',(by.product||[]).length],['Khách hàng',(by.customer||[]).length],['Khách tiềm năng',(by.lead||[]).length],['Cộng tác viên',(by.ctv||[]).length],['Đơn hàng',orders.length],['Lịch sử kho',tabs.PosKho.rows.length],['Phiếu sổ quỹ',tabs.PosQuy.rows.length],['Chấm công',tabs.ChamCong.rows.length],['Nhân viên',info.staff.length]];
+  add('Đọc trước',[['DỮ LIỆU PHẦN MỀM BÁN HÀNG EYEMEDI',''],['Tải lúc',dtDate(Date.now())],['Người tải',ME.full_name],['',''],...cnt,['',''],['Cách dùng',''],['1','Sửa hoặc thêm dòng được ở 4 tab: Sản phẩm, Khách hàng, Khách tiềm năng, Cộng tác viên. Dòng mới thì để trống cột '+DT_ID+'. Muốn chỗ đã sửa có tác dụng, khi tải lên chọn "Thêm mới và cập nhật dữ liệu đã có theo file".'],['2','Các tab tiếng Việt còn lại chỉ để xem, sửa ở đó không có tác dụng khi tải lên.'],['3','Các tab PosData, PosDon, PosKho, PosQuy, ChamCong, LuongNV, LuongThang là dữ liệu gốc. Đừng sửa hoặc xóa nếu còn muốn tải file này lên lại.'],['4','File có thông tin khách hàng và doanh thu, hãy cất ở nơi an toàn. File không có mật khẩu nhân viên.']],[24,110]);
+  Object.keys(DT_EDIT).forEach(k=>{const cols=dtCols(k,live);add(DT_EDIT[k],[cols.map(c=>c[0]),...(by[k]||[]).map(o=>cols.map(c=>{const v=c[1](o);return typeof v==='string'?cut(v):v}))])});
+  const oc=o=>custs.get(o.customerId)||{};
+  add('Đơn hàng',[['Mã đơn','Ngày','Chi nhánh','Kênh','Trạng thái','Nhân viên','Khách hàng','Số điện thoại','Địa chỉ giao','Sản phẩm','Tạm tính','Giảm giá','Phí giao','Tổng tiền','Đã thu','Ghi chú'],...orders.map(o=>[o.code||'',dtDate(o.date),o.branchName||bn(o.branchId),CHANNELS[o.channel]||o.channel||'',(STATUS[o.status]||[o.status||''])[0],o.staffName||'',oc(o).name||o.customerName||'',oc(o).phone||o.customerPhone||'',cut(o.address),cut((o.items||[]).map(i=>`${i.name} x${i.qty}${uLb(i)}`).join('; ')),Number(o.subtotal)||0,Number(o.discount)||0,Number(o.shipFee)||0,Number(o.total)||0,Number(o.paid)||0,cut(o.note)])]);
+  add('Chi tiết đơn',[['Mã đơn','Ngày','Tên sản phẩm','Mã SKU','Đơn vị','Số lượng','Giá bán','Giá vốn','Thành tiền'],...orders.flatMap(o=>(o.items||[]).map(i=>[o.code||'',dtDate(o.date),i.name||'',i.sku||'',uLb(i).trim(),Number(i.qty)||0,Number(i.price)||0,Number(i.cost)||0,(Number(i.price)||0)*(Number(i.qty)||0)]))]);
+  const KT={nhap:'Nhập kho',kiem:'Kiểm / chỉnh kho',ban:'Bán hàng',huy:'Hủy đơn',chuyen:'Chuyển kho'};
+  add('Lịch sử kho',[['Thời gian','Chi nhánh','Sản phẩm','Mã SKU','Số lượng','Loại','Ghi chú','Nhân viên'],...obj('PosKho').map(k=>{const p=prods.get(k.product_id)||{};return [dtDate(k.created_at),bn(k.branch),p.name||'(đã xóa)',p.sku||'',Number(k.qty)||0,KT[k.type]||k.type,k.note,k.staff_name]})]);
+  const fn=id=>((by.fund||[]).find(f=>f.id===id)||{name:{tien_mat:'Tiền mặt',ngan_hang:'Ngân hàng'}[id]||id}).name;
+  add('Sổ quỹ',[['Số phiếu','Ngày','Loại','Quỹ','Khoản mục','Số tiền','Ghi chú','Mã đơn / tham chiếu','Nhân viên','Chi nhánh','Trạng thái'],...obj('PosQuy').map(x=>[x.code,dtDate(x.date),x.type==='thu'?'Thu':'Chi',fn(x.fund),x.category,Number(x.amount)||0,x.note,x.ref,x.staff_name,bn(x.branch),x.status==='ok'?'':'Đã hủy'])]);
+  add('Lịch làm việc',[['Ngày','Nhân viên','Ca','Từ','Đến','Trạng thái'],...(by.shift||[]).map(s=>[s.date||'',s.staffName||(staff.get(s.staffId)||{}).full_name||'',s.ca==='gio'?'Theo giờ':s.ca||'',s.in||'',s.out||'',s.status==='ok'?'Đã duyệt':s.status==='pending'?'Chờ duyệt':s.status||''])]);
+  add('Chấm công',[['Ngày','Giờ','Nhân viên','Loại','Chi nhánh','Ảnh'],...obj('ChamCong').map(x=>[x.date,x.time,x.staff_name,x.type==='in'?'Vào':x.type==='out'?'Ra':x.type,bn(x.branch),x.file_url])]);
+  add('Nhân viên',[['Họ tên','Số điện thoại','Tên đăng nhập','Vai trò','Trạng thái','Chi nhánh','Quyền'],...info.staff.map(s=>[s.full_name,s.phone,s.username,ROLE_LABEL[s.role]||s.role,(NV_STATUS[s.status]||[s.status])[0],(s.branches||[]).map(bn).join(', '),(s.perms||[]).map(p=>PERM_LABEL[p]||p).join('; ')])]);
+  /* Tab gốc: 1 ô Excel chứa tối đa 32.767 ký tự nên JSON dài được cắt sang cột json_2 */
+  DT_TABS.forEach(t=>{const h=tabs[t].head,ij=h.indexOf('json');add(t,[ij<0?h:[...h,'json_2'],...tabs[t].rows.map(r=>{if(ij<0)return r.map(cut);const j=r[ij],a=r.slice();a[ij]=j.slice(0,32000);a.push(j.slice(32000));return a})],h.map(()=>14))});
+  return wb;
+}
+async function dataDownload(btn){
+  const tx=btn.textContent;btn.disabled=true;
+  try{const X=await loadXlsx(),d=await dtFetchAll(s=>btn.textContent=s);btn.textContent='Đang tạo file Excel…';await new Promise(r=>setTimeout(r,30));
+    const n=new Date(),z=x=>('0'+x).slice(-2);X.writeFile(dtWorkbook(X,d.info,d.tabs),`eyemedi-toan-bo-du-lieu-${n.getFullYear()}-${z(n.getMonth()+1)}-${z(n.getDate())}-${z(n.getHours())}${z(n.getMinutes())}.xlsx`,{compression:true});
+    toast('Đã tải toàn bộ dữ liệu về máy')}
+  catch(e){toast(e.message,{ms:6000})}
+  btn.disabled=false;btn.textContent=tx;
+}
+
+/* ---- Tải lên ---- */
+/* sheets: [{name,rows(chữ hiển thị),raw(giá trị)}] → {recs:{loại:[{tab,row,o,nk}]}, skip:[tab bỏ qua], bad} */
+function dtParse(sheets,brs){
+  const recs={},skip=[];let bad=0;const live=brs.filter(b=>!b.deleted),push=(k,x)=>(recs[k]=recs[k]||[]).push(x),byId={};
+  const isRaw=s=>DT_TABS.includes(s.name)&&(s.rows[0]||[]).map(String).includes(s.name==='LuongNV'?'staff_id':'id');
+  const cell=v=>v==null?'':String(v);
+  sheets.filter(isRaw).forEach(s=>{const h=s.rows[0].map(String),ij=h.indexOf('json'),i2=h.indexOf('json_2'),idc=h.indexOf(s.name==='LuongNV'?'staff_id':'id'),ik=h.indexOf('kind');
+    s.rows.slice(1).forEach(r=>{if(!cell(r[idc]))return;const row={};h.forEach((x,i)=>{if(x&&x!=='json_2')row[x]=cell(r[i])});
+      let o=null;if(ij>=0){o=dtJson(cell(r[ij])+(i2>=0?cell(r[i2]):''));if(!o){bad++;return}delete row.json}
+      const k=s.name==='PosData'?cell(r[ik]):s.name,x={tab:s.name,row,o};push(k,x);if(DT_EDIT[k])byId[k+'|'+row.id]=x})});
+  sheets.filter(s=>!isRaw(s)).forEach(s=>{
+    const h=(s.rows[0]||[]).map(v=>norm(cell(v)).replace(/\s+/g,' ').trim());if(!h.some(Boolean)||s.rows.length<2)return;
+    const has=re=>h.some(v=>re.test(v));let kind=Object.keys(DT_EDIT).find(k=>norm(DT_EDIT[k])===norm(s.name).trim());
+    const mine=h.includes(norm(DT_ID));
+    const view=DT_VIEW.includes(s.name);
+    if(view)kind='';else if(!mine){if(/don hang|chi tiet don/.test(norm(s.name))||has(/^ma don/))kind='';
+      else if(!kind)kind=has(/sku|^ma( san pham| hang| sp)?$/)&&has(/^ten|^san pham$/)?'product':has(/dien thoai|sdt|so dt|phone|mobile/)?(/tiem nang|lead/.test(norm(s.name))||has(/quan tam|^nguon/)?'lead':'customer'):''}
+    if(!kind){if(!view||!sheets.some(isRaw))skip.push(s.name||'Trang 1');return}
+    if(!mine&&(kind==='customer'||kind==='lead')){   // file tự làm: dùng bộ đọc sẵn có của Khách hàng / Khách tiềm năng
+      const p=kind==='customer'?rowsToCustomers(s.rows):rowsToLeads(s.rows);bad+=p.bad;
+      p.items.forEach(it=>{const o={};Object.keys(it).forEach(k=>{if(it[k]!=null&&it[k]!=='')o[k]=it[k]});push(kind,{tab:'PosData',row:{kind,id:uid()},o,fresh:true})});return}
+    const cols=dtCols(kind,live),ix=cols.map(c=>{const i=h.indexOf(norm(c[0]));return i>=0||mine||!c[3]?i:h.findIndex(v=>c[3].test(v))}),iid=h.indexOf(norm(DT_ID));
+    s.rows.slice(1).forEach((r,ri)=>{const rr=(s.raw||s.rows)[ri+1]||r;if(!r.some(v=>cell(v).trim()))return;
+      const id=iid>=0?cell(r[iid]).trim():'',hit=id&&byId[kind+'|'+id],o=hit?hit.o:{};
+      cols.forEach((c,ci)=>{const i=ix[ci];if(i<0||!c[2])return;const v=rr[i]==null?'':rr[i],now=c[1](o);
+        if(cell(v).trim()===cell(now).trim()||(typeof now==='number'&&dtNum(v)===Math.round(now)&&cell(v).trim()!==''))return;   // không đổi
+        if(!hit&&cell(v).trim()==='')return;
+        if(hit&&typeof now==='number'&&cell(v).trim()==='')return;                                                             // xóa trắng ô số: giữ giá trị cũ
+        c[2](o,v)});
+      if(!hit)push(kind,{tab:'PosData',row:{kind,id:id||uid()},o,fresh:true})})});
+  /* Chuẩn hóa SĐT, bổ sung trường bắt buộc cho dòng mới, bỏ dòng thiếu thông tin */
+  ['customer','lead','ctv','product'].forEach(k=>{if(!recs[k])return;recs[k]=recs[k].filter(x=>{const o=x.o;
+    if(k!=='product'&&o.phone)o.phone=normPhone(o.phone).replace(/^([1-9]\d{8})$/,'0$1');
+    if(k==='product'?!(o.name&&o.sku):k==='ctv'?!o.name:k==='lead'?!(o.phone||o.email):!o.phone){bad++;return false}
+    if(x.fresh){o.id=x.row.id;
+      if(k==='product'){o.service=o.cat==='Dịch vụ'}
+      else if(!o.name)o.name=k==='customer'?'Khách '+o.phone:o.phone||o.email}
+    return true})});
+  Object.keys(recs).forEach(k=>recs[k].forEach(x=>{const o=x.o||x.row;x.nk=k==='product'?String(o.sku||'').trim().toLowerCase():k==='customer'||k==='ctv'?o.phone||'':k==='lead'?o.phone||String(o.email||'').trim().toLowerCase():k==='PosDon'||k==='PosQuy'?String(o.code||'').trim():''}));
+  return {recs,skip,bad};
+}
+async function dtReadFile(f){
+  if(!/\.(xlsx|xlsm|xls)$/i.test(f.name)){const rows=parseDelim(await f.text());return [{name:f.name.replace(/\.[^.]+$/,''),rows}]}
+  const X=await loadXlsx(),wb=X.read(await f.arrayBuffer(),{type:'array'});
+  return wb.SheetNames.map(n=>{const ws=wb.Sheets[n],raw=DT_TABS.includes(n),g=r=>X.utils.sheet_to_json(ws,{header:1,raw:r,defval:'',blankrows:true});return raw?{name:n,rows:g(true)}:{name:n,rows:g(false),raw:g(true)}});
+}
+async function dtReadSheet(url,say){
+  const out=[];let tabs=null,i=0;
+  const page=async tab=>{let from=2,rows=[],d;do{d=await api('posLeadSheetRead',{url,tab,from});rows=rows.concat(from===2?d.rows:d.rows.slice(1));from=d.next;say(`Đang đọc ${d.tab||'Sheet'}: ${Math.max(0,rows.length-1).toLocaleString('vi-VN')} / ${(d.total||0).toLocaleString('vi-VN')} dòng…`)}while(from);return {d,rows}};
+  const first=await api('posLeadSheetRead',{url,from:2});tabs=first.tabs||[];
+  if(!tabs.length){const p=await page('');return [{name:p.d.name||'Google Sheet',rows:p.rows}]}
+  for(const t of tabs){const p=await page(t);out.push({name:t,rows:p.rows});i++}
+  return out;
+}
+const dtKinds=(recs,on)=>DT_GROUPS.filter(g=>!on||on.has(g[0])).flatMap(g=>g[2].filter(k=>recs[k]&&recs[k].length));
+/* Thứ tự gửi: chi nhánh và danh mục trước, đơn và phiếu sau để nối đúng mã khách, mã sản phẩm */
+const DT_ORDER=['branch','shiftca','paydoc','wkcfg','webkenh','fund','product','customer','ctv','lead','contract','wkc','shift','booking','inbox'];
+function dtUploadJob(recs,on){const ks=dtKinds(recs,on);return ks.sort((a,b)=>{const r=k=>{const i=DT_ORDER.indexOf(k);return i<0?99:i};return r(a)-r(b)})}
+async function dtSend(recs,kinds,opt,say){
+  const map={product:{},customer:{},ctv:{}},sum={add:0,upd:0,same:0,old:0,bad:0};
+  const total=kinds.reduce((a,k)=>a+recs[k].length,0);let done=0;
+  const relink=(k,x)=>{const mp=map.product,mc=map.customer,o=x.o;
+    if(k==='PosKho'&&mp[x.row.product_id])x.row.product_id=mp[x.row.product_id];
+    if(k==='PosDon'&&o){if(mc[o.customerId]){o.customerId=mc[o.customerId];x.row.customer_id=o.customerId}if(map.ctv[o.ctvId])o.ctvId=map.ctv[o.ctvId];(o.items||[]).forEach(i=>{if(mp[i.pid])i.pid=mp[i.pid]})}
+    if(k==='lead'&&o&&mc[o.customerId])o.customerId=mc[o.customerId]};
+  for(const k of kinds){const list=recs[k];let i=0;
+    while(i<list.length){const rows=[];let size=0;
+      while(i<list.length&&rows.length<800&&size<2500000){const x=list[i];relink(k,x);
+        const r=x.o?{...x.row,...(x.fresh?{fresh:true}:{}),json:JSON.stringify(x.o)}:x.row;size+=x.o?r.json.length+200:300;rows.push(r);i++}
+      const d=await api('posDataPut',{tab:list[0].tab,rows,mode:opt.over?'over':'add',stock:!!opt.stock,branch:CUR_BR});
+      Object.values(d.count).forEach(c=>Object.keys(sum).forEach(f=>sum[f]+=c[f]||0));
+      Object.keys(d.map||{}).forEach(mk=>map[mk]&&Object.assign(map[mk],d.map[mk]));
+      done+=rows.length;say(`Đang tải lên ${done.toLocaleString('vi-VN')} / ${total.toLocaleString('vi-VN')} dòng…`)}}
+  return sum;
+}
+async function dataUpload(){
+  let info;try{info=await api('posDataInfo')}catch(e){toast(e.message);return}
+  let P=null,CNT=null,busy=false;
+  modal(`<h2>Tải lên dữ liệu từ Excel / Google Sheet</h2>
+    <div class="small muted">Nhận file đã tải từ nút "Tải toàn bộ dữ liệu", Sheet sao lưu của phần mềm, hoặc bảng sản phẩm / khách hàng tự làm (dòng đầu là tiêu đề cột).</div>
+    <label class="f">Chọn file Excel hoặc CSV<input type="file" id="du_file" accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt"></label>
+    <label class="f">Hoặc dán link Google Sheet<span style="display:flex;gap:8px"><input id="du_url" placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1;min-width:0"><button type="button" class="btn" id="du_read">Đọc Sheet</button></span></label>
+    ${info.backups.length?`<details class="small"><summary>Bản sao lưu phần mềm đã tự tạo (${info.backups.length})</summary><div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">${info.backups.map((b,i)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:180px">${esc(b.at.slice(0,16))} · ${esc(b.why)} · ${Number(b.rows).toLocaleString('vi-VN')} dòng</span><a href="${esc(b.url)}" target="_blank" rel="noopener">Mở Sheet</a><button type="button" class="btn sm" data-bk="${i}">Dùng bản này</button></div>`).join('')}</div></details>`:''}
+    <div id="du_prev"></div>
+    <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn pri" id="du_ok" disabled>Tải lên</button></div>`,
+  {wide:true,onMount:(m,close)=>{
+    const pv=$('#du_prev',m),ok=$('#du_ok',m),say=s=>{pv.innerHTML=`<div class="empty"><span class="spin"></span> ${esc(s)}</div>`};
+    const lock=v=>{busy=v;$$('#du_file,#du_url,#du_read,[data-bk]',m).forEach(x=>x.disabled=v)};
+    const load=async read=>{if(busy)return;lock(true);ok.disabled=true;P=null;say('Đang đọc dữ liệu…');
+      try{const sheets=await read();await new Promise(r=>setTimeout(r,20));const p=dtParse(sheets,info.branches);
+        if(!dtKinds(p.recs).length)throw new Error('Không tìm thấy dữ liệu nhận được. Kiểm tra dòng đầu là tiêu đề cột: sản phẩm cần Tên sản phẩm và Mã SKU, khách hàng cần Họ tên và Số điện thoại.');
+        CNT={};for(const k of dtUploadJob(p.recs)){const l=p.recs[k];say('Đang so với dữ liệu trên phần mềm…');
+          for(let i=0;i<l.length;i+=10000){const d=await api('posDataPut',{tab:l[0].tab,dry:true,rows:l.slice(i,i+10000).map(x=>({[l[0].tab==='LuongNV'?'staff_id':'id']:x.row.id||x.row.staff_id,...(l[0].tab==='PosData'?{kind:k}:{}),nk:x.nk}))});
+            Object.values(d.count).forEach(c=>{const t=CNT[k]=CNT[k]||{add:0,old:0,bad:0};t.add+=c.add;t.old+=c.old;t.bad+=c.bad})}}
+        P=p;show()}
+      catch(e){pv.innerHTML=`<div class="banner" style="margin:0">${esc(ldOld(e).message)}</div>`}
+      lock(false)};
+    const show=()=>{const nf=n=>n.toLocaleString('vi-VN'),gs=DT_GROUPS.map(g=>{const c={add:0,old:0,bad:0};g[2].forEach(k=>CNT[k]&&Object.keys(c).forEach(f=>c[f]+=CNT[k][f]));return {g,c}}).filter(x=>x.c.add+x.c.old+x.c.bad);
+      pv.innerHTML=`<div class="tbl-wrap"><table><thead><tr><th></th><th>Dữ liệu trong file</th><th class="r">Chưa có</th><th class="r">Đã có</th></tr></thead><tbody>${gs.map(({g,c})=>`<tr><td style="width:28px"><input type="checkbox" data-g="${g[0]}" id="dg_${g[0]}" checked></td><td><label for="dg_${g[0]}">${esc(g[1])}</label></td><td class="r num">${nf(c.add)}</td><td class="r num">${nf(c.old)}</td></tr>`).join('')}</tbody></table></div>
+        ${P.bad||gs.some(x=>x.c.bad)?`<div class="small" style="color:var(--warn);margin-top:6px">${nf(P.bad+gs.reduce((a,x)=>a+x.c.bad,0))} dòng bỏ qua vì thiếu hoặc trùng lẫn thông tin (SKU, số điện thoại).</div>`:''}
+        ${P.skip.length?`<div class="small muted" style="margin-top:6px">Không đọc các trang: ${esc(P.skip.join(', '))}.</div>`:''}
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+          <label style="display:flex;gap:8px;align-items:flex-start"><input type="radio" style="width:auto;flex:none;margin-top:4px" name="du_m" value="add" checked><span><b>Chỉ thêm dữ liệu chưa có</b><br><span class="small muted">Dữ liệu đang có trên phần mềm giữ nguyên.</span></span></label>
+          <label style="display:flex;gap:8px;align-items:flex-start"><input type="radio" style="width:auto;flex:none;margin-top:4px" name="du_m" value="over"><span><b>Thêm mới và cập nhật dữ liệu đã có theo file</b><br><span class="small muted">Đơn, khách, giá đã đổi sau khi tải file sẽ về như trong file. Phần mềm tự sao lưu trước.</span></span></label>
+          <label id="du_sw" hidden style="margin-left:24px"><input type="checkbox" style="width:auto" id="du_stock"> Ghi đè cả số tồn kho theo file</label></div>
+        <div class="small muted" style="margin-top:8px">Tải lên đơn hàng không trừ kho và không tự ghi thêm sổ quỹ.</div>`;
+      const upd=()=>{const over=$('input[name=du_m]:checked',m).value==='over';const sw=$('#du_sw',m);sw.hidden=!(over&&$('#dg_product',m)&&$('#dg_product',m).checked);
+        const n=gs.filter(x=>$('#dg_'+x.g[0],m).checked).reduce((a,x)=>a+x.c.add+(over?x.c.old:0),0);ok.disabled=!n;ok.textContent=n?`Tải lên ${nf(n)} dòng`:'Không có gì để thêm'};
+      $$('input',pv).forEach(x=>x.onchange=upd);upd()};
+    $('#du_file',m).onchange=e=>{const f=e.target.files[0];if(f)load(()=>dtReadFile(f))};
+    $('#du_read',m).onclick=()=>{const u=$('#du_url',m).value.trim();if(!u){toast('Dán link Google Sheet');return}load(()=>dtReadSheet(u,say))};
+    $$('[data-bk]',m).forEach(b=>b.onclick=()=>load(()=>dtReadSheet(info.backups[b.dataset.bk].url,say)));
+    ok.onclick=async()=>{if(!P||busy)return;const over=$('input[name=du_m]:checked',m).value==='over',stock=over&&$('#du_stock',m).checked,on=new Set($$('[data-g]',pv).filter(x=>x.checked).map(x=>x.dataset.g)),ks=dtUploadJob(P.recs,on);
+      lock(true);ok.disabled=true;$('.acts [data-close]',m).disabled=true;BG_N++;
+      try{if(over){say('Đang sao lưu dữ liệu hiện tại…');await api('posDataBackup',{why:'trước khi tải lên ghi đè'})}
+        const s=await dtSend(P.recs,ks,{over,stock},say);say('Đang tải lại phần mềm…');await dtReload();
+        const nf=n=>n.toLocaleString('vi-VN');close();route();toast(`Đã thêm ${nf(s.add)} dòng${over?`, cập nhật ${nf(s.upd)} dòng`:''}${s.bad?`, bỏ qua ${nf(s.bad)} dòng lỗi`:''}`,{ms:6000})}
+      catch(e){pv.innerHTML=`<div class="banner" style="margin:0">Tải lên bị dừng: ${esc(e.message)}. Phần đã tải vẫn được giữ, chọn lại file và bấm Tải lên lần nữa để tiếp tục.</div>`;P=null;lock(false);const c=$('.acts [data-close]',m);if(c)c.disabled=false;$('#du_file',m).value=''}
+      finally{BG_N--}};
+  }});
+}
+/* Bỏ các bộ nhớ tạm trên máy rồi lấy lại dữ liệu từ máy chủ */
+async function dtReload(){CASH=null;LD=null;LD_T=0;cart=EMPTY_CART();await refreshData()}
+
+/* ---- Xóa toàn bộ ---- */
+async function dataWipe(){
+  let info;try{info=await api('posDataInfo')}catch(e){toast(e.message);return}
+  const nf=n=>Number(n||0).toLocaleString('vi-VN'),k=info.kinds,t=info.tabs;
+  const li=[['Sản phẩm và tồn kho',k.product],['Khách hàng',k.customer],['Khách tiềm năng',k.lead],['Cộng tác viên',k.ctv],['Đơn hàng',t.PosDon],['Lịch sử kho',t.PosKho],['Phiếu thu chi (số dư quỹ về 0)',t.PosQuy],['Hợp đồng đã lập, đã ký',(k.contract||0)+(k.wkc||0)],['Lịch làm việc, chấm công, bảng lương tháng',(k.shift||0)+t.ChamCong+t.LuongThang]];
+  modal(`<h2>Xóa toàn bộ dữ liệu trên phần mềm</h2>
+    <div class="banner" style="margin:0;background:var(--bad-soft);color:var(--bad)">Xóa dữ liệu của mọi chi nhánh, trên mọi máy đang dùng phần mềm.</div>
+    <div class="tbl-wrap"><table><thead><tr><th>Sẽ xóa</th><th class="r">Số dòng</th></tr></thead><tbody>${li.map(x=>`<tr><td>${x[0]}</td><td class="r num">${nf(x[1])}</td></tr>`).join('')}</tbody></table></div>
+    <div class="small"><b>Giữ lại:</b> tài khoản nhân viên và mức lương, chi nhánh, tài khoản ngân hàng, cài đặt và kết nối.</div>
+    <div class="small"><b>Sao lưu:</b> phần mềm tự chép toàn bộ sang một Google Sheet mới trước khi xóa. Muốn lấy lại thì bấm "Tải lên từ Excel / Google Sheet" rồi chọn bản sao lưu.</div>
+    <form id="dw_f" style="display:flex;flex-direction:column;gap:12px"><label class="f">Gõ XOA để xác nhận<input id="dw_c" autocomplete="off" autocapitalize="characters"></label>
+    <label class="f">Mật khẩu Admin của bạn<input id="dw_p" type="password" autocomplete="current-password"></label>
+    <div class="small" id="dw_m" style="color:var(--bad)" role="alert"></div>
+    <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn danger" id="dw_ok" disabled>Sao lưu rồi xóa toàn bộ</button></div></form>`,
+  {onMount:(m,close)=>{const ok=$('#dw_ok',m),c=$('#dw_c',m),p=$('#dw_p',m),chk=()=>{ok.disabled=norm(c.value).trim()!=='xoa'||!p.value};c.oninput=p.oninput=chk;
+    $('#dw_f',m).onsubmit=async e=>{e.preventDefault();if(ok.disabled)return;ok.disabled=true;ok.textContent='Đang sao lưu và xóa…';$('#dw_m',m).textContent='';BG_N++;
+      let d;try{d=await api('posDataWipe',{confirm:'XOA',password:p.value})}
+      catch(err){$('#dw_m',m).textContent=err.message+(/Mất kết nối/.test(err.message)?'. Tải lại trang để xem dữ liệu đã xóa chưa.':'');ok.textContent='Sao lưu rồi xóa toàn bộ';p.value='';return}
+      finally{BG_N--}
+      close();try{await dtReload()}catch(err){toast(err.message)}route();
+      modal(`<h2>Đã xóa toàn bộ dữ liệu</h2><div>Đã xóa ${nf(d.removed)} dòng. Bản sao lưu nằm trong Google Drive của tài khoản chủ phần mềm:</div><div><a href="${esc(d.backup.url)}" target="_blank" rel="noopener">${esc(d.backup.name)}</a></div><div class="acts"><button class="btn pri" data-close>Đóng</button></div>`)};
+  }});
 }
 
 /* ============ Bán hàng (POS) ============ */
@@ -3678,7 +3897,7 @@ async function refreshData(){
   if(ME&&ME.role==='admin'&&ME.full_name==='Admin EYEMEDI'){ME.full_name='EYEMEDI';api('posStaffSet',{id:ME.id,full_name:'EYEMEDI'}).catch(()=>{})}
   seenOrders=new Set(S.orders.map(o=>o.id));
   ATT=d.att||null;BRANCHES=d.branches||DEFAULT_BRANCHES;OLD_BR=d.oldBranches||[];MY_BR=d.myBranches||[];BANK_LIST=d.banks||(d.bank?[{id:'tk0',shared:true,branches:[],...d.bank}]:[]);pickBranch();applyStockView();
-  if(!S.products.length&&can('san_pham')&&!AUTO_WEB){AUTO_WEB=true;setTimeout(autoImportWeb,300)}
+  if(!S.products.length&&can('san_pham')&&!AUTO_WEB&&!d.noAutoWeb){AUTO_WEB=true;setTimeout(autoImportWeb,300)}
 }
 // Máy chủ chưa có sản phẩm nào: tự nạp toàn bộ sản phẩm, mã và giá đang bán trên eyemedi.vn
 let AUTO_WEB=false;
@@ -3691,7 +3910,7 @@ async function autoImportWeb(){
 async function boot(){
   const API_URL=window.POS_API||window.CTV_API,hasApi=API_URL&&/^https?:/.test(API_URL);
   if(hasApi){
-    try{const pg=await api('posPing');PING_BR=pg.branches||[];PERMS_ALL=pg.perms||[];BOX_SRV=!!pg.boxUnit;SERVER=true}
+    try{const pg=await api('posPing');PING_BR=pg.branches||[];PERMS_ALL=pg.perms||[];BOX_SRV=!!pg.boxUnit;DATA_SRV=!!pg.dataTools;SERVER=true}
     catch(e){SERVER_NOTE=/không hợp lệ/i.test(e.message)?'Máy chủ chưa được cập nhật mã mới cho phần mềm bán hàng, nên phần mềm đang chạy chế độ một máy: dữ liệu chỉ lưu trên trình duyệt này.':'Chưa kết nối được máy chủ. Phần mềm đang chạy chế độ một máy: dữ liệu chỉ lưu trên trình duyệt này.'}
   }
   if(!SERVER){load();pickBranch();applyStockView();route();return}
