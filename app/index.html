@@ -1140,7 +1140,7 @@ Tuổi chỉ là điểm bắt đầu. Để chính xác:
 ];
 function refractionGuide(){if(SERVER&&!can('kien_thuc')){toast('Bạn chưa được cấp quyền xem Kiến thức khúc xạ');return}
   modal(`<h2>Kiến thức khúc xạ</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['sb','Luyện soi bóng'],['rt','Kết quả soi bóng'],['pd','Tính PD nhìn gần'],['ad','ADD theo tuổi']].map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['sb','Luyện soi bóng'],['rt','Kết quả soi bóng'],['pd','Tính PD nhìn gần'],['ad','ADD theo tuổi']].filter(([k])=>k!=='sb'||can('soi_bong')).map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
 
     <div id="kx_l">${KX.map(([t,h],k)=>`<details class="kx" data-k="${k}"${k?'':' open'} style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">${t}</summary><div class="small kxb" style="margin-top:8px;line-height:1.6">${h}</div></details>`).join('')}</div>
     <div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
@@ -1206,7 +1206,7 @@ function addAgeForm(){
 /* Luyện soi bóng đồng tử (lý thuyết, mô phỏng, ca luyện, kiểm tra): nội dung ở soi-bong.js, tải khi mở */
 let SB_LIB=null;
 function loadSoiBong(){return SB_LIB||(SB_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='soi-bong.js?v=4';s.onload=()=>ok(window.SoiBong);s.onerror=()=>{SB_LIB=null;s.remove();no(new Error('Không tải được mục Luyện soi bóng, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
-function retinoTrain(){if(SERVER&&!can('kien_thuc')){toast('Bạn chưa được cấp quyền xem Kiến thức khúc xạ');return}
+function retinoTrain(){if(SERVER&&!can('soi_bong')){toast('Bạn chưa được cấp quyền Luyện soi bóng đồng tử');return}
   modal(`<h2>Luyện soi bóng đồng tử</h2><div data-sb><div class="empty">Đang tải…</div></div><div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{
     const el=$('[data-sb]',m);loadSoiBong().then(x=>x.mount(el)).catch(e=>{el.innerHTML=`<div class="empty">${esc(e.message)}</div>`})}});
 }
@@ -3584,7 +3584,7 @@ const TKEY='eyemedi_pos_token';
 /* Quay về từ trang đăng nhập Facebook / Threads (nút trong Hộp thư › Nối kênh): giữ code + state, làm sạch địa chỉ */
 (()=>{try{const q=new URLSearchParams(location.search);if(q.get('state')&&(q.get('code')||q.get('error'))){sessionStorage.setItem('ibx_oa',JSON.stringify({code:q.get('code')||'',state:q.get('state'),error:q.get('error_description')||q.get('error')||''}));history.replaceState(null,'',location.pathname+'#hop-thu')}}catch(_){}})();
 const permSort=a=>{const k=Object.keys(PERM_LABEL);return a.slice().sort((x,y)=>(k.indexOf(x)+1||99)-(k.indexOf(y)+1||99))};
-const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',tiem_nang:'Xem, chăm sóc Khách tiềm năng',cong_tac_vien:'Cộng tác viên (xem, thêm, sửa, hoa hồng)',hop_thu:'Chát đa kênh: form web, chatbot, tin nhắn Facebook, Instagram, Threads',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
+const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',soi_bong:'Luyện soi bóng đồng tử',tiem_nang:'Xem, chăm sóc Khách tiềm năng',cong_tac_vien:'Cộng tác viên (xem, thêm, sửa, hoa hồng)',hop_thu:'Chát đa kênh: form web, chatbot, tin nhắn Facebook, Instagram, Threads',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
 const NV_STATUS={pending:['Chờ duyệt','warn'],active:['Đang hoạt động','good'],locked:['Đã khóa','bad']};
 const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
@@ -5266,7 +5266,7 @@ function viewMore(el){
       ['users','Cộng tác viên',()=>{custTab='ctv';goTo('khach-hang')},canCtv()],
       ['chat','Chát đa kênh',()=>goTo('hop-thu'),SERVER&&can('hop_thu'),(NOTICE&&NOTICE.inbox&&NOTICE.inbox.n)||0],
       ['list','Kiến thức khúc xạ',refractionGuide,!SERVER||can('kien_thuc')],
-      ['glasses','Luyện soi bóng đồng tử',retinoTrain,!SERVER||can('kien_thuc')]]],
+      ['glasses','Luyện soi bóng đồng tử',retinoTrain,can('soi_bong')]]],
     ['Quản lý sản phẩm',[
       ['glasses','Sản phẩm',()=>goTo('san-pham'),1],
       ['home','Tồn kho',()=>{stockTab='ton';goTo('kho')},can('kho')],

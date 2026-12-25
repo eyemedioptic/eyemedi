@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-24a';
+var POS_CODE_VERSION = '2026-12-25a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1107,6 +1107,7 @@ function posPublic_(nv) {
 }
 function posAuth_(r, perm) {
   try { if (typeof posMigCtvPerm_ === 'function') posMigCtvPerm_(); } catch (e) {}
+  try { posMigSoiBong_(); } catch (e) {}
   var token = String(r.token || '');
   if (token.length < 40) throw new Error('Phiên đăng nhập hết hạn, vui lòng đăng nhập lại');
   var cache = CacheService.getScriptCache(), id = cache.get('pn_' + token);
@@ -2607,6 +2608,19 @@ POS_PERMS.push('cong_tac_vien');   // xem, thêm, sửa, xóa Cộng tác viên:
 POS_ROLES.quan_ly.push('cong_tac_vien'); POS_ROLES.ban_hang.push('cong_tac_vien');
 /* Chuyển đổi 1 lần: trước đây quyền Khách hàng gồm cả Cộng tác viên. Nhân viên đang có khach_hang được thêm cong_tac_vien
    để không mất quyền; sau đó Admin bỏ tích riêng nếu muốn. */
+POS_PERMS.push('soi_bong');   // Luyện soi bóng đồng tử: Admin chọn hoặc bỏ cho từng nhân viên
+/* Chuyển đổi 1 lần: trước đây quyền Kiến thức khúc xạ gồm cả Luyện soi bóng. Nhân viên đang có kien_thuc được thêm soi_bong. */
+function posMigSoiBong_() {
+  if (posMigSoiBong_.done) return; posMigSoiBong_.done = true;
+  var pr = PropertiesService.getScriptProperties();
+  if (pr.getProperty('POS_MIG_SOI_BONG')) return;
+  var t = posTable_('NhanVien');
+  t.all().forEach(function (nv) {
+    var a = String(nv.perms || '').split(',').map(function (x) { return x.trim(); }).filter(String);
+    if (a.indexOf('kien_thuc') >= 0 && a.indexOf('soi_bong') < 0) { a.push('soi_bong'); t.update(nv, { perms: a.join(',') }); }
+  });
+  pr.setProperty('POS_MIG_SOI_BONG', String(Date.now()));
+}
 function posMigCtvPerm_() {
   if (posMigCtvPerm_.done) return; posMigCtvPerm_.done = true;
   var pr = PropertiesService.getScriptProperties();
