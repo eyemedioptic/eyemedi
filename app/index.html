@@ -191,6 +191,13 @@ main a:not(.btn){color:var(--accent)}
 .mhead{display:flex;align-items:flex-start;gap:8px}.mhead h2{flex:1;margin:0}.mx{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:18px;line-height:1;cursor:pointer;color:var(--muted)}
 .modal .acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .rx{width:100%;border-collapse:collapse}
+.gt{margin-top:8px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.gt .gc{border-top:1px solid var(--line);padding:9px 0}.gt .gc>summary{font-weight:600;color:var(--accent);cursor:pointer}
+.gt p{margin:0 0 8px}.gt ul,.gt ol{margin:0 0 8px 20px;padding:0}.gt h3{font-size:15px;color:var(--accent);margin:16px 0 6px}.gt h4{font-size:14px;margin:12px 0 4px}
+.gt .f{text-align:center;font-weight:600;color:var(--accent)}.gt .cap,.gt .src{font-size:12px;font-style:italic;color:var(--muted)}.gt .cap{text-align:center}
+.gt img{display:block;width:100%;max-width:640px;height:auto;margin:8px auto 4px;background:#fff;border-radius:8px;cursor:zoom-in}
+.gt .bx{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0}.gt .bx>:last-child{margin-bottom:0}
+.gt .bx.g{border-color:var(--muted);background:var(--surface-2)}.gt .bx.k{border-color:var(--good);background:var(--good-soft)}.gt .bx.y{border-color:var(--warn);background:var(--warn-soft)}.gt .bx.r{border-color:var(--bad);background:var(--bad-soft)}.gt .bx summary{cursor:pointer;font-weight:600}.gt .bx[open] summary{margin-bottom:6px}
+.gt .tw{overflow-x:auto;margin:8px 0 12px}.gt table{width:100%;border-collapse:collapse;font-size:13px}.gt th,.gt td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top;overflow-wrap:normal;min-width:72px}.gt th{background:var(--surface-2);text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--fg)}
 .rx.rxcmp th,.rx.rxcmp td{padding:6px 8px;font-size:13px}.rx th,.rx td{border:1px solid var(--line);padding:4px;text-align:center}
 .rx td input{border:0;text-align:center;padding:4px;box-shadow:none}
 .rx th{background:var(--surface-2);font-size:11px}
@@ -1175,12 +1182,20 @@ Tuổi chỉ là điểm bắt đầu. Để chính xác:
 <li><b>Điều chỉnh:</b> người viễn thường cần ADD cao hơn một chút, người cận nhẹ thì thấp hơn. Dùng máy tính 60 cm thì giảm khoảng 0.50 đến 0.75.</li></ul></li></ul>
 <p class="small muted" style="margin-top:6px">Tài liệu lưu hành nội bộ dùng để đào tạo cho nhân viên Eyemedi. Mọi hành vi chia sẻ phát tán, cho tặng hoặc mua bán thông tin tài liệu phải được cho phép.</p>`]
 ];
+/* Giáo trình đào tạo: mỗi mục một tệp trong giao-trinh/, chỉ tải khi mở. Sửa nội dung thì tăng GT_V */
+const GT=[['Giáo trình đo khúc xạ','do-khuc-xa'],['Giáo trình mài lắp tròng kính','mai-lap-kinh'],['Giáo trình kỹ thuật kính áp tròng','kinh-ap-trong']],GT_V=1,GT_DOC={};
+function gtLoad(id){return GT_DOC[id]||(GT_DOC[id]=fetch(`giao-trinh/${id}.html?v=${GT_V}`).then(r=>r.ok?r.text():'').then(t=>{
+  if(!t.includes('class="gc"'))throw 0;
+  return t.replace(/<meta[^>]*>/,'').replace(/<img src="([^"]+)"/g,(_,f)=>`<img data-gtimg src="giao-trinh/anh/${f}"`)})
+  .catch(()=>{delete GT_DOC[id];throw new Error('Không tải được giáo trình, kiểm tra mạng rồi mở lại mục này')}))}
+function gtBind(d){const el=$('.gt',d);d.addEventListener('toggle',()=>{if(!d.open||el.dataset.ok)return;el.innerHTML='<div class="empty">Đang tải…</div>';
+  gtLoad(d.dataset.gt).then(h=>{el.dataset.ok=1;el.innerHTML=h;$$('[data-gtimg]',el).forEach(i=>i.onclick=()=>window.open(i.src,'_blank'))}).catch(e=>{el.innerHTML=`<div class="empty">${esc(e.message)}</div>`})})}
 function refractionGuide(){if(SERVER&&!can('kien_thuc')){toast('Bạn chưa được cấp quyền xem Kiến thức khúc xạ');return}
   modal(`<h2>Kiến thức khúc xạ</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">${[['tr','Đổi toa kính'],['sb','Luyện soi bóng'],['rt','Kết quả soi bóng'],['pd','Tính PD nhìn gần'],['ad','ADD theo tuổi']].filter(([k])=>k!=='sb'||can('soi_bong')).map(([k,l])=>`<button type="button" class="btn" data-kxt="${k}" style="white-space:normal;line-height:1.25;height:auto;min-height:40px">${l}</button>`).join('')}</div>
 
-    <div id="kx_l">${KX.map(([t,h],k)=>`<details class="kx" data-k="${k}"${k?'':' open'} style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">${t}</summary><div class="small kxb" style="margin-top:8px;line-height:1.6">${h}</div></details>`).join('')}</div>
-    <div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{
+    <div id="kx_l">${KX.map(([t,h],k)=>`<details class="kx" data-k="${k}"${k?'':' open'} style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">${t}</summary><div class="small kxb" style="margin-top:8px;line-height:1.6">${h}</div></details>`).join('')}${GT.map(([t,id])=>`<details class="kx" data-gt="${id}" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px"><summary style="font-weight:600;cursor:pointer">${t}</summary><div class="gt"></div></details>`).join('')}</div>
+    <div class="acts"><button type="button" class="btn pri" data-close>Đóng</button></div>`,{wide:true,onMount:(m,close)=>{$$('[data-gt]',m).forEach(gtBind);
     const T={tr:rxConvertForm,sb:retinoTrain,rt:retinoForm,pd:pdNearForm,ad:addAgeForm};$$('[data-kxt]',m).forEach(b=>b.onclick=()=>{close();T[b.dataset.kxt]();
       /* đóng công cụ (kể cả khi chuyển tiếp sang công cụ khác rồi đóng) thì quay lại Kiến thức khúc xạ */
       const ob=new MutationObserver(()=>{if(!document.querySelector('.ov')){ob.disconnect();refractionGuide()}});ob.observe(document.body,{childList:true})})}});
