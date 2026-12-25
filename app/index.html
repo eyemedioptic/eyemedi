@@ -227,7 +227,7 @@ main a:not(.btn){color:var(--accent)}
   .stbl tr{border-bottom:1px solid var(--line);padding:10px 0}.stbl td{border:0!important;padding:3px 0 3px 104px!important;position:relative;text-align:left;min-height:22px}
   .stbl td::before{content:attr(data-l);position:absolute;left:0;top:5px;width:96px;color:var(--muted);font-size:12px}.stbl td.sact{padding:6px 0 0!important}.stbl td.sact::before{display:none}.sperm{min-width:0}}
 .permgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
-.chk{display:flex;gap:8px;align-items:center;font-size:13px}.chk input{width:auto}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px}.chk input{width:auto;flex:none}
 @media (max-width:480px){.permgrid{grid-template-columns:1fr}}
 a.btn{color:var(--fg)}a.btn.pri{color:var(--accent-fg)}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:max(20px,env(safe-area-inset-right,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:6px;z-index:60;font-weight:500}
@@ -447,9 +447,16 @@ const METHODS={cash:'Tiền mặt',bank:'Chuyển khoản',card:'Quẹt thẻ',c
 const CHANNELS={pos:'Tại quầy',facebook:'Facebook',zalo:'Zalo',chatbot:'Chatbot',ctv:'Cộng tác viên',web:'Website',shopee:'Shopee'};
 const STATUS={draft:['Đơn nháp','neu'],pending:['Chờ xác nhận','warn'],pushed:['Đã đẩy vận chuyển','neu'],shipping:['Đang giao hàng','neu'],done:['Hoàn thành','good'],cancelled:['Đã hủy','bad']};
 const PAY_METHODS={cash:'Tiền mặt',bank:'Chuyển khoản',cod:'COD (thu hộ)'};
-let BANK=null;
+let BANK_LIST=[];/* tài khoản nhận chuyển khoản: branches = chi nhánh dùng riêng, shared = dùng cho chi nhánh chưa có tài khoản riêng */
 const BANKS=[['970436','Vietcombank'],['970415','VietinBank'],['970418','BIDV'],['970405','Agribank'],['970407','Techcombank'],['970422','MB Bank'],['970416','ACB'],['970432','VPBank'],['970423','TPBank'],['970403','Sacombank'],['970441','VIB'],['970443','SHB'],['970437','HDBank'],['970448','OCB'],['970426','MSB'],['970440','SeABank'],['970431','Eximbank'],['970449','LPBank'],['970428','Nam A Bank'],['970454','Bản Việt (BVBank, Timo)'],['970452','KienlongBank'],['970425','ABBANK'],['970412','PVcomBank'],['970427','VietABank'],['970409','Bac A Bank'],['970424','Shinhan Bank'],['546034','CAKE by VPBank']];
-const bankInfo=()=>SERVER?BANK:(S.bank||null);
+const bankList=()=>SERVER?BANK_LIST:(S.banks||(S.bank?[{id:'tk0',shared:true,branches:[],...S.bank}]:[]));
+const bankInfo=br=>{const l=bankList(),b=br||firstBr();return l.find(x=>(x.branches||[]).includes(b))||l.find(x=>x.shared)||null};
+/* Dòng nhắc ở giỏ hàng khi chọn Chuyển khoản */
+function bankNote(){
+  if(cart.method!=='bank')return '';
+  const b=bankInfo(CUR_BR);
+  return `<div class="small muted" style="margin-top:6px">${b?`Hóa đơn in mã QR: <b>${esc(b.bankName||'')} · <span class="num">${esc(b.account)}</span></b>`:`Chi nhánh này chưa có tài khoản nhận tiền nên hóa đơn chưa có mã QR.${can('quan_tri')||!SERVER?' <a href="#" id="setBank">Cài đặt ngay</a>':' Nhờ Admin cài ở Thêm › Tài khoản ngân hàng.'}`}</div>`;
+}
 /* Mã VietQR (chuẩn EMVCo/NAPAS) có sẵn số tiền và nội dung chuyển khoản */
 function vietqrPayload(b,amount,info){
   const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
@@ -460,30 +467,60 @@ function vietqrPayload(b,amount,info){
 }
 function qrSvg(text,size){if(typeof qrcode!=='function')return '';const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:Math.max(2,Math.floor((size||180)/(q.getModuleCount()+8))),margin:4,scalable:true})}
 function bankQrBlock(o){
-  const b=bankInfo();if(!b||o.method!=='bank')return '';
+  if(o.method!=='bank')return '';const b=bankInfo(o.branchId);if(!b)return '';
   const svg=qrSvg(vietqrPayload(b,o.total,o.code),180);
   return `<div class="c qrpay" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px">${svg?`<div class="qrimg">${svg}</div>`:''}<div class="num" style="font-weight:700">${esc(b.account)}</div><div class="small">${esc(b.bankName||'')}</div><div class="small">${esc(b.name||'')}</div></div>`;
 }
+/* Danh sách tài khoản nhận chuyển khoản theo chi nhánh */
 function bankForm(){
-  const b=bankInfo()||{};const known=BANKS.some(x=>x[0]===b.bin);
+  const l=bankList(),shared=l.find(x=>x.shared),none=activeBR().filter(b=>!bankInfo(b.id));
   modal(`<h2>Tài khoản nhận chuyển khoản</h2>
-    <div class="small muted">Hóa đơn của đơn chọn Chuyển khoản sẽ in kèm mã VietQR có sẵn số tiền và mã đơn. Khách quét bằng app ngân hàng bất kỳ.</div>
-    <label class="f">Ngân hàng<select id="bk_bin">${BANKS.map(([v,l])=>`<option value="${v}"${v===b.bin?' selected':''}>${l}</option>`).join('')}<option value=""${b.bin&&!known?' selected':''}>Ngân hàng khác (nhập mã BIN)</option></select></label>
+    <div class="small muted">Đơn chọn Chuyển khoản in kèm mã VietQR của tài khoản thuộc chi nhánh bán, có sẵn số tiền và mã đơn.</div>
+    ${l.map(b=>{const names=activeBR().filter(x=>(b.branches||[]).includes(x.id)).map(x=>x.name);
+      return `<div style="display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px"><div style="flex:1;min-width:0"><b>${esc(b.bankName||'')} · <span class="num">${esc(b.account)}</span></b><div class="small">${esc(b.name||'')}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${names.map(n=>`<span class="pill good">${esc(n)}</span>`).join('')}${b.shared?`<span class="pill neu">${names.length?'và các chi nhánh còn lại':'Dùng chung'}</span>`:''}${!names.length&&!b.shared?'<span class="pill warn">Chưa áp dụng chi nhánh nào</span>':''}</div></div>
+        <button class="btn sm" data-bk="${esc(b.id)}">Sửa</button></div>`}).join('')||'<div class="empty">Chưa có tài khoản nào</div>'}
+    ${l.length&&!shared&&none.length?`<div class="small" style="margin-top:10px;color:var(--bad)">Chưa có tài khoản: ${none.map(b=>esc(b.name)).join(', ')}. Hóa đơn ở đây không có mã QR.</div>`:''}
+    <div class="acts" style="margin-top:14px"><button class="btn" data-close>Đóng</button><button class="btn pri" id="bk_add">+ Thêm tài khoản</button></div>`,
+  {onMount:(m,close)=>{
+    $('#bk_add',m).onclick=()=>{close();bankEdit(null)};
+    $$('[data-bk]',m).forEach(x=>x.onclick=()=>{close();bankEdit(l.find(b=>b.id===x.dataset.bk))});
+  }});
+}
+function bankEdit(b0){
+  const l=bankList(),b=b0||{branches:[],shared:!l.length},known=BANKS.some(x=>x[0]===b.bin);
+  const other=f=>{const o=l.find(x=>x.id!==b.id&&f(x));return o?` <span class="muted">(đang dùng ${esc(o.bankName||'')} ${esc(o.account)})</span>`:''};
+  modal(`<h2>${b0?'Sửa tài khoản':'Thêm tài khoản'}</h2>
+    <label class="f">Ngân hàng<select id="bk_bin">${BANKS.map(([v,n])=>`<option value="${v}"${v===b.bin?' selected':''}>${n}</option>`).join('')}<option value=""${b.bin&&!known?' selected':''}>Ngân hàng khác (nhập mã BIN)</option></select></label>
     <label class="f" id="bk_binw"${b.bin&&!known?'':' hidden'}>Mã BIN ngân hàng (6 số)<input id="bk_bin2" inputmode="numeric" value="${b.bin&&!known?esc(b.bin):''}"></label>
     <label class="f">Số tài khoản<input id="bk_acc" inputmode="numeric" value="${esc(b.account||'')}"></label>
     <label class="f">Tên chủ tài khoản<input id="bk_name" value="${esc(b.name||'')}" placeholder="VD: CONG TY TNHH EYEMEDI"></label>
+    <div id="bk_brs" style="display:flex;flex-direction:column;gap:10px;margin-top:4px"><div class="small muted">Áp dụng cho chi nhánh</div>
+      ${activeBR().map(x=>`<label class="chk"><input type="checkbox" value="${esc(x.id)}"${(b.branches||[]).includes(x.id)?' checked':''}><span>${esc(x.name)}${other(o=>(o.branches||[]).includes(x.id))}</span></label>`).join('')}
+      <label class="chk"><input type="checkbox" id="bk_shared"${b.shared?' checked':''}><span>Dùng chung cho các chi nhánh chưa có tài khoản riêng${other(o=>o.shared)}</span></label>
+      <div class="small muted">Mỗi chi nhánh dùng một tài khoản. Tích chi nhánh đang dùng tài khoản khác thì chi nhánh đó chuyển sang tài khoản này.</div></div>
     <div id="bk_prev" class="c"></div>
-    <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="bk_save">Lưu</button></div>`,
+    <div class="acts">${b0?'<button class="btn danger" id="bk_del" style="margin-right:auto">Xóa</button>':''}<button class="btn" id="bk_back">Thôi</button><button class="btn pri" id="bk_save">Lưu</button></div>`,
   {onMount:(m,close)=>{
-    const val=()=>{const sel=$('#bk_bin',m).value;const bin=sel||$('#bk_bin2',m).value.replace(/\D/g,'');return {bin,bankName:sel?BANKS.find(x=>x[0]===sel)[1]:'Ngân hàng '+bin,account:$('#bk_acc',m).value.replace(/[^0-9A-Za-z]/g,''),name:$('#bk_name',m).value.trim().toUpperCase()}};
+    const val=()=>{const sel=$('#bk_bin',m).value;const bin=sel||$('#bk_bin2',m).value.replace(/\D/g,'');return {id:b.id||'',bin,bankName:sel?BANKS.find(x=>x[0]===sel)[1]:'Ngân hàng '+bin,account:$('#bk_acc',m).value.replace(/[^0-9A-Za-z]/g,''),name:$('#bk_name',m).value.trim().toUpperCase(),
+      branches:$$('#bk_brs input:not(#bk_shared)',m).filter(x=>x.checked).map(x=>x.value),shared:$('#bk_shared',m).checked}};
     const prev=()=>{const v=val();$('#bk_binw',m).hidden=!!$('#bk_bin',m).value;$('#bk_prev',m).innerHTML=v.bin.length===6&&v.account.length>=4?`<div class="qrimg" style="margin:auto">${qrSvg(vietqrPayload(v,10000,'THU QR'),160)}</div><div class="small muted">Mã thử 10.000₫. Quét bằng app ngân hàng để kiểm tra tên chủ tài khoản trước khi lưu.</div>`:''};
     ['#bk_bin','#bk_bin2','#bk_acc','#bk_name'].forEach(k=>{$(k,m).oninput=prev;$(k,m).onchange=prev});prev();
-    $('#bk_save',m).onclick=async()=>{const v=val();
+    const done=msg=>{close();toast(msg);if($('#setBank'))renderCart();bankForm()};
+    $('#bk_back',m).onclick=()=>{close();bankForm()};
+    $('#bk_save',m).onclick=async()=>{const v=val(),btn=$('#bk_save',m);
       if(v.bin.length!==6){toast('Chọn ngân hàng hoặc nhập đủ 6 số BIN');return}if(v.account.length<4){toast('Nhập số tài khoản');return}
-      if(SERVER){try{BANK=(await api('posBankSave',{bank:v})).bank}catch(e){oldServerToast(e);return}}
-      else{S.bank=v;save()}
-      close();toast('Đã lưu tài khoản nhận chuyển khoản')}}});
+      if(!v.branches.length&&!v.shared){toast('Chọn ít nhất một chi nhánh áp dụng');return}
+      if(SERVER){btn.disabled=true;try{BANK_LIST=(await api('posBankSet',{bank:v})).banks}catch(e){btn.disabled=false;bankErr(e);return}}
+      else{v.id=v.id||uid();const i=l.findIndex(x=>x.id===v.id),n=l.map(x=>x.id===v.id?v:{...x,shared:x.shared&&!v.shared,branches:(x.branches||[]).filter(k=>!v.branches.includes(k))});if(i<0)n.push(v);S.banks=n;save()}
+      done('Đã lưu tài khoản nhận chuyển khoản')};
+    const d=$('#bk_del',m);d&&(d.onclick=()=>confirmBox(`Xóa tài khoản ${b.bankName||''} ${b.account}? Hóa đơn cũ của chi nhánh dùng tài khoản này sẽ không còn mã QR đó.`,'Xóa',async()=>{
+      if(SERVER){try{BANK_LIST=(await api('posBankDel',{id:b.id})).banks}catch(e){bankErr(e);return}}
+      else{S.banks=l.filter(x=>x.id!==b.id);save()}
+      done('Đã xóa tài khoản')}));
+  }});
 }
+const bankErr=e=>toast(/không hợp lệ$/i.test(e.message)&&/yêu cầu/i.test(e.message)?'Máy chủ chưa cập nhật nên chưa lưu được nhiều tài khoản. Thử lại sau khi máy chủ lên bản mới.':e.message);
 const CARRIERS={spx:'SPX Express',ghn:'Giao Hàng Nhanh',chu_dong:'Vận chuyển chủ động',self:'Shop tự giao'};
 const isPaid=o=>o.cashed===true||(o.cashed===undefined&&o.status==='done');
 const NEW_STATUS={done:'Hoàn thành, đã giao cho khách',pending:'Chờ xác nhận',pushed:'Đẩy vận chuyển',shipping:'Đang giao hàng'};
@@ -844,7 +881,7 @@ function renderCart(){
       <div class="small muted" style="margin-bottom:6px">Hình thức thanh toán</div>
       <div class="seg" id="methods">${Object.entries(PAY_METHODS).map(([k,v])=>`<button data-k="${k}" class="${cart.method===k?'on':''}">${v}</button>`).join('')}</div>
       ${curStat()!=='done'&&cart.method!=='cod'&&!cart.editId?`<label class="chk" style="margin-top:10px"><input type="checkbox" id="paidNow"${cart.paidNow?' checked':''}> Khách đã thanh toán</label>`:''}
-      ${cart.method==='bank'&&!bankInfo()?`<div class="small muted" style="margin-top:6px">Chưa cài tài khoản nhận tiền nên hóa đơn chưa có mã QR.${can('quan_tri')||!SERVER?' <a href="#" id="setBank">Cài đặt ngay</a>':' Nhờ Admin cài ở Thêm › Tài khoản ngân hàng.'}</div>`:''}
+      ${bankNote()}
       ${cart.method==='cod'?'<div class="small muted" style="margin-top:6px">Đơn vị vận chuyển thu tiền khi giao. Đơn được ghi đã thanh toán khi chuyển sang Hoàn thành.</div>':''}
       ${online||shipNeeded()?`<label class="f" style="margin-top:10px">Địa chỉ giao hàng<input id="addr" value="${esc(cart.address)}" placeholder="Số nhà, đường, phường, quận, tỉnh"></label>`:''}
       ${cart.method==='cash'&&!online&&(curStat()==='done'||cart.paidNow)?`<div class="grid2" style="margin-top:10px"><label class="f">Khách đưa<input id="given" value="${esc(cart.given)}" inputmode="numeric" placeholder="${t.total.toLocaleString('vi-VN')}"></label><label class="f">Tiền thừa trả khách<input disabled value="${cart.given?(change>=0?change.toLocaleString('vi-VN')+'₫':'Thiếu '+(-change).toLocaleString('vi-VN')+'₫'):''}"></label></div>`:''}
@@ -1543,7 +1580,7 @@ function cartMHtml(t,cu,change,online){
     <div class="small muted" style="margin:12px 0 6px">Hình thức thanh toán</div>
     <div class="seg" id="methods" style="grid-template-columns:repeat(3,1fr)">${Object.entries(PAY_METHODS).map(([k,v])=>`<button data-k="${k}" class="${cart.method===k?'on':''}">${v}</button>`).join('')}</div>
     ${curStat()!=='done'&&cart.method!=='cod'&&!cart.editId?`<label class="chk" style="margin-top:10px"><input type="checkbox" id="paidNow"${cart.paidNow?' checked':''}> Khách đã thanh toán</label>`:''}
-    ${cart.method==='bank'&&!bankInfo()?`<div class="small muted" style="margin-top:6px">Chưa cài tài khoản nhận tiền nên hóa đơn chưa có mã QR.${can('quan_tri')||!SERVER?' <a href="#" id="setBank">Cài đặt ngay</a>':' Nhờ Admin cài ở Thêm › Tài khoản ngân hàng.'}</div>`:''}
+    ${bankNote()}
     ${cart.method==='cod'?'<div class="small muted" style="margin-top:6px">Đơn vị vận chuyển thu tiền khi giao. Đơn được ghi đã thanh toán khi chuyển sang Hoàn thành.</div>':''}
     ${cart.method==='cash'&&!online&&(curStat()==='done'||cart.paidNow)?`<div class="grid2" style="margin-top:10px;grid-template-columns:1fr 1fr"><label class="f">Khách đưa<input id="given" value="${esc(cart.given)}" inputmode="numeric" placeholder="${t.total.toLocaleString('vi-VN')}"></label><label class="f">Tiền thừa<input disabled value="${cart.given?(change>=0?change.toLocaleString('vi-VN')+'₫':'Thiếu '+(-change).toLocaleString('vi-VN')+'₫'):''}"></label></div>`:''}
   </div>
@@ -3625,7 +3662,7 @@ async function refreshData(){
   S.orders.forEach(o=>{if(o.staffName==='Admin EYEMEDI')o.staffName='EYEMEDI'});
   if(ME&&ME.role==='admin'&&ME.full_name==='Admin EYEMEDI'){ME.full_name='EYEMEDI';api('posStaffSet',{id:ME.id,full_name:'EYEMEDI'}).catch(()=>{})}
   seenOrders=new Set(S.orders.map(o=>o.id));
-  ATT=d.att||null;BRANCHES=d.branches||DEFAULT_BRANCHES;OLD_BR=d.oldBranches||[];MY_BR=d.myBranches||[];BANK=d.bank||null;pickBranch();applyStockView();
+  ATT=d.att||null;BRANCHES=d.branches||DEFAULT_BRANCHES;OLD_BR=d.oldBranches||[];MY_BR=d.myBranches||[];BANK_LIST=d.banks||(d.bank?[{id:'tk0',shared:true,branches:[],...d.bank}]:[]);pickBranch();applyStockView();
   if(!S.products.length&&can('san_pham')&&!AUTO_WEB){AUTO_WEB=true;setTimeout(autoImportWeb,300)}
 }
 // Máy chủ chưa có sản phẩm nào: tự nạp toàn bộ sản phẩm, mã và giá đang bán trên eyemedi.vn

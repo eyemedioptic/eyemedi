@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-25a';
+var POS_CODE_VERSION = '2026-12-25b';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1452,7 +1452,7 @@ API.posLoad = function (r) {
   var nv = posAuth_(r);
   var out = { me: posPublic_(nv), products: posData_('product'), customers: posCustomersFor_(nv),
               ctvs: posData_('ctv'), orders: posOrders_(nv), contracts: posCan_(nv, 'quan_tri') ? posData_('contract') : [],
-              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, shifts: posShifts_(nv), shiftCa: posShiftCa_(), staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String), lich: x.role !== 'admin' && posPerms_(x).indexOf('lich_lam') >= 0 }; }), stockLog: [], branches: posBranches_(), oldBranches: posBranchesAll_().filter(function (b) { return b.deleted; }).map(function (b) { return { id: b.id, name: b.name }; }), myBranches: posMyBranches_(nv), bank: posBank_() };
+              wkc: posData_('wkc').filter(function (c) { return posCan_(nv, 'quan_tri') || c.staffId === nv.id; }), wkcfg: posData_('wkcfg')[0] || {}, shifts: posShifts_(nv), shiftCa: posShiftCa_(), staffNames: posTable_('NhanVien').all().filter(function (x) { return x.status === 'active'; }).map(function (x) { return { id: x.id, name: x.full_name, branches: String(x.branches || '').split(',').filter(String), lich: x.role !== 'admin' && posPerms_(x).indexOf('lich_lam') >= 0 }; }), stockLog: [], branches: posBranches_(), oldBranches: posBranchesAll_().filter(function (b) { return b.deleted; }).map(function (b) { return { id: b.id, name: b.name }; }), myBranches: posMyBranches_(nv), bank: posBank_(), banks: posBanks_() };
   try { out.att = posAttState_(nv); } catch (e) {}
   if (posCan_(nv, 'kho') || posCan_(nv, 'bao_cao')) {
     var ksh = posSheet_('PosKho'), kh = SHEETS.PosKho, kn = ksh.getLastRow() - 1, k = [];
@@ -1849,17 +1849,55 @@ API.posOrderUpdate = function (r) {
   return { order: o, products: updated };
 };
 
-// Tài khoản ngân hàng in mã VietQR trên hóa đơn chuyển khoản (Admin cài đặt)
-function posBank_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('POS_BANK') || 'null'); } catch (e) { return null; } }
-API.posBankSave = function (r) {
-  posAuth_(r, 'quan_tri');
-  var b = r.bank || {}, bin = String(b.bin || '').replace(/\D/g, ''), acc = String(b.account || '').replace(/[^0-9A-Za-z]/g, '');
-  if (!bin && !acc) { PropertiesService.getScriptProperties().setProperty('POS_BANK', 'null'); return { bank: null }; }
+// Tài khoản ngân hàng in mã VietQR trên hóa đơn chuyển khoản (Admin cài đặt).
+// Mỗi tài khoản: branches = chi nhánh dùng riêng; shared = dùng cho chi nhánh chưa có tài khoản riêng.
+// Mỗi chi nhánh chỉ thuộc một tài khoản. Chưa có POS_BANKS thì lấy tài khoản cũ POS_BANK làm tài khoản dùng chung.
+function posBanks_() {
+  var p = PropertiesService.getScriptProperties(), l = null, old = null;
+  try { l = JSON.parse(p.getProperty('POS_BANKS') || 'null'); } catch (e) {}
+  if (l) return l;
+  try { old = JSON.parse(p.getProperty('POS_BANK') || 'null'); } catch (e) {}
+  return old ? [{ id: 'tk0', bin: old.bin, bankName: old.bankName, account: old.account, name: old.name, branches: [], shared: true }] : [];
+}
+function posBanksPut_(l) { PropertiesService.getScriptProperties().setProperty('POS_BANKS', JSON.stringify(l)); return l; }
+// Tài khoản dùng chung: cho app bản cũ chưa biết nhiều tài khoản
+function posBank_() { return posBanks_().filter(function (b) { return b.shared; })[0] || null; }
+function posBankClean_(b) {
+  var bin = String(b.bin || '').replace(/\D/g, ''), acc = String(b.account || '').replace(/[^0-9A-Za-z]/g, '');
   if (bin.length !== 6) throw new Error('Mã ngân hàng (BIN) phải gồm 6 số');
   if (acc.length < 4 || acc.length > 19) throw new Error('Số tài khoản không hợp lệ');
-  var v = { bin: bin, bankName: clean_(b.bankName, 60), account: acc, name: clean_(b.name, 60).toUpperCase() };
-  PropertiesService.getScriptProperties().setProperty('POS_BANK', JSON.stringify(v));
-  return { bank: v };
+  return { bin: bin, bankName: clean_(b.bankName, 60), account: acc, name: clean_(b.name, 60).toUpperCase() };
+}
+API.posBankSet = function (r) {
+  posAuth_(r, 'quan_tri');
+  var b = r.bank || {}, v = posBankClean_(b), l = posBanks_(), ids = posBranches_().map(function (x) { return x.id; });
+  v.branches = (Array.isArray(b.branches) ? b.branches : []).filter(function (x) { return ids.indexOf(x) >= 0; });
+  v.shared = b.shared === true;
+  if (!v.branches.length && !v.shared) throw new Error('Chọn ít nhất một chi nhánh áp dụng');
+  var at = -1;
+  l.forEach(function (x, i) { if (b.id && x.id === b.id) at = i; });
+  if (b.id && at < 0) throw new Error('Tài khoản này đã bị xóa, hãy tải lại trang');
+  if (at < 0 && l.length >= 20) throw new Error('Tối đa 20 tài khoản');
+  v.id = at < 0 ? 'tk' + Utilities.getUuid().slice(0, 8) : b.id;
+  l.forEach(function (x) {
+    x.branches = (x.branches || []).filter(function (k) { return v.branches.indexOf(k) < 0; });
+    if (v.shared) x.shared = false;
+  });
+  if (at < 0) l.push(v); else l[at] = v;
+  return { banks: posBanksPut_(l) };
+};
+API.posBankDel = function (r) {
+  posAuth_(r, 'quan_tri');
+  return { banks: posBanksPut_(posBanks_().filter(function (x) { return x.id !== String(r.id || ''); })) };
+};
+// App bản cũ: chỉ sửa tài khoản dùng chung, giữ nguyên tài khoản riêng của chi nhánh
+API.posBankSave = function (r) {
+  posAuth_(r, 'quan_tri');
+  var v = posBankClean_(r.bank || {}), l = posBanks_(), cur = l.filter(function (x) { return x.shared; })[0];
+  if (!cur) { cur = { id: 'tk' + Utilities.getUuid().slice(0, 8), branches: [], shared: true }; l.push(cur); }
+  Object.keys(v).forEach(function (k) { cur[k] = v[k]; });
+  posBanksPut_(l);
+  return { bank: cur };
 };
 
 // Xóa hẳn đơn: đơn nháp do người tạo xóa; đơn khác chỉ Admin. Hàng trả về kho, phiếu thu/chi tự động của đơn bị xóa khỏi sổ quỹ.
