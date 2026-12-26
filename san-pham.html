@@ -592,6 +592,7 @@ var tm=0;new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){t
 <style id="deal-box-css">.deal-box{display:flex;gap:16px;align-items:center;margin:0 0 18px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#0d2350,#1b3a7a);color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(13,35,80,.25)}.deal-box img{width:150px;height:100px;object-fit:cover;border-radius:10px;flex:none}.deal-txt{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.4}.deal-tag{color:#f5c76b;font-weight:700;font-size:13px}.deal-txt strong{font-size:18px}.deal-more{color:#f5c76b;font-weight:700;margin-top:4px}@media(max-width:600px){.deal-box{flex-direction:column;align-items:stretch}.deal-box img{width:100%;height:auto;aspect-ratio:3/2}}</style>
 <script id="deal-box-js">(function(){function t(){var b=document.getElementById('dealBox');if(b)b.style.display=(typeof activeCategory!=='undefined'&&activeCategory==='Sale & Deal')?'':'none'}var r=window.renderProducts;if(typeof r==='function'){window.renderProducts=function(){var x=r.apply(this,arguments);t();return x};renderProducts=window.renderProducts}document.addEventListener('DOMContentLoaded',t);setTimeout(t,800)})();</script>
 <script src="/tk/dem.js" defer></script>
+<script src="/tk/quay-lai.js" defer></script>
 </body>
 </html>
 
