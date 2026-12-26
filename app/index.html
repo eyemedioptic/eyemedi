@@ -1072,6 +1072,7 @@ function addToCart(p,u){
   renderCart();
 }
 function renderCart(){
+  cartAddrSync();
   const c=$('#cart');if(!c)return;
   const t=cartTotals();const cu=cust(cart.customerId);
   const change=parseNum(cart.given)-t.total;
@@ -2857,7 +2858,7 @@ function leadDetail(l,after){
     <div class="grid2"><label class="f">Nội dung<input id="ld_log" placeholder="VD: đã gọi, khách hẹn cuối tuần qua đo mắt"></label><label class="f">Hẹn gọi lại<input type="date" id="ld_nx" value="${esc(l.nextAt||'')}"></label></div>
     <div style="margin:6px 0 12px"><button class="btn sm pri" id="ld_lg">Lưu ghi chú</button></div>
     ${(l.log||[]).length?`<div class="tbl-wrap" style="max-height:200px;overflow:auto"><table><tbody>${l.log.slice().reverse().map(x=>`<tr><td class="small num" style="white-space:nowrap">${fmtDT(x.at)}</td><td class="small">${esc(x.text)}<div class="muted">${esc(x.by||'')}</div></td></tr>`).join('')}</tbody></table></div>`:''}
-    <div class="acts">${can('kh_xoa')?'<button class="btn" id="ld_del" style="color:var(--bad)">Xóa</button>':''}<span class="grow"></span><button class="btn" id="ld_ed">Sửa</button>${isC?'<button class="btn" id="ld_kh">Xem khách hàng</button>':l.phone?'<button class="btn pri" id="ld_cv">Chuyển thành khách</button>':''}</div>`,
+    <div class="acts">${can('kh_xoa')?'<button class="btn" id="ld_del" style="color:var(--bad)">Xóa</button>':''}<span class="grow"></span><button class="btn" id="ld_ed">Sửa</button>${can('ban_hang')&&(isC||l.phone)?'<button class="btn" id="ld_ord">🛒 Lên đơn hàng</button>':''}${isC?'<button class="btn" id="ld_kh">Xem khách hàng</button>':l.phone?'<button class="btn pri" id="ld_cv">Chuyển thành khách</button>':''}</div>`,
   {wide:true,onMount:(m,close)=>{
     const re=()=>{close();after&&after();const n=LD.find(x=>x.id===l.id);n&&leadDetail(n,after)};
     $$('[data-st]',m).forEach(b=>b.onclick=async()=>{try{await ldSave({id:l.id,status:b.dataset.st});re()}catch(e){toast(e.message)}});
@@ -2870,18 +2871,22 @@ function leadDetail(l,after){
       try{await ldSave({id:l.id,careKeys:I.doneKeys,logText:'Chăm sóc mốc '+I.due+' ngày'+(t?': '+t:'')});re();toast('Đã ghi chăm sóc mốc '+I.due+' ngày')}catch(e){toast(e.message)}});
     $('#ld_ed',m).onclick=()=>{close();leadEdit(l,after)};
     const kh=$('#ld_kh',m);kh&&(kh.onclick=()=>{close();customerDetail(cust(l.customerId))});
+    const lo=$('#ld_ord',m);lo&&(lo.onclick=()=>{if(isC){custToCart(isC,l.addr||'',close);return}
+      const ex=S.customers.find(c=>c.phone===l.phone);
+      confirmBox(ex?`Số ${l.phone} đã là khách "${ex.name}". Gắn khách tiềm năng này với khách đó rồi lên đơn?`:`Chuyển ${l.name} (${l.phone}) thành khách hàng rồi lên đơn?`,'Lên đơn',()=>leadConvert(l,()=>{close();after&&after()},true))});
     const cv=$('#ld_cv',m);cv&&(cv.onclick=()=>{const ex=S.customers.find(c=>c.phone===l.phone);
       confirmBox(ex?`Số ${l.phone} đã là khách "${ex.name}". Gắn khách tiềm năng này với khách đó?`:`Thêm ${l.name} (${l.phone}) vào danh sách khách hàng?`,ex?'Gắn với khách':'Chuyển thành khách',()=>leadConvert(l,()=>{close();after&&after()}))});
     const dl=$('#ld_del',m);dl&&(dl.onclick=()=>confirmBox(`Xóa khách tiềm năng ${l.name}?`,'Xóa',async()=>{
       try{if(SERVER)await api('posLeadDelete',{id:l.id});LD.splice(LD.findIndex(x=>x.id===l.id),1);if(!SERVER)ldLocal();close();after&&after();toast('Đã xóa')}catch(e){toast(ldOld(e).message)}}));
   }});
 }
-async function leadConvert(l,after){
+async function leadConvert(l,after,order){
   try{let c,created;
     if(SERVER){const r=await api('posLeadConvert',{id:l.id,branch:CUR_BR});upsert(LD,r.lead);c=r.customer;created=r.created;if(c)upsert(S.customers,c)}
     else{c=S.customers.find(x=>x.phone===l.phone);created=!c;if(!c){c={id:uid(),createdAt:Date.now(),name:l.name,phone:l.phone,note:[l.interest,l.note].filter(Boolean).join(' · '),branchId:l.branchId||custBr(),source:'Khách tiềm năng'};S.customers.push(c)}
       Object.assign(l,{status:'chuyen',customerId:c.id,updatedAt:Date.now()});ldLocal()}
-    after&&after();toast(created?'Đã thêm '+l.name+' vào Khách hàng':'Đã gắn với khách hàng có sẵn');
+    after&&after();if(order&&c){custToCart(c,l.addr||'');return}
+    toast(created?'Đã thêm '+l.name+' vào Khách hàng':'Đã gắn với khách hàng có sẵn');
   }catch(e){toast(ldOld(e).message)}
 }
 async function leadExport(){
@@ -3255,8 +3260,9 @@ function viewCustomers(el){
     const base=S.customers.filter(c=>(bf==='all'||(bf==='none'?!c.branchId:c.branchId===bf))).map(c=>({c,s:stats(c.id)}));base.forEach(x=>x.due=careDue(x.c,x.s.last));
     $('#ccareN',el).textContent='('+base.filter(x=>x.due).length+')';{const k=$('#khCnt');k&&(k.textContent=base.length.toLocaleString('vi-VN'))}
     const list=base.filter(x=>(!custCare||x.due)&&(!q||norm(x.c.name+' '+x.c.phone).includes(q))).sort(custCare?(a,b)=>a.s.last-b.s.last:(a,b)=>((b.c.createdAt||0)-(a.c.createdAt||0))||(b.s.sum-a.s.sum));
-    $('#clist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th>${allC?'<th>Chi nhánh</th>':''}<th class="r">Số đơn</th><th class="r">Tổng chi tiêu</th><th>Mua gần nhất</th><th>Đơn kính</th></tr></thead><tbody>${list.map(({c,s,due})=>`<tr class="click" data-cid="${c.id}"><td><b>${esc(c.name)}</b></td><td class="num" style="white-space:nowrap">${esc(c.phone)}${phoneLinks(c.phone,false,!!due)}</td>${allC?`<td class="small">${c.branchId?esc(brName(c.branchId)):'<span class="muted">Chưa gắn</span>'}</td>`:''}<td class="r num">${s.n}</td><td class="r num"><b>${money(s.sum)}</b></td><td class="num">${s.last?fmtDate(s.last):'—'}${due?' <span class="pill bad">Tái đo kính</span>':''}</td><td>${c.rx?'<span class="pill good">Có</span>':'<span class="pill neu">Chưa</span>'}</td></tr>`).join('')}</tbody></table></div>`:(custCare?'<div class="empty">Không có khách nào cần tái đo kính.</div>':'<div class="empty">Chưa có khách hàng.</div>');
+    $('#clist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th>${allC?'<th>Chi nhánh</th>':''}<th class="r">Số đơn</th><th class="r">Tổng chi tiêu</th><th>Mua gần nhất</th><th>Đơn kính</th></tr></thead><tbody>${list.map(({c,s,due})=>`<tr class="click" data-cid="${c.id}"><td><b>${esc(c.name)}</b></td><td class="num" style="white-space:nowrap">${esc(c.phone)}${phoneLinks(c.phone,false,!!due)}${can('ban_hang')?` <button class="btn sm pri" data-ord="${c.id}" title="Lên đơn hàng cho khách này">🛒 Lên đơn</button>`:''}</td>${allC?`<td class="small">${c.branchId?esc(brName(c.branchId)):'<span class="muted">Chưa gắn</span>'}</td>`:''}<td class="r num">${s.n}</td><td class="r num"><b>${money(s.sum)}</b></td><td class="num">${s.last?fmtDate(s.last):'—'}${due?' <span class="pill bad">Tái đo kính</span>':''}</td><td>${c.rx?'<span class="pill good">Có</span>':'<span class="pill neu">Chưa</span>'}</td></tr>`).join('')}</tbody></table></div>`:(custCare?'<div class="empty">Không có khách nào cần tái đo kính.</div>':'<div class="empty">Chưa có khách hàng.</div>');
     $$('[data-cid]',el).forEach(r=>r.onclick=()=>customerDetail(cust(r.dataset.cid)));
+    $$('[data-ord]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();custToCart(cust(b.dataset.ord))});
   };
   $('#cq',el).oninput=e=>{custQ=e.target.value;draw()};
   $('#addC',el).onclick=()=>editCustomer(null,()=>route());
@@ -3415,10 +3421,27 @@ function newRxForm(c,after,ed){
       };
     }});
 }
+/* Lên đơn hàng từ mục Khách hàng: mở Bán hàng với khách đã chọn sẵn, địa chỉ giao lấy từ đơn gần nhất.
+   Giỏ đang có hàng thì hỏi giữ hay bỏ; đang sửa đơn / mở đơn nháp thì không đổi khách của đơn đó mà mở đơn mới. */
+function custToCart(c,addr,done){
+  if(!c||!can('ban_hang'))return;
+  const go=fresh=>{if(fresh)resetCart();cart.customerId=c.id;
+    const last=S.orders.filter(o=>o.customerId===c.id&&o.address&&o.status!=='cancelled').sort((a,b)=>b.date-a.date)[0];
+    if(!cart.address){cart.address=addr||(last&&last.address)||'';cart.autoAddr=cart.address?{cid:c.id,v:cart.address}:null}
+    done&&done();goTo('ban-hang');toast('Lên đơn cho khách '+c.name+'. Chọn sản phẩm rồi tạo đơn.')};
+  const open=cart.editId||cart.draftId;
+  if(!open&&(!cart.items.length||cart.customerId===c.id)){go(!cart.items.length);return}
+  const cu=cust(cart.customerId);
+  modal(`<h2>Lên đơn cho ${esc(c.name)}</h2><div>${open?`Màn Bán hàng đang mở ${cart.editId?'đơn '+esc(cart.editCode)+' để sửa':'đơn nháp '+esc(cart.draftCode)}. Mở đơn mới thì các thay đổi chưa lưu sẽ mất, đơn đã lưu vẫn giữ nguyên.`:`Giỏ hàng đang có ${cart.items.length} sản phẩm${cu?' của khách <b>'+esc(cu.name)+'</b>':' chưa chọn khách'}.`}</div>
+    <div class="acts" style="flex-wrap:wrap"><button class="btn" data-close>Thôi</button>${open?'':'<button class="btn" id="oc_keep">Giữ sản phẩm, đổi sang khách này</button>'}<button class="btn pri" id="oc_new">${open?'Mở đơn mới':'Bỏ giỏ cũ, lên đơn mới'}</button></div>`,
+  {onMount:(m,close)=>{const k=$('#oc_keep',m);k&&(k.onclick=()=>{close();if(cu)cart.address='';go(false)});$('#oc_new',m).onclick=()=>{close();go(true)}}});
+}
+/* Địa chỉ tự điền theo khách: đổi sang khách khác thì xóa để không giao nhầm */
+function cartAddrSync(){const a=cart.autoAddr;if(a&&a.cid!==cart.customerId){if(cart.address===a.v)cart.address='';cart.autoAddr=null}}
 function customerDetail(c){
   noteRxOne(c);
   const os=S.orders.filter(o=>o.customerId===c.id).sort((a,b)=>b.date-a.date);
-  modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${phoneLinks(c.phone,true,careDue(c))}${c.note?' · '+esc(c.note):''}</div>${careDue(c)?`<div style="margin-top:6px"><span class="pill bad">Cần tái đo kính</span> <span class="small muted">mua gần nhất ${fmtDate(custLast(c.id))}</span> <button class="btn sm" id="careOk">Đã chăm sóc</button></div>`:c.careAt?`<div class="small muted" style="margin-top:4px">Chăm sóc lần cuối: ${fmtDate(c.careAt)}</div>`:''}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="prC">In thông tin & đơn kính</button><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div></div>
+  modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${phoneLinks(c.phone,true,careDue(c))}${c.note?' · '+esc(c.note):''}</div>${careDue(c)?`<div style="margin-top:6px"><span class="pill bad">Cần tái đo kính</span> <span class="small muted">mua gần nhất ${fmtDate(custLast(c.id))}</span> <button class="btn sm" id="careOk">Đã chăm sóc</button></div>`:c.careAt?`<div class="small muted" style="margin-top:4px">Chăm sóc lần cuối: ${fmtDate(c.careAt)}</div>`:''}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${can('ban_hang')?'<button class="btn sm pri" id="ordC">🛒 Lên đơn hàng</button>':''}<button class="btn sm" id="prC">In thông tin & đơn kính</button><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div></div>
     <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="small" style="font-weight:600;flex:1">Đơn kính gần nhất${c._rxAuto?' <span class="pill warn" title="Phần mềm tự đọc độ MP/MT trong ghi chú khách. Kiểm tra lại, bấm Sửa thông tin & đơn kính rồi Lưu để lưu hẳn.">Tự chép từ ghi chú khách</span>':''}</div><button class="btn sm pri" id="newRx">+ Đơn kính mới</button></div>${c.rx?rxTable(c.rx,true):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
     ${rxHist(c).length>1?`<div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử đơn kính (${rxHist(c).length} lần đo) · so sánh</div>${rxCompare(rxHist(c),1)}</div>`:''}
     ${bkHistory(c)}
@@ -3430,6 +3453,7 @@ function customerDetail(c){
       db.onclick=()=>confirmBox(`Xóa khách hàng ${c.name} (${c.phone})? Đơn hàng cũ vẫn giữ nguyên.`,'Xóa khách',async()=>{
         if(SERVER){try{await api('posDelete',{kind:'customer',id:c.id})}catch(err){toast(err.message);return}}
         S.customers=S.customers.filter(x=>x.id!==c.id);if(!SERVER)save();close();route();toast('Đã xóa khách '+c.name)})}
+    const od=$('#ordC',m);od&&(od.onclick=()=>custToCart(cust(c.id)||c,'',close));
     const co=$('#careOk',m);co&&(co.onclick=()=>{markCared(c);close();route();customerDetail(cust(c.id)||c)});
     $('#newRx',m).onclick=()=>{close();newRxForm(c,nc=>customerDetail(nc||c))};
     $$('[data-rxh]',m).forEach(b=>b.onclick=()=>{const H=rxHist(c),x=H[+b.dataset.i];if(!x)return;
