@@ -1,6 +1,6 @@
 TIEU_DE: Hệ thống cửa hàng và nhượng quyền EYEMEDI
 TITLE: Hệ thống cửa hàng mắt kính EYEMEDI & nhượng quyền | EYEMEDI
-SLUG: he-thong-cua-hang-va-nhuong-quyen
+SLUG: he-thong-cua-hang-mat-kinh
 TU_KHOA_CHINH: hệ thống cửa hàng EYEMEDI
 TU_KHOA_PHU: cửa hàng mắt kính EYEMEDI, địa chỉ EYEMEDI, nhượng quyền mắt kính, hợp tác kinh doanh mắt kính, mở cửa hàng mắt kính
 DANH_MUC: Về EYEMEDI
