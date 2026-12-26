@@ -2783,7 +2783,7 @@ function viewLeads(box,head){
     const shown=rows.slice(0,300);
     list.innerHTML=rows.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th>${allC&&SERVER?'<th>Chi nhánh</th>':''}<th>Chăm sóc</th><th>Mua gần nhất</th><th>Đặt lịch</th><th>Trạng thái</th><th>Nguồn / quan tâm</th></tr></thead><tbody>${shown.map(({l,i})=>`<tr class="click" data-ld="${esc(l.id)}">
       <td><b>${esc(l.name)}</b></td>
-      <td class="num" style="white-space:nowrap">${esc(l.phone||l.email||'')}${l.phone?phoneLinks(l.phone):''}</td>
+      <td class="num" style="white-space:nowrap">${esc(l.phone||l.email||'')}${l.phone?phoneLinks(l.phone,false,'lead'):''}</td>
       ${allC&&SERVER?`<td class="small">${esc(l.branchId?brName(l.branchId):'')}</td>`:''}
       <td class="small" style="white-space:nowrap">${i.due?ldDuePill(i):`<span class="muted">${i.next?`Mốc ${i.next} ngày còn ${i.toNext} ngày`:'—'}</span>`}${call(l)?' <span class="pill bad">Cần gọi</span>':''}</td>
       <td class="num small" style="white-space:nowrap">${i.n?`<b>${fmtDate(i.buyLast)}</b>`:'<span class="muted">Chưa</span>'}</td>
@@ -2839,7 +2839,7 @@ function leadEdit(l,after){
 function leadDetail(l,after){
   const isC=l.customerId&&cust(l.customerId),I=ldInfo(l);
   modal(`<div class="mhead"><h2>${esc(l.name)} ${ldPill(l.status)}</h2><button class="mx" data-close aria-label="Đóng">✕</button></div>
-    <div class="small" style="margin-bottom:10px;line-height:1.7">${l.phone?`<span class="num"><b>${esc(l.phone)}</b></span>${phoneLinks(l.phone,true)}<br>`:''}${l.email?esc(l.email)+'<br>':''}${l.addr?esc(l.addr)+'<br>':''}
+    <div class="small" style="margin-bottom:10px;line-height:1.7">${l.phone?`<span class="num"><b>${esc(l.phone)}</b></span>${phoneLinks(l.phone,true,'lead')}<br>`:''}${l.email?esc(l.email)+'<br>':''}${l.addr?esc(l.addr)+'<br>':''}
       ${l.source?'Nguồn: <b>'+esc(l.source)+'</b><br>':''}${(()=>{const x=ldSplit(l);return (x.prod?'Sản phẩm quan tâm: <b>'+esc(x.prod)+'</b><br>':'')+(x.od||x.os?'Độ MP: <b class="num">'+esc(x.od||'—')+'</b> · Độ MT: <b class="num">'+esc(x.os||'—')+'</b>'+(x.many?' <span class="muted">(nhiều độ, kiểm tra lại)</span>':'')+'<br>':'')+(x.rest?'Quan tâm: '+esc(x.rest)+'<br>':'')})()}${l.birth?'Ngày sinh: '+esc(l.birth)+'<br>':''}${l.note?'<span class="muted">'+esc(l.note)+'</span><br>':''}
       <span class="muted">${l.branchId&&SERVER?esc(brName(l.branchId))+' · ':''}Thêm ${l.createdAt?fmtDate(l.createdAt):''}${l.createdBy?' bởi '+esc(l.createdBy):''}</span></div>
     <div class="receipt small" style="margin-bottom:12px;line-height:1.8">${ldStage(I.stage)}<br>
@@ -3225,12 +3225,16 @@ function carePanel(){
 }
 const CARE_MSG='Eyemedi xin chào Anh/chị. Đây là thông báo lịch kiểm tra thị lực mắt định kỳ. Mời anh/ chị sắp xếp thời gian để đặt lịch hẹn đo mắt tại EYEMEDI - 63C Lạc Long Quân, Phường Hoà Bình, TP HCM - Hotline 0967 190005';
 /* Khách tới lịch tái đo: bấm Zalo thì chép sẵn tin nhắn mời tái đo để dán vào chat */
+const LEAD_MSG='ƯU ĐÃI ĐẶC BIỆT DÀNH CHO BẠN! 💙\n\n🎁 Nhận ngay GỌNG KÍNH hoặc TRÒNG KÍNH 0Đ khi mua hàng tại EYEMEDI.\n\n✨ Thỏa sức lựa chọn – Tự tin tỏa sáng – Chăm sóc đôi mắt mỗi ngày!\n\n📩 Inbox ngay để được tư vấn và nhận ưu đãi nhé!';
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-lead-msg]');if(!a)return;
+  const ok=()=>toast('Đã sao chép tin nhắn ưu đãi, dán vào ô chat là xong');
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(LEAD_MSG).then(ok,()=>{fallbackCopy(LEAD_MSG)&&ok()})}else if(fallbackCopy(LEAD_MSG))ok()}catch(_){}},true);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-care-zalo]');if(!a)return;
   const ok=()=>toast('Đã sao chép tin nhắn mời tái đo, dán vào ô chat Zalo');
   try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(CARE_MSG).then(ok,()=>{fallbackCopy(CARE_MSG)&&ok()})}else if(fallbackCopy(CARE_MSG))ok()}catch(_){}},true);
 function fallbackCopy(t){try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);const r=document.execCommand('copy');x.remove();return r}catch(_){return false}}
 function phoneLinks(p,big,care){const t=telNum(p);if(!t)return '';
-  return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" onclick="event.stopPropagation()" title="Gọi điện">📞${big?' Gọi':''}</a><a class="btn sm" href="https://zalo.me/${zaloNum(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"${care?' data-care-zalo title="Chép tin nhắn mời tái đo rồi mở Zalo"':' title="Mở Zalo"'}>Zalo</a></span>`}
+  return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" onclick="event.stopPropagation()" title="Gọi điện">📞${big?' Gọi':''}</a><a class="btn sm" href="https://zalo.me/${zaloNum(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"${care==='lead'?' data-lead-msg title="Chép tin nhắn ưu đãi rồi mở Zalo"':care?' data-care-zalo title="Chép tin nhắn mời tái đo rồi mở Zalo"':' title="Mở Zalo"'}>Zalo</a>${care==='lead'?`<a class="btn sm" href="sms:${t}${/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(LEAD_MSG)}" onclick="event.stopPropagation()" data-lead-msg title="Chép tin nhắn ưu đãi rồi mở tin nhắn">💬${big?' Nhắn tin':''}</a>`:''}</span>`}
 function viewCustomers(el){
   if(custTab==='tn'&&!can('tiem_nang'))custTab='kh';
   if(custTab==='ctv'&&!canCtv())custTab='kh';
