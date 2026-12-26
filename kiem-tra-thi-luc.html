@@ -328,6 +328,7 @@ a.the:hover{box-shadow:0 8px 24px rgba(7,58,60,.12);transform:translateY(-2px)}
   <input type="text" name="Họ và Tên" placeholder="Họ và tên *" autocomplete="name">
   <input type="tel" name="Số điện thoại" placeholder="Số điện thoại *" inputmode="tel" autocomplete="tel">
   <div class="ey-hang"><input type="date" name="Ngày" aria-label="Ngày hẹn"><select name="Giờ" aria-label="Khung giờ"><option value="">Chọn giờ *</option></select></div>
+  <select name="Ưu đãi" aria-label="Chọn ưu đãi"><option value="">Chọn ưu đãi (không bắt buộc)</option><option value="Ưu đãi: Đo mắt miễn phí">1. Đo mắt miễn phí</option><option value="Ưu đãi: Mua gọng nhận tròng 0₫">2. Mua gọng nhận tròng 0₫</option><option value="Ưu đãi: Mua tròng nhận gọng 0₫">3. Mua tròng nhận gọng 0₫</option><option value="Ưu đãi: Mang gọng đến thay tròng">4. Mang gọng đến thay tròng</option><option value="Ưu đãi: Đổi gọng cũ lấy gọng mới">5. Đổi gọng cũ lấy gọng mới</option></select>
   <p class="ghi-chu">Miễn phí · 08:30 – 21:30 hằng ngày · Hotline 0967 190 005</p>
   <button type="submit" id="eyBtn">ĐẶT LỊCH NGAY</button>
   </form>
@@ -344,7 +345,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
  if(bad)return;b.disabled=true;b.textContent='Đang gửi...';
  var ngay=v('Ngày').split('-').reverse().join('/'),d=new FormData();
  d.append('Họ và Tên',v('Họ và Tên'));d.append('Số điện thoại',sdt);d.append('Loại','Đặt lịch đo mắt');
- d.append('Sản phẩm','Đặt lịch đo mắt | '+ngay+' | '+v('Giờ'));d.append('Ngày hẹn',ngay);d.append('Khung giờ',v('Giờ'));d.append('Ghi chú','Kiểm tra thị lực toàn phần');d.append('Trang',location.pathname);
+ d.append('Sản phẩm','Đặt lịch đo mắt | '+ngay+' | '+v('Giờ'));d.append('Ngày hẹn',ngay);d.append('Khung giờ',v('Giờ'));d.append('Ghi chú','Kiểm tra thị lực toàn phần'+(v('Ưu đãi')?' | '+v('Ưu đãi'):''));d.append('Trang',location.pathname);
  fetch('https://script.google.com/macros/s/AKfycbzH09BIb6hqDNC4rrf_dAWyANwMfC21IVy41EA3w9cqNdV43aNQfWpQtPZ3RB4Uqp8/exec',{method:'POST',mode:'no-cors',body:d})
  .then(function(){if(window.fbq)fbq('track','Lead');ok.textContent='✅ Đặt lịch thành công: '+ngay+', '+v('Giờ')+'. EYEMEDI sẽ gọi xác nhận lịch hẹn sớm nhất.';ok.style.display='block';f.style.display='none';})
  .catch(function(){b.disabled=false;b.textContent='THỬ LẠI';});});})();
