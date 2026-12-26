@@ -1,0 +1,31 @@
+TIEU_DE: Hệ thống cửa hàng và nhượng quyền EYEMEDI
+TITLE: Hệ thống cửa hàng mắt kính EYEMEDI & nhượng quyền | EYEMEDI
+SLUG: he-thong-cua-hang-va-nhuong-quyen
+TU_KHOA_CHINH: hệ thống cửa hàng EYEMEDI
+TU_KHOA_PHU: cửa hàng mắt kính EYEMEDI, địa chỉ EYEMEDI, nhượng quyền mắt kính, hợp tác kinh doanh mắt kính, mở cửa hàng mắt kính
+DANH_MUC: Về EYEMEDI
+SLUG_DANH_MUC: eyemedi
+MO_TA_SEO: Hệ thống cửa hàng EYEMEDI tại TP.HCM và Hà Nội: địa chỉ, chỉ đường, giờ mở cửa. Thông tin hợp tác nhượng quyền mắt kính – liên hệ 0967 190 005.
+NGAY_DANG: 2026-12-26
+DOAN_MO_DAU: Hệ thống cửa hàng EYEMEDI gồm Store 63C Lạc Long Quân và các địa chỉ tại TP. Hồ Chí Minh, Hà Nội, đều mở cửa 08:30 – 21:30 hằng ngày, đo mắt miễn phí. Bên cạnh bán lẻ, EYEMEDI hướng đến hợp tác, mở rộng và đồng hành trọn vẹn cùng đối tác nhượng quyền.
+ANH_KHO: 3,5,9
+H2_1: Địa chỉ hệ thống cửa hàng EYEMEDI
+NOI_DUNG_1: <p>Khách ở gần địa chỉ nào có thể bấm <b>📍 Chỉ đường</b> để mở Google Maps trước khi ghé:</p><ul><li><b>Store EYEMEDI:</b> 63C Lạc Long Quân, Phường Hòa Bình, TP. Hồ Chí Minh – <a href="https://maps.app.goo.gl/khkbnHeoP4D3iYoq6" target="_blank" rel="noopener">📍 Chỉ đường</a></li><li>169 Nguyễn Đức Thiệu, Phường Dĩ An, TP. Hồ Chí Minh – <a href="https://www.google.com/maps/search/?api=1&amp;query=169+Nguy%E1%BB%85n+%C4%90%E1%BB%A9c+Thi%E1%BB%87u%2C+D%C4%A9+An" target="_blank" rel="noopener">📍 Chỉ đường</a></li><li>19C Đường số 5D, Phường Bình Hưng Hòa A, TP. Hồ Chí Minh – <a href="https://www.google.com/maps/search/?api=1&amp;query=19C+%C4%90%C6%B0%E1%BB%9Dng+s%E1%BB%91+5D%2C+B%C3%ACnh+H%C6%B0ng+H%C3%B2a+A%2C+B%C3%ACnh+T%C3%A2n%2C+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener">📍 Chỉ đường</a></li><li>486 Hoàng Hữu Nam, Phường Long Bình, TP. Hồ Chí Minh – <a href="https://www.google.com/maps/search/?api=1&amp;query=486+Ho%C3%A0ng+H%E1%BB%AFu+Nam%2C+Long+B%C3%ACnh%2C+Th%E1%BB%A7+%C4%90%E1%BB%A9c%2C+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener">📍 Chỉ đường</a></li><li>111 Trần Khắc Chân, Phường Tân Định, Quận 1, TP. Hồ Chí Minh – <a href="https://www.google.com/maps/search/?api=1&amp;query=111+Tr%E1%BA%A7n+Kh%E1%BA%AFc+Ch%C3%A2n%2C+T%C3%A2n+%C4%90%E1%BB%8Bnh%2C+Qu%E1%BA%ADn+1%2C+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener">📍 Chỉ đường</a></li><li>169 Nghĩa Lộ, Phường Yên Nghĩa, TP. Hà Nội – <a href="https://www.google.com/maps/search/?api=1&amp;query=169+Ngh%C4%A9a+L%E1%BB%99%2C+Y%C3%AAn+Ngh%C4%A9a%2C+H%C3%A0+%C4%90%C3%B4ng%2C+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener">📍 Chỉ đường</a></li></ul><p>Tất cả cửa hàng mở cửa 08:30 – 21:30 hằng ngày. Hotline/Zalo chung: 0967 190 005.</p>
+H2_2: Dịch vụ tại mỗi cửa hàng
+NOI_DUNG_2: <p>Tại cửa hàng EYEMEDI, khách được đo mắt miễn phí theo quy trình nhiều bước, tư vấn chọn gọng kính, tròng kính và kính áp tròng phù hợp nhu cầu. Cửa hàng nhận cắt lắp tròng kính theo toa bác sĩ, thay tròng cho gọng cũ và bảo hành sản phẩm theo chính sách chung của EYEMEDI.</p><p>Hơn 500 sản phẩm gọng kính, tròng kính, kính áp tròng và phụ kiện được giới thiệu trên web để khách xem trước khi đến cửa hàng.</p>
+H2_3: Hợp tác nhượng quyền cùng EYEMEDI
+NOI_DUNG_3: <p>Với hơn 20 năm trong ngành mắt kính và kính áp tròng tại Việt Nam, EYEMEDI hướng đến hợp tác, mở rộng và đồng hành trọn vẹn cùng đối tác muốn mở cửa hàng mắt kính hoặc bổ sung dịch vụ đo mắt, cắt kính.</p><p>Đối tác quan tâm nhượng quyền hoặc hợp tác bán hàng vui lòng liên hệ hotline/Zalo <b>0967 190 005</b> để được trao đổi trực tiếp về địa điểm, quy mô và hình thức hợp tác phù hợp.</p>
+LOI_KEU_GOI: Ghé cửa hàng EYEMEDI gần bạn để đo mắt miễn phí, hoặc gọi/Zalo 0967 190 005 để trao đổi hợp tác nhượng quyền.
+HOI_1: Cửa hàng EYEMEDI mở cửa lúc mấy giờ?
+DAP_1: Các cửa hàng EYEMEDI mở cửa 08:30 – 21:30 hằng ngày, kể cả cuối tuần.
+HOI_2: Đo mắt tại cửa hàng EYEMEDI có mất phí không?
+DAP_2: Không. Khách được đo mắt miễn phí tại cửa hàng; có thể đặt lịch trước tại eyemedi.vn/dat-lich để không phải chờ.
+HOI_3: Muốn hợp tác nhượng quyền EYEMEDI thì liên hệ ở đâu?
+DAP_3: Liên hệ hotline/Zalo 0967 190 005 để được tư vấn trực tiếp về hình thức hợp tác và nhượng quyền.
+SAN_PHAM: mayblass-24030, vidic-p9602, p-sufiar-fc7721, santino-one-0124, eye-coffret-base-make, trong-167-blue-protect, pk-boc-cang-silicon, kinh-mat-nam-rb-tam
+LIEN_QUAN: dat-lich-do-mat | Đặt lịch đo mắt tại EYEMEDI; kiem-tra-thi-luc | Kiểm tra thị lực toàn phần chính xác đủ 6 bước; cua-hang-mat-kinh-ha-dong-yen-nghia | Cửa hàng mắt kính Hà Đông – 169 Nghĩa Lộ
+LINK_TRONG_BAI: đo mắt miễn phí theo quy trình nhiều bước → kiem-tra-thi-luc; cắt lắp tròng kính theo toa bác sĩ → cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot
+LINK_VAO_TU: index
+KIEM_TRA_TRUNG: không trùng slug; trang giới thiệu hệ thống cửa hàng chưa có
+NGUON_ANH: ảnh cửa hàng EYEMEDI (kho-anh EYEMEDI-3, 5, 9)
+NGUON_THAM_KHAO: Thông tin nội bộ EYEMEDI.
