@@ -1,0 +1,35 @@
+TIEU_DE: Mua mắt kính, lens gần công viên Đầm Sen, Quận 11
+TITLE: Mua mắt kính, lens ở gần Đầm Sen, Quận 11 | EYEMEDI
+SLUG: tiem-kinh-gan-cong-vien-dam-sen-quan-11
+TU_KHOA_CHINH: mua mắt kính gần Đầm Sen Quận 11
+TU_KHOA_PHU: tiệm kính Lạc Long Quân, tiệm kính phường Hòa Bình, mua lens Quận 11, mắt kính gần Đầm Sen Nước, mất kính khi đi chơi
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: không
+MO_TA_SEO: Cần mua mắt kính gần Đầm Sen Quận 11? EYEMEDI ở 63C Lạc Long Quân, Phường Hòa Bình, mở 08:30 – 21:30: cách đi, lưu ý kính và lens khi chơi công viên nước.
+NGAY_DANG: 2026-12-26
+DOAN_MO_DAU: Bạn cần mua mắt kính gần Đầm Sen Quận 11 có thể đến EYEMEDI, 63C Lạc Long Quân, Phường Hòa Bình, mở 08:30 – 21:30 hằng ngày. Cửa hàng nằm cùng trục đường Lạc Long Quân, nơi có một cổng của khu Đầm Sen.
+ANH_RIENG:
+anh-rieng/tiem-kinh-gan-cong-vien-dam-sen-quan-11-1.jpg | Tiệm kính EYEMEDI 63C Lạc Long Quân, gần Đầm Sen – minh họa do EYEMEDI thiết kế
+anh-rieng/tiem-kinh-gan-cong-vien-dam-sen-quan-11-2.jpg | Không gian cửa hàng mắt kính EYEMEDI
+anh-rieng/tiem-kinh-gan-cong-vien-dam-sen-quan-11-3.jpg | Chuyên viên EYEMEDI tư vấn kính cho khách hàng
+H2_1: Từ Đầm Sen sang 63C Lạc Long Quân đi thế nào?
+NOI_DUNG_1: <p>Khu Đầm Sen có địa chỉ số 3 Hòa Bình, ngay góc giao với Lạc Long Quân, và có cổng ở cả hai đường.</p><ul><li><b>Ra cổng Lạc Long Quân:</b> bạn đã ở đúng tuyến đường, chỉ cần theo số nhà.</li><li><b>Ra cổng Hòa Bình:</b> đi về phía giao lộ với Lạc Long Quân.</li></ul><p>Số có chữ “C” dễ nhầm, nên khi đặt xe hãy nhập đủ “63C Lạc Long Quân, Phường Hòa Bình” hoặc gọi <a href="tel:0967190005">0967 190 005</a> để được chỉ đường.</p>
+H2_2: Đi công viên nước: kính và lens tính sao?
+NOI_DUNG_2: <ul><li><b>Kính cận:</b> gửi tủ đồ trước khi chơi đường trượt; kính rơi xuống hồ rất khó tìm.</li><li><b>Lens:</b> không đeo khi xuống nước, kể cả lens một ngày. Nước hồ có thể mang vi sinh vật gây viêm giác mạc.</li><li><b>Cận nặng:</b> hỏi kính bơi có độ, đi cùng người nhìn rõ.</li></ul><p>Lý do cụ thể có trong bài <a href="/deo-kinh-ap-trong-di-boi-di-tam.html">vì sao không đeo lens khi bơi</a>.</p>
+H2_3: Mất hoặc gãy kính giữa buổi chơi: làm gì?
+NOI_DUNG_3: <ol><li>Gọi cửa hàng, đọc độ kính hoặc gửi ảnh đơn kính cũ.</li><li>Hỏi tròng độ đó có sẵn không. Độ phổ thông thường nhanh hơn độ cao, loạn nhiều.</li><li>Chưa kịp cắt kính thì hỏi lens trong suốt đúng độ, nếu bạn đã quen đeo.</li></ol><p>Giá trên web: gọng cận từ 450.000đ, tròng 1.56 tráng cứng từ 150.000đ, lens trong suốt 80.000đ; có thể đổi theo mẫu. Nên xem trước <a href="/cat-kinh-can-mat-bao-lau.html">thời gian cắt từng loại tròng</a>. EYEMEDI là đơn vị đăng bài này.</p>
+LOI_KEU_GOI: Đặt lịch đo mắt miễn phí tại EYEMEDI 63C Lạc Long Quân, Phường Hòa Bình. Hotline 0967 190 005.
+HOI_1: Phường Hòa Bình trước đây thuộc quận nào?
+DAP_1: Khu 63C Lạc Long Quân trước đây thuộc Quận 11, TP. Hồ Chí Minh. Bản đồ hoặc ứng dụng đặt xe đôi khi vẫn hiện tên quận cũ.
+HOI_2: Đi Đầm Sen buổi chiều, tối ghé lấy kính được không?
+DAP_2: Được, cửa hàng mở đến 21:30. Bạn nên đặt kính trước giờ vào công viên và hỏi giờ lấy, rồi quay lại khi chơi xong.
+HOI_3: Bơi xong mắt đỏ có nên mua lens đeo về không?
+DAP_3: Không nên. Mắt đang đỏ thì đeo kính gọng, không đeo lens. Nếu đau, chói, nhìn mờ hoặc không đỡ, bạn cần đi khám mắt.
+SAN_PHAM: lens-can-loan, eyemedi-korea-metal-style, baby-2212, razza-sports, trong-trang-cung-156, kinh-mat-nu-oval, eye-coffret-base-make, shengdluo-62203
+LIEN_QUAN: mua-mat-kinh-kinh-ap-trong-buoi-toi-chu-nhat | Tiệm kính mở tối, Chủ nhật; mua-mat-kinh-kinh-ap-trong-binh-tan | Mua kính, lens ở Bình Tân; dia-chi-do-mat-cat-kinh-can | Đo mắt, cắt kính Quận 11
+LINK_TRONG_BAI: vì sao không đeo lens khi bơi → deo-kinh-ap-trong-di-boi-di-tam; thời gian cắt từng loại tròng → cat-kinh-can-mat-bao-lau
+LINK_VAO_TU: dia-chi-do-mat-cat-kinh-can, deo-kinh-ap-trong-di-boi-di-tam
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 kho ảnh cửa hàng EYEMEDI; ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: Địa chỉ, giờ mở cửa, giá: dữ liệu của EYEMEDI trên eyemedi.vn; Vietnam Tourism – Công viên nước Đầm Sen (https://www.vietnamtourism.com/vi/cong-vien-nuoc-dam-sen-o-tp-hcm-gia-ve-duong-truot-va-gio-mo); Vietnam Discovery – Công viên Đầm Sen (https://vietnamdiscovery.com/vi/ho-chi-minh-city/activities/dam-sen-park/)

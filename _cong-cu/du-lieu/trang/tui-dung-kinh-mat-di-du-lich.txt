@@ -1,0 +1,35 @@
+TIEU_DE: Túi đựng kính mát đi du lịch: chọn loại nào, xếp ra sao?
+TITLE: Túi đựng kính mát đi du lịch: chọn sao cho bền | EYEMEDI
+SLUG: tui-dung-kinh-mat-di-du-lich
+TU_KHOA_CHINH: túi đựng kính mát đi du lịch
+TU_KHOA_PHU: bao đựng kính râm, hộp kính mát đi biển, xếp kính vào vali, cất kính mát trong xe, túi kính nhiều ngăn
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: không
+MO_TA_SEO: Túi đựng kính mát đi du lịch nên chọn theo cách bạn mang: vali, balo hay đeo người. Kèm mẹo xếp kính tránh cong gọng, lưu ý cát biển và xe phơi nắng.
+NGAY_DANG: 2026-12-26
+DOAN_MO_DAU: Túi đựng kính mát đi du lịch nên có vỏ đủ cứng nếu bỏ vào vali, balo; túi vải mềm chỉ hợp khi đeo trước người hoặc cất trong thời gian ngắn. Kính bản to, ôm mặt cần túi sâu để không ép cong gọng.
+ANH_RIENG:
+anh-rieng/tui-dung-kinh-mat-di-du-lich-1.jpg | Kính mát gọng đồi mồi trên bản đồ thế giới cạnh hộ chiếu
+anh-rieng/tui-dung-kinh-mat-di-du-lich-2.jpg | Vali mở với máy ảnh, kính mát và đồ du lịch
+anh-rieng/tui-dung-kinh-mat-di-du-lich-3.jpg | Kính mát đặt trên mũ rộng vành cạnh ảnh chụp chuyến đi
+H2_1: Chọn túi theo cách bạn mang
+NOI_DUNG_1: <ul><li><b>Vali ký gửi:</b> hộp cứng, vì hành lý bị chồng đè. Kính đắt tiền hoặc có độ thì nên mang theo người.</li><li><b>Balo, giỏ biển:</b> hộp bán cứng có khóa kéo, móc treo.</li><li><b>Đeo cổ, túi áo:</b> bao mềm sợi nhỏ, gọn, dùng khi vào quán vài phút.</li><li><b>Mang 2–3 chiếc:</b> hộp nhiều ngăn có vách mềm, không để kính cọ vào nhau.</li></ul>
+H2_2: Xếp kính vào hành lý không bị cong
+NOI_DUNG_2: <ol><li>Lau sạch, gập càng, mặt tròng hướng lên.</li><li>Lót khăn sợi nhỏ giữa hai càng và tròng.</li><li>Đặt hộp ở giữa lớp quần áo, tránh sát cạnh vali và giày.</li><li>Kính dùng ngay khi đến nơi để ở túi xách tay.</li></ol><p>Đừng cài kính lên mũ hoặc cổ áo khi chạy xe, đi tàu, chụp ảnh ở lan can: chỉ cần cúi người là rơi.</p>
+H2_3: Đi biển, đi xe: ba thứ làm hỏng kính
+NOI_DUNG_3: <ul><li><b>Cát:</b> lau khô tròng còn dính cát là tạo vết xước. Tráng nước ngọt trước rồi mới lau.</li><li><b>Nước biển:</b> để khô thành muối, làm ố ốc và lớp mạ. Rửa lại trong ngày.</li><li><b>Hơi nóng trong xe:</b> táp-lô phơi nắng có thể làm vênh gọng nhựa, hỏng lớp phủ. Mang kính theo khi rời xe.</li></ul><p>Túi vải dính cát cũng phải giũ sạch và giặt trước khi cất kính vào lại. Cần so hộp cứng, bao mềm, hộp gấp cho nhu cầu hằng ngày, xem <a href="/hop-dung-mat-kinh-nen-chon-loai-nao.html">so sánh ba loại hộp kính</a>. Chuyến đi nhiều nắng, nước, nên cân nhắc <a href="/trong-kinh-phan-cuc-la-gi.html">kính mát có tròng phân cực</a>.</p>
+LOI_KEU_GOI: Xem hộp kính và kính mát tại EYEMEDI trước chuyến đi, được ướm thử hộp với chính chiếc kính của bạn. Hotline 0967 190 005.
+HOI_1: Kính mát có được mang trong hành lý xách tay không?
+DAP_1: Được. Kính mát là vật dụng cá nhân thông thường. Để trong hộp cứng ở ngăn trên cùng của balo sẽ đỡ bị đè khi cất lên khoang.
+HOI_2: Không có túi kính, dùng tạm thứ gì?
+DAP_2: Bạn có thể quấn kính trong khăn sợi nhỏ sạch rồi đặt vào hộp nhựa cứng vừa cỡ. Tránh giấy ăn, vì bột giấy và bụi dễ làm xước tròng.
+HOI_3: Túi đựng kính bằng da có tốt hơn vải không?
+DAP_3: Da dày dáng hơn và chống nước nhẹ, nhưng vẫn mềm khi bị đè. Điều quan trọng hơn là lớp lót bên trong mềm, sạch và khóa chắc.
+SAN_PHAM: pk-hop-kinh-eyemedi, kinh-mat-nam-oxfrd, kinh-mat-nu-kmtt, kinh-mat-retro-y2k, kinh-mat-nu-350, razza-sports, pk-combo-ve-sinh, kinh-mat-nam-rb-deo
+LIEN_QUAN: hop-kinh-bi-am-moc-hap-hoi | Hộp kính bị ẩm mốc; kinh-mat-nu | Kính mát nữ; hop-dung-kinh-cho-hoc-sinh | Hộp kính cho học sinh
+LINK_TRONG_BAI: so sánh ba loại hộp kính → hop-dung-mat-kinh-nen-chon-loai-nao; kính mát có tròng phân cực → trong-kinh-phan-cuc-la-gi
+LINK_VAO_TU: hop-dung-mat-kinh-nen-chon-loai-nao, trong-kinh-phan-cuc-la-gi
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/brown-framed-sunglasses-on-map-CWbbJW_7Fsw; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/black-dslr-camera-near-sunglasses-and-bag-GOZxrAlNIt4; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/gold-colored-framed-sunglasses-on-brown-hat-beside-white-and-black-leather-wristlet-surrounded-by-photos-on-white-and-gray-floral-textile-d6pLNFVZt_4
+NGUON_THAM_KHAO: Warby Parker – How to store sunglasses (https://www.warbyparker.com/learn/how-to-store-sunglasses-so-they-last-longer); Zenni Optical – How to take care of your glasses (https://www.zennioptical.com/blog/can-i-leave-my-glasses-or-sunglasses-in-the-car)

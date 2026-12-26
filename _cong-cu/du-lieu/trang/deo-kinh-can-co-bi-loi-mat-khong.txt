@@ -1,0 +1,35 @@
+TIEU_DE: Đeo kính cận có bị lồi mắt không? Vì sao cận nặng trông lồi
+TITLE: Đeo kính cận lâu năm có bị lồi mắt không? | EYEMEDI
+SLUG: deo-kinh-can-co-bi-loi-mat-khong
+TU_KHOA_CHINH: đeo kính cận có bị lồi mắt không
+TU_KHOA_PHU: mắt cận bị lồi, đeo kính cận mắt dại, trục nhãn cầu dài, lồi mắt do tuyến giáp, tháo kính mắt trông khác
+DANH_MUC: Kiến thức mắt
+SLUG_DANH_MUC: can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat
+Y_KHOA: có
+MO_TA_SEO: Đeo kính cận có bị lồi mắt không? Không, kính không đẩy nhãn cầu ra ngoài. Xem vì sao mắt cận nặng trông lồi, dấu hiệu lồi mắt bệnh lý cần đi khám sớm.
+NGAY_DANG: 2026-12-26
+DOAN_MO_DAU: Đeo kính cận có bị lồi mắt không? Không. Tròng kính nằm cách mắt và không tạo lực lên nhãn cầu. Mắt người cận nặng trông hơi lồi chủ yếu vì nhãn cầu dài ra theo độ cận, dù có đeo kính hay không.
+ANH_RIENG:
+anh-rieng/deo-kinh-can-co-bi-loi-mat-khong-1.jpg | Nhãn cầu bình thường và nhãn cầu dài khi cận thị – minh họa do EYEMEDI thiết kế
+anh-rieng/deo-kinh-can-co-bi-loi-mat-khong-2.jpg | Kính gọng đen đặt trên nền trắng
+anh-rieng/deo-kinh-can-co-bi-loi-mat-khong-3.jpg | Kính cận gọng đen trên mặt bàn gỗ
+H2_1: Vì sao mắt cận nặng trông lồi hơn?
+NOI_DUNG_1: <p>Phần lớn người cận có trục trước – sau của nhãn cầu dài hơn bình thường. Độ càng cao, trục thường càng dài, nên mắt có thể nhô nhẹ. Đây là hệ quả của cận thị, không phải của chiếc kính.</p><p>Có hai yếu tố khiến bạn dễ hiểu nhầm:</p><ul><li>Tròng cận làm mắt trông nhỏ đi; tháo kính ra, mắt trở về cỡ thật nên có cảm giác to và lồi.</li><li>Ve mũi để lại vết lõm hai bên sống mũi, làm vùng mắt nhìn khác đi.</li></ul>
+H2_2: Bỏ kính có làm mắt bớt lồi không?
+NOI_DUNG_2: <p>Không. Bỏ kính không làm trục nhãn cầu ngắn lại. Bạn còn phải nheo mắt, dễ mỏi, nhức đầu và kém an toàn khi đi đường. Đeo kính thấp độ hơn mức cần cũng không phải cách giữ dáng mắt.</p><p>Việc có ích hơn là hạn chế tăng độ: đo mắt định kỳ, nghỉ mắt khi nhìn gần, cho trẻ chơi ngoài trời. Xem <a href="/can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat.html">cách kiểm soát cận thị ở trẻ</a>. Độ cao thì chọn <a href="/chiet-suat-trong-kinh-nen-chon-loai-nao.html">tròng chiết suất cao</a> để kính mỏng, mắt đỡ bị thu nhỏ.</p>
+H2_3: Lồi mắt kiểu nào cần đi khám?
+NOI_DUNG_3: <p>Lồi mắt thật sự thường do bệnh, hay gặp nhất là bệnh mắt liên quan tuyến giáp (Basedow); cũng có thể do viêm, khối u hoặc chấn thương hốc mắt. Hãy khám sớm khi:</p><ul><li>Mắt lồi nhanh trong vài tuần đến vài tháng, hoặc lồi một bên.</li><li>Nhắm không kín, cộm, đỏ, chảy nước mắt.</li><li>Nhìn đôi, đau, nhìn mờ.</li><li>Kèm sụt cân, hồi hộp, run tay.</li></ul><p>Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đo lại độ cận miễn phí tại EYEMEDI để có kính đúng độ, tròng mỏng phù hợp. Hotline 0967 190 005.
+HOI_1: Đeo kính áp tròng thay kính gọng có làm mắt bớt lồi không?
+DAP_1: Không. Lens không đổi hình dạng nhãn cầu. Mắt chỉ trông đúng cỡ hơn vì không còn tròng kính cận thu nhỏ hình ảnh.
+HOI_2: Vết hằn hai bên mũi do đeo kính có hết không?
+DAP_2: Vết hằn mới thường mờ sau khi tháo kính một thời gian. Bạn nên chỉnh gọng, thay ve silicon mềm hoặc chọn kính nhẹ hơn để lực tì phân bố đều.
+HOI_3: Mổ cận xong mắt có hết lồi không?
+DAP_3: Phẫu thuật khúc xạ thay đổi giác mạc hoặc đặt kính nội nhãn, không rút ngắn trục nhãn cầu. Vì vậy, dáng mắt gần như không đổi.
+SAN_PHAM: trong-160-as-blue-control, trong-167-blue-protect, trong-174-blue-protect, pk-dem-mui-silicon, tomy-9555, mayblass-s11890, p-sufiar-2804, trong-perfect-uv-u6
+LIEN_QUAN: bao-lau-nen-thay-kinh-can-mot-lan | Bao lâu nên thay kính cận?; kinh-gia-can-thoi-trang-co-hai-mat-khong | Kính giả cận có hại mắt không?; benh-vien-mat-mo-can-loan-tphcm | Bệnh viện mổ cận tại TP.HCM
+LINK_TRONG_BAI: cách kiểm soát cận thị ở trẻ → can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat; tròng chiết suất cao → chiet-suat-trong-kinh-nen-chon-loai-nao
+LINK_VAO_TU: can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat, bao-lau-nen-thay-kinh-can-mot-lan
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-eyeglasses-on-white-surface-yQpSxKF_ELA; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/black-eyeglasses-resting-on-a-wooden-surface-GjH27_ZEjq8
+NGUON_THAM_KHAO: Nhà thuốc Long Châu – Đeo kính cận có bị lồi mắt không (https://nhathuoclongchau.com.vn/bai-viet/deo-kinh-can-co-bi-loi-mat-khong-54378.html)

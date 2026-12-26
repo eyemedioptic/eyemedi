@@ -1,0 +1,35 @@
+TIEU_DE: Kính cận kèm kính mát 2 trong 1: có nên mua loại kẹp?
+TITLE: Kính cận kèm kính mát 2 trong 1 có nên mua? | EYEMEDI
+SLUG: kinh-can-kem-kinh-mat-kep-2-trong-1
+TU_KHOA_CHINH: kính cận kèm kính mát 2 trong 1
+TU_KHOA_PHU: kính mát kẹp gọng cận, clip on nam châm, kính cận đi nắng, kính râm có độ, mắt kính kẹp
+DANH_MUC: Tròng kính & gọng kính
+SLUG_DANH_MUC: kinh-mat-nam
+Y_KHOA: không
+MO_TA_SEO: Kính cận kèm kính mát 2 trong 1 có nên mua? So sánh loại nam châm, loại kẹp, loại lật với kính râm có độ, tròng đổi màu và cách thử kính trước khi trả tiền.
+NGAY_DANG: 2026-12-26
+DOAN_MO_DAU: Kính cận kèm kính mát 2 trong 1 đáng mua nếu bạn hay ra vào nắng, muốn một độ kính cho cả hai việc và ít tốn kém. Bạn thường xuyên đi nắng nhiều giờ thì kính râm có độ sẽ che phủ và dễ chịu hơn.
+ANH_RIENG:
+anh-rieng/kinh-can-kem-kinh-mat-kep-2-trong-1-1.jpg | Kính cận gắn thêm miếng kính mát phía trước – minh họa do EYEMEDI thiết kế
+anh-rieng/kinh-can-kem-kinh-mat-kep-2-trong-1-2.jpg | Người đàn ông đeo kính mát dưới trời nắng
+anh-rieng/kinh-can-kem-kinh-mat-kep-2-trong-1-3.jpg | Kính cận gọng đen để trên mặt bàn gỗ
+H2_1: Có mấy kiểu kính mát gắn thêm?
+NOI_DUNG_1: <ul><li><b>Nam châm:</b> miếng kính mát đi theo đúng gọng, hít vào nhanh, ít lệch. Mất miếng rời thì khó tìm cái khớp.</li><li><b>Kẹp lò xo:</b> gắn được nhiều gọng, giá mềm; chân kẹp có thể làm trầy tròng hoặc gọng.</li><li><b>Lật:</b> kẹp trên cầu kính, hất lên khi vào chỗ tối. Tiện nhưng dễ lộ và hơi nặng phía trước.</li></ul>
+H2_2: So với kính râm có độ và tròng đổi màu
+NOI_DUNG_2: <ul><li><b>2 trong 1:</b> rẻ hơn làm hai cặp kính, đo một lần. Bù lại nặng mũi hơn và thêm một lớp nên có thể bị bóng phản chiếu.</li><li><b>Kính râm có độ:</b> nhẹ, che rộng, hợp người lái xe ban ngày. Phải mang thêm một chiếc.</li><li><b>Tròng đổi màu:</b> không cần tháo lắp, nhưng sau kính lái ô tô thường sậm ít. Xem <a href="/trong-kinh-doi-mau-co-tot-khong.html">ưu, nhược điểm của tròng đổi màu</a>.</li></ul><p>Trời tối phải tháo miếng mát ra. Tròng sậm không dùng để chạy xe đêm.</p>
+H2_3: Thử gì trước khi trả tiền?
+NOI_DUNG_3: <ol><li>Gắn miếng mát, nhìn chính diện: không hở mép, không lệch hai bên.</li><li>Cúi đầu, lắc nhẹ xem có rơi hoặc kêu lạch cạch.</li><li>Đeo vài phút xem mũi có nặng, kính có tuột.</li><li>Tìm nhãn UV400 hoặc chặn 100% UVA/UVB. Tròng tối màu hay phân cực chưa chắc đã chống UV.</li></ol><p>Muốn giảm lóa mặt đường, hãy hỏi thêm <a href="/trong-kinh-phan-cuc-la-gi.html">miếng mát có lớp phân cực</a>. Người cận cao nên chọn gọng nhỏ, tròng mỏng để cả bộ không quá nặng. Nhớ hỏi luôn việc mua lại miếng mát nếu lỡ làm mất.</p>
+LOI_KEU_GOI: Đến EYEMEDI thử gọng và so sánh các cách đeo kính đi nắng theo độ của bạn. Hỏi mẫu còn hàng: 0967 190 005.
+HOI_1: Mua riêng miếng kính mát kẹp cho gọng đang đeo được không?
+DAP_1: Được với loại kẹp lò xo hoặc lật, nếu bề ngang và chiều cao gần bằng tròng của bạn. Nên mang kính đến ướm thử thay vì mua theo ảnh.
+HOI_2: Kính 2 trong 1 có làm được cho người loạn, người viễn không?
+DAP_2: Được. Độ nằm ở tròng chính phía sau, miếng mát phía trước không có độ. Tròng viễn dày ở giữa nên cần thử xem miếng mát có chạm không.
+HOI_3: Trẻ em có nên dùng kính cận kẹp kính mát không?
+DAP_3: Có thể, nếu miếng mát nhẹ, không cạnh sắc và chống UV. Trẻ nhỏ dễ làm rơi mất miếng rời nên tròng đổi màu đôi khi tiện hơn.
+SAN_PHAM: kinh-mat-noi8, kinh-mat-nam-g-style, kinh-mat-nu-g-style, trong-phu-vang-156, kinh-mat-nam-rb-tam, eyemedi-korea-metal-style, ventor-g, gold-optic-2231
+LIEN_QUAN: trong-kinh-phan-cuc-la-gi | Kính phân cực là gì?; trong-kinh-trang-guong-la-gi | Tròng tráng gương là gì?; kinh-mat-nam | Kính mát nam
+LINK_TRONG_BAI: ưu, nhược điểm của tròng đổi màu → trong-kinh-doi-mau-co-tot-khong; miếng mát có lớp phân cực → trong-kinh-phan-cuc-la-gi
+LINK_VAO_TU: trong-kinh-doi-mau-co-tot-khong, trong-kinh-trang-guong-la-gi, kinh-gia-can-thoi-trang-co-hai-mat-khong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/man-with-sunglasses-and-cap-against-the-sky-K4Y7oLEpiZU; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-wayfarer-style-eyeglasses-on-wooden-surface-TI-mxzGbsmk
+NGUON_THAM_KHAO: Warby Parker – Prescription sunglasses vs clip-ons (https://www.warbyparker.com/learn/prescription-sunglasses-vs-clip-ons-comparison-guide); Specsavers – Clip-on sunglasses (https://www.specsavers.co.uk/glasses/clip-on-sunglasses)

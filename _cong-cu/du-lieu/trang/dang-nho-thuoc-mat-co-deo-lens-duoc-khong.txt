@@ -1,0 +1,35 @@
+TIEU_DE: Đang nhỏ thuốc mắt có đeo lens được không?
+TITLE: Đang nhỏ thuốc mắt có đeo lens được không? | EYEMEDI
+SLUG: dang-nho-thuoc-mat-co-deo-lens-duoc-khong
+TU_KHOA_CHINH: đang nhỏ thuốc mắt có đeo lens được không
+TU_KHOA_PHU: nhỏ thuốc kháng sinh đeo lens, benzalkonium chloride và lens mềm, thuốc mỡ tra mắt, thuốc nhỏ glôcôm, bao lâu đeo lại lens
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Đang nhỏ thuốc mắt có đeo lens được không? Xem theo từng tình huống: viêm nhiễm, dị ứng, glôcôm, thuốc mỡ, thuốc có chất bảo quản và mốc an toàn đeo lại lens.
+NGAY_DANG: 2026-12-26
+DOAN_MO_DAU: Đang nhỏ thuốc mắt có đeo lens được không? Thường là không, nhất là khi mắt đang viêm, đỏ hoặc dùng thuốc mỡ. Chỉ đeo lại khi bác sĩ đồng ý; nếu được phép đeo trong lúc điều trị, phải tháo lens rồi mới nhỏ.
+ANH_RIENG:
+anh-rieng/dang-nho-thuoc-mat-co-deo-lens-duoc-khong-1.jpg | Đang nhỏ thuốc mắt thì tạm nghỉ đeo lens – minh họa do EYEMEDI thiết kế
+anh-rieng/dang-nho-thuoc-mat-co-deo-lens-duoc-khong-2.jpg | Chai thuốc nhỏ mắt màu trắng cạnh kính gọng tròn
+anh-rieng/dang-nho-thuoc-mat-co-deo-lens-duoc-khong-3.jpg | Bàn tay cầm lọ thuốc nhỏ mắt
+H2_1: Vì sao thuốc nhỏ và lens dễ “đụng” nhau?
+NOI_DUNG_1: <ul><li><b>Chất bảo quản:</b> benzalkonium chloride có trong nhiều lọ thuốc, ngấm vào lens mềm rồi nhả dần, gây kích ứng giác mạc.</li><li><b>Hoạt chất:</b> lens có thể giữ thuốc lại lâu hơn dự tính hoặc cản thuốc thấm đều.</li><li><b>Bệnh nền:</b> mắt đang tổn thương mà đeo lens thì dễ nặng thêm và khó theo dõi.</li></ul>
+H2_2: Từng tình huống thường gặp
+NOI_DUNG_2: <ul><li><b>Viêm kết mạc, viêm giác mạc, kháng sinh:</b> nghỉ lens đến khi khỏi và bác sĩ cho phép.</li><li><b>Thuốc mỡ, gel đặc:</b> không đeo lens; thuốc làm lens mờ và lệch.</li><li><b>Dị ứng:</b> ưu tiên kính gọng khi mắt còn ngứa, đỏ.</li><li><b>Glôcôm, thuốc dùng lâu dài:</b> đừng tự ngừng thuốc để đeo lens. Hãy hỏi bác sĩ về loại không chất bảo quản và khoảng cách giờ nhỏ, thường tối thiểu 15 phút trước khi đeo.</li><li><b>Thuốc giãn đồng tử khi khám:</b> mang kính gọng, kính mát để về.</li></ul>
+H2_3: Khi nào đeo lens lại, đeo thế nào?
+NOI_DUNG_3: <ol><li>Hết đỏ, đau, ghèn; đã xong liệu trình.</li><li>Hỏi bác sĩ số ngày chờ. Một hướng dẫn của NHS Scotland khuyên người đeo lens mềm chờ thêm 48 giờ sau khi ngừng thuốc có benzalkonium chloride.</li><li>Bỏ lens và khay đã dùng lúc mắt bệnh, mở cặp mới.</li><li>Ngày đầu chỉ đeo vài giờ.</li></ol><p>Chỉ bị khô mắt? Đó là chuyện khác, xem <a href="/nuoc-mat-nhan-tao-dung-khi-deo-lens.html">loại nước nhỏ dùng được khi đeo lens</a>. Mắt đỏ, đọc thêm <a href="/viem-ket-mac-dau-mat-do-dau-hieu-va-cach-phong.html">dấu hiệu viêm kết mạc</a>. Đau, chói, nhìn mờ thì đi khám ngay. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đang nghỉ lens để điều trị? Ghé EYEMEDI đo mắt miễn phí và có sẵn một cặp kính gọng đúng độ. Hotline 0967 190 005.
+HOI_1: Lỡ nhỏ thuốc khi đang đeo lens thì làm gì?
+DAP_1: Rửa tay, tháo lens ra. Lens một ngày thì bỏ. Lens dùng nhiều lần nên hỏi bác sĩ hoặc nơi bán trước khi đeo lại; nếu mắt rát, đỏ kéo dài thì đi khám.
+HOI_2: Nhỏ hai loại thuốc mắt thì cách nhau bao lâu?
+DAP_2: Thường cách khoảng 5 phút để giọt sau không rửa trôi giọt trước; thuốc nước dùng trước, thuốc mỡ dùng sau. Ưu tiên làm theo đơn của bác sĩ.
+HOI_3: Đeo Ortho-K ban đêm mà phải nhỏ thuốc thì sao?
+DAP_3: Bạn gọi nơi đang theo dõi Ortho-K. Mắt viêm thì tạm ngừng đeo; thị lực ban ngày có thể mờ dần lại nên cần kính gọng thay thế.
+SAN_PHAM: lens-can-loan, eye-coffret-natural-make, eye-coffret-sheer-make, tommy-gold-titanium-ip, p-sufiar-fc7721, mayblass-24030, trong-trang-cung-156, vidic-p9602
+LIEN_QUAN: deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao | Đeo lens bị khô mắt; lens-bi-ket-trong-mat-phai-lam-sao | Lens kẹt trong mắt; nen-chon-lens-1-ngay-hay-lens-1-thang | Lens 1 ngày hay 1 tháng?
+LINK_TRONG_BAI: loại nước nhỏ dùng được khi đeo lens → nuoc-mat-nhan-tao-dung-khi-deo-lens; dấu hiệu viêm kết mạc → viem-ket-mac-dau-mat-do-dau-hieu-va-cach-phong
+LINK_VAO_TU: viem-ket-mac-dau-mat-do-dau-hieu-va-cach-phong, nuoc-mat-nhan-tao-dung-khi-deo-lens, deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/white-plastic-bottle-with-white-cap-6F2mPewg2RA; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/hand-holding-eye-drops-ready-to-administer-Gz5mxa6jE2c
+NGUON_THAM_KHAO: NHS Scotland (East Region Formulary) – General information on eye drops (https://formulary.nhs.scot/east/eye/eye-conditions/general-information-on-eye-drops/); Specsavers – Eye drops for contact lenses (https://www.specsavers.co.uk/contact-lenses/eye-drops); AAO – Contacts while using eye ointment (https://aao.org/eye-health/ask-ophthalmologist-q/can-i-wear-contacts-while-using-eye-ointment)

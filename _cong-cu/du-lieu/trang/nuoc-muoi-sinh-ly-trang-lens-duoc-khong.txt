@@ -1,0 +1,35 @@
+TIEU_DE: Nước muối sinh lý có tráng lens, ngâm lens được không?
+TITLE: Nước muối sinh lý có tráng lens được không? | EYEMEDI
+SLUG: nuoc-muoi-sinh-ly-trang-lens-duoc-khong
+TU_KHOA_CHINH: nước muối sinh lý có tráng lens được không
+TU_KHOA_PHU: ngâm lens bằng nước muối sinh lý, nước muối 0.9 rửa lens, saline cho lens, nước muối tự pha, dung dịch đa năng
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Nước muối sinh lý có tráng lens được không? Chỉ tráng nhanh nếu là loại vô trùng ghi dùng cho kính áp tròng; tuyệt đối không ngâm. Xem cách chọn chai đúng.
+NGAY_DANG: 2026-12-26
+DOAN_MO_DAU: Nước muối sinh lý có tráng lens được không? Chỉ được khi chai vô trùng, nhãn ghi dùng cho kính áp tròng, và chỉ để tráng. Không dùng nước muối để ngâm hay làm sạch lens, vì nước muối không diệt được vi khuẩn.
+ANH_RIENG:
+anh-rieng/nuoc-muoi-sinh-ly-trang-lens-duoc-khong-1.jpg | Nước muối chỉ để tráng, dung dịch lens để ngâm – minh họa do EYEMEDI thiết kế
+anh-rieng/nuoc-muoi-sinh-ly-trang-lens-duoc-khong-2.jpg | Tay cầm vỉ kính áp tròng cạnh bồn rửa
+anh-rieng/nuoc-muoi-sinh-ly-trang-lens-duoc-khong-3.jpg | Rửa tay bằng xà phòng trước khi chạm vào lens
+H2_1: Tráng khác ngâm ở chỗ nào?
+NOI_DUNG_1: <ul><li><b>Tráng:</b> làm trôi bụi, dung dịch thừa trong vài giây.</li><li><b>Làm sạch:</b> chà nhẹ để gỡ protein, dầu, phấn trang điểm.</li><li><b>Khử khuẩn:</b> ngâm đủ giờ trong dung dịch có chất diệt khuẩn.</li></ul><p>Nước muối 0,9% chỉ làm được việc đầu tiên. Ngâm lens qua đêm trong nước muối nghĩa là để lens ẩm mà không có gì ngăn vi khuẩn sinh sôi.</p>
+H2_2: Chai nước muối nào không nên đụng tới lens?
+NOI_DUNG_2: <ul><li>Chai lớn để súc miệng, rửa vết thương: nhãn không dành cho mắt hay kính áp tròng.</li><li>Nước muối tự pha: không vô trùng, sai nồng độ.</li><li>Chai đã mở lâu, đầu chai từng chạm tay, bồn rửa.</li><li>Nước muối có thêm hoạt chất, tinh dầu, chất làm mát.</li></ul><p>Lọ nhỏ mắt natri clorid 0,9% là để nhỏ mắt. Muốn dùng với lens, bạn phải thấy nhãn ghi rõ công dụng đó hoặc được bác sĩ, dược sĩ xác nhận.</p>
+H2_3: Quy trình đúng với lens dùng nhiều lần
+NOI_DUNG_3: <ol><li>Rửa tay bằng xà phòng, lau khô.</li><li>Nhỏ dung dịch đa năng, chà nhẹ hai mặt lens theo hướng dẫn trên nhãn.</li><li>Tráng lại bằng chính dung dịch đó.</li><li>Ngâm trong khay sạch với dung dịch mới, đủ số giờ hãng ghi.</li></ol><p>Đã dùng dung dịch đa năng thì không cần thêm nước muối. Riêng dung dịch oxy già phải trung hòa đủ giờ trước khi đeo; nước muối không thay được bước này. Xem <a href="/nuoc-ngam-kinh-ap-trong.html">các loại nước ngâm lens và công dụng</a>. Lens cứng có yêu cầu riêng, đọc <a href="/nuoc-cat-trang-lens-cung-duoc-khong.html">tráng lens cứng bằng gì cho an toàn</a>.</p><p>Lỡ ngâm nước muối qua đêm, đừng đeo ngay. Mắt đỏ, đau, nhìn mờ thì tháo lens và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mang chai đang dùng đến EYEMEDI để được đọc nhãn và chọn dung dịch hợp loại lens. Hotline 0967 190 005.
+HOI_1: Lỡ ngâm lens bằng nước muối một đêm có phải bỏ không?
+DAP_1: Lens một ngày thì bỏ. Lens tháng an toàn nhất là thay cặp mới; nếu muốn dùng tiếp, hãy hỏi nơi bán hoặc bác sĩ về cách làm sạch và khử khuẩn lại.
+HOI_2: Lens một ngày lấy khỏi vỉ có cần tráng nước muối không?
+DAP_2: Không cần. Lens một ngày đã nằm trong dung dịch vô trùng. Lấy ra, kiểm tra mặt lens rồi đeo; tráng thêm chỉ tăng nguy cơ nhiễm bẩn.
+HOI_3: Nhỏ nước muối sinh lý khi đang đeo lens có sao không?
+DAP_3: Vài giọt vô trùng thường không gây hại, nhưng không thay được nước nhỏ dành cho lens. Nếu mắt cộm, nên tháo lens, kiểm tra thay vì nhỏ liên tục.
+SAN_PHAM: lens-can-loan, eye-coffret-rich-make, eye-coffret-base-make, eye-coffret-first-make, pk-khan-lau-a03, swallow-m2027, tomy-9555, trong-156-uv420-blue-cut
+LIEN_QUAN: het-nuoc-ngam-lens-thi-lam-gi | Hết nước ngâm lens thì làm gì?; nuoc-ngam-lens-oxy-gia-cach-dung | Cách dùng nước ngâm oxy già; lens-1-ngay-co-can-ngam-truoc-khi-deo | Lens 1 ngày có cần ngâm?
+LINK_TRONG_BAI: các loại nước ngâm lens và công dụng → nuoc-ngam-kinh-ap-trong; tráng lens cứng bằng gì cho an toàn → nuoc-cat-trang-lens-cung-duoc-khong
+LINK_VAO_TU: nuoc-ngam-kinh-ap-trong, het-nuoc-ngam-lens-thi-lam-gi, cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài nuoc-cat-trang-lens-cung-duoc-khong (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài cach-dung-que-hut-lens-cung (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: FDA – Contact lens solutions and products (https://www.fda.gov/medical-devices/contact-lenses/contact-lens-solutions-and-products); CDC – Traveler tips for contact lens wearers (https://archive.cdc.gov/www_cdc_gov/contactlenses/traveler-tips.html)

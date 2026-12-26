@@ -1,0 +1,35 @@
+TIEU_DE: Tròng kính bị ố vàng: lau được hay phải thay mới?
+TITLE: Tròng kính bị ố vàng: lau sạch hay phải thay? | EYEMEDI
+SLUG: trong-kinh-bi-vang-phai-lam-sao
+TU_KHOA_CHINH: tròng kính bị vàng phải làm sao
+TU_KHOA_PHU: tròng kính ố vàng, kính cận bị ngả vàng, tròng kính lão hóa, lớp phủ bị rạn, làm sạch tròng kính vàng
+DANH_MUC: Tròng kính & gọng kính
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: không
+MO_TA_SEO: Tròng kính bị vàng phải làm sao? Thử lau để biết vàng do bẩn hay do nhựa lão hóa, những mẹo tẩy không nên làm và dấu hiệu cho thấy đã đến lúc thay tròng.
+NGAY_DANG: 2026-12-26
+DOAN_MO_DAU: Tròng kính bị vàng phải làm sao? Trước hết rửa bằng nước và một giọt nước rửa chén dịu. Vàng do dầu, bụi sẽ sạch; vàng do nhựa hoặc lớp phủ đã lão hóa thì không tẩy được, cách xử lý đúng là thay tròng.
+ANH_RIENG:
+anh-rieng/trong-kinh-bi-vang-phai-lam-sao-1.jpg | So sánh tròng kính trong và tròng kính ngả vàng – minh họa do EYEMEDI thiết kế
+anh-rieng/trong-kinh-bi-vang-phai-lam-sao-2.jpg | Tay cầm kính nhìn qua tròng thấy hàng cây ngả vàng
+anh-rieng/trong-kinh-bi-vang-phai-lam-sao-3.jpg | Kính gọng nhựa trong đặt trên bàn
+H2_1: Phân biệt ba kiểu “vàng”
+NOI_DUNG_1: <ul><li><b>Vàng do bẩn:</b> loang ở mép, quanh ve; rửa xong nhạt hẳn.</li><li><b>Vàng do lão hóa:</b> đều cả tròng, rửa không đổi. Tia UV, nhiệt và thời gian làm nhựa oxy hóa.</li><li><b>Vàng do thiết kế:</b> tròng lọc ánh sáng xanh thường hơi ngả vàng ngay từ lúc mua. Đây không phải lỗi.</li></ul><p>Cách thử: đặt kính lên giấy trắng, cạnh một chiếc kính mới, nhìn dưới ánh sáng ban ngày.</p>
+H2_2: Mẹo tẩy nào không nên làm?
+NOI_DUNG_2: <p>Kem đánh răng và baking soda là chất mài; chúng có thể làm xước lớp phủ khiến tròng mờ thêm. Cồn mạnh, nước lau kính nhà, thuốc tẩy và nước nóng dễ làm lớp chống phản quang rạn hoặc bong.</p><p>Chỉ nên dùng nước mát hoặc âm ấm, nước rửa chén không chứa kem dưỡng, rồi lau bằng khăn sợi nhỏ sạch. Các bước chi tiết có trong bài <a href="/cach-ve-sinh-kinh-mat-dung-cach.html">vệ sinh kính không làm trầy tròng</a>.</p>
+H2_3: Khi nào thay, và giữ tròng mới lâu vàng
+NOI_DUNG_3: <p>Nên thay khi màu nhìn bị ám, tròng mờ dù đã lau sạch, có vết rạn như mạng nhện hoặc phải tăng đèn mới đọc được. Trước khi thay, hãy đo lại độ. Gọng còn tốt thì có thể <a href="/thay-trong-kinh-giu-gong-cu.html">chỉ thay đôi tròng</a>.</p><ul><li>Không để kính trong ô tô phơi nắng, gần bếp, máy sấy.</li><li>Cất trong hộp khi không đeo.</li><li>Rửa kính sau khi ra mồ hôi, xịt keo tóc hoặc đi hồ bơi.</li></ul><p>Bỗng thấy mọi vật ngả vàng cả khi tháo kính thì đó không phải do tròng, bạn cần đi khám mắt.</p>
+LOI_KEU_GOI: Mang kính đến EYEMEDI để so màu với tròng mới và được tư vấn nên vệ sinh hay thay. Hotline 0967 190 005.
+HOI_1: Tròng ngả vàng có hại mắt không?
+DAP_1: Bản thân màu vàng không gây tổn thương mắt. Tuy nhiên màu sắc kém chuẩn, tròng cũ thường kèm xước và mờ nên nhìn dễ mỏi hơn.
+HOI_2: Dùng bao lâu thì tròng bắt đầu ngả vàng?
+DAP_2: Không có mốc chung. Thường thấy sau vài năm, nhanh hơn nếu kính hay phơi nắng, để nơi nóng hoặc lau bằng hóa chất mạnh.
+HOI_3: Chỉ một bên tròng bị vàng có thay một bên được không?
+DAP_3: Được, nhưng hai bên có thể lệch màu và lớp phủ. Nếu hai tròng cùng tuổi, thay cả cặp sẽ cho cảm giác nhìn đều hơn.
+SAN_PHAM: trong-trang-cung-156, trong-phu-vang-156, trong-156-uv420-blue-cut, trong-perfect-uv-u6, pk-nuoc-xit-ao, pk-khan-lau-a03, kingbraver-6413, p-rrolexr
+LIEN_QUAN: chat-lieu-trong-kinh-cr39-polycarbonate-trivex | Chất liệu tròng kính; kinh-loc-anh-sang-xanh-co-tac-dung-khong | Kính lọc ánh sáng xanh; gia-thay-trong-kinh-can-vien-loan-chinh-hang | Giá thay tròng kính
+LINK_TRONG_BAI: vệ sinh kính không làm trầy tròng → cach-ve-sinh-kinh-mat-dung-cach; chỉ thay đôi tròng → thay-trong-kinh-giu-gong-cu
+LINK_VAO_TU: cach-ve-sinh-kinh-mat-dung-cach, kinh-loc-anh-sang-xanh-co-tac-dung-khong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/person-holding-brown-eyeglasses-with-green-trees-background-kqguzgvYrtM; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/a-pair-of-glasses-sitting-on-top-of-a-table-SxNhzHXwIBE
+NGUON_THAM_KHAO: Eyebuydirect – Crazed lenses (https://www.eyebuydirect.com/blog/crazed-lenses/); Mouqy – Why glasses lenses turn yellow (https://www.mouqy.com/blog/why-glasses-lenses-turn-yellow/); Michigan Contact Lens – Why did my glasses lenses become yellow (https://michigancontactlens.com/why-did-my-glasses-lenses-become-yellow/)

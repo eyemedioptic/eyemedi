@@ -1,0 +1,35 @@
+TIEU_DE: Gọng kính bị gãy: chỗ nào sửa được, chỗ nào phải đổi?
+TITLE: Gọng kính bị gãy sửa được không? Xem chỗ gãy | EYEMEDI
+SLUG: gong-kinh-bi-gay-co-sua-duoc-khong
+TU_KHOA_CHINH: gọng kính bị gãy có sửa được không
+TU_KHOA_PHU: sửa gọng kính gãy, hàn gọng kính kim loại, gãy càng kính, gãy cầu kính, dán keo gọng kính
+DANH_MUC: Tròng kính & gọng kính
+SLUG_DANH_MUC: gong-kinh-can-nam
+Y_KHOA: không
+MO_TA_SEO: Gọng kính bị gãy có sửa được không? Xem vị trí gãy nào thay linh kiện được, khi nào nên đổi gọng, vì sao không dán keo 502 và cách giữ lại đôi tròng.
+NGAY_DANG: 2026-12-26
+DOAN_MO_DAU: Gọng kính bị gãy có sửa được không phụ thuộc vào chỗ gãy. Rơi ốc, mất ve mũi, hỏng càng thường thay được linh kiện; gãy cầu kính hoặc nứt vành ôm tròng thì đa số nên đổi gọng.
+ANH_RIENG:
+anh-rieng/gong-kinh-bi-gay-co-sua-duoc-khong-1.jpg | Gọng kính gãy ở đâu thì sửa được – minh họa do EYEMEDI thiết kế
+anh-rieng/gong-kinh-bi-gay-co-sua-duoc-khong-2.jpg | Kính gọng kim loại tròn đặt trên mặt gỗ
+anh-rieng/gong-kinh-bi-gay-co-sua-duoc-khong-3.jpg | Nhiều chiếc kính cũ xếp chồng lên nhau
+H2_1: Vị trí gãy nào còn cứu được?
+NOI_DUNG_1: <ul><li><b>Ốc rơi, càng lỏng:</b> thay ốc đúng cỡ là dùng lại bình thường.</li><li><b>Ve mũi bung:</b> thay cặp ve mới, thường làm tại chỗ.</li><li><b>Gãy càng:</b> thay được nếu còn càng cùng mẫu; mẫu đã ngừng bán thì khó tìm.</li><li><b>Hỏng bản lề:</b> tùy loại. Bản lề bắt ốc dễ xử lý hơn loại đúc liền hoặc có lò xo.</li><li><b>Gãy cầu kính, nứt vành:</b> khó phục hồi độ cứng và độ cân, thường phải đổi gọng.</li></ul>
+H2_2: Hàn hay dán keo: vì sao cần thận trọng?
+NOI_DUNG_2: <p>Gọng kim loại có thể hàn, nhưng mối hàn dễ đổi màu, giòn hơn chỗ cũ, và phải tháo tròng ra vì nhiệt làm hỏng tròng. Gọng titan cần thiết bị chuyên dụng. Gọng nhựa TR90, acetate gãy đôi thì mối dán khó chịu được lực mở càng mỗi ngày.</p><p>Đừng dùng keo 502. Keo chảy ra làm mờ tròng, cứng lại thành cạnh sắc, và khiến thợ khó tháo linh kiện để sửa về sau.</p>
+H2_3: Việc nên làm ngay khi kính vừa gãy
+NOI_DUNG_3: <ol><li>Gom đủ mảnh, ốc, ve vào túi nhỏ; bọc tròng bằng khăn mềm.</li><li>Cần đeo tạm thì quấn băng keo giấy ở bản lề, không để cạnh gãy gần mắt.</li><li>Không lái xe bằng kính chắp vá; dùng kính dự phòng.</li><li>Chụp ảnh chỗ gãy gửi cửa hàng trước khi đi.</li></ol><p>Tròng còn tốt thì có thể <a href="/gan-trong-cu-vao-gong-moi.html">lắp tròng cũ sang gọng khác</a> nếu gọng mới có vành nhỏ hơn hoặc bằng. Người hay làm rơi kính nên xem <a href="/gong-kinh-tr90-la-gi.html">chất liệu nhựa dẻo TR90</a>. Khách mua tại EYEMEDI có thể đọc <a href="/che-do-bao-hanh.html">phần hỗ trợ kính rơi vỡ</a>.</p>
+LOI_KEU_GOI: Mang kính gãy cùng đủ mảnh đến EYEMEDI để được xem chỗ gãy và báo phương án trước khi làm. Hotline 0967 190 005.
+HOI_1: Sửa gọng kính gãy hết bao nhiêu tiền?
+DAP_1: Tùy linh kiện và mẫu gọng nên cần xem kính mới báo được. Bạn nên hỏi giá trước, rồi so với giá một gọng mới để quyết định.
+HOI_2: Gọng nửa viền bị đứt cước có phải bỏ không?
+DAP_2: Không. Dây cước là phần thay được. Bạn giữ lại tròng, tránh để rơi vì cạnh tròng nửa viền dễ mẻ, rồi mang đến tiệm thay cước mới.
+HOI_3: Kính gãy có cần đo mắt lại không?
+DAP_3: Nếu chỉ sửa gọng thì không bắt buộc. Nếu phải thay tròng, hoặc lần đo trước đã hơn một năm, bạn nên đo lại để không cắt theo độ cũ.
+SAN_PHAM: pk-dem-mui-silicon, pk-boc-cang-silicon, shengdluo-62203, santino-one-0124, p-sufiar-fc7721, p-rrolexr, p-sufiar-lv28018, king-braver-61006-9670
+LIEN_QUAN: gong-kinh-bi-o-trang-bac-mau | Gọng kính ố trắng, bạc màu; gong-kinh-titan-co-tot-khong | Gọng titan có bền không?; thay-trong-kinh-giu-gong-cu | Thay tròng, giữ gọng cũ
+LINK_TRONG_BAI: lắp tròng cũ sang gọng khác → gan-trong-cu-vao-gong-moi; chất liệu nhựa dẻo TR90 → gong-kinh-tr90-la-gi; phần hỗ trợ kính rơi vỡ → che-do-bao-hanh
+LINK_VAO_TU: gong-kinh-titan-co-tot-khong, cach-doc-so-do-gong-kinh
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/silver-framed-eyeglasses-on-wooden-surface-KZa_RBuBLu4; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/pile-of-assorted-sunglasses-and-eyeglasses-eRjzTPed5Z4
+NGUON_THAM_KHAO: Warby Parker – How to fix broken glasses (https://www.warbyparker.com/learn/how-to-fix-broken-glasses); All About Vision – Problems with new glasses (https://www.allaboutvision.com/eyewear/eyeglasses/buying/problem-with-new-glasses/)
