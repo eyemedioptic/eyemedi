@@ -4858,23 +4858,27 @@ function drawCash(el){
 }
 const cashAdm=()=>!SERVER||(ME&&ME.role==='admin');
 function cashForm(type,el,ed){
-  const funds=fundsNow();const isMove=type==='chuyen';const cats=type==='thu'?THU_CATS:CHI_CATS;
+  const funds=fundsNow();const isMove=type==='chuyen';const base=type==='thu'?THU_CATS:CHI_CATS;
+  const cats=[...new Set([...base,...(ed&&ed.category?[ed.category]:[]),...(isMove?[]:CASH.entries.filter(e=>e.type===type&&e.status!=='void'&&e.category&&e.category!=='Chuyển quỹ').map(e=>e.category))])];
   const today=dayKey(Date.now());
   modal(`<h2>${ed?`Sửa phiếu ${type==='thu'?'thu':'chi'} ${esc(ed.code)}`:isMove?'Chuyển tiền giữa các quỹ':type==='thu'?'Lập phiếu thu':'Lập phiếu chi'}</h2>
     ${ed&&ed.auto?'<div class="small" style="color:var(--bad);margin-bottom:6px">Phiếu này do phần mềm tự ghi từ đơn hàng. Sửa ở đây chỉ đổi sổ quỹ, không đổi đơn.</div>':''}
     <form id="cshf" style="display:flex;flex-direction:column;gap:12px">
       <div class="grid2"><label class="f">${isMove?'Từ quỹ':'Quỹ'}<select id="cs_fund">${funds.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
-      ${isMove?`<label class="f">Sang quỹ<select id="cs_to">${funds.map((f,i)=>`<option value="${f.id}"${i===1?' selected':''}>${esc(f.name)}</option>`).join('')}</select></label>`:`<label class="f">Khoản mục<input id="cs_cat" list="cs_cats" required placeholder="Chọn hoặc gõ khoản mục"><datalist id="cs_cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>`}</div>
+      ${isMove?`<label class="f">Sang quỹ<select id="cs_to">${funds.map((f,i)=>`<option value="${f.id}"${i===1?' selected':''}>${esc(f.name)}</option>`).join('')}</select></label>`:`<label class="f">Khoản mục<select id="cs_cat" required><option value="">Chọn khoản mục</option>${cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}<option value="__khac">+ Khoản mục khác (tự gõ)…</option></select><input id="cs_catN" hidden placeholder="Gõ tên khoản mục" aria-label="Tên khoản mục khác"></label>`}</div>
       <div class="grid2"><label class="f">Số tiền (₫) *<input id="cs_amt" required inputmode="numeric" placeholder="0"></label><label class="f">Ngày<input id="cs_date" type="date" value="${today}" max="${today}"></label></div>
       <label class="f">Nội dung<input id="cs_note" placeholder="${type==='chi'?'VD: Trả tiền điện tháng 11 chi nhánh Lạc Long Quân':type==='thu'?'VD: Khách trả nốt tiền kính':'VD: Nộp tiền mặt vào tài khoản'}"></label>
       <div class="small muted" id="cs_words"></div>
       <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">${ed?'Lưu thay đổi':isMove?'Chuyển quỹ':'Lưu phiếu'}</button></div>
     </form>`,{onMount:(m,close)=>{
+      const catS=$('#cs_cat',m),catN=$('#cs_catN',m);
+      const catVal=()=>(catS.value==='__khac'?catN.value:catS.value).trim();
+      if(catS)catS.onchange=()=>{const own=catS.value==='__khac';catN.hidden=!own;catN.required=own;if(own)catN.focus()};
       const amt=$('#cs_amt',m);amt.oninput=()=>{const v=parseNum(amt.value);amt.value=v?v.toLocaleString('vi-VN'):'';$('#cs_words',m).textContent=v?'Số tiền: '+money(v):''};
-      if(ed){$('#cs_fund',m).value=ed.fund;$('#cs_cat',m).value=ed.category||'';amt.value=ed.amount;amt.oninput();$('#cs_date',m).value=dayKey(ed.date);$('#cs_note',m).value=ed.note||'';
+      if(ed){$('#cs_fund',m).value=ed.fund;catS.value=ed.category||'';amt.value=ed.amount;amt.oninput();$('#cs_date',m).value=dayKey(ed.date);$('#cs_note',m).value=ed.note||'';
         $('#cshf',m).onsubmit=async e=>{e.preventDefault();
           const ds=$('#cs_date',m).value;const date=!ds||ds===dayKey(ed.date)?ed.date:new Date(ds+'T12:00:00').getTime();
-          const req={id:ed.id,fund:$('#cs_fund',m).value,category:$('#cs_cat',m).value.trim(),amount:parseNum(amt.value),note:$('#cs_note',m).value.trim(),date};
+          const req={id:ed.id,fund:$('#cs_fund',m).value,category:catVal(),amount:parseNum(amt.value),note:$('#cs_note',m).value.trim(),date};
           if(req.amount<=0){toast('Nhập số tiền lớn hơn 0');return}if(!req.category){toast('Chọn khoản mục');return}
           const b=$('button.pri',m);b.disabled=true;
           if(SERVER){try{upsert(CASH.entries,await api('posCashEdit',req))}catch(err){toast(err.message);b.disabled=false;return}}
@@ -4883,7 +4887,7 @@ function cashForm(type,el,ed){
         return}
       $('#cshf',m).onsubmit=async e=>{e.preventDefault();
         const ds=$('#cs_date',m).value;const date=!ds||ds===today?Date.now():new Date(ds+'T12:00:00').getTime();
-        const req={type,fund:$('#cs_fund',m).value,toFund:isMove?$('#cs_to',m).value:'',category:isMove?'Chuyển quỹ':$('#cs_cat',m).value.trim(),amount:parseNum(amt.value),note:$('#cs_note',m).value.trim(),date,branch:CUR_BR==='all'?'':CUR_BR};
+        const req={type,fund:$('#cs_fund',m).value,toFund:isMove?$('#cs_to',m).value:'',category:isMove?'Chuyển quỹ':catVal(),amount:parseNum(amt.value),note:$('#cs_note',m).value.trim(),date,branch:CUR_BR==='all'?'':CUR_BR};
         if(req.amount<=0){toast('Nhập số tiền lớn hơn 0');return}
         if(isMove&&req.toFund===req.fund){toast('Chọn quỹ nhận khác quỹ chuyển');return}
         if(!req.category){toast('Chọn khoản mục');return}
