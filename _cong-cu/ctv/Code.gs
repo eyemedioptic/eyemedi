@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-27d';
+var POS_CODE_VERSION = '2026-12-27e';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -110,7 +110,7 @@ function posDiag_(ten) {
 function kiemTraBanHang() { Logger.log(JSON.stringify(posDiag_('eyemedi.group@gmail.com'), null, 1)); }
 
 // Việc chỉ đọc hoặc tự khóa khi ghi: không giữ khóa chung, để không bắt máy bán hàng chờ
-var POS_NOLOCK = { posMsgList: 1, posMsgSync: 1 };
+var POS_NOLOCK = { posNotices: 1, posMsgList: 1, posMsgSync: 1, posMsgSet: 1 };   // posMsgSet chỉ ghi vài ô của một dòng LeadMess
 function doPost(e) {
   var req = {};
   try { req = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (x) {}
@@ -2359,18 +2359,19 @@ function posWebSheet_() {   // link Admin dán (Script Property POS_WEBORDER_SHE
 function posWebNew_() {   // số đơn web chưa xử lý cho khung thông báo
   var c = CacheService.getScriptCache(), n = c.get('web_new');
   if (n != null) return JSON.parse(n);
-  if (c.get('web_busy')) return null;
+  if (c.get('web_busy') || c.get('web_bad')) return null;   // web_bad: Sheet không mở được. Google trả trang lỗi cho cả yêu cầu dù đã bắt lỗi, nên nghỉ 1 giờ rồi mới thử lại
   c.put('web_busy', '1', 30);
   try {
     var it = posIbxMerge_(posWebOrders_()).filter(function (x) { return !x.done; });
     var o = { n: it.length, top: it.slice(0, 3).map(function (x) { return { id: x.id, name: x.name, text: String(x.prod || x.text || '').slice(0, 80) }; }) };
     c.put('web_new', JSON.stringify(o), 60);
     return o;
-  } catch (e) { return null; } finally { c.remove('web_busy'); }
+  } catch (e) { c.put('web_bad', '1', 3600); return null; } finally { c.remove('web_busy'); }
 }
 API.posWebOrderList = function (r) {
   var nv = posAuth_(r); posBkCanSee_(nv);
   var items = posIbxMerge_(posWebOrders_(!!r.force));
+  CacheService.getScriptCache().remove('web_bad');   // mở được rồi
   if (r.force) CacheService.getScriptCache().remove('web_new');
   var src = posWebSheet_();
   return { items: items, sheet: src.id ? 'https://docs.google.com/spreadsheets/d/' + src.id + '/edit' : '', own: src.own, at: Date.now() };
@@ -2583,6 +2584,21 @@ function posMsgFb_(s) {   // link trang cá nhân Facebook, bỏ trống = xóa 
   if (s.length > 400 || /\s/.test(s) || !/^https:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.com|fb\.me)\/[^\/?#]/i.test(s) || /\.com\/search\b/i.test(s)) throw new Error('Link chưa đúng. Mở trang cá nhân của khách rồi sao chép link facebook.com/...');
   return s;
 }
+/* Link facebook.com/share/... (điện thoại hay chép ra) không có tên hay ID: theo chuyển hướng để lấy link trang thật.
+   Facebook không cho thì giữ nguyên link chia sẻ. */
+function posMsgShare_(u) {
+  var x = u;
+  try {
+    for (var i = 0; i < 4 && /^https:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.com|fb\.me)\//i.test(x); i++) {
+      if (!/\/share\/|\/\/fb\.me\//i.test(x)) return posMsgFb_(x.replace(/([?&])(rdid|share_url|mibextid|_rdr|_rdc)(=[^&]*)?(?=&|$)/g, '$1').replace(/[?&]+$/, ''));
+      var h = UrlFetchApp.fetch(x, { followRedirects: false, muteHttpExceptions: true }).getHeaders(), to = String(h.Location || h.location || '');
+      var nx = to.match(/\/login[^?]*\?(?:.*&)?next=([^&]+)/); if (nx) to = decodeURIComponent(nx[1]);
+      if (!to) break;
+      x = to.charAt(0) === '/' ? 'https://www.facebook.com' + to : to;
+    }
+  } catch (e) {}
+  return u;
+}
 function posMsgCol_(k) { return SHEETS.LeadMess.indexOf(k) + 1; }
 function posMsgRead_(sh, from, to) {   // đọc các cột from..to (tên cột) của mọi dòng
   var n = sh.getLastRow() - 1, a = posMsgCol_(from), b = posMsgCol_(to);
@@ -2591,7 +2607,9 @@ function posMsgRead_(sh, from, to) {   // đọc các cột from..to (tên cột
 function posMsgKey_(s) { return String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim(); }
 function posMsgCands_(s) { try { return JSON.parse(s || '[]') || []; } catch (e) { return []; } }
 function posMsgPages_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('POS_MSG_PAGES') || '{}') || {}; } catch (e) { return {}; } }
-function posMsgFind_(sh, id) {
+function posMsgFind_(sh, id, hint) {   // hint: số dòng app đang giữ, đúng id thì khỏi quét cả danh sách
+  hint = Number(hint) || 0;
+  if (id && hint > 1 && hint <= sh.getLastRow() && String(sh.getRange(hint, 1).getValue()) === String(id)) return hint;
   var ids = posMsgRead_(sh, 'id', 'id');
   for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id || '')) return i + 2;
   throw new Error('Không tìm thấy lead (danh sách có thể đã bị xóa)');
@@ -2624,7 +2642,7 @@ API.posMsgList = function (r) {
   var conn = posIbxPages_(posIbxCfg_()).map(function (p) { return { id: p.id, name: p.name }; });
   return { total: hit.length, off: off, size: size, n: n, pages: pages, conn: conn, map: posMsgPages_(),
     list: out.map(function (x) { var o = {}; C.forEach(function (k, i) { if (k !== 'cands' && k !== 'fb') o[k] = String(x.v[i] == null ? '' : x.v[i]); });
-      o.created = x.t; o.cared_at = Number(o.cared_at) || 0; o.status = o.status || 'chua'; o.cands = posMsgCands_(cs[x.row][0]); o.fb = String(cs[x.row][1] || ''); return o; }) };
+      o.created = x.t; o.cared_at = Number(o.cared_at) || 0; o.status = o.status || 'chua'; o.cands = posMsgCands_(cs[x.row][0]); o.fb = String(cs[x.row][1] || ''); o.row = x.row; return o; }) };
 };
 // Nhập tối đa 2.000 dòng mỗi lần. Trùng (cùng danh sách, tên, ngày giờ tạo): bỏ qua, giữ nguyên trạng thái đã chăm sóc.
 API.posMsgImport = function (r) {
@@ -2650,13 +2668,13 @@ API.posMsgImport = function (r) {
 };
 // Ghi đã kết bạn / đã nhắn / cả hai / bỏ qua / chưa làm; r.pick = link hội thoại nhân viên chọn khi có nhiều người trùng tên; r.fb = link trang cá nhân
 API.posMsgSet = function (r) {
-  var nv = posLeadAuth_(r), sh = posMsgSheet_(), row = posMsgFind_(sh, r.id), ok = posMsgBrOk_(nv);
+  var nv = posLeadAuth_(r), sh = posMsgSheet_(), row = posMsgFind_(sh, r.id, r.row), ok = posMsgBrOk_(nv);
   if (!ok(sh.getRange(row, posMsgCol_('br')).getValue())) throw new Error('Lead này thuộc chi nhánh khác');
   var cc = sh.getRange(row, posMsgCol_('cands')), cands = posMsgCands_(cc.getValue());
   if (r.pick) { var one = cands.filter(function (c) { return c[0] === String(r.pick); }); if (one.length) { cands = [[one[0][0], one[0][1], 1]]; cc.setValue(JSON.stringify(cands)); } }
   var fb = null;
   if (r.fb !== undefined) {
-    fb = posMsgFb_(r.fb);
+    fb = posMsgFb_(r.fb); if (/\/share\/|\/\/fb\.me\//i.test(fb)) fb = posMsgShare_(fb);
     var h = sh.getRange(1, posMsgCol_('fb')); if (!h.getValue()) h.setValue('fb');   // tab tạo từ bản trước chưa có cột này
     sh.getRange(row, posMsgCol_('fb')).setValue(cell_(fb));
   }

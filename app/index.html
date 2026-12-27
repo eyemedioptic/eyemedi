@@ -2794,7 +2794,15 @@ const msHref=u=>{const x=/^https?:/.test(u)?u:'https://business.facebook.com'+(u
 /* File không có ID Facebook nên không mở thẳng trang cá nhân được: mở trang tìm người theo tên */
 const msPeople=l=>'https://www.facebook.com/search/people/?q='+encodeURIComponent(l.name);
 const msFbOk=s=>/^(https?:\/\/)?([a-z0-9-]+\.)*(facebook\.com|fb\.com|fb\.me)\/[^\/?#\s]\S*$/i.test(s)&&!/\.com\/search\b/i.test(s);
-function msBtn(l){const n=l.cands.length,nm=l.ch==='ig'?'Instagram':'Messenger',F=l.fb&&msFbOk(l.fb)?`<a class="btn sm" target="_blank" rel="noopener" href="${esc(l.fb)}" data-lead-msg="ms" title="Chép tin ưu đãi rồi mở trang cá nhân đã lưu">👤 Mở trang cá nhân</a><button class="btn sm" data-ms="sua" title="Sửa link Facebook">✎</button>`:'';
+/* Tên người dùng hoặc ID trong link trang cá nhân; link chia sẻ, bài viết, ảnh thì không có → '' */
+function msUid(u){try{const x=new URL(/^https?:/i.test(u)?u:'https://'+u),p=x.pathname.split('/').filter(Boolean),num=s=>/^\d{1,20}$/.test(s||'')?s:'';
+  if(!/(^|\.)(facebook|fb)\.com$/i.test(x.hostname)||!p.length)return '';
+  if(p[0]==='profile.php')return num(x.searchParams.get('id'));
+  if(p[0]==='people')return num(p[2]);if(p[0]==='stories')return num(p[1]);
+  if(p[0]==='groups')return p[2]==='user'?num(p[3]):'';if(p[0]==='messages')return num(p[p.length-1]);
+  return /^[a-z0-9.]{3,60}$/i.test(p[0])&&!/\.php$|^(share|sharer|photo|photos|watch|reel|reels|events|pages|marketplace|login|hashtag|search|story|video|videos|media|help|settings|friends|gaming|permalink|posts)$/i.test(p[0])?p[0]:''}catch(_){return ''}}
+const msChat=l=>{const id=msUid(l.fb);return id?(/Android|iPhone|iPad|iPod/.test(navigator.userAgent)?'https://m.me/':'https://www.facebook.com/messages/t/')+encodeURIComponent(id):''};
+function msBtn(l){const n=l.cands.length,nm=l.ch==='ig'?'Instagram':'Messenger',F=l.fb&&msFbOk(l.fb)?`${n?'':`<a class="btn sm pri" target="_blank" rel="noopener" href="${esc(msChat(l)||l.fb)}" data-lead-msg="ms" data-ms="mo" title="${msChat(l)?'Chép tin ưu đãi rồi mở thẳng cuộc trò chuyện Messenger':'Link này không có tên hay ID nên mở trang cá nhân, bấm Nhắn tin ở đó'}">💬 Gửi tin nhắn</a>`}<a class="btn sm" target="_blank" rel="noopener" href="${esc(l.fb)}" data-lead-msg="ms" title="Chép tin ưu đãi rồi mở trang cá nhân đã lưu">👤 Mở trang cá nhân</a><button class="btn sm" data-ms="sua" title="Sửa link Facebook">✎</button>`:'';
   if(n===1)return F+`<a class="btn sm pri" target="_blank" rel="noopener" href="${esc(msHref(l.cands[0][0]))}" data-lead-msg="ms" data-ms="mo" title="Chép tin ưu đãi rồi mở đúng hội thoại">💬 ${nm}</a>`;
   if(n>1)return F+`<button class="btn sm pri" data-ms="chon" title="Có ${n} người trùng tên, chọn đúng người">💬 ${nm} (${n})</button>`;
   return F||`<a class="btn sm" target="_blank" rel="noopener" href="${esc(msPeople(l))}" data-lead-msg="ms" data-ms="tim" title="Chép tin ưu đãi rồi mở Facebook tìm người tên ${esc(l.name)}. Có thể có nhiều người trùng tên">👤 Tìm trang cá nhân</a>`}
@@ -2829,7 +2837,7 @@ function viewMsg(box,head){
       set(l,k==='mo'?msMk(msKb(l.status),true):k==='kb'?msMk(!msKb(l.status),msNt(l.status)):k==='nt'?msMk(msKb(l.status),!msNt(l.status)):k)});
     $$('[data-st]',st).forEach(b=>b.onclick=()=>{msSt=b.dataset.st;msOff=0;$$('[data-st]',st).forEach(x=>x.classList.toggle('on',x===b));list.innerHTML='<div class="small muted" style="padding:20px 0">Đang tải Meta Lead…</div>';load()});
   };
-  const set=async(l,status,pick,fb)=>{try{const r=await api('posMsgSet',{id:l.id,status,pick:pick||'',...(fb!==undefined?{fb}:{})}),o=l.status;Object.assign(l,r);MS.n[o]--;MS.n[r.status]=(MS.n[r.status]||0)+1;if(!list.isConnected){msLoad();return true}draw();if(!msIn(l.status,msSt))toast(l.status==='chua'?'Đã đưa về Cần thực hiện':l.status==='bo'?'Đã bỏ qua':'Đã chuyển qua Đã thực hiện');
+  const set=async(l,status,pick,fb)=>{try{const r=await api('posMsgSet',{id:l.id,row:l.row,status,pick:pick||'',...(fb!==undefined?{fb}:{})}),o=l.status;Object.assign(l,r);MS.n[o]--;MS.n[r.status]=(MS.n[r.status]||0)+1;if(!list.isConnected){msLoad();return true}draw();if(!msIn(l.status,msSt))toast(l.status==='chua'?'Đã đưa về Cần thực hiện':l.status==='bo'?'Đã bỏ qua':'Đã chuyển qua Đã thực hiện');
       // dòng vừa chuyển phần mờ đi 5 giây để kịp đánh dấu nốt hoặc bỏ dấu, rồi mới rời danh sách
       clearTimeout(tr);tr=setTimeout(()=>{const d=MS;if(!list.isConnected||d.list.every(x=>msIn(x.status,msSt)))return;
         const n=d.list.length;d.list=d.list.filter(x=>msIn(x.status,msSt));d.total-=n-d.list.length;
@@ -2852,7 +2860,7 @@ function msFb(l,set){
     ok.onclick=async()=>{const v=u.value.trim();if(!v&&!l.fb){er.textContent='Dán link trang cá nhân trước khi lưu.';return}
       if(v&&!msFbOk(v)){er.textContent=/\/search\b/i.test(v)?'Đây là link trang tìm kiếm. Bấm vào đúng người rồi sao chép link trang của họ.':'Link chưa đúng, cần dạng facebook.com/...';return}
       ok.disabled=true;ok.textContent='Đang lưu…';
-      if(await set(l,v&&!msXong(l.status)?'tt':l.status,'',v))close();else{ok.disabled=false;ok.textContent='Lưu'}};
+      if(await set(l,v&&!msXong(l.status)?'tt':l.status,'',v)){close();if(l.fb&&!msUid(l.fb))toast('Đã lưu. Link này không có tên hay ID, nên Gửi tin nhắn sẽ mở trang cá nhân. Muốn mở thẳng Messenger thì dán link trên thanh địa chỉ của trang đó.',{ms:7000})}else{ok.disabled=false;ok.textContent='Lưu'}};
     u.onkeydown=e=>{if(e.key==='Enter')ok.click()}}});
 }
 /* Nhiều người trùng tên: chọn theo lần nhắn gần nhất */
