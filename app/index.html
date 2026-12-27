@@ -86,7 +86,7 @@ h2{font-size:16px;margin:0 0 10px}
 .btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .btn.pri:hover{filter:brightness(1.08)}
 .btn.danger{color:var(--bad);border-color:var(--bad-soft)}
-.btn.sm{padding:4px 10px;font-size:13px}.btn.chon{background:#16a34a;border-color:#16a34a;color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}.ldnm{display:inline-block;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.btn.chon{background:#16a34a;border-color:#16a34a;color:#fff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input,select,textarea{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
@@ -2784,7 +2784,7 @@ function viewLeads(box,head){
     $('#ldSum',box).innerHTML=`${base.length} khách tiềm năng · Đã đặt lịch ${g('hen')} · Đã mua hàng ${g('mua')} · Mới ${n('moi')} · Đang chăm sóc ${n('dang')} · Đã hẹn ${n('hen')} · Đã thành khách ${n('chuyen')}${base.filter(x=>call(x.l)).length?` · <b style="color:var(--warn)">${base.filter(x=>call(x.l)).length} cần gọi hôm nay</b>`:''}`;
     const shown=rows.slice(0,300);
     list.innerHTML=rows.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th>${allC&&SERVER?'<th>Chi nhánh</th>':''}<th>Chăm sóc</th><th>Mua gần nhất</th><th>Đặt lịch</th><th>Trạng thái</th><th>Nguồn / quan tâm</th></tr></thead><tbody>${shown.map(({l,i})=>`<tr class="click" data-ld="${esc(l.id)}">
-      <td><b>${esc(l.name)}</b></td>
+      <td><b class="ldnm" title="${esc(l.name)}">${esc(l.name)}</b></td>
       <td class="num" style="white-space:nowrap">${esc(l.phone||l.email||'')}${l.phone?leadLinks(l.phone,false,l.id):''}</td>
       ${allC&&SERVER?`<td class="small">${esc(l.branchId?brName(l.branchId):'')}</td>`:''}
       <td class="small" style="white-space:nowrap">${i.due?ldDuePill(i):`<span class="muted">${i.next?`Mốc ${i.next} ngày còn ${i.toNext} ngày`:'—'}</span>`}${call(l)?' <span class="pill bad">Cần gọi</span>':''}${(g=>g?`<div class="muted">Đã CS ${fmtDate(g.at)} · ${esc(g.ch)}</div>`:'')(ldLastCare(l))}</td>
