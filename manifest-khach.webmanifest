@@ -1,0 +1,21 @@
+{
+  "name": "EYEMEDI – Sale & Deal mắt kính",
+  "short_name": "EYEMEDI",
+  "description": "Ưu đãi mắt kính, đặt lịch đo mắt miễn phí tại EYEMEDI",
+  "id": "/khuyen-mai.html",
+  "start_url": "/khuyen-mai.html?nguon=app",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "vi",
+  "background_color": "#ffffff",
+  "theme_color": "#e8435f",
+  "icons": [
+    {"src": "/icons/eyemedi-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/eyemedi-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/eyemedi-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Sale & Deal", "url": "/khuyen-mai.html", "icons": [{"src": "/icons/eyemedi-192.png", "sizes": "192x192"}]},
+    {"name": "Đặt lịch đo mắt", "url": "/dat-lich-do-mat.html#dat-lich", "icons": [{"src": "/icons/eyemedi-192.png", "sizes": "192x192"}]}
+  ]
+}
