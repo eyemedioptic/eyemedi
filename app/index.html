@@ -4735,8 +4735,9 @@ function staffPerm(s,d,approve,after){
 /* ============ Sổ quỹ: phiếu thu, phiếu chi ============ */
 const DEFAULT_FUNDS=[{id:'tien_mat',name:'Tiền mặt',opening:0},{id:'ngan_hang',name:'Ngân hàng',opening:0}];
 const THU_CATS=['Bán hàng','Thu nợ khách','Thu chiết khấu nhà cung cấp','Góp vốn','Thu khác'];
-const CHI_CATS=['Nhập hàng','Lương nhân viên','Thuê mặt bằng','Điện, nước, internet','Quảng cáo, marketing','Hoa hồng cộng tác viên','Vận chuyển','Sửa chữa, mua sắm','Hoàn tiền khách','Chi khác'];
-const NOT_EXPENSE=['Nhập hàng','Chuyển quỹ','Hoàn tiền khách'];
+const DEBT_CATS=['Công nợ gọng','Công nợ tròng','Công nợ Lens']; // trả nợ nhà cung cấp
+const CHI_CATS=['Nhập hàng',...DEBT_CATS,'Lương nhân viên','Thuê mặt bằng','Điện, nước, internet','Quảng cáo, marketing','Hoa hồng cộng tác viên','Vận chuyển','Sửa chữa, mua sắm','Hoàn tiền khách','Chi khác'];
+const NOT_EXPENSE=['Nhập hàng',...DEBT_CATS,'Chuyển quỹ','Hoàn tiền khách'];
 let CASH=null,cashRange='thang',cashD1=dayKey(Date.now()),cashD2=dayKey(Date.now()),cashFund='all',cashType='all',cashQ='';
 const fundsNow=()=>(CASH&&CASH.funds)||(!SERVER&&S.funds)||DEFAULT_FUNDS;
 const fundName=id=>(fundsNow().find(f=>f.id===id)||{name:id}).name;
@@ -4819,7 +4820,7 @@ function drawCash(el){
         <div class="sumrow" style="font-weight:600"><span>Lợi nhuận gộp</span><span class="num">${money(rev-cogs)}</span></div>
         <div class="sumrow"><span>Chi phí hoạt động</span><span class="num">−${money(opex)}</span></div>
         <div class="sumrow total"><span>Lợi nhuận ròng</span><span class="num" style="color:${rev-cogs-opex>=0?'var(--good)':'var(--bad)'}">${money(rev-cogs-opex)}</span></div>
-        <div class="small muted" style="margin-top:6px">Chi phí hoạt động là các phiếu chi trừ nhập hàng, hoàn tiền và chuyển quỹ.${SERVER&&!can('don_tat_ca')?' Doanh thu chỉ tính đơn bạn được xem.':''}</div></div>
+        <div class="small muted" style="margin-top:6px">Chi phí hoạt động là các phiếu chi trừ nhập hàng, trả công nợ gọng/tròng/Lens, hoàn tiền và chuyển quỹ.${SERVER&&!can('don_tat_ca')?' Doanh thu chỉ tính đơn bạn được xem.':''}</div></div>
       <div class="card"><h2>Chi theo khoản mục</h2>${barList(byCat('chi'),chi)}</div>
       <div class="card"><h2>Thu theo khoản mục</h2>${barList(byCat('thu'),thu)}</div>
     </div>
