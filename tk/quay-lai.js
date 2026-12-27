@@ -5,7 +5,7 @@
   var TIEU_DE = '👋 Chào mừng bạn quay lại EYEMEDI!';
   var NOI_DUNG = 'EYEMEDI đang có ưu đãi: Combo tròng + gọng 650K, mua gọng tặng tròng, thu gọng cũ 500K.';
   var NUT = 'VÀO XEM NGAY';
-  var LINK = '/san-pham.html';
+  var LINK = '/khuyen-mai.html';
   var CACH = 30 * 60 * 1000; /* 30 phút: tính là lượt quay lại mới */
 
   var ls, ss;
