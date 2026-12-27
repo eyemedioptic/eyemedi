@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-27b';
+var POS_CODE_VERSION = '2026-12-27c';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -109,6 +109,8 @@ function posDiag_(ten) {
 /** KIỂM TRA: chọn hàm kiemTraBanHang → Chạy, so Nhật ký với kết quả mở link ?kiemtra=1 */
 function kiemTraBanHang() { Logger.log(JSON.stringify(posDiag_('eyemedi.group@gmail.com'), null, 1)); }
 
+// Việc chỉ đọc hoặc tự khóa khi ghi: không giữ khóa chung, để không bắt máy bán hàng chờ
+var POS_NOLOCK = { posMsgList: 1, posMsgSync: 1 };
 function doPost(e) {
   var req = {};
   try { req = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (x) {}
@@ -117,7 +119,7 @@ function doPost(e) {
   if (!fn) return json_({ ok: false, error: 'Yêu cầu không hợp lệ' });
   var lock = LockService.getScriptLock();
   try {
-    lock.waitLock(20000);
+    if (!POS_NOLOCK[action]) lock.waitLock(20000);
     var data = fn(req);
     return json_({ ok: true, data: data });
   } catch (err) {
@@ -2557,6 +2559,152 @@ API.posLeadConvert = function (r) {
   l.log = (l.log || []).concat([{ at: Date.now(), by: nv.full_name, text: created ? 'Chuyển thành khách hàng' : 'Gắn với khách hàng đã có ' + c.name }]).slice(-30);
   posPut_('lead', l, nv);
   return { lead: l, customer: posCustOk_(nv, c) ? c : null, created: created };
+};
+/* ---------- Lead Messenger (danh sách xuất từ Trung tâm khách hàng tiềm năng của Meta) ----------
+   File xuất chỉ có tên + ngày giờ, không có mã hội thoại. Nằm ở tab riêng LeadMess (không để trong PosData vì
+   hàng chục nghìn dòng sẽ làm chậm mọi thao tác bán hàng). posMsgSync đọc danh sách hội thoại của Page đã nối ở
+   Chát đa kênh, khớp theo tên, lưu tối đa 8 hội thoại gần ngày tạo lead nhất vào cột cands: [[link, lúc nhắn gần nhất], …]. */
+SHEETS.LeadMess = ['id', 'page', 'ch', 'name', 'created', 'stage', 'labels', 'phone', 'br', 'status', 'cared_at', 'cared_by', 'cands'];
+var POS_MSG_ST = { chua: 'Chưa nhắn', da: 'Đã nhắn', bo: 'Bỏ qua' }, POS_MSG_STAGE = ['tiep', 'du', 'dang', 'mua'];
+function posMsgSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName('LeadMess'), head = SHEETS.LeadMess;
+  if (!sh) {
+    sh = ss.insertSheet('LeadMess');
+    sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');
+    sh.setFrozenRows(1); sh.getRange('A:Z').setNumberFormat('@');
+  }
+  return sh;
+}
+function posMsgCol_(k) { return SHEETS.LeadMess.indexOf(k) + 1; }
+function posMsgRead_(sh, from, to) {   // đọc các cột from..to (tên cột) của mọi dòng
+  var n = sh.getLastRow() - 1, a = posMsgCol_(from), b = posMsgCol_(to);
+  return n > 0 ? sh.getRange(2, a, n, b - a + 1).getValues() : [];
+}
+function posMsgKey_(s) { return String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim(); }
+function posMsgCands_(s) { try { return JSON.parse(s || '[]') || []; } catch (e) { return []; } }
+function posMsgPages_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('POS_MSG_PAGES') || '{}') || {}; } catch (e) { return {}; } }
+function posMsgFind_(sh, id) {
+  var ids = posMsgRead_(sh, 'id', 'id');
+  for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id || '')) return i + 2;
+  throw new Error('Không tìm thấy lead (danh sách có thể đã bị xóa)');
+}
+function posMsgBrOk_(nv) {
+  var all = posSeeAllCust_(nv), mine = posMyBranches_(nv);
+  return function (br) { return all || mine.indexOf(String(br)) >= 0; };
+}
+API.posMsgList = function (r) {
+  var nv = posLeadAuth_(r), sh = posMsgSheet_(), ok = posMsgBrOk_(nv), C = SHEETS.LeadMess, ix = {};
+  C.forEach(function (k, i) { ix[k] = i; });
+  var q = posBkNorm_(r.q), page = String(r.page || ''), stage = String(r.stage || ''), st = String(r.st || ''), br = String(r.br || '');
+  var size = 100, off = Math.max(0, Number(r.off) || 0), pages = {}, n = { all: 0, chua: 0, da: 0, bo: 0 }, hit = [];
+  posMsgRead_(sh, 'id', 'cared_by').forEach(function (v, i) {
+    if (!ok(v[ix.br]) || (br && br !== 'all' && String(v[ix.br]) !== br)) return;
+    pages[v[ix.page]] = (pages[v[ix.page]] || 0) + 1;
+    if (page && String(v[ix.page]) !== page) return;
+    if (stage && String(v[ix.stage]) !== stage) return;
+    if (q && posBkNorm_(v[ix.name] + ' ' + v[ix.phone]).indexOf(q) < 0) return;
+    var s = String(v[ix.status] || 'chua'); n.all++; n[s] = (n[s] || 0) + 1;
+    if (st && s !== st) return;
+    hit.push({ v: v, row: i + 2, t: Number(v[ix.created]) || 0 });
+  });
+  hit.sort(function (a, b) { return b.t - a.t; });
+  var out = hit.slice(off, off + size), cs = {};
+  if (out.length) {
+    var lo = Math.min.apply(null, out.map(function (x) { return x.row; })), hi = Math.max.apply(null, out.map(function (x) { return x.row; }));
+    sh.getRange(lo, posMsgCol_('cands'), hi - lo + 1, 1).getValues().forEach(function (v, i) { cs[lo + i] = v[0]; });
+  }
+  var conn = posIbxPages_(posIbxCfg_()).map(function (p) { return { id: p.id, name: p.name }; });
+  return { total: hit.length, off: off, size: size, n: n, pages: pages, conn: conn, map: posMsgPages_(),
+    list: out.map(function (x) { var o = {}; C.forEach(function (k, i) { if (k !== 'cands') o[k] = String(x.v[i] == null ? '' : x.v[i]); });
+      o.created = x.t; o.cared_at = Number(o.cared_at) || 0; o.status = o.status || 'chua'; o.cands = posMsgCands_(cs[x.row]); return o; }) };
+};
+// Nhập tối đa 2.000 dòng mỗi lần. Trùng (cùng danh sách, tên, ngày giờ tạo): bỏ qua, giữ nguyên trạng thái đã chăm sóc.
+API.posMsgImport = function (r) {
+  var nv = posLeadAuth_(r, 'kh_sua'), items = r.items || [], page = clean_(r.page, 60);
+  if (!page) throw new Error('Nhập tên Page của danh sách');
+  if (!items.length || items.length > 2000) throw new Error('Danh sách không hợp lệ (tối đa 2.000 dòng mỗi lần)');
+  var sh = posMsgSheet_(), br = posLeadPickBr_(nv, r.branch), seen = {}, add = [], same = 0, bad = 0;
+  var key = function (pg, nm, t) { return pg + '|' + posMsgKey_(nm) + '|' + (Number(t) || 0); };
+  posMsgRead_(sh, 'page', 'created').forEach(function (v) { seen[key(v[0], v[2], v[3])] = 1; });
+  items.forEach(function (it) {
+    var name = clean_(it.name, 80), t = Number(it.created) || 0; if (!name) { bad++; return; }
+    var k = key(page, name, t); if (seen[k]) { same++; return; } seen[k] = 1;
+    add.push([Utilities.getUuid().slice(0, 13), page, it.ch === 'ig' ? 'ig' : 'fb', name, t, POS_MSG_STAGE.indexOf(it.stage) >= 0 ? it.stage : 'tiep',
+      clean_(it.labels, 120), normPhone_(it.phone), br, 'chua', '', '', ''].map(cell_));
+  });
+  if (add.length) {
+    var at = sh.getLastRow() + 1, need = at + add.length - 1 - sh.getMaxRows();
+    if (need > 0) sh.insertRowsAfter(sh.getMaxRows(), need);
+    sh.getRange(at, 1, add.length, add[0].length).setNumberFormat('@').setValues(add);
+  }
+  return { added: add.length, same: same, invalid: bad };
+};
+// Ghi đã nhắn / bỏ qua / chưa nhắn; r.pick = link hội thoại nhân viên chọn khi có nhiều người trùng tên
+API.posMsgSet = function (r) {
+  var nv = posLeadAuth_(r), sh = posMsgSheet_(), row = posMsgFind_(sh, r.id), ok = posMsgBrOk_(nv);
+  if (!ok(sh.getRange(row, posMsgCol_('br')).getValue())) throw new Error('Lead này thuộc chi nhánh khác');
+  var cc = sh.getRange(row, posMsgCol_('cands')), cands = posMsgCands_(cc.getValue());
+  if (r.pick) { var one = cands.filter(function (c) { return c[0] === String(r.pick); }); if (one.length) { cands = [[one[0][0], one[0][1], 1]]; cc.setValue(JSON.stringify(cands)); } }
+  var st = POS_MSG_ST[r.status] ? r.status : 'da', at = st === 'chua' ? '' : Date.now();
+  sh.getRange(row, posMsgCol_('status'), 1, 3).setValues([[st, String(at), st === 'chua' ? '' : cell_(nv.full_name)]]);
+  return { id: r.id, status: st, cared_at: at || 0, cared_by: st === 'chua' ? '' : nv.full_name, cands: cands };
+};
+// Xóa cả một danh sách (nhập nhầm file)
+API.posMsgDelete = function (r) {
+  var nv = posLeadAuth_(r, 'kh_xoa'), sh = posMsgSheet_(), ok = posMsgBrOk_(nv), C = SHEETS.LeadMess, page = String(r.page || '');
+  if (!page) throw new Error('Chọn danh sách cần xóa');
+  var all = posMsgRead_(sh, 'id', 'cands');
+  var keep = all.filter(function (v) { return String(v[1]) !== page || !ok(v[C.indexOf('br')]); });
+  if (keep.length < all.length) {
+    if (keep.length) sh.getRange(2, 1, keep.length, C.length).setValues(keep.map(function (v) { return v.map(cell_); }));
+    sh.getRange(2 + keep.length, 1, all.length - keep.length, C.length).clearContent();
+  }
+  return { deleted: all.length - keep.length };
+};
+/* Tìm hội thoại, chạy từng đợt nhỏ: mỗi lần tối đa 300 hội thoại, trả next để gọi tiếp. Không giữ khóa máy chủ trong lúc
+   chờ Facebook (POS_NOLOCK), chỉ khóa lúc ghi, nên cửa hàng vẫn bán hàng bình thường. */
+API.posMsgSync = function (r) {
+  posLeadAuth_(r, 'kh_sua');
+  var cfg = posIbxCfg_(), pg = posIbxPage_(cfg, r.pageId), page = String(r.page || ''), after = String(r.after || ''), conv = [], t0 = Date.now();
+  if (!pg) throw new Error('Page này chưa nối ở Chát đa kênh');
+  if (!page) throw new Error('Chọn danh sách lead');
+  for (var i = 0; i < 3 && Date.now() - t0 < 15000; i++) {
+    var j = posIbxGet_('https://graph.facebook.com/' + cfg.gv + '/' + encodeURIComponent(pg.id) + '/conversations?platform=messenger&fields=' +
+      encodeURIComponent('id,link,updated_time,participants') + '&limit=100' + (after ? '&after=' + encodeURIComponent(after) : '') + '&access_token=' + encodeURIComponent(pg.token));
+    (j.data || []).forEach(function (cv) {
+      var who = ((cv.participants || {}).data || []).filter(function (p) { return String(p.id) !== String(pg.id); })[0];
+      if (who && who.name && cv.link) conv.push([posMsgKey_(who.name), String(cv.link), Date.parse(cv.updated_time) || 0]);
+    });
+    after = j.paging && j.paging.next && j.paging.cursors ? String(j.paging.cursors.after || '') : '';
+    if (!after) break;
+  }
+  var lock = LockService.getScriptLock(), hit = 0;
+  lock.waitLock(20000);
+  try {
+    var sh = posMsgSheet_(), base = posMsgRead_(sh, 'page', 'created'), by = {}, lo = 1e9, hi = -1;
+    base.forEach(function (v, i) { if (String(v[0]) === page && String(v[1]) !== 'ig') { var k = posMsgKey_(v[2]); (by[k] = by[k] || []).push(i); } });
+    if (!Object.keys(by).length) throw new Error('Danh sách này chưa có lead Messenger nào');
+    conv = conv.filter(function (c) { return by[c[0]]; });
+    if (conv.length) {
+      var col = sh.getRange(2, posMsgCol_('cands'), base.length, 1), vals = col.getValues();
+      conv.forEach(function (c) {
+        by[c[0]].forEach(function (i) {
+          var t = Number(base[i][3]) || 0, l = posMsgCands_(vals[i][0]);
+          if (l.length && l[0][2]) return;   // nhân viên đã chọn đúng người
+          l = l.filter(function (x) { return x[0] !== c[1]; });
+          if (t && c[2] && c[2] < t - 864e5) return;   // hội thoại kết thúc trước khi có lead: người khác trùng tên
+          if (!l.length && !vals[i][0]) hit++;
+          l.push([c[1], c[2]]);
+          l.sort(function (a, b) { return Math.abs(a[1] - t) - Math.abs(b[1] - t); });
+          vals[i][0] = JSON.stringify(l.slice(0, 8)); lo = Math.min(lo, i); hi = Math.max(hi, i);
+        });
+      });
+      if (hi >= 0) sh.getRange(lo + 2, posMsgCol_('cands'), hi - lo + 1, 1).setValues(vals.slice(lo, hi + 1));
+    }
+    var m = posMsgPages_(); if (m[page] !== pg.id) { m[page] = pg.id; PropertiesService.getScriptProperties().setProperty('POS_MSG_PAGES', JSON.stringify(m)); }
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return { next: after, matched: hit };
 };
 /* ---------- Quản lý nhân viên (quyền quan_tri) ---------- */
 API.posStaffList = function (r) {
