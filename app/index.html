@@ -2758,7 +2758,7 @@ const ldAlertN=()=>LD?LD.filter(l=>ldInfo(l).due).length:(SERVER?null:0);
 const ldDuePill=i=>i.due?`<span class="pill bad">Chăm sóc mốc ${i.due} ngày</span>`:'';
 /* ============ Meta Lead (thẻ trong Khách hàng, custTab 'meta'): danh sách xuất từ Trung tâm khách hàng tiềm năng của Meta (Code.gs 2026-12-27c, posMsg*) ============
    File chỉ có tên và ngày giờ, không có mã hội thoại. "Tìm hội thoại" khớp tên với hội thoại của Page đã nối ở Chát đa kênh.
-   Khớp 1 người: nút mở thẳng hội thoại. Trùng tên: cho chọn theo ngày nhắn. Chưa khớp: chép tên rồi mở hộp thư Page để tìm. */
+   Khớp 1 người: nút mở thẳng hội thoại. Trùng tên: cho chọn theo ngày nhắn. Chưa khớp: tìm trang cá nhân Facebook theo tên. */
 const MS_STAGE={tiep:['Tiếp nhận','neu'],du:['Đủ tiêu chuẩn','warn'],dang:['Đang xử lý','warn'],mua:['Đã chuyển đổi','good']};
 const MS_ST={chua:['Chưa nhắn','warn'],da:['Đã nhắn','good'],bo:['Bỏ qua','bad']};
 let msLoad=()=>{},MS=null,msQ='',msPage='',msStage='',msSt='chua',msOff=0;
@@ -2788,11 +2788,12 @@ function rowsToMsg(rows){
 }
 const MS_LINK=/^https:\/\/([a-z0-9-]+\.)*(facebook\.com|messenger\.com|m\.me)\//i;
 const msHref=u=>{const x=/^https?:/.test(u)?u:'https://business.facebook.com'+(u[0]==='/'?'':'/')+u;return /^https:\/\/([a-z0-9-]+\.)*(facebook\.com|messenger\.com|m\.me)\//i.test(x)?x:'https://business.facebook.com/latest/inbox/all'};
-const msInbox=l=>{const id=MS&&MS.map&&MS.map[l.page];return 'https://business.facebook.com/latest/inbox/all'+(id?'?asset_id='+encodeURIComponent(id):'')};
+/* File không có ID Facebook nên không mở thẳng trang cá nhân được: mở trang tìm người theo tên */
+const msPeople=l=>'https://www.facebook.com/search/people/?q='+encodeURIComponent(l.name);
 function msBtn(l){const n=l.cands.length,nm=l.ch==='ig'?'Instagram':'Messenger';
   if(n===1)return `<a class="btn sm pri" target="_blank" rel="noopener" href="${esc(msHref(l.cands[0][0]))}" data-lead-msg data-ms="mo" title="Chép tin ưu đãi rồi mở đúng hội thoại">💬 ${nm}</a>`;
   if(n>1)return `<button class="btn sm pri" data-ms="chon" title="Có ${n} người trùng tên, chọn đúng người">💬 ${nm} (${n})</button>`;
-  return `<a class="btn sm" target="_blank" rel="noopener" href="${esc(msInbox(l))}" data-ms="tim" title="Chép tên khách rồi mở hộp thư Page, dán vào ô tìm">🔍 Tìm trong hộp thư</a>`}
+  return `<a class="btn sm" target="_blank" rel="noopener" href="${esc(msPeople(l))}" data-ms="tim" title="Mở Facebook, tìm người tên ${esc(l.name)}. Có thể có nhiều người trùng tên">👤 Tìm trang cá nhân</a>`}
 function viewMsg(box,head){
   if(!SERVER){head.innerHTML='';box.innerHTML='<div class="small muted">Meta Lead cần đăng nhập máy chủ.</div>';return}
   head.innerHTML=can('kh_sua')?'<button class="btn" id="msSync">Tìm hội thoại</button><button class="btn pri" id="msImp">Nhập từ Excel / Sheet</button>':'';
@@ -2818,7 +2819,7 @@ function viewMsg(box,head){
     const pv=$('#msPrev',list),nx=$('#msNext',list);pv&&(pv.onclick=()=>{msOff=Math.max(0,d.off-d.size);load()});nx&&(nx.onclick=()=>{msOff=d.off+d.size;load()});
     const dl=$('#msDel',box);dl&&(dl.onclick=e=>{e.preventDefault();const p=msPage;confirmBox(`Xóa toàn bộ ${nf(d.pages[p])} lead của danh sách "${p}"? Không lấy lại được, phải nhập lại file.`,'Xóa',async()=>{try{const r=await api('posMsgDelete',{page:p});toast('Đã xóa '+nf(r.deleted)+' lead');msPage='';msOff=0;load()}catch(e){toast(msErr(e).message)}})});
     $$('[data-ms]',list).forEach(b=>b.onclick=()=>{const l=d.list.find(x=>x.id===b.closest('tr').dataset.id),k=b.dataset.ms;
-      if(k==='tim'){const ok=()=>toast('Đã chép tên "'+l.name+'", dán vào ô tìm của hộp thư Page');try{navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(l.name).then(ok,()=>{fallbackCopy(l.name)&&ok()}):fallbackCopy(l.name)&&ok()}catch(_){}return}
+      if(k==='tim')return;
       if(k==='chon'){msPick(l,set);return}
       set(l,k==='mo'?'da':k)});
   };
@@ -2891,7 +2892,7 @@ function msSync(after){
         try{const r=await api('posMsgSync',{page:p.value,pageId:g.value,after:af});er=0;n++;h+=r.matched;af=r.next;t.innerHTML=`Đã tìm thấy hội thoại của <b>${h.toLocaleString('vi-VN')}</b> lead…`;if(!af)break}
         catch(e){if(++er>2){t.innerHTML=`<b style="color:var(--bad)">${esc(msErr(e).message)}</b><br>Đã tìm thấy ${h.toLocaleString('vi-VN')} lead. Bấm Tiếp tục để chạy tiếp từ chỗ dừng.`;ok.dataset.af=af;ok.dataset.h=h;ok.textContent='Tiếp tục';ok.disabled=false;run=false;return}}
         await new Promise(r=>setTimeout(r,800))}
-      if(!stop&&m.isConnected){t.innerHTML=`Xong. Tìm thấy hội thoại của <b>${h.toLocaleString('vi-VN')}</b> lead. Lead chưa thấy vẫn mở được hộp thư Page để tìm theo tên.`;run=false;after()}}}});
+      if(!stop&&m.isConnected){t.innerHTML=`Xong. Tìm thấy hội thoại của <b>${h.toLocaleString('vi-VN')}</b> lead. Lead chưa thấy có nút Tìm trang cá nhân theo tên trên Facebook.`;run=false;after()}}}});
 }
 function viewLeads(box,head){
   const allC=!SERVER||canAllBr();
