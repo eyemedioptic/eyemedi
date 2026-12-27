@@ -2761,12 +2761,12 @@ function viewLeads(box,head){
   head.innerHTML=(can('kh_tai')?'<button class="btn" id="ldExp">Tải danh sách</button>':'')+(can('kh_sua')?'<button class="btn" id="ldImp">Nhập từ Excel / Google</button>':'')+'<button class="btn pri" id="ldAdd">+ Thêm khách tiềm năng</button>';
   box.innerHTML=`<div id="ldCyc" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center"></div>
     <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input id="ldq" placeholder="Tìm tên, số điện thoại, email" value="${esc(ldQ)}" style="flex:1;min-width:200px">
-    <select id="ldst" style="width:auto"><option value="open">Đang theo dõi</option><option value="call">Cần gọi hôm nay</option><option value="due">Cần chăm sóc (mọi mốc)</option>${LD_CYC.map(k=>`<option value="c${k}">Đến mốc ${k} ngày</option>`).join('')}${Object.keys(LD_ST).map(k=>`<option value="${k}">${LD_ST[k][0]}</option>`).join('')}<option value="all">Tất cả</option></select>
+    <select id="ldst" style="width:auto"><option value="open">Đang theo dõi</option><option value="call">Cần gọi hôm nay</option><option value="due">Cần chăm sóc (mọi mốc)</option><option value="cs">Đã chăm sóc · chờ mốc hẹn</option>${LD_CYC.map(k=>`<option value="c${k}">Đến mốc ${k} ngày</option>`).join('')}${Object.keys(LD_ST).map(k=>`<option value="${k}">${LD_ST[k][0]}</option>`).join('')}<option value="all">Tất cả</option></select>
     <select id="ldsg" style="width:auto"><option value="all">Mọi giai đoạn</option>${Object.keys(LD_STAGE).map(k=>`<option value="${k}">${LD_STAGE[k][0]}</option>`).join('')}</select>
     <select id="ldsrc" style="width:auto"></select>
     ${allC&&SERVER?`<select id="ldbr" style="width:auto"><option value="all">Tất cả chi nhánh</option>${BR().map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>`:''}</div>
     <div id="ldSum" class="small muted" style="margin-bottom:8px"></div><div id="ldList"><div class="small muted" style="padding:20px 0">Đang tải danh sách khách tiềm năng…</div></div>
-    <div class="small muted" style="margin-top:8px">Mốc chăm sóc 7, 30, 60, 90 ngày tính từ ngày mua hàng gần nhất (chưa mua thì từ ngày hẹn, chưa hẹn thì từ ngày thêm vào danh sách). Gọi hoặc nhắn xong, bấm vào khách rồi chọn <b>Đã chăm sóc mốc …</b> để tắt báo động.</div>`;
+    <div class="small muted" style="margin-top:8px">Mốc chăm sóc 7, 30, 60, 90 ngày tính từ ngày mua hàng gần nhất (chưa mua thì từ ngày hẹn, chưa hẹn thì từ ngày thêm vào danh sách). Gọi hoặc nhắn xong, bấm vào khách rồi chọn <b>Đã chăm sóc mốc …</b> để tắt báo động. Khách đã chăm sóc được chuyển sang mục <b>Đã chăm sóc · chờ mốc hẹn</b>, đến mốc tiếp theo sẽ tự hiện lại ở đầu danh sách.</div>`;
   const st=$('#ldst',box),sg=$('#ldsg',box),sr=$('#ldsrc',box),bf=$('#ldbr',box);if(ldBrF==null)ldBrF=CUR_BR||'all';st.value=ldSt;sg.value=ldSg;bf&&(bf.value=ldBrF);
   const list=$('#ldList',box);
   const draw=()=>{
@@ -2774,11 +2774,13 @@ function viewLeads(box,head){
     const srcs=[...new Set(base.map(x=>x.l.source||'').filter(Boolean))].sort();
     sr.innerHTML=`<option value="all">Mọi nguồn</option>${srcs.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}`;if(ldSrc!=='all'&&!srcs.includes(ldSrc))ldSrc='all';sr.value=ldSrc;
     const call=l=>l.nextAt&&l.nextAt<=t&&l.status!=='chuyen'&&l.status!=='bo';
-    const ok=({l,i})=>ldSt==='all'||(ldSt==='open'?(l.status!=='chuyen'||!!i.due)&&l.status!=='bo':ldSt==='call'?call(l):ldSt==='due'?!!i.due:/^c\d+$/.test(ldSt)?i.due===+ldSt.slice(1):(l.status||'moi')===ldSt);
+    const cared=({l,i})=>!!l.lastAt&&!i.due&&!call(l),open=({l,i})=>(l.status!=='chuyen'||!!i.due)&&l.status!=='bo';
+    const ok=x=>{const {l,i}=x;return ldSt==='all'||(ldSt==='open'?open(x)&&!cared(x):ldSt==='cs'?open(x)&&cared(x):ldSt==='call'?call(l):ldSt==='due'?!!i.due:/^c\d+$/.test(ldSt)?i.due===+ldSt.slice(1):(l.status||'moi')===ldSt)};
     const rows=base.filter(ok).filter(x=>ldSg==='all'||x.i.stage===ldSg).filter(x=>ldSrc==='all'||x.l.source===ldSrc).filter(x=>!q||norm([x.l.name,x.l.phone,x.l.email].join(' ')).includes(q))
-      .sort((a,b)=>((b.l.createdAt||0)-(a.l.createdAt||0)));
+      .sort(ldSt==='cs'?(a,b)=>((a.i.next?a.i.toNext:1e9)-(b.i.next?b.i.toNext:1e9))||((b.l.lastAt||0)-(a.l.lastAt||0)):(a,b)=>((b.l.createdAt||0)-(a.l.createdAt||0)));
+    const ncs=base.filter(x=>open(x)&&cared(x)).length;
     const cn=k=>base.filter(x=>x.i.due===k).length,nd=base.filter(x=>x.i.due).length;
-    $('#ldCyc',box).innerHTML=`<span class="small" style="font-weight:600">Báo động chăm sóc:</span>${LD_CYC.map(k=>`<button class="btn sm${ldSt==='c'+k?' pri':''}" data-cy="c${k}">${k} ngày <b style="color:${cn(k)&&ldSt!=='c'+k?'var(--bad)':'inherit'}">${cn(k)}</b></button>`).join('')}${nd?`<button class="btn sm${ldSt==='due'?' pri':''}" data-cy="due">Tất cả mốc (${nd})</button>`:''}`;
+    $('#ldCyc',box).innerHTML=`<span class="small" style="font-weight:600">Báo động chăm sóc:</span>${LD_CYC.map(k=>`<button class="btn sm${ldSt==='c'+k?' pri':''}" data-cy="c${k}">${k} ngày <b style="color:${cn(k)&&ldSt!=='c'+k?'var(--bad)':'inherit'}">${cn(k)}</b></button>`).join('')}${nd?`<button class="btn sm${ldSt==='due'?' pri':''}" data-cy="due">Tất cả mốc (${nd})</button>`:''}${ncs?`<button class="btn sm${ldSt==='cs'?' pri':''}" data-cy="cs">✓ Đã chăm sóc · chờ mốc hẹn (${ncs})</button>`:''}`;
     $$('[data-cy]',box).forEach(b=>b.onclick=()=>{ldSt=ldSt===b.dataset.cy?'open':b.dataset.cy;st.value=ldSt;draw()});
     const n=k=>base.filter(x=>(x.l.status||'moi')===k).length,g=k=>base.filter(x=>x.i.stage===k).length;
     $('#ldSum',box).innerHTML=`${base.length} khách tiềm năng · Đã đặt lịch ${g('hen')} · Đã mua hàng ${g('mua')} · Mới ${n('moi')} · Đang chăm sóc ${n('dang')} · Đã hẹn ${n('hen')} · Đã thành khách ${n('chuyen')}${base.filter(x=>call(x.l)).length?` · <b style="color:var(--warn)">${base.filter(x=>call(x.l)).length} cần gọi hôm nay</b>`:''}`;
