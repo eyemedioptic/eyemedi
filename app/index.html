@@ -86,7 +86,7 @@ h2{font-size:16px;margin:0 0 10px}
 .btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .btn.pri:hover{filter:brightness(1.08)}
 .btn.danger{color:var(--bad);border-color:var(--bad-soft)}
-.btn.sm{padding:4px 10px;font-size:13px}
+.btn.sm{padding:4px 10px;font-size:13px}.btn.chon{background:#16a34a;border-color:#16a34a;color:#fff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input,select,textarea{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
@@ -2808,7 +2808,7 @@ async function ldSave(item,extra){
   const ph=item.phone!==undefined?ldPhone(item.phone):undefined;
   if(item.phone&&!ph)throw new Error('Số điện thoại không hợp lệ: '+item.phone);
   const old=item.id?LD.find(x=>x.id===item.id):null,o=old?{...old}:{id:uid(),createdAt:Date.now(),status:'moi',log:[],branchId:custBr()};
-  ['name','email','addr','source','interest','product','odPow','osPow','note','birth','nextAt','status'].forEach(k=>{if(item[k]!==undefined)o[k]=String(item[k]).trim()});if(ph!==undefined)o.phone=ph;
+  ['name','email','addr','source','interest','product','odPow','osPow','note','birth','nextAt','status'].forEach(k=>{if(item[k]!==undefined)o[k]=String(item[k]).trim()});if(item.chans)o.chans=Object.fromEntries(LD_USE.filter(k=>item.chans[k]).map(k=>[k,1]));if(ph!==undefined)o.phone=ph;
   if(!o.phone&&!o.email)throw new Error('Cần số điện thoại hoặc email');
   if(o.phone&&LD.some(x=>x.phone===o.phone&&x.id!==o.id))throw new Error('Số '+o.phone+' đã có trong danh sách tiềm năng');
   if(!o.name)o.name=o.phone||o.email;
@@ -2853,6 +2853,8 @@ function leadDetail(l,after){
     ${(()=>{const H=[...I.os.map(o=>({date:ldDayStr(o.date),product:(o.items||[]).map(i=>i.name).join(', '),note:'Đơn '+(o.code||'')+' · '+money(o.total||0)})),...(l.buys||[]).map(b=>({...b,own:1}))].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
       return H.length?`<div class="tbl-wrap" style="max-height:180px;overflow:auto;margin-bottom:6px"><table><tbody>${H.map(b=>`<tr><td class="small num" style="white-space:nowrap"><b>${esc(bkDay(b.date))}</b></td><td class="small">${esc(b.product||'')}${b.note?`<div class="muted">${esc(b.note)}</div>`:''}</td><td class="r">${b.own&&can('kh_sua')?`<button class="btn sm" data-bdel="${esc(b.id||'')}" title="Xóa">✕</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="small muted" style="margin-bottom:6px">Chưa có lần mua nào.</div>'})()}
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:end"><label class="f" style="margin:0">Ngày mua<input type="date" id="ld_bd" value="${bkToday()}"></label><label class="f" style="margin:0;flex:1;min-width:160px">Sản phẩm / ghi chú<input id="ld_bp" placeholder="VD: gọng titan + tròng đổi màu 1.60"></label><button class="btn sm" id="ld_ba">Thêm lần mua</button></div>
+    <div class="small" style="font-weight:600;margin-bottom:6px">Kênh khách đang dùng <span class="muted" style="font-weight:400">(bấm để đánh dấu, kênh đã đánh dấu hiện màu xanh)</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${LD_USE.map(k=>`<button class="btn sm${(l.chans||{})[k]?' chon':''}" data-use="${k}">${(l.chans||{})[k]?'✓ ':''}${LD_CH[k]}</button>`).join('')}</div>
     <div class="small" style="font-weight:600;margin-bottom:6px">Trạng thái</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${['moi','dang','hen','bo'].map(k=>`<button class="btn sm${l.status===k?' pri':''}" data-st="${k}">${LD_ST[k][0]}</button>`).join('')}</div>
     <div class="small" style="font-weight:600;margin-bottom:6px">Ghi lại lần chăm sóc</div>
@@ -2863,6 +2865,7 @@ function leadDetail(l,after){
   {wide:true,onMount:(m,close)=>{
     const re=()=>{close();after&&after();const n=LD.find(x=>x.id===l.id);n&&leadDetail(n,after)};
     $$('[data-st]',m).forEach(b=>b.onclick=async()=>{try{await ldSave({id:l.id,status:b.dataset.st});re()}catch(e){toast(e.message)}});
+    $$('[data-use]',m).forEach(b=>b.onclick=async()=>{const c=Object.assign({},l.chans||{}),k=b.dataset.use;if(c[k])delete c[k];else c[k]=1;try{await ldSave({id:l.id,chans:c});re()}catch(e){toast(e.message)}});
     $('#ld_lg',m).onclick=async()=>{const t=$('#ld_log',m).value.trim(),nx=$('#ld_nx',m).value;if(!t&&nx===(l.nextAt||'')){toast('Nhập nội dung chăm sóc hoặc ngày hẹn gọi lại');return}
       try{await ldSave({id:l.id,nextAt:nx,...(t?{logText:t}:{})});re();toast('Đã lưu')}catch(e){toast(e.message)}};
     $('#ld_ba',m).onclick=async()=>{const d=$('#ld_bd',m).value,pr=$('#ld_bp',m).value.trim();if(!d){toast('Chọn ngày mua');return}
@@ -3239,9 +3242,9 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   const ok=()=>toast('Đã sao chép tin nhắn mời tái đo, dán vào ô chat Zalo');
   try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(CARE_MSG).then(ok,()=>{fallbackCopy(CARE_MSG)&&ok()})}else if(fallbackCopy(CARE_MSG))ok()}catch(_){}},true);
 function fallbackCopy(t){try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);const r=document.execCommand('copy');x.remove();return r}catch(_){return false}}
-const LD_CH={tel:'Gọi điện',sms:'Nhắn tin',zalo:'Zalo',wa:'WhatsApp'};
-function leadLinks(p,big,id){const t=telNum(p);if(!t)return '';const z=zaloNum(p),w='84'+z.replace(/^0/,''),d=` data-lid="${esc(id||'')}" onclick="event.stopPropagation()"`;
-  return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" data-lch="tel"${d} title="Gọi điện, tự ghi đã chăm sóc">📞${big?' Gọi':''}</a><a class="btn sm" href="sms:${t}${/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(LEAD_MSG)}" data-lead-msg data-lch="sms"${d} title="Chép tin ưu đãi rồi mở tin nhắn">💬${big?' Nhắn tin':''}</a><a class="btn sm" href="https://zalo.me/${z}" target="_blank" rel="noopener" data-lead-msg data-lch="zalo"${d} title="Chép tin ưu đãi rồi mở Zalo">Zalo</a><a class="btn sm" href="https://wa.me/${w}?text=${encodeURIComponent(LEAD_MSG)}" target="_blank" rel="noopener" data-lead-msg data-lch="wa"${d} title="Chép tin ưu đãi rồi mở WhatsApp">WhatsApp</a></span>`}
+const LD_CH={tel:'Gọi điện',sms:'Nhắn tin',zalo:'Zalo',wa:'WhatsApp',tg:'Telegram'},LD_USE=['zalo','wa','tg'];
+function leadLinks(p,big,id){const t=telNum(p);if(!t)return '';const z=zaloNum(p),w='84'+z.replace(/^0/,''),d=` data-lid="${esc(id||'')}" onclick="event.stopPropagation()"`,L=(LD||[]).find(x=>x.id===id),U=k=>L&&L.chans&&L.chans[k]?' chon':'';
+  return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle${big?';flex-wrap:wrap':''}"><a class="btn sm" href="tel:${t}" data-lch="tel"${d} title="Gọi điện, tự ghi đã chăm sóc">📞${big?' Gọi':''}</a><a class="btn sm" href="sms:${t}${/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(LEAD_MSG)}" data-lead-msg data-lch="sms"${d} title="Chép tin ưu đãi rồi mở tin nhắn">💬${big?' Nhắn tin':''}</a><a class="btn sm${U('zalo')}" href="https://zalo.me/${z}" target="_blank" rel="noopener" data-lead-msg data-lch="zalo"${d} title="Chép tin ưu đãi rồi mở Zalo">Zalo</a><a class="btn sm${U('wa')}" href="https://wa.me/${w}?text=${encodeURIComponent(LEAD_MSG)}" target="_blank" rel="noopener" data-lead-msg data-lch="wa"${d} title="Chép tin ưu đãi rồi mở WhatsApp">WhatsApp</a><a class="btn sm${U('tg')}" href="https://t.me/+${w}" target="_blank" rel="noopener" data-lead-msg data-lch="tg"${d} title="Chép tin ưu đãi rồi mở Telegram">Telegram</a></span>`}
 function ldLastCare(l){const g=(l.log||[]).slice().reverse().find(x=>/^Chăm sóc qua /.test(x.text||''));return g?{at:g.at,ch:g.text.replace(/^Chăm sóc qua /,'').split(/[:(]/)[0].trim()}:null}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-lch]');if(!a)return;
   const l=(LD||[]).find(x=>x.id===a.dataset.lid);if(!l)return;const ch=LD_CH[a.dataset.lch]||a.dataset.lch,I=ldInfo(l);
