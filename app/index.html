@@ -2761,24 +2761,33 @@ const ldDuePill=i=>i.due?`<span class="pill bad">Chăm sóc mốc ${i.due} ngày
    Khớp 1 người: nút mở thẳng hội thoại. Trùng tên: cho chọn theo ngày nhắn. Chưa khớp: chép tên rồi mở hộp thư Page để tìm. */
 const MS_STAGE={tiep:['Tiếp nhận','neu'],du:['Đủ tiêu chuẩn','warn'],dang:['Đang xử lý','warn'],mua:['Đã chuyển đổi','good']};
 const MS_ST={chua:['Chưa nhắn','warn'],da:['Đã nhắn','good'],bo:['Bỏ qua','bad']};
-let MS=null,msQ='',msPage='',msStage='',msSt='chua',msOff=0;
+let msLoad=()=>{},MS=null,msQ='',msPage='',msStage='',msSt='chua',msOff=0;
 const msErr=e=>/Yêu cầu không hợp lệ/.test(e.message)?new Error('Máy chủ chưa cập nhật bản Code.gs 2026-12-27c có mục Meta Lead'):e;
-/* "12/27/2026 3:30am" (tháng/ngày/năm, giờ Việt Nam) */
-function msTime(s){const m=String(s||'').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})\s*([ap])m$/i);if(!m)return 0;
-  return Date.UTC(+m[3],+m[1]-1,+m[2],+m[4]%12+(/p/i.test(m[6])?12:0),+m[5])-7*36e5}
+/* Ngày giờ (giờ Việt Nam) từ nhiều kiểu: "12/27/2026 3:30am" của Meta, "27/12/2026 03:30:00" của Sheet, "2026-12-27 03:30", số ngày của Excel.
+   mdy: file viết tháng trước ngày. */
+function msTime(s,mdy){
+  const mk=(y,mo,d,h,mi)=>mo<1||mo>12||d<1||d>31?0:Date.UTC(y,mo-1,d,h||0,mi||0)-7*36e5;
+  if(/^\d{5}(\.\d+)?$/.test(String(s).trim()))return Math.round((+s-25569)*1440)*6e4-7*36e5;
+  let m=String(s||'').trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2}))?/);if(m)return mk(+m[1],+m[2],+m[3],+m[4],+m[5]);
+  m=String(s||'').trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})(?:,?\s+(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]m|sa|ch)?)?/i);if(!m)return 0;
+  const y=+m[3]<100?+m[3]+2000:+m[3],h=m[6]?+m[4]%12+(/^(p|c)/i.test(m[6])?12:0):+m[4];return mdy?mk(y,+m[1],+m[2],h,+m[5]):mk(y,+m[2],+m[1],h,+m[5])}
+/* Cả cột cùng một kiểu: có số đầu > 12 là ngày trước, số sau > 12 là tháng trước; không rõ thì am/pm = kiểu Meta (tháng trước) */
+function msMdy(col){let a=0,b=0,ap=0;col.forEach(s=>{const m=String(s).trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-]\d{2,4}/);if(!m)return;if(+m[1]>12)a++;if(+m[2]>12)b++;if(/[ap]m$/i.test(String(s).trim()))ap++});return a===b?ap>0:b>a}
 const msStageOf=s=>{s=norm(s).trim();return /^(converted|da chuyen doi)$/.test(s)?'mua':/^(qualified|du tieu chuan)$/.test(s)?'du':/^(in progress|dang xu ly)$/.test(s)?'dang':'tiep'};
-/* File xuất của Meta, tiếng Anh hoặc tiếng Việt → [{name,created,stage,labels,phone,ch}]; không phải file này thì trả null */
+/* File xuất của Meta (tiếng Anh, tiếng Việt) hoặc bảng tự làm: chỉ bắt buộc cột Tên → [{name,created,stage,labels,phone,ch,link}]; thiếu cột Tên thì trả null */
 function rowsToMsg(rows){
   const h=(rows[0]||[]).map(v=>norm(String(v)).trim()),f=(...a)=>h.findIndex(v=>a.includes(v));
-  const ix={t:f('created','thoi gian tao'),n:f('name','ten'),c:f('channel','kenh'),s:f('stage','giai doan'),l:f('labels','nhan'),p:f('phone','dien thoai')};
-  if(ix.t<0||ix.n<0||ix.c<0||ix.s<0)return null;
-  const g=(r,i)=>i>=0&&r[i]!=null?String(r[i]).trim():'';let bad=0;const items=[];
-  rows.slice(1).forEach(r=>{const name=g(r,ix.n),created=msTime(g(r,ix.t));if(!name||!created){bad++;return}
-    const labels=[...new Set(g(r,ix.l).split(',').map(x=>x.trim()))].filter(x=>x&&!/^(ad_id\.|messenger_ads$|ad response$|phản hồi quảng cáo$|intake$|raw$|qualified$|converted$|tiếp nhận$|đủ tiêu chuẩn$|đang xử lý$|đã chuyển đổi$)/i.test(x));
-    items.push({name,created,stage:msStageOf(g(r,ix.s)),labels:labels.join(', '),phone:ldPhone(g(r,ix.p)),ch:/instagram/i.test(g(r,ix.c))?'ig':'fb'})});
+  const ix={t:f('created','thoi gian tao','ngay tao','thoi gian','ngay','date','created_time'),n:f('name','ten','ho ten','ho va ten','ten khach','ten khach hang','khach hang','full name','full_name','ten facebook'),
+    c:f('channel','kenh','platform'),s:f('stage','giai doan'),l:f('labels','nhan','ghi chu','note'),p:f('phone','dien thoai','so dien thoai','sdt','phone_number','phone number'),k:f('link messenger','link hoi thoai','link chat','messenger','link')};
+  if(ix.n<0)return null;
+  const g=(r,i)=>i>=0&&r[i]!=null?String(r[i]).trim():'';let bad=0;const items=[],body=rows.slice(1),mdy=ix.t>=0&&msMdy(body.map(r=>g(r,ix.t)));
+  body.forEach(r=>{const name=g(r,ix.n);if(!name){if(r.some(v=>String(v==null?'':v).trim()))bad++;return}
+    const labels=[...new Set(g(r,ix.l).split(',').map(x=>x.trim()))].filter(x=>x&&!/^(ad_id\.|messenger_ads$|ad response$|phản hồi quảng cáo$|intake$|raw$|qualified$|converted$|tiếp nhận$|đủ tiêu chuẩn$|đang xử lý$|đã chuyển đổi$)/i.test(x)),lk=g(r,ix.k);
+    items.push({name,created:msTime(g(r,ix.t),mdy),stage:msStageOf(g(r,ix.s)),labels:labels.join(', '),phone:ldPhone(g(r,ix.p)),ch:/instagram/i.test(g(r,ix.c))?'ig':'fb',...(MS_LINK.test(lk)?{link:lk}:{})})});
   return {items,bad};
 }
-const msHref=u=>{const x=/^https?:/.test(u)?u:'https://business.facebook.com'+(u[0]==='/'?'':'/')+u;return /^https:\/\/([a-z0-9-]+\.)*(facebook|messenger)\.com\//i.test(x)?x:'https://business.facebook.com/latest/inbox/all'};
+const MS_LINK=/^https:\/\/([a-z0-9-]+\.)*(facebook\.com|messenger\.com|m\.me)\//i;
+const msHref=u=>{const x=/^https?:/.test(u)?u:'https://business.facebook.com'+(u[0]==='/'?'':'/')+u;return /^https:\/\/([a-z0-9-]+\.)*(facebook\.com|messenger\.com|m\.me)\//i.test(x)?x:'https://business.facebook.com/latest/inbox/all'};
 const msInbox=l=>{const id=MS&&MS.map&&MS.map[l.page];return 'https://business.facebook.com/latest/inbox/all'+(id?'?asset_id='+encodeURIComponent(id):'')};
 function msBtn(l){const n=l.cands.length,nm=l.ch==='ig'?'Instagram':'Messenger';
   if(n===1)return `<a class="btn sm pri" target="_blank" rel="noopener" href="${esc(msHref(l.cands[0][0]))}" data-lead-msg data-ms="mo" title="Chép tin ưu đãi rồi mở đúng hội thoại">💬 ${nm}</a>`;
@@ -2786,7 +2795,7 @@ function msBtn(l){const n=l.cands.length,nm=l.ch==='ig'?'Instagram':'Messenger';
   return `<a class="btn sm" target="_blank" rel="noopener" href="${esc(msInbox(l))}" data-ms="tim" title="Chép tên khách rồi mở hộp thư Page, dán vào ô tìm">🔍 Tìm trong hộp thư</a>`}
 function viewMsg(box,head){
   if(!SERVER){head.innerHTML='';box.innerHTML='<div class="small muted">Meta Lead cần đăng nhập máy chủ.</div>';return}
-  head.innerHTML=can('kh_sua')?'<button class="btn" id="msSync">Tìm hội thoại</button><button class="btn pri" id="msImp">Nhập file lead</button>':'';
+  head.innerHTML=can('kh_sua')?'<button class="btn" id="msSync">Tìm hội thoại</button><button class="btn pri" id="msImp">Nhập từ Excel / Sheet</button>':'';
   box.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input id="msq" placeholder="Tìm tên hoặc số điện thoại" value="${esc(msQ)}" style="flex:1;min-width:200px">
     <select id="mspg" style="width:auto"><option value="">Mọi danh sách</option></select>
     <select id="msst" style="width:auto"><option value="">Tất cả</option>${Object.keys(MS_ST).map(k=>`<option value="${k}">${MS_ST[k][0]}</option>`).join('')}</select>
@@ -2805,7 +2814,7 @@ function viewMsg(box,head){
       <td class="num small" style="white-space:nowrap">${l.phone?esc(l.phone)+phoneLinks(l.phone,false,'lead'):''}</td>
       <td class="small muted">${esc([l.page,l.labels].filter(Boolean).join(' · ').slice(0,80))}</td></tr>`).join('')}</tbody></table></div>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="btn sm" id="msPrev"${d.off?'':' disabled'}>‹ Trước</button><span class="small muted">${nf(d.off+1)}–${nf(d.off+d.list.length)} / ${nf(d.total)}</span><button class="btn sm" id="msNext"${d.off+d.list.length<d.total?'':' disabled'}>Sau ›</button></div>`
-      :`<div class="empty">${d.n.all?'Không có lead nào khớp bộ lọc.':'Chưa có Meta Lead. Bấm "Nhập file lead" và chọn file CSV xuất từ Meta.'}</div>`;
+      :`<div class="empty">${d.n.all?'Không có lead nào khớp bộ lọc.':'Chưa có Meta Lead. Bấm "Nhập từ Excel / Sheet" để thêm từ file hoặc link Google Sheet.'}</div>`;
     const pv=$('#msPrev',list),nx=$('#msNext',list);pv&&(pv.onclick=()=>{msOff=Math.max(0,d.off-d.size);load()});nx&&(nx.onclick=()=>{msOff=d.off+d.size;load()});
     const dl=$('#msDel',box);dl&&(dl.onclick=e=>{e.preventDefault();const p=msPage;confirmBox(`Xóa toàn bộ ${nf(d.pages[p])} lead của danh sách "${p}"? Không lấy lại được, phải nhập lại file.`,'Xóa',async()=>{try{const r=await api('posMsgDelete',{page:p});toast('Đã xóa '+nf(r.deleted)+' lead');msPage='';msOff=0;load()}catch(e){toast(msErr(e).message)}})});
     $$('[data-ms]',list).forEach(b=>b.onclick=()=>{const l=d.list.find(x=>x.id===b.closest('tr').dataset.id),k=b.dataset.ms;
@@ -2818,39 +2827,58 @@ function viewMsg(box,head){
     catch(e){if(k===seq)list.innerHTML=`<div class="banner"><span class="grow">${esc(msErr(e).message)}</span></div>`}};
   $('#msq',box).oninput=e=>{msQ=e.target.value;msOff=0;clearTimeout(tm);tm=setTimeout(load,500)};
   pg.onchange=()=>{msPage=pg.value;msOff=0;load()};st.onchange=()=>{msSt=st.value;msOff=0;load()};sg.onchange=()=>{msStage=sg.value;msOff=0;load()};
-  const im=$('#msImp',head),sy=$('#msSync',head);im&&(im.onclick=()=>msImport(load));sy&&(sy.onclick=()=>msSync(load));
-  load();
+  const im=$('#msImp',head),sy=$('#msSync',head);im&&(im.onclick=()=>msImport(()=>msLoad()));sy&&(sy.onclick=()=>msSync(()=>msLoad()));
+  msLoad=load;load();   // màn có thể vẽ lại trong lúc nhập: luôn tải lại bản đang hiện
 }
 /* Nhiều người trùng tên: chọn theo lần nhắn gần nhất */
 function msPick(l,set){
   modal(`<div class="mhead"><h2>Chọn đúng ${esc(l.name)}</h2><button class="mx" data-close aria-label="Đóng">✕</button></div>
-    <div class="small muted" style="margin-bottom:10px">Lead tạo lúc ${fmtDTY(l.created)}. Có ${l.cands.length} người trùng tên, xếp theo ngày gần lead nhất.</div>
+    <div class="small muted" style="margin-bottom:10px">${l.created?'Lead tạo lúc '+fmtDTY(l.created)+'. ':''}Có ${l.cands.length} người trùng tên, xếp theo ngày gần lead nhất.</div>
     ${l.cands.map((c,i)=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span class="grow small">Nhắn gần nhất: <b class="num">${c[1]?fmtDTY(c[1]):'không rõ'}</b></span><a class="btn sm" target="_blank" rel="noopener" href="${esc(msHref(c[0]))}" data-lead-msg>Mở xem</a><button class="btn sm pri" data-i="${i}">Đúng người này</button></div>`).join('')}`,
   {onMount:(m,close)=>{$$('[data-i]',m).forEach(b=>b.onclick=()=>{close();set(l,'da',l.cands[+b.dataset.i][0])})}});
 }
 function msImport(after){
-  let P=null;const brs=canAllBr()?activeBR():myBR(),def=brs.some(x=>x.id===CUR_BR)?CUR_BR:(brs[0]||{}).id,names=[...new Set([...Object.keys(MS&&MS.pages||{}),...(MS&&MS.conn||[]).map(x=>x.name)])];
-  modal(`<div class="mhead"><h2>Nhập file Meta Lead</h2><button class="mx" data-close aria-label="Đóng">✕</button></div>
-    <label class="f">File CSV xuất từ Meta<input type="file" id="mi_f" accept=".csv,.tsv,.txt"></label>
-    <label class="f" style="margin-top:8px">Page của file này<input id="mi_p" list="mi_l" placeholder="VD: Sihy Lens"><datalist id="mi_l">${names.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
-    <div class="small muted">Mỗi Page một tên. Hai file cùng Page thì ghi cùng tên, lead trùng tự bỏ qua.</div>
+  let P=null,run=false;const brs=canAllBr()?activeBR():myBR(),def=brs.some(x=>x.id===CUR_BR)?CUR_BR:(brs[0]||{}).id,names=[...new Set([...Object.keys(MS&&MS.pages||{}),...(MS&&MS.conn||[]).map(x=>x.name)])];
+  modal(`<div class="mhead"><h2>Nhập Meta Lead</h2><button class="mx" data-close aria-label="Đóng">✕</button></div>
+    <div class="tabs" id="mi_tabs"><button data-t="f" class="on">File Excel / CSV</button><button data-t="g">Link Google Sheet</button></div>
+    <div data-p="f" style="margin-top:10px"><label class="f">Chọn file (.xlsx, .xls, .csv)<input type="file" id="mi_f" accept=".xlsx,.xls,.csv,.tsv,.txt"></label></div>
+    <div data-p="g" style="margin-top:10px" hidden><label class="f">Link Google Sheet<input id="mi_u" placeholder="https://docs.google.com/spreadsheets/d/…/edit#gid=0"></label>
+      <div style="display:flex;gap:8px;align-items:end;margin-top:6px;flex-wrap:wrap"><button class="btn" id="mi_r">Đọc Sheet</button><label class="f" id="mi_tw" hidden style="margin:0">Trang tính<select id="mi_ts"></select></label></div>
+      <div class="small muted" style="margin-top:6px">Sheet cần chia sẻ cho tài khoản chạy phần mềm (quyền Người xem) hoặc đặt "Bất kỳ ai có đường liên kết".</div></div>
+    <div class="small muted" style="margin-top:6px">Nhận file xuất từ Meta. Bảng tự làm chỉ bắt buộc cột <b>Tên</b>; có thêm thì đọc: Thời gian tạo, Điện thoại, Kênh, Giai đoạn, Nhãn, <b>Link Messenger</b> (có link thì bấm là mở thẳng).</div>
+    <label class="f" style="margin-top:8px">Page của danh sách này<input id="mi_p" list="mi_l" placeholder="VD: Sihy Lens"><datalist id="mi_l">${names.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
+    <div class="small muted">Mỗi Page một tên. Nhiều file cùng Page thì ghi cùng tên, lead trùng tự bỏ qua.</div>
     ${brs.length>1?`<label class="f" style="margin-top:8px">Chi nhánh phụ trách<select id="mi_b">${brs.map(x=>`<option value="${x.id}"${x.id===def?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}
     <div id="mi_v" class="small" style="margin-top:8px"></div>
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="mi_ok" disabled>Nhập</button></div>`,
-  {onMount:(m,close)=>{const ok=$('#mi_ok',m),v=$('#mi_v',m);
-    $('#mi_f',m).onchange=async e=>{const f=e.target.files[0];if(!f)return;P=rowsToMsg(parseDelim(await f.text()));ok.disabled=!(P&&P.items.length);
-      if(!P){v.innerHTML='<b style="color:var(--bad)">Đây không phải file lead của Meta</b> (cần các cột Thời gian tạo, Tên, Kênh, Giai đoạn).';return}
-      const ig=P.items.filter(x=>x.ch==='ig').length,ph=P.items.filter(x=>x.phone).length;
-      v.innerHTML=`<b>${P.items.length.toLocaleString('vi-VN')}</b> lead${ig?`, trong đó ${ig.toLocaleString('vi-VN')} Instagram`:''}, ${ph} người có số điện thoại${P.bad?`, bỏ qua ${P.bad} dòng thiếu tên hoặc ngày`:''}.`};
-    ok.onclick=async()=>{const page=$('#mi_p',m).value.trim(),b=$('#mi_b',m);if(!page){toast('Ghi tên Page của file này');return}ok.disabled=true;let a=0,s=0;const N=P.items.length;
-      try{for(let i=0;i<N;i+=2000){ok.textContent=`Đang nhập ${Math.min(i+2000,N).toLocaleString('vi-VN')} / ${N.toLocaleString('vi-VN')}…`;const r=await api('posMsgImport',{items:P.items.slice(i,i+2000),page,branch:b?b.value:def});a+=r.added;s+=r.same}}
-      catch(e){toast(msErr(e).message+(a?` Đã nhập ${a.toLocaleString('vi-VN')} lead, bấm Nhập để làm tiếp.`:''));ok.disabled=false;ok.textContent='Nhập';return}
-      close();toast(`Đã thêm ${a.toLocaleString('vi-VN')} lead${s?`, bỏ qua ${s.toLocaleString('vi-VN')} trùng`:''}`);after()}}});
+  {wide:true,onMount:(m,close)=>{const ok=$('#mi_ok',m),v=$('#mi_v',m),nf=x=>x.toLocaleString('vi-VN');
+    const clear=()=>{P=null;ok.disabled=true;v.innerHTML=''};
+    const show=(rows,src)=>{P=rows.length?rowsToMsg(rows):null;ok.disabled=run||!(P&&P.items.length);
+      if(!P){v.innerHTML='<b style="color:var(--bad)">Không thấy cột Tên</b>. Dòng đầu của bảng phải là tiêu đề cột.';return}
+      const c=k=>P.items.filter(k).length,ig=c(x=>x.ch==='ig'),lk=c(x=>x.link),nd=c(x=>!x.created);
+      v.innerHTML=`<div class="receipt">${src?esc(src)+'<br>':''}<b>${nf(P.items.length)}</b> lead${ig?`, trong đó ${nf(ig)} Instagram`:''}, ${nf(c(x=>x.phone))} người có số điện thoại${lk?`, ${nf(lk)} người có link Messenger`:''}${nd?`, ${nf(nd)} dòng không có ngày tạo`:''}${P.bad?`, bỏ qua ${nf(P.bad)} dòng thiếu tên`:''}.
+        <div class="tbl-wrap" style="margin-top:6px"><table><tbody>${P.items.slice(0,5).map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${x.created?fmtDTY(x.created):''}</td><td>${MS_STAGE[x.stage][0]}</td><td class="num">${esc(x.phone)}</td></tr>`).join('')}</tbody></table></div></div>`};
+    $$('#mi_tabs button',m).forEach(b=>b.onclick=()=>{if(run)return;$$('#mi_tabs button',m).forEach(x=>x.classList.toggle('on',x===b));$$('[data-p]',m).forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);clear();$('#mi_f',m).value=''});
+    $('#mi_f',m).onchange=async e=>{const f=e.target.files[0];clear();if(!f)return;v.textContent='Đang đọc file…';
+      try{if(/\.xlsx?$/i.test(f.name)){const X=await loadXlsx(),wb=X.read(await f.arrayBuffer(),{type:'array'}),all=wb.SheetNames.map(n=>[n,X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''}).filter(r=>r.some(c=>String(c).trim()))]).filter(x=>x[1].length),hit=all.find(x=>rowsToMsg(x[1]))||all[0];
+          show(hit?hit[1]:[],hit&&all.length>1?'Trang tính: '+hit[0]:'')}
+        else show(parseDelim(await f.text()))}catch(err){v.textContent='';toast(err.message)}};
+    const rd=$('#mi_r',m),read=async tab=>{const u=$('#mi_u',m).value.trim();if(!u){toast('Dán link Google Sheet');return}clear();rd.disabled=true;rd.textContent='Đang đọc…';
+      try{const d=await api('posLeadSheetRead',{url:u,tab:tab||''}),rows=d.rows.slice();let nx=d.next;
+        while(nx&&m.isConnected){rd.textContent=`Đang đọc… ${nf(rows.length-1)} / ${nf(d.total)}`;const e=await api('posLeadSheetRead',{url:u,tab:d.tab||tab||'',from:nx});for(let i=1;i<e.rows.length;i++)rows.push(e.rows[i]);nx=e.next}
+        const ts=$('#mi_ts',m);if(d.tabs&&d.tabs.length>1){$('#mi_tw',m).hidden=false;ts.innerHTML=d.tabs.map(t=>`<option${t===d.tab?' selected':''}>${esc(t)}</option>`).join('');ts.onchange=()=>read(ts.value)}else $('#mi_tw',m).hidden=true;
+        show(rows.filter(r=>r.some(c=>String(c).trim())),`Sheet "${d.name}"${d.tab?' › '+d.tab:''}`)}
+      catch(e){toast(ldOld(e).message)}rd.disabled=false;rd.textContent='Đọc Sheet'};
+    rd.onclick=()=>read('');
+    ok.onclick=async()=>{const page=$('#mi_p',m).value.trim(),b=$('#mi_b',m);if(!P||run)return;if(!page){toast('Ghi tên Page của danh sách này');return}run=true;ok.disabled=true;let a=0,s=0;const it=P.items,N=it.length;
+      try{for(let i=0;i<N;i+=2000){ok.textContent=`Đang nhập ${nf(Math.min(i+2000,N))} / ${nf(N)}…`;const r=await api('posMsgImport',{items:it.slice(i,i+2000),page,branch:b?b.value:def});a+=r.added;s+=r.same}}
+      catch(e){toast(msErr(e).message+(a?` Đã nhập ${nf(a)} lead, bấm Nhập để làm tiếp.`:''));run=false;ok.disabled=false;ok.textContent='Nhập';return}
+      close();toast(`Đã thêm ${nf(a)} lead${s?`, bỏ qua ${nf(s)} trùng`:''}`);after()}}});
 }
 function msSync(after){
   const d=MS||{pages:{},conn:[],map:{}},names=Object.keys(d.pages);
   if(!d.conn.length){modal(`<h2>Chưa nối Page Facebook</h2><div class="small" style="line-height:1.7">File của Meta không có mã Messenger, nên phần mềm cần đọc hộp thư Page để tìm đúng hội thoại. Admin vào <b>Chát đa kênh › Nối kênh</b>, đăng nhập Facebook và tích chọn Page của danh sách lead, rồi quay lại bấm Tìm hội thoại.</div><div class="acts"><button class="btn" data-close>Đóng</button>${can('hop_thu')?'<a class="btn pri" href="#hop-thu" data-close>Mở Chát đa kênh</a>':''}</div>`);return}
-  if(!names.length){toast('Nhập file lead trước');return}
+  if(!names.length){toast('Nhập danh sách lead trước');return}
   let stop=false,run=false;
   modal(`<h2>Tìm hội thoại Messenger</h2><label class="f">Danh sách lead<select id="my_p">${names.map(x=>`<option${x===msPage?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
     <label class="f" style="margin-top:8px">Page Facebook<select id="my_g">${d.conn.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></label>

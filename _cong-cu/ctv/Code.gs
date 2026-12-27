@@ -2624,13 +2624,14 @@ API.posMsgImport = function (r) {
   if (!page) throw new Error('Nhập tên Page của danh sách');
   if (!items.length || items.length > 2000) throw new Error('Danh sách không hợp lệ (tối đa 2.000 dòng mỗi lần)');
   var sh = posMsgSheet_(), br = posLeadPickBr_(nv, r.branch), seen = {}, add = [], same = 0, bad = 0;
-  var key = function (pg, nm, t) { return pg + '|' + posMsgKey_(nm) + '|' + (Number(t) || 0); };
-  posMsgRead_(sh, 'page', 'created').forEach(function (v) { seen[key(v[0], v[2], v[3])] = 1; });
+  var key = function (pg, nm, t, ph) { return pg + '|' + posMsgKey_(nm) + '|' + (Number(t) || 'sdt' + (ph || '')); };   // không có ngày tạo thì phân biệt theo SĐT
+  posMsgRead_(sh, 'page', 'phone').forEach(function (v) { seen[key(v[0], v[2], v[3], v[6])] = 1; });
   items.forEach(function (it) {
-    var name = clean_(it.name, 80), t = Number(it.created) || 0; if (!name) { bad++; return; }
-    var k = key(page, name, t); if (seen[k]) { same++; return; } seen[k] = 1;
+    var name = clean_(it.name, 80), t = Number(it.created) || 0, link = String(it.link || '').trim(); if (!name) { bad++; return; }
+    var k = key(page, name, t, normPhone_(it.phone)); if (seen[k]) { same++; return; } seen[k] = 1;
     add.push([Utilities.getUuid().slice(0, 13), page, it.ch === 'ig' ? 'ig' : 'fb', name, t, POS_MSG_STAGE.indexOf(it.stage) >= 0 ? it.stage : 'tiep',
-      clean_(it.labels, 120), normPhone_(it.phone), br, 'chua', '', '', ''].map(cell_));
+      clean_(it.labels, 120), normPhone_(it.phone), br, 'chua', '', '',
+      link.length < 500 && /^https:\/\/([a-z0-9-]+\.)*(facebook\.com|messenger\.com|m\.me)\//i.test(link) ? JSON.stringify([[link, 0, 1]]) : ''].map(cell_));
   });
   if (add.length) {
     var at = sh.getLastRow() + 1, need = at + add.length - 1 - sh.getMaxRows();
@@ -2695,7 +2696,7 @@ API.posMsgSync = function (r) {
           if (t && c[2] && c[2] < t - 864e5) return;   // hội thoại kết thúc trước khi có lead: người khác trùng tên
           if (!l.length && !vals[i][0]) hit++;
           l.push([c[1], c[2]]);
-          l.sort(function (a, b) { return Math.abs(a[1] - t) - Math.abs(b[1] - t); });
+          l.sort(function (a, b) { return t ? Math.abs(a[1] - t) - Math.abs(b[1] - t) : b[1] - a[1]; });
           vals[i][0] = JSON.stringify(l.slice(0, 8)); lo = Math.min(lo, i); hi = Math.max(hi, i);
         });
       });
