@@ -3387,8 +3387,8 @@ function wkCfgForm(){const a=S.wkcfg||{};
     $('#wa_save',m).onclick=async()=>{const o={};$$('[data-wa]',m).forEach(i=>o[i.dataset.wa]=i.value.trim());o.sigA=pad.empty()?(a.sigA||''):pad.path();
       if(SERVER){try{S.wkcfg=await api('posWkCfgSave',{cfg:o})}catch(err){oldServerToast(err);return}}else{S.wkcfg=o;save()}
       close();toast('Đã lưu thông tin Bên A');wkAdmin()}}})}
-let custBrF=null,custCare=false;
-/* Tái đo kính: đơn gần nhất đã quá 6 tháng. Bấm "Đã chăm sóc" thì ẩn khỏi danh sách 6 tháng tiếp theo (c.careAt). */
+let custBrF=null,custCare='';   // custCare: '' tất cả | 'due' cần tái đo kính | 'done' đã chăm sóc
+/* Tái đo kính: đơn gần nhất đã quá 6 tháng. Bấm gọi, Zalo hoặc "Đã chăm sóc" thì chuyển sang mục Đã chăm sóc, ẩn khỏi danh sách 6 tháng tiếp theo (c.careAt). */
 const CARE_MS=182*864e5;
 function custLast(id){return validOrders().filter(o=>o.customerId===id).reduce((a,o)=>Math.max(a,o.date),0)}
 function careDue(c,last){last=last==null?custLast(c.id):last;if(!last)return false;const base=Math.max(last,c.careAt||0);return Date.now()-base>=CARE_MS}
@@ -3396,15 +3396,42 @@ const telNum=p=>String(p||'').replace(/[^\d+]/g,'');
 const zaloNum=p=>{const d=String(p||'').replace(/\D/g,'');return d.startsWith('84')?'0'+d.slice(2):d};
 function careList(){const last={};validOrders().forEach(o=>{if(o.customerId)last[o.customerId]=Math.max(last[o.customerId]||0,o.date)});
   return S.customers.filter(c=>careDue(c,last[c.id]||0)).map(c=>({c,last:last[c.id]})).sort((a,b)=>a.last-b.last)}
-function markCared(c){const item={...c,careAt:Date.now(),careBy:(typeof ME!=='undefined'&&ME&&ME.full_name)||''};
-  if(SERVER){bgSave(S.customers,item,'customer',{},JSON.parse(JSON.stringify(c)))}else{Object.assign(c,item);save()}
-  toast('Đã ghi nhận chăm sóc '+c.name);renderNotice()}
+/* Đã chăm sóc: đã gọi / nhắn mời tái đo sau lần mua gần nhất và chưa tới kỳ 6 tháng tiếp theo */
+function careDone(c,last){last=last==null?custLast(c.id):last;return !!last&&(c.careAt||0)>last&&!careDue(c,last)}
+function careDoneList(){const last={};validOrders().forEach(o=>{if(o.customerId)last[o.customerId]=Math.max(last[o.customerId]||0,o.date)});
+  return S.customers.filter(c=>careDone(c,last[c.id]||0)).map(c=>({c,last:last[c.id]})).sort((a,b)=>b.c.careAt-a.c.careAt)}
+const careInfo=c=>`${fmtDate(c.careAt)}${c.careCh||c.careBy?`<div class="small muted">${esc([c.careCh,c.careBy].filter(Boolean).join(' · '))}</div>`:''}`;
+/* Lưu lần lượt để bấm nhầm rồi đưa lại ngay không bị ghi ngược thứ tự. Không dùng bgSave: bấm gọi điện lúc đang lưu sẽ hiện hộp hỏi rời trang. */
+let CARE_Q=Promise.resolve();const CARE_SEQ={};
+function careSave(c,patch){
+  const id=c.id,old={careAt:c.careAt||0,careBy:c.careBy||'',careCh:c.careCh||'',carePrev:c.carePrev||0};
+  Object.assign(c,patch);
+  if(!SERVER)save();
+  else{const n=CARE_SEQ[id]=(CARE_SEQ[id]||0)+1,item={...c},send=()=>api('posSave',{kind:'customer',item});
+    CARE_Q=CARE_Q.then(()=>send().catch(e=>{if(/Mất kết nối/.test(e.message))return send();throw e}))
+      .catch(e=>{const x=cust(id);if(x&&CARE_SEQ[id]===n){Object.assign(x,old);careRefresh()}toast('Chưa lưu được "'+c.name+'": '+e.message)})}
+  careRefresh()}
+function careRefresh(){renderNotice();document.dispatchEvent(new Event('care-change'))}
+/* Vẽ lại danh sách mỗi khi trạng thái chăm sóc đổi, tự gỡ khi màn đó đã đóng */
+function onCareChange(el,fn){const h=()=>{if(el.isConnected)fn();else document.removeEventListener('care-change',h)};document.addEventListener('care-change',h)}
+function markCared(c,ch,copied){
+  careSave(c,{carePrev:c.careAt||0,careAt:Date.now(),careBy:(typeof ME!=='undefined'&&ME&&ME.full_name)||'',careCh:ch||''});
+  const t=toast('',{ms:7000,html:`${copied?'Đã chép tin nhắn mời tái đo, dán vào ô chat Zalo. ':''}Đã chuyển <b>${esc(c.name)}</b> sang Đã chăm sóc. <button class="btn sm" data-undo style="color:#14323a;background:#fff">Hoàn tác</button>`});
+  $('[data-undo]',t).onclick=()=>uncare(cust(c.id)||c)}
+function uncare(c){careSave(c,{careAt:c.carePrev||0,carePrev:0,careBy:'',careCh:''});toast('Đã đưa '+c.name+' về Cần tái đo kính')}
+/* Bấm Gọi / Zalo của khách cần tái đo: tự chuyển sang Đã chăm sóc. Chờ một nhịp để trình duyệt kịp mở cuộc gọi, Zalo rồi mới vẽ lại. */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-care-id]');if(!a)return;
+  setTimeout(()=>{const c=cust(a.dataset.careId);if(c&&careDue(c))markCared(c,a.dataset.careCh,a.dataset.copied==='1')},300)},true);
 function carePanel(){
-  const draw=m=>{const L=careList();$('#careBody',m).innerHTML=L.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th><th>Mua gần nhất</th><th></th></tr></thead><tbody>${L.map(({c,last})=>`<tr><td><a href="#" data-cv="${c.id}"><b>${esc(c.name)}</b></a>${c.branchId&&(!SERVER||canAllBr())?`<div class="small muted">${esc(brName(c.branchId))}</div>`:''}</td><td class="num" style="white-space:nowrap">${esc(c.phone)}${phoneLinks(c.phone,false,true)}</td><td class="num">${fmtDate(last)}<div class="small muted">${Math.floor((Date.now()-last)/(30*864e5))} tháng trước</div></td><td class="r"><button class="btn sm" data-cok="${c.id}">Đã chăm sóc</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Không có khách nào cần tái đo kính.</div>';
-    $('#careH',m).textContent='Khách cần tái đo kính ('+L.length+')';
-    $$('[data-cok]',m).forEach(b=>b.onclick=()=>{markCared(cust(b.dataset.cok));setTimeout(()=>draw(m),50)});
+  let tab='due';
+  const draw=m=>{const D=careList(),K=careDoneList(),L=tab==='due'?D:K;
+    $('#careTabs',m).innerHTML=`<button data-ct="due" class="${tab==='due'?'on':''}">Cần tái đo kính (${D.length})</button><button data-ct="done" class="${tab==='done'?'on':''}">Đã chăm sóc (${K.length})</button>`;
+    $$('[data-ct]',m).forEach(b=>b.onclick=()=>{tab=b.dataset.ct;draw(m)});
+    $('#careBody',m).innerHTML=L.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th><th>Mua gần nhất</th>${tab==='done'?'<th>Chăm sóc</th>':''}<th></th></tr></thead><tbody>${L.map(({c,last})=>`<tr><td><a href="#" data-cv="${c.id}"><b>${esc(c.name)}</b></a>${c.branchId&&(!SERVER||canAllBr())?`<div class="small muted">${esc(brName(c.branchId))}</div>`:''}</td><td class="num" style="white-space:nowrap">${esc(c.phone)}${phoneLinks(c.phone,false,tab==='due'?c.id:true)}</td><td class="num">${fmtDate(last)}<div class="small muted">${Math.floor((Date.now()-last)/(30*864e5))} tháng trước</div></td>${tab==='done'?`<td class="num">${careInfo(c)}</td>`:''}<td class="r">${tab==='due'?`<button class="btn sm" data-cok="${c.id}">Đã chăm sóc</button>`:`<button class="btn sm" data-cun="${c.id}">Đưa lại</button>`}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${tab==='due'?'Không có khách nào cần tái đo kính.':'Chưa có khách nào đã chăm sóc.'}</div>`;
+    $$('[data-cok]',m).forEach(b=>b.onclick=()=>markCared(cust(b.dataset.cok)));
+    $$('[data-cun]',m).forEach(b=>b.onclick=()=>uncare(cust(b.dataset.cun)));
     $$('[data-cv]',m).forEach(a=>a.onclick=e=>{e.preventDefault();m.closest('.ov')?.remove();customerDetail(cust(a.dataset.cv))})};
-  modal(`<h2 id="careH">Khách cần tái đo kính</h2><div class="small muted" style="margin-bottom:8px">Khách có đơn hoàn thành gần nhất đã quá 6 tháng. Gọi hoặc nhắn Zalo mời tái đo kính, xong bấm <b>Đã chăm sóc</b> để ẩn khách 6 tháng.</div><div id="careBody"></div><div class="acts"><button class="btn" data-close>Đóng</button></div>`,{wide:true,onMount:m=>draw(m)});
+  modal(`<h2>Tái đo kính</h2><div class="small muted" style="margin-bottom:8px">Khách có đơn hoàn thành gần nhất đã quá 6 tháng. Bấm gọi điện hoặc Zalo, khách tự chuyển sang <b>Đã chăm sóc</b> và 6 tháng sau tự hiện lại. Bấm nhầm thì vào Đã chăm sóc, chọn <b>Đưa lại</b>.</div><div class="tabs" id="careTabs"></div><div id="careBody"></div><div class="acts"><button class="btn" data-close>Đóng</button></div>`,{wide:true,onMount:m=>{draw(m);onCareChange(m,()=>draw(m))}});
 }
 const CARE_MSG='Eyemedi xin chào Anh/chị. Đây là thông báo lịch kiểm tra thị lực mắt định kỳ. Mời anh/ chị sắp xếp thời gian để đặt lịch hẹn đo mắt tại EYEMEDI - 63C Lạc Long Quân, Phường Hoà Bình, TP HCM - Hotline 0967 190005';
 /* Khách tới lịch tái đo: bấm Zalo thì chép sẵn tin nhắn mời tái đo để dán vào chat */
@@ -3413,7 +3440,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   const ok=()=>toast('Đã sao chép tin nhắn ưu đãi, dán vào ô chat là xong');
   try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(LEAD_MSG).then(ok,()=>{fallbackCopy(LEAD_MSG)&&ok()})}else if(fallbackCopy(LEAD_MSG))ok()}catch(_){}},true);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-care-zalo]');if(!a)return;
-  const ok=()=>toast('Đã sao chép tin nhắn mời tái đo, dán vào ô chat Zalo');
+  const ok=()=>{a.dataset.copied='1';const c=cust(a.dataset.careId);if(!(c&&careDue(c)))toast('Đã sao chép tin nhắn mời tái đo, dán vào ô chat Zalo')};
   try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(CARE_MSG).then(ok,()=>{fallbackCopy(CARE_MSG)&&ok()})}else if(fallbackCopy(CARE_MSG))ok()}catch(_){}},true);
 function fallbackCopy(t){try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);const r=document.execCommand('copy');x.remove();return r}catch(_){return false}}
 const LD_CH={tel:'Gọi điện',sms:'Nhắn tin',zalo:'Zalo',wa:'WhatsApp',tg:'Telegram'},LD_USE=['tel','sms','zalo','wa','tg'];
@@ -3424,7 +3451,8 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   const l=(LD||[]).find(x=>x.id===a.dataset.lid);if(!l)return;const ch=LD_CH[a.dataset.lch]||a.dataset.lch,I=ldInfo(l);
   ldSave({id:l.id,logText:'Chăm sóc qua '+ch+(I.due?' (mốc '+I.due+' ngày)':''),...(I.due?{careKeys:I.doneKeys}:{})}).then(()=>{toast((a.hasAttribute('data-lead-msg')?'Đã chép tin ưu đãi, dán vào hội thoại. ':'')+'Đã ghi chăm sóc qua '+ch+' ngày '+fmtDate(Date.now()));const s=document.getElementById('ldst');s&&s.dispatchEvent(new Event('change'))}).catch(er=>toast(er.message))},true);
 function phoneLinks(p,big,care){const t=telNum(p);if(!t)return '';
-  return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" onclick="event.stopPropagation()" title="Gọi điện">📞${big?' Gọi':''}</a><a class="btn sm" href="https://zalo.me/${zaloNum(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"${care==='lead'?' data-lead-msg title="Chép tin nhắn ưu đãi rồi mở Zalo"':care?' data-care-zalo title="Chép tin nhắn mời tái đo rồi mở Zalo"':' title="Mở Zalo"'}>Zalo</a>${care==='lead'?`<a class="btn sm" href="sms:${t}${/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(LEAD_MSG)}" onclick="event.stopPropagation()" data-lead-msg title="Chép tin nhắn ưu đãi rồi mở tin nhắn">💬${big?' Nhắn tin':''}</a>`:''}</span>`}
+  const cid=ch=>care&&care!==true&&care!=='lead'?` data-care-id="${esc(care)}" data-care-ch="${ch}"`:'';
+  return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" onclick="event.stopPropagation()"${cid('Gọi điện')} title="Gọi điện${cid('')?', tự chuyển sang Đã chăm sóc':''}">📞${big?' Gọi':''}</a><a class="btn sm" href="https://zalo.me/${zaloNum(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"${care==='lead'?' data-lead-msg title="Chép tin nhắn ưu đãi rồi mở Zalo"':care?cid('Zalo')+' data-care-zalo title="Chép tin nhắn mời tái đo rồi mở Zalo"':' title="Mở Zalo"'}>Zalo</a>${care==='lead'?`<a class="btn sm" href="sms:${t}${/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(LEAD_MSG)}" onclick="event.stopPropagation()" data-lead-msg title="Chép tin nhắn ưu đãi rồi mở tin nhắn">💬${big?' Nhắn tin':''}</a>`:''}</span>`}
 function viewCustomers(el){
   if((custTab==='tn'||custTab==='meta')&&!can('tiem_nang'))custTab='kh';
   if(custTab==='ctv'&&!canCtv())custTab='kh';
@@ -3436,20 +3464,22 @@ function viewCustomers(el){
   if(custTab==='meta'){viewMsg($('#ctab',el),$('#chead',el));return}
   if(custTab==='tn'){viewLeads($('#ctab',el),$('#chead',el));return}
   const allC=!SERVER||canAllBr();if(custBrF==null)custBrF=CUR_BR||'all';
-  $('#ctab',el).innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input id="cq" placeholder="Tìm tên hoặc số điện thoại" value="${esc(custQ)}" style="flex:1;min-width:200px">${allC?`<select id="cbr" style="width:auto"><option value="all">Tất cả chi nhánh</option>${BR().map(b=>`<option value="${b.id}"${custBrF===b.id?' selected':''}>${esc(b.name)}</option>`).join('')}<option value="none"${custBrF==='none'?' selected':''}>Chưa gắn chi nhánh</option></select>`:''}<button class="btn${custCare?' pri':''}" id="ccare">Cần tái đo kính <span id="ccareN"></span></button></div>${custCare?'<div class="small muted" style="margin-bottom:8px">Khách có đơn gần nhất đã quá 6 tháng. Gọi hoặc nhắn Zalo mời tái đo kính, xong bấm vào khách rồi chọn <b>Đã chăm sóc</b> để ẩn khỏi danh sách 6 tháng.</div>':''}<div id="clist"></div>`;
-  $('#ccare',el).onclick=()=>{custCare=!custCare;viewCustomers(el)};
+  $('#ctab',el).innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input id="cq" placeholder="Tìm tên hoặc số điện thoại" value="${esc(custQ)}" style="flex:1;min-width:200px">${allC?`<select id="cbr" style="width:auto"><option value="all">Tất cả chi nhánh</option>${BR().map(b=>`<option value="${b.id}"${custBrF===b.id?' selected':''}>${esc(b.name)}</option>`).join('')}<option value="none"${custBrF==='none'?' selected':''}>Chưa gắn chi nhánh</option></select>`:''}<button class="btn${custCare==='due'?' pri':''}" data-care="due">Cần tái đo kính <span id="ccareN"></span></button><button class="btn${custCare==='done'?' pri':''}" data-care="done" title="Khách đã gọi hoặc nhắn mời tái đo kính">Đã chăm sóc <span id="ccareK"></span></button></div>${custCare?`<div class="small muted" style="margin-bottom:8px">${custCare==='due'?'Khách có đơn gần nhất đã quá 6 tháng. Bấm gọi điện hoặc Zalo, khách tự chuyển sang <b>Đã chăm sóc</b>.':'Khách đã được gọi hoặc nhắn mời tái đo kính, 6 tháng sau tự hiện lại ở Cần tái đo kính. Bấm nhầm thì chọn <b>Đưa lại</b>.'}</div>`:''}<div id="clist"></div>`;
+  $$('[data-care]',el).forEach(b=>b.onclick=()=>{custCare=custCare===b.dataset.care?'':b.dataset.care;viewCustomers(el)});
   const cb=$('#cbr',el);cb&&(cb.value=custBrF,cb.onchange=()=>{custBrF=cb.value;draw()});
   const draw=()=>{
     const q=norm(custQ);
     const stats=id=>{const os=validOrders().filter(o=>o.customerId===id);return {n:os.length,sum:os.reduce((a,o)=>a+o.total,0),last:os.reduce((a,o)=>Math.max(a,o.date),0)}};
     const bf=allC?custBrF:'all';
-    const base=S.customers.filter(c=>(bf==='all'||(bf==='none'?!c.branchId:c.branchId===bf))).map(c=>({c,s:stats(c.id)}));base.forEach(x=>x.due=careDue(x.c,x.s.last));
-    $('#ccareN',el).textContent='('+base.filter(x=>x.due).length+')';{const k=$('#khCnt');k&&(k.textContent=base.length.toLocaleString('vi-VN'))}
-    const list=base.filter(x=>(!custCare||x.due)&&(!q||norm(x.c.name+' '+x.c.phone).includes(q))).sort(custCare?(a,b)=>a.s.last-b.s.last:(a,b)=>((b.c.createdAt||0)-(a.c.createdAt||0))||(b.s.sum-a.s.sum));
-    $('#clist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th><th>Liên hệ</th>${allC?'<th>Chi nhánh</th>':''}<th class="r">Số đơn</th><th class="r">Tổng chi tiêu</th><th>Mua gần nhất</th><th>Đơn kính</th></tr></thead><tbody>${list.map(({c,s,due})=>`<tr class="click" data-cid="${c.id}"><td><b>${esc(c.name)}</b></td><td class="num" style="white-space:nowrap">${esc(c.phone)}</td><td style="white-space:nowrap">${phoneLinks(c.phone,false,!!due).replace('margin-left:6px;','')}${can('ban_hang')?` <button class="btn sm pri" data-ord="${c.id}" title="Lên đơn hàng cho khách này">🛒 Lên đơn</button>`:''}</td>${allC?`<td class="small">${c.branchId?esc(brName(c.branchId)):'<span class="muted">Chưa gắn</span>'}</td>`:''}<td class="r num">${s.n}</td><td class="r num"><b>${money(s.sum)}</b></td><td class="num">${s.last?fmtDate(s.last):'—'}${due?' <span class="pill bad">Tái đo kính</span>':''}</td><td>${c.rx?'<span class="pill good">Có</span>':'<span class="pill neu">Chưa</span>'}</td></tr>`).join('')}</tbody></table></div>`:(custCare?'<div class="empty">Không có khách nào cần tái đo kính.</div>':'<div class="empty">Chưa có khách hàng.</div>');
+    const base=S.customers.filter(c=>(bf==='all'||(bf==='none'?!c.branchId:c.branchId===bf))).map(c=>({c,s:stats(c.id)}));base.forEach(x=>{x.due=careDue(x.c,x.s.last);x.done=careDone(x.c,x.s.last)});
+    $('#ccareN',el).textContent='('+base.filter(x=>x.due).length+')';$('#ccareK',el).textContent='('+base.filter(x=>x.done).length+')';{const k=$('#khCnt');k&&(k.textContent=base.length.toLocaleString('vi-VN'))}
+    const list=base.filter(x=>(!custCare||x[custCare])&&(!q||norm(x.c.name+' '+x.c.phone).includes(q))).sort(custCare==='due'?(a,b)=>a.s.last-b.s.last:custCare==='done'?(a,b)=>b.c.careAt-a.c.careAt:(a,b)=>((b.c.createdAt||0)-(a.c.createdAt||0))||(b.s.sum-a.s.sum));
+    $('#clist',el).innerHTML=list.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th><th>Liên hệ</th>${allC?'<th>Chi nhánh</th>':''}<th class="r">Số đơn</th><th class="r">Tổng chi tiêu</th><th>Mua gần nhất</th>${custCare==='done'?'<th>Chăm sóc</th>':''}<th>Đơn kính</th></tr></thead><tbody>${list.map(({c,s,due})=>`<tr class="click" data-cid="${c.id}"><td><b>${esc(c.name)}</b></td><td class="num" style="white-space:nowrap">${esc(c.phone)}</td><td style="white-space:nowrap">${phoneLinks(c.phone,false,due?c.id:custCare==='done').replace('margin-left:6px;','')}${can('ban_hang')?` <button class="btn sm pri" data-ord="${c.id}" title="Lên đơn hàng cho khách này">🛒 Lên đơn</button>`:''}</td>${allC?`<td class="small">${c.branchId?esc(brName(c.branchId)):'<span class="muted">Chưa gắn</span>'}</td>`:''}<td class="r num">${s.n}</td><td class="r num"><b>${money(s.sum)}</b></td><td class="num">${s.last?fmtDate(s.last):'—'}${due?' <span class="pill bad">Tái đo kính</span>':''}</td>${custCare==='done'?`<td class="num" style="white-space:nowrap">${careInfo(c)}<button class="btn sm" data-cun="${c.id}">Đưa lại</button></td>`:''}<td>${c.rx?'<span class="pill good">Có</span>':'<span class="pill neu">Chưa</span>'}</td></tr>`).join('')}</tbody></table></div>`:(custCare?`<div class="empty">${custCare==='due'?'Không có khách nào cần tái đo kính.':'Chưa có khách nào đã chăm sóc.'}</div>`:'<div class="empty">Chưa có khách hàng.</div>');
     $$('[data-cid]',el).forEach(r=>r.onclick=()=>customerDetail(cust(r.dataset.cid)));
     $$('[data-ord]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();custToCart(cust(b.dataset.ord))});
+    $$('[data-cun]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();uncare(cust(b.dataset.cun))});
   };
+  onCareChange($('#clist',el),draw);
   $('#cq',el).oninput=e=>{custQ=e.target.value;draw()};
   $('#addC',el).onclick=()=>editCustomer(null,()=>route());
   const tc=$('#tplC',el),ec=$('#expC',el);tc&&(tc.onclick=()=>custFile(true));ec&&(ec.onclick=()=>custFile(false));
@@ -3624,10 +3654,11 @@ function custToCart(c,addr,done){
 }
 /* Địa chỉ tự điền theo khách: đổi sang khách khác thì xóa để không giao nhầm */
 function cartAddrSync(){const a=cart.autoAddr;if(a&&a.cid!==cart.customerId){if(cart.address===a.v)cart.address='';cart.autoAddr=null}}
+const careLine=c=>`${careDue(c)?`<div style="margin-top:6px"><span class="pill bad">Cần tái đo kính</span> <span class="small muted">mua gần nhất ${fmtDate(custLast(c.id))}</span> <button class="btn sm" id="careOk">Đã chăm sóc</button></div>`:c.careAt?`<div class="small muted" style="margin-top:4px">Chăm sóc lần cuối: ${fmtDate(c.careAt)}${c.careCh?' · '+esc(c.careCh):''}</div>`:''}`;
 function customerDetail(c){
   noteRxOne(c);
   const os=S.orders.filter(o=>o.customerId===c.id).sort((a,b)=>b.date-a.date);
-  modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${phoneLinks(c.phone,true,careDue(c))}${c.note?` · <b style="color:var(--bad)">${esc(c.note)}</b>`:''}</div>${careDue(c)?`<div style="margin-top:6px"><span class="pill bad">Cần tái đo kính</span> <span class="small muted">mua gần nhất ${fmtDate(custLast(c.id))}</span> <button class="btn sm" id="careOk">Đã chăm sóc</button></div>`:c.careAt?`<div class="small muted" style="margin-top:4px">Chăm sóc lần cuối: ${fmtDate(c.careAt)}</div>`:''}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${can('ban_hang')?'<button class="btn sm pri" id="ordC">🛒 Lên đơn hàng</button>':''}<button class="btn sm" id="prC">In thông tin & đơn kính</button><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div></div>
+  modal(`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="muted num">${esc(c.phone)}${phoneLinks(c.phone,true,careDue(c)?c.id:false)}${c.note?` · <b style="color:var(--bad)">${esc(c.note)}</b>`:''}</div><div id="careLine">${careLine(c)}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap">${can('ban_hang')?'<button class="btn sm pri" id="ordC">🛒 Lên đơn hàng</button>':''}<button class="btn sm" id="prC">In thông tin & đơn kính</button><button class="btn sm" id="editC">Sửa thông tin & đơn kính</button></div></div>
     <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="small" style="font-weight:600;flex:1">Đơn kính gần nhất${c._rxAuto?' <span class="pill warn" title="Phần mềm tự đọc độ MP/MT trong ghi chú khách. Kiểm tra lại, bấm Sửa thông tin & đơn kính rồi Lưu để lưu hẳn.">Tự chép từ ghi chú khách</span>':''}</div><button class="btn sm pri" id="newRx">+ Đơn kính mới</button></div>${c.rx?rxTable(c.rx,true):'<div class="muted small">Chưa có đơn kính.</div>'}</div>
     ${rxHist(c).length>1?`<div><div class="small" style="font-weight:600;margin-bottom:6px">Lịch sử đơn kính (${rxHist(c).length} lần đo) · so sánh</div>${rxCompare(rxHist(c),1)}</div>`:''}
     ${bkHistory(c)}
@@ -3640,7 +3671,7 @@ function customerDetail(c){
         if(SERVER){try{await api('posDelete',{kind:'customer',id:c.id})}catch(err){toast(err.message);return}}
         S.customers=S.customers.filter(x=>x.id!==c.id);if(!SERVER)save();close();route();toast('Đã xóa khách '+c.name)})}
     const od=$('#ordC',m);od&&(od.onclick=()=>custToCart(cust(c.id)||c,'',close));
-    const co=$('#careOk',m);co&&(co.onclick=()=>{markCared(c);close();route();customerDetail(cust(c.id)||c)});
+    const cl=()=>{const x=cust(c.id)||c,b=$('#careOk',m);b&&(b.onclick=()=>markCared(x))};cl();onCareChange(m,()=>{$('#careLine',m).innerHTML=careLine(cust(c.id)||c);cl()});
     $('#newRx',m).onclick=()=>{close();newRxForm(c,nc=>customerDetail(nc||c))};
     $$('[data-rxh]',m).forEach(b=>b.onclick=()=>{const H=rxHist(c),x=H[+b.dataset.i];if(!x)return;
       if(b.dataset.rxh==='e'){close();newRxForm(c,nc=>customerDetail(nc||c),x);return}
