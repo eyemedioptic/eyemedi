@@ -3594,10 +3594,10 @@ function viewReports(el){
   $('#rrSel',el).onchange=e=>{if(e.target.value){repRange=e.target.value;viewReports(el)}};
   const r1=$('#rpD1',el),r2=$('#rpD2',el);r1&&(r1.onchange=()=>{if(r1.value){repD1=r1.value;viewReports(el)}});r2&&(r2.onchange=()=>{if(r2.value){repD2=r2.value;viewReports(el)}});
 }
-function barList(rows,total){
+function barList(rows,total,attr){
   if(!rows.length)return '<div class="empty">Chưa có dữ liệu.</div>';
   const max=Math.max(...rows.map(r=>r[1]));
-  return `<div class="bar-list">${rows.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><span class="num"><b>${money(v)}</b> <span class="muted">${total?Math.round(v/total*100):0}%</span></span><div class="track"><div class="fill" style="width:${max?v/max*100:0}%"></div></div></div>`).join('')}</div>`;
+  return `<div class="bar-list">${rows.map(([k,v])=>`<div class="row"${attr?attr(k):''}><span>${esc(k)}</span><span class="num"><b>${money(v)}</b> <span class="muted">${total?Math.round(v/total*100):0}%</span></span><div class="track"><div class="fill" style="width:${max?v/max*100:0}%"></div></div></div>`).join('')}</div>`;
 }
 function barChart(days){
   const W=640,H=240,L=58,B=26,T=10,R=8;const max=Math.max(1,...days.map(d=>d.v));
@@ -4738,7 +4738,7 @@ const THU_CATS=['Bán hàng','Thu nợ khách','Thu chiết khấu nhà cung c�
 const DEBT_CATS=['Công nợ gọng','Công nợ tròng','Công nợ Lens']; // trả nợ nhà cung cấp
 const CHI_CATS=['Nhập hàng',...DEBT_CATS,'Lương nhân viên','Thuê mặt bằng','Điện, nước, internet','Quảng cáo, marketing','Hoa hồng cộng tác viên','Vận chuyển','Sửa chữa, mua sắm','Hoàn tiền khách','Chi khác'];
 const NOT_EXPENSE=['Nhập hàng',...DEBT_CATS,'Chuyển quỹ','Hoàn tiền khách'];
-let CASH=null,cashRange='thang',cashD1=dayKey(Date.now()),cashD2=dayKey(Date.now()),cashFund='all',cashType='all',cashQ='';
+let CASH=null,cashRange='thang',cashD1=dayKey(Date.now()),cashD2=dayKey(Date.now()),cashFund='all',cashType='all',cashCat='all',cashQ=''; // cashCat: 'thu|Khoản mục' hoặc 'chi|Khoản mục'
 const fundsNow=()=>(CASH&&CASH.funds)||(!SERVER&&S.funds)||DEFAULT_FUNDS;
 const fundName=id=>(fundsNow().find(f=>f.id===id)||{name:id}).name;
 const fundForMethod=m=>m==='cash'?'tien_mat':'ngan_hang';
@@ -4793,14 +4793,22 @@ function drawCash(el){
   const rev=os.reduce((a,o)=>a+o.total-(o.shipFee||0),0),cogs=os.reduce((a,o)=>a+o.items.reduce((b,i)=>b+(i.cost||0)*i.qty,0),0);
   const opex=live.filter(e=>inBr(e)&&inP(e)&&e.type==='chi'&&!NOT_EXPENSE.includes(e.category)).reduce((a,e)=>a+e.amount,0);
   const q=norm(cashQ);
-  const list=CASH.entries.filter(e=>inFund(e)&&inP(e)&&(cashType==='all'||e.type===cashType)&&(!q||norm(e.code+' '+e.category+' '+e.note+' '+e.ref+' '+e.staff).includes(q))).sort((a,b)=>b.date-a.date);
+  const catName=cashCat==='all'?'':cashCat.slice(4);
+  const catOpts=t=>{const base=t==='thu'?THU_CATS:CHI_CATS;
+    const all=[...new Set([...base,...CASH.entries.filter(e=>e.type===t&&inBr(e)&&e.category).map(e=>e.category),...(cashCat.startsWith(t+'|')?[catName]:[])])];
+    return `<optgroup label="${t==='thu'?'Khoản mục thu':'Khoản mục chi'}">${all.map(c=>`<option value="${esc(t+'|'+c)}">${esc(c)}</option>`).join('')}</optgroup>`};
+  const catAttr=t=>k=>` data-ccat="${esc(t+'|'+k)}" role="button" tabindex="0" title="Xem các phiếu ${t} khoản mục này" style="cursor:pointer${cashCat===t+'|'+k?';color:var(--accent);font-weight:600':''}"`;
+  const list=CASH.entries.filter(e=>inFund(e)&&inP(e)&&(cashType==='all'||e.type===cashType)&&(cashCat==='all'||e.type+'|'+e.category===cashCat)&&(!q||norm(e.code+' '+e.category+' '+e.note+' '+e.ref+' '+e.staff).includes(q))).sort((a,b)=>b.date-a.date);
+  const catThu=cashCat.startsWith('thu|'),catLive=list.filter(e=>e.status!=='void');
+  const catSum=cashCat==='all'?'':`<div id="cashCatSum" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span>${catThu?'Thu':'Chi'}: <b>${esc(catName)}</b> · ${catLive.length} phiếu · <b class="num" style="color:var(--${catThu?'good':'bad'})">${catThu?'+':'−'}${money(catLive.reduce((a,e)=>a+e.amount,0))}</b></span><button class="btn sm" id="cfCatX">Xem tất cả khoản mục</button></div>`;
   box.innerHTML=`
   <div class="card" style="margin-bottom:16px">
     <div class="chips" id="cfRange" style="margin-bottom:10px">${CASH_RANGES.map(([v,l])=>`<button class="chip${v===cashRange?' on':''}" data-v="${v}">${l}</button>`).join('')}</div>
     ${cashRange==='custom'?`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><span class="small muted">Từ ngày</span><input type="date" id="cfD1" value="${cashD1}" style="width:auto"><span class="small muted">đến ngày</span><input type="date" id="cfD2" value="${cashD2}" style="width:auto"></div>`:''}
-    <div class="grid3">
+    <div class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
     <select id="cfFund"><option value="all">Tất cả quỹ</option>${funds.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select>
     <select id="cfType"><option value="all">Thu và chi</option><option value="thu">Chỉ phiếu thu</option><option value="chi">Chỉ phiếu chi</option></select>
+    <select id="cfCat" aria-label="Khoản mục"><option value="all">Tất cả khoản mục</option>${cashType!=='chi'?catOpts('thu'):''}${cashType!=='thu'?catOpts('chi'):''}</select>
     <input id="cfQ" placeholder="Tìm mã phiếu, nội dung" value="${esc(cashQ)}">
   </div></div>
   <div class="stats">
@@ -4810,7 +4818,7 @@ function drawCash(el){
     <div class="card stat"><div class="lb">Tồn cuối kỳ</div><div class="v num">${money(after)}</div><div class="d muted">${cashFund==='all'?'Tất cả quỹ':esc(fundName(cashFund))}</div></div>
   </div>
   <div class="two">
-    <div class="card"><h2>Sổ thu chi</h2>${list.length?`<div class="tbl-wrap"><table><thead><tr><th>Mã phiếu</th><th>Ngày</th><th>Quỹ</th><th>Khoản mục</th><th>Nội dung</th><th class="r">Số tiền</th><th></th></tr></thead><tbody>${list.map(e=>`<tr${e.status==='void'?' style="opacity:.5"':''}><td><b>${esc(e.code)}</b>${e.auto?'<div class="small muted">Tự động</div>':''}</td><td class="num small">${fmtDT(e.date)}</td><td>${esc(fundName(e.fund))}</td><td>${esc(e.category)}</td><td class="small">${esc(e.note)}${e.staff?`<div class="muted">Lập: ${esc(e.staff)}</div>`:''}</td><td class="r num" style="color:${e.status==='void'?'var(--muted)':e.type==='thu'?'var(--good)':'var(--bad)'};white-space:nowrap">${e.status==='void'?'<s>':''}${e.type==='thu'?'+':'−'}${money(e.amount)}${e.status==='void'?'</s><div class="small">Đã hủy</div>':''}</td><td style="white-space:nowrap">${e.status!=='void'?`<button class="btn sm" data-cedit="${e.id}">Sửa</button>${cashAdm()?` <button class="btn sm danger" data-void="${e.id}">Hủy</button>`:''}`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có phiếu thu chi trong kỳ này. Đơn hoàn thành sẽ tự ghi phiếu thu.</div>'}</div>
+    <div class="card"><h2 id="cashListH">Sổ thu chi</h2>${catSum}${list.length?`<div class="tbl-wrap"><table><thead><tr><th>Mã phiếu</th><th>Ngày</th><th>Quỹ</th><th>Khoản mục</th><th>Nội dung</th><th class="r">Số tiền</th><th></th></tr></thead><tbody>${list.map(e=>`<tr${e.status==='void'?' style="opacity:.5"':''}><td><b>${esc(e.code)}</b>${e.auto?'<div class="small muted">Tự động</div>':''}</td><td class="num small">${fmtDT(e.date)}</td><td>${esc(fundName(e.fund))}</td><td>${esc(e.category)}</td><td class="small">${esc(e.note)}${e.staff?`<div class="muted">Lập: ${esc(e.staff)}</div>`:''}</td><td class="r num" style="color:${e.status==='void'?'var(--muted)':e.type==='thu'?'var(--good)':'var(--bad)'};white-space:nowrap">${e.status==='void'?'<s>':''}${e.type==='thu'?'+':'−'}${money(e.amount)}${e.status==='void'?'</s><div class="small">Đã hủy</div>':''}</td><td style="white-space:nowrap">${e.status!=='void'?`<button class="btn sm" data-cedit="${e.id}">Sửa</button>${cashAdm()?` <button class="btn sm danger" data-void="${e.id}">Hủy</button>`:''}`:''}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${cashCat!=='all'?'Không có phiếu nào thuộc khoản mục này trong kỳ đang chọn.':'Chưa có phiếu thu chi trong kỳ này. Đơn hoàn thành sẽ tự ghi phiếu thu.'}</div>`}</div>
     <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
       <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><h2 style="margin:0">Số dư các quỹ</h2><button class="btn sm" id="addFund">+ Thêm quỹ</button></div>
         <table><tbody>${funds.map(f=>`<tr class="click" data-fund="${f.id}"><td>${esc(f.name)}<div class="small muted">Số dư đầu: ${money(f.opening)}</div></td><td class="r num"><b>${money(bal(f))}</b></td></tr>`).join('')}<tr><td><b>Tổng</b></td><td class="r num"><b>${money(funds.reduce((a,f)=>a+bal(f),0))}</b></td></tr></tbody></table></div>
@@ -4821,15 +4829,19 @@ function drawCash(el){
         <div class="sumrow"><span>Chi phí hoạt động</span><span class="num">−${money(opex)}</span></div>
         <div class="sumrow total"><span>Lợi nhuận ròng</span><span class="num" style="color:${rev-cogs-opex>=0?'var(--good)':'var(--bad)'}">${money(rev-cogs-opex)}</span></div>
         <div class="small muted" style="margin-top:6px">Chi phí hoạt động là các phiếu chi trừ nhập hàng, trả công nợ gọng/tròng/Lens, hoàn tiền và chuyển quỹ.${SERVER&&!can('don_tat_ca')?' Doanh thu chỉ tính đơn bạn được xem.':''}</div></div>
-      <div class="card"><h2>Chi theo khoản mục</h2>${barList(byCat('chi'),chi)}</div>
-      <div class="card"><h2>Thu theo khoản mục</h2>${barList(byCat('thu'),thu)}</div>
+      <div class="card"><h2>Chi theo khoản mục</h2>${barList(byCat('chi'),chi,catAttr('chi'))}</div>
+      <div class="card"><h2>Thu theo khoản mục</h2>${barList(byCat('thu'),thu,catAttr('thu'))}</div>
     </div>
   </div>`;
-  $('#cfFund',box).value=cashFund;$('#cfType',box).value=cashType;
+  $('#cfFund',box).value=cashFund;$('#cfType',box).value=cashType;$('#cfCat',box).value=cashCat;
   $$('#cfRange .chip',box).forEach(b=>b.onclick=()=>{cashRange=b.dataset.v;drawCash(el)});
   const d1=$('#cfD1',box),d2=$('#cfD2',box);d1&&(d1.onchange=()=>{if(d1.value){cashD1=d1.value;drawCash(el)}});d2&&(d2.onchange=()=>{if(d2.value){cashD2=d2.value;drawCash(el)}});
   $('#cfFund',box).onchange=e=>{cashFund=e.target.value;drawCash(el)};
-  $('#cfType',box).onchange=e=>{cashType=e.target.value;drawCash(el)};
+  $('#cfType',box).onchange=e=>{cashType=e.target.value;if(cashType!=='all'&&!cashCat.startsWith(cashType+'|'))cashCat='all';drawCash(el)};
+  $('#cfCat',box).onchange=e=>{cashCat=e.target.value;drawCash(el)};
+  const cx=$('#cfCatX',box);cx&&(cx.onclick=()=>{cashCat='all';drawCash(el)});
+  $$('[data-ccat]',box).forEach(b=>{b.onclick=()=>{const v=b.dataset.ccat;cashCat=cashCat===v?'all':v;if(cashType!=='all'&&!v.startsWith(cashType+'|'))cashType='all';drawCash(el);$('#cashListH',el).scrollIntoView({block:'center',behavior:'smooth'})};
+    b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}}});
   $('#cfQ',box).onchange=e=>{cashQ=e.target.value;drawCash(el)};
   $('#addFund',box).onclick=()=>fundForm(null,el);
   $$('[data-fund]',box).forEach(r=>r.onclick=()=>fundForm(funds.find(f=>f.id===r.dataset.fund),el));
