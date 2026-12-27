@@ -1,0 +1,35 @@
+TIEU_DE: Mua kính áp tròng ở Dĩ An: người mới cần biết gì?
+TITLE: Mua kính áp tròng ở Dĩ An: lưu ý cho người mới | EYEMEDI
+SLUG: mua-kinh-ap-trong-o-di-an
+TU_KHOA_CHINH: mua kính áp tròng ở Dĩ An
+TU_KHOA_PHU: shop lens Dĩ An, lens cận Dĩ An, mua lens màu Dĩ An, đo mắt đeo lens, lens trong suốt
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: có
+MO_TA_SEO: Mua kính áp tròng ở Dĩ An tại EYEMEDI, 169 Nguyễn Đức Thiệu, mở 08:30 – 21:30. Xem giá lens, thông số cần hỏi, bài tập tháo lắp và khi nào chưa nên mua.
+NGAY_DANG: 2026-12-27
+DOAN_MO_DAU: Bạn có thể mua kính áp tròng ở Dĩ An tại EYEMEDI, 169 Nguyễn Đức Thiệu, Phường Dĩ An, mở 08:30 – 21:30 hằng ngày. Người mới nên đo mắt, hỏi đủ thông số và tập tháo lắp ngay tại quầy, đừng chỉ báo số độ kính gọng rồi mang lens về.
+ANH_RIENG:
+anh-rieng/mua-kinh-ap-trong-o-di-an-1.jpg | Mua kính áp tròng ở Dĩ An: người mới cần biết gì – minh họa do EYEMEDI thiết kế
+anh-rieng/mua-kinh-ap-trong-o-di-an-2.jpg | Không gian cửa hàng mắt kính EYEMEDI
+anh-rieng/mua-kinh-ap-trong-o-di-an-3.jpg | Cầm vỉ kính áp tròng cạnh bồn rửa, chuẩn bị đeo
+H2_1: Hỏi gì ở quầy trước khi trả tiền?
+NOI_DUNG_1: <ul><li><b>Độ lens:</b> có thể khác độ kính gọng, nhất là khi cận cao.</li><li><b>Độ cong (BC) và đường kính (DIA):</b> quyết định lens ôm mắt vừa hay chật.</li><li><b>Hạn thay:</b> một ngày, một tháng hay lâu hơn.</li><li><b>Độ loạn:</b> có loạn thì hỏi riêng <a href="/kinh-ap-trong-loan-thi-toric-la-gi.html">lens toric</a>.</li></ul><p>Giá tham khảo trên web: lens trong suốt 80.000đ, lens màu 24h từ 120.000đ. Từng chi nhánh có thể còn mẫu khác nhau, nên gọi <a href="tel:0967190005">0967 190 005</a> hỏi đúng độ trước khi chạy xe qua.</p>
+H2_2: Đi làm xưởng, đi học: chọn lens nào?
+NOI_DUNG_2: <p>Dĩ An có nhiều công nhân và sinh viên, hai nhóm có thói quen rất khác nhau.</p><ul><li><b>Làm nơi nhiều bụi, sơn, hóa chất:</b> nên ưu tiên kính gọng kèm kính bảo hộ. Lens không che chắn được cho mắt.</li><li><b>Ngồi phòng lạnh, nhìn màn hình lâu:</b> mắt dễ khô, giảm giờ đeo và chớp mắt thường xuyên.</li><li><b>Chỉ đeo dịp đi chơi, chụp ảnh:</b> lens một ngày gọn hơn, không phải ngâm.</li><li><b>Ở trọ, dùng chung nhà tắm:</b> cần chỗ rửa tay sạch, khay riêng, không dùng nước máy tráng lens.</li></ul>
+H2_3: Khi nào chưa nên mua lens?
+NOI_DUNG_3: <p>Mắt đang đỏ, cộm, chảy ghèn hoặc nhìn mờ thì khám trước. Người chưa tự tháo được lens cũng chưa nên mang về; hãy tập tháo ít nhất hai, ba lần tại tiệm. Bạn có thể xem trước <a href="/cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau.html">các bước đeo và tháo lens</a> ở nhà.</p><p>Luôn giữ một chiếc kính gọng đúng độ để thay khi mắt mệt. EYEMEDI là đơn vị đăng bài này. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Ghé EYEMEDI 169 Nguyễn Đức Thiệu, Phường Dĩ An để đo mắt miễn phí và tập đeo lens cùng nhân viên. Hotline 0967 190 005.
+HOI_1: Lần đầu mua lens nên mua mấy cặp?
+DAP_1: Nên mua ít để thử độ vừa và cảm giác đeo. Khi đã quen, mắt không khô hay cộm, bạn hãy mua thêm đúng thông số đó.
+HOI_2: Đến chi nhánh Dĩ An mua lens cần mang theo gì?
+DAP_2: Mang kính gọng đang đeo, đơn kính cũ và vỏ hộp lens nếu từng dùng. Đang đeo lens thì mang thêm khay, dung dịch để tháo ra khi đo mắt miễn phí.
+HOI_3: Làm ca đêm có đeo lens suốt ca được không?
+DAP_3: Không nên cố. Đeo lens quá số giờ được hướng dẫn, nhất là khi thiếu ngủ, làm mắt khô và dễ viêm. Hãy mang kính gọng và tuyệt đối không ngủ gật với lens.
+SAN_PHAM: lens-can-loan, eye-coffret-sheer-make, eye-coffret-base-make, da-trong-156-photo-gray, trong-174-blue-protect, vidic-night-view-p8602, da-trong-dat-theo-yeu-cau, miusen-tr88095
+LIEN_QUAN: tiem-mat-kinh-di-an | Tiệm mắt kính Dĩ An; dia-chi-mua-lens-1-ngay-hcm-uy-tin | Mua lens 1 ngày tại TP.HCM; nen-chon-lens-1-ngay-hay-lens-1-thang | Lens 1 ngày hay 1 tháng?
+LINK_TRONG_BAI: lens toric → kinh-ap-trong-loan-thi-toric-la-gi; các bước đeo và tháo lens → cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau
+LINK_VAO_TU: tiem-mat-kinh-di-an, dia-chi-mua-lens-1-ngay-hcm-uy-tin
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 kho ảnh cửa hàng EYEMEDI (kho-anh/EYEMEDI-3); ảnh 3 đã dùng ở bài nuoc-muoi-sinh-ly-trang-lens-duoc-khong (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Địa chỉ, giờ mở cửa, giá: dữ liệu của EYEMEDI trên eyemedi.vn; All About Vision – Hiểu đơn kính áp tròng (https://www.allaboutvision.com/vi/eyewear/contact-lenses/how-to/understand-contact-lens-prescription/)

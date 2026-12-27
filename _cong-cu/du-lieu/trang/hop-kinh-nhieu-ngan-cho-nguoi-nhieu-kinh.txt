@@ -1,0 +1,35 @@
+TIEU_DE: Hộp kính nhiều ngăn: có 3–6 chiếc nên cất thế nào?
+TITLE: Hộp kính nhiều ngăn: cách chọn khi có nhiều kính | EYEMEDI
+SLUG: hop-kinh-nhieu-ngan-cho-nguoi-nhieu-kinh
+TU_KHOA_CHINH: hộp kính nhiều ngăn
+TU_KHOA_PHU: hộp đựng nhiều kính, khay trưng bày kính, cuộn đựng kính, sắp xếp nhiều mắt kính, bảo quản bộ sưu tập kính
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: không
+MO_TA_SEO: Hộp kính nhiều ngăn hợp với người có từ 3 chiếc kính trở lên. Xem cách đo cỡ ngăn, so sánh hộp nắp kính, tủ kéo, túi cuộn và mẹo xếp kính không trầy, cong.
+NGAY_DANG: 2026-12-27
+DOAN_MO_DAU: Hộp kính nhiều ngăn đáng mua khi bạn có từ ba chiếc trở lên và thay đổi thường xuyên. Mỗi chiếc nằm một ô riêng, lót mềm, càng gập lại, nên không cọ vào nhau. Quan trọng nhất là đo chiếc kính to nhất trước khi chọn cỡ ngăn.
+ANH_RIENG:
+anh-rieng/hop-kinh-nhieu-ngan-cho-nguoi-nhieu-kinh-1.jpg | Hộp kính nhiều ngăn: có 3–6 chiếc nên cất thế nào – minh họa do EYEMEDI thiết kế
+anh-rieng/hop-kinh-nhieu-ngan-cho-nguoi-nhieu-kinh-2.jpg | Ba chiếc gọng kính nhiều màu bày trên khối bê tông
+anh-rieng/hop-kinh-nhieu-ngan-cho-nguoi-nhieu-kinh-3.jpg | Kính cất trong hộp cứng màu trắng đang mở
+H2_1: Đo kính trước, chọn hộp sau
+NOI_DUNG_1: <p>Gập càng lại rồi đo chiếc to nhất, thường là kính mát:</p><ul><li><b>Bề ngang:</b> cộng thêm khoảng 1 cm để dễ lấy ra.</li><li><b>Độ sâu:</b> tính từ mặt tròng đến chỗ càng gập, kính ôm mặt sẽ sâu hơn.</li><li><b>Chiều cao:</b> nắp đóng không được chạm vào tròng.</li></ul><p>Đếm số kính hiện có rồi dư thêm một, hai ô. Hộp quá nhiều ngăn trống chỉ tốn chỗ và bám bụi.</p>
+H2_2: Bốn kiểu cất nhiều kính
+NOI_DUNG_2: <ul><li><b>Hộp nắp trong suốt:</b> nhìn là thấy, hợp đặt trên bàn. Cần để xa nắng chiếu thẳng.</li><li><b>Hộp nhiều tầng, ngăn kéo:</b> gọn diện tích, hợp người có trên sáu chiếc.</li><li><b>Túi cuộn nhiều ngăn:</b> nhẹ, dễ mang theo, nhưng chống đè kém.</li><li><b>Khay chia ô bỏ vào ngăn tủ:</b> tiết kiệm, chỉ cần thêm lớp nỉ lót đáy.</li></ul><p>Các hộp này để cất ở nhà. Mang kính ra ngoài vẫn nên dùng hộp riêng; EYEMEDI có <a href="/phu-kien-mat-kinh.html">hộp đơn và khăn lau kính</a>, hộp kính EYEMEDI giá 50.000đ.</p>
+H2_3: Xếp kính sao cho dễ lấy, không cong?
+NOI_DUNG_3: <ol><li>Lau sạch và để khô hẳn trước khi cất.</li><li>Đặt mặt tròng hướng lên, càng nằm dưới.</li><li>Kính đeo hằng ngày để ô ngoài cùng; kính dự phòng ghi nhãn số độ và ngày cắt.</li><li>Mỗi tháng mở ra hút bụi lớp lót, thả thêm gói hút ẩm nếu phòng ẩm.</li></ol><p>Kính ít dùng cũng cần xem lại ve mũi, ốc vài tháng một lần. Đừng để hộp cạnh cửa sổ, trên nóc tủ lạnh hoặc trong nhà tắm. Hộp đã có mùi ẩm thì xử lý theo <a href="/hop-kinh-bi-am-moc-hap-hoi.html">cách làm sạch hộp kính bị mốc</a> trước khi bỏ kính vào.</p>
+LOI_KEU_GOI: Mang những chiếc kính ít dùng đến EYEMEDI để được vệ sinh, siết ốc và đo lại độ trước khi cất. Mở cửa 08:30 – 21:30 hằng ngày.
+HOI_1: Có nên bỏ hộp kính riêng khi đã có hộp nhiều ngăn?
+DAP_1: Không. Hộp nhiều ngăn chỉ để ở nhà. Bạn vẫn cần ít nhất một hộp cứng riêng để mang kính đi làm, đi xe.
+HOI_2: Treo kính lên dây hoặc móc thay cho hộp có được không?
+DAP_2: Treo bằng cầu kính trên thanh bọc mềm thì tạm được, nhưng kính bám bụi và dễ rơi. Không nên treo bằng một bên càng vì lâu ngày làm lệch gọng.
+HOI_3: Kính cũ sai độ có nên giữ lại trong hộp không?
+DAP_3: Nên giữ một chiếc gần độ nhất làm dự phòng ngắn hạn. Những chiếc sai độ nhiều thì tách riêng, tránh lấy nhầm; gọng còn tốt có thể hỏi thay tròng.
+SAN_PHAM: pk-hop-kinh-eyemedi, pk-combo-ve-sinh, kinh-mat-retro-y2k, sun-luxury, vidic-night-view-p8602, kinh-xuyen-dem-night-view, da-trong-158-kts-vien, da-trong-158-kts-can
+LIEN_QUAN: hop-dung-mat-kinh-nen-chon-loai-nao | Hộp cứng, bao mềm hay hộp gấp?; tui-dung-kinh-mat-di-du-lich | Túi đựng kính khi du lịch; hop-dung-kinh-cho-hoc-sinh | Hộp kính cho học sinh
+LINK_TRONG_BAI: hộp đơn và khăn lau kính → phu-kien-mat-kinh; cách làm sạch hộp kính bị mốc → hop-kinh-bi-am-moc-hap-hoi
+LINK_VAO_TU: hop-dung-mat-kinh-nen-chon-loai-nao, kinh-mat-nu-trendy
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/three-stylish-glasses-frames-on-concrete-shapes-jQWsP5wH9l8; ảnh 3 đã dùng ở bài hop-dung-kinh-cho-hoc-sinh (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Kinh nghiệm bảo quản kính của EYEMEDI; Zenni Optical – phần cất kính trong hộp cứng (https://www.zennioptical.com/blog/the-pros-and-cons-of-rimless-glasses/); All About Vision – tránh nhiệt cao cho tròng phủ (https://www.allaboutvision.com/eyewear/eyeglasses/lenses/what-is-crazing/)

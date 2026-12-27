@@ -1,0 +1,35 @@
+TIEU_DE: Tròng kính bị rạn lớp phủ: nguyên nhân và cách xử lý
+TITLE: Tròng kính bị rạn lớp phủ: có phục hồi được? | EYEMEDI
+SLUG: trong-kinh-bi-ran-lop-phu
+TU_KHOA_CHINH: tròng kính bị rạn lớp phủ
+TU_KHOA_PHU: tròng kính nứt chân chim, lớp phủ chống phản quang bị rạn, tròng kính bong váng phủ, kính để trong xe nắng, crazing
+DANH_MUC: Tròng kính
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: không
+MO_TA_SEO: Tròng kính bị rạn lớp phủ thường do nhiệt cao hoặc chất tẩy mạnh và hầu như phải thay tròng. Xem cách phân biệt rạn, trầy, bong váng và 6 thói quen phòng tránh.
+NGAY_DANG: 2026-12-27
+DOAN_MO_DAU: Tròng kính bị rạn lớp phủ là khi mặt tròng hiện các vết li ti như mạng nhện, thấy rõ lúc soi dưới đèn. Nguyên nhân hay gặp là nóng quá mức hoặc hóa chất mạnh. Vết rạn không lau hết được và đa số trường hợp phải thay tròng.
+ANH_RIENG:
+anh-rieng/trong-kinh-bi-ran-lop-phu-1.jpg | Tròng kính bị rạn lớp phủ: nguyên nhân và cách xử lý – minh họa do EYEMEDI thiết kế
+anh-rieng/trong-kinh-bi-ran-lop-phu-2.jpg | Cận cảnh mặt tròng kính khi soi ngoài trời
+anh-rieng/trong-kinh-bi-ran-lop-phu-3.jpg | Kính gọng đen nhìn từ trên xuống
+H2_1: Rạn, trầy hay bong váng?
+NOI_DUNG_1: <p>Rửa sạch kính, lau khô rồi nghiêng dưới đèn bàn:</p><ul><li><b>Rạn:</b> nhiều đường mảnh đan nhau, lan cả mảng, sờ gần như không thấy.</li><li><b>Trầy:</b> từng đường riêng lẻ, thường theo chiều lau.</li><li><b>Bong váng:</b> lớp phủ tróc thành đốm, viền loang màu.</li></ul><p>Nếu mặt tròng ngả vàng đều mà không có vết nứt thì là chuyện khác, xem bài <a href="/trong-kinh-bi-vang-phai-lam-sao.html">tròng kính bị ố vàng</a>.</p>
+H2_2: Điều gì làm lớp phủ rạn?
+NOI_DUNG_2: <p>Lớp phủ rất mỏng và giãn nở khác với phần nhựa bên dưới. Gặp nóng hoặc lạnh đột ngột, tròng co giãn mạnh hơn, lớp phủ không theo kịp nên nứt. Các tình huống dễ gặp:</p><ul><li>Bỏ quên kính trong cốp hoặc trên táp-lô xe phơi nắng.</li><li>Đứng sát bếp nướng, lò, nồi hơi; rửa kính bằng nước nóng.</li><li>Lau bằng cồn, nước lau cửa kính, chất tẩy bếp.</li><li>Gọng ép tròng quá chặt, hoặc lớp phủ có lỗi từ khâu sản xuất.</li></ul>
+H2_3: Kính đã rạn: dùng tiếp hay thay?
+NOI_DUNG_3: <p>Vết rạn làm ánh sáng tán xạ, nên bạn dễ thấy lóa, mờ như có sương, nhất là khi chạy xe tối. Rạn ở rìa, chưa vướng mắt thì có thể dùng tạm. Rạn vào giữa tròng thì nên thay sớm.</p><p>Đừng thử giấm, kem đánh răng hay dung dịch ăn mòn để lột lớp phủ: tròng dễ hỏng nặng hơn. Hãy hỏi nơi bán về bảo hành, vì rạn sớm mà không do nhiệt có thể là lỗi sản phẩm. Gọng còn tốt thì chỉ cần <a href="/gia-thay-trong-kinh-can-vien-loan-chinh-hang.html">thay riêng cặp tròng</a>.</p><p>Từ nay, rửa kính bằng nước mát với chút xà phòng dịu, lau khăn sợi mịn, và mang kính theo khi xuống xe.</p>
+LOI_KEU_GOI: Mang kính đến EYEMEDI để được soi lớp phủ, xác định rạn hay trầy và báo giá tròng trước khi thay. Hotline 0967 190 005.
+HOI_1: Kính mát có bị rạn lớp phủ như kính cận không?
+DAP_1: Có. Tròng kính mát tráng gương hoặc phủ chống lóa cũng có thể rạn khi để trong xe nóng. Tròng nhuộm màu không phủ thêm lớp ngoài thì ít gặp hơn.
+HOI_2: Tròng kính mới mua vài tháng đã rạn có được bảo hành không?
+DAP_2: Tùy chính sách nơi bán và nguyên nhân. Hãy mang kính cùng hóa đơn đến kiểm tra sớm, kể rõ kính có từng để trong xe nóng hay lau bằng cồn không.
+HOI_3: Xông hơi có nên đeo kính cận không?
+DAP_3: Không nên. Hơi nóng kéo dài gây hại cho lớp phủ và làm gọng nhựa biến dạng. Hãy cất kính ở ngoài, trong hộp, trước khi vào phòng xông.
+SAN_PHAM: pk-nuoc-xit-ao, pk-khan-lau-a03, trong-perfect-uv-u6, kinh-mat-nu-kmtt, da-trong-158-kts-can, vision-one, da-trong-dat-theo-yeu-cau, kinh-mat-nu-g-style
+LIEN_QUAN: cach-ve-sinh-kinh-mat-dung-cach | Vệ sinh kính đúng cách; trong-kinh-bi-vang-phai-lam-sao | Tròng kính bị ố vàng; bao-lau-nen-thay-kinh-can-mot-lan | Bao lâu nên thay kính cận?
+LINK_TRONG_BAI: tròng kính bị ố vàng → trong-kinh-bi-vang-phai-lam-sao; thay riêng cặp tròng → gia-thay-trong-kinh-can-vien-loan-chinh-hang
+LINK_VAO_TU: cach-ve-sinh-kinh-mat-dung-cach, trong-kinh-bi-vang-phai-lam-sao
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/person-holding-brown-eyeglasses-with-green-trees-background-kqguzgvYrtM; ảnh 3 đã dùng ở bài hop-kinh-bi-am-moc-hap-hoi (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: All About Vision – What is crazing on my eyeglass lenses (https://www.allaboutvision.com/eyewear/eyeglasses/lenses/what-is-crazing/); FramesDirect – Crazed lenses (https://www.framesdirect.com/knowledge-center/crazed-lenses)

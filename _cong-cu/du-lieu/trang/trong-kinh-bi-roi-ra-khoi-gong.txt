@@ -1,0 +1,35 @@
+TIEU_DE: Tròng kính bị rơi ra khỏi gọng: tự lắp hay mang ra tiệm?
+TITLE: Tròng kính bị rơi ra khỏi gọng: lắp lại sao? | EYEMEDI
+SLUG: trong-kinh-bi-roi-ra-khoi-gong
+TU_KHOA_CHINH: tròng kính bị rơi ra khỏi gọng
+TU_KHOA_PHU: lắp lại tròng kính bị rớt, tròng kính bị lỏng, mất ốc gọng kính, kính nửa viền bung cước, sửa kính bị rớt tròng
+DANH_MUC: Tròng kính
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: không
+MO_TA_SEO: Tròng kính bị rơi ra khỏi gọng thường lắp lại được nếu tròng không mẻ, vành chưa nứt. Xem cách xử lý theo gọng kim loại, nhựa, nửa viền và lúc cần ra tiệm.
+NGAY_DANG: 2026-12-27
+DOAN_MO_DAU: Tròng kính bị rơi ra khỏi gọng thường lắp lại được, miễn là tròng chưa mẻ và vành chưa nứt. Gọng kim loại hay do lỏng ốc, gọng nhựa do vành giãn. Nếu rơi lần thứ hai, bạn nên mang ra tiệm vì gọng hoặc tròng đã không còn khớp.
+ANH_RIENG:
+anh-rieng/trong-kinh-bi-roi-ra-khoi-gong-1.jpg | Tròng kính bị rơi ra khỏi gọng: tự lắp hay mang ra tiệm – minh họa do EYEMEDI thiết kế
+anh-rieng/trong-kinh-bi-roi-ra-khoi-gong-2.jpg | Kính gọng đen mở càng trên nền trắng
+anh-rieng/trong-kinh-bi-roi-ra-khoi-gong-3.jpg | Kính gọng tròn đặt trên mặt gỗ, ảnh đen trắng
+H2_1: Làm ngay ba việc này trước
+NOI_DUNG_1: <ol><li><b>Giữ tròng sạch, không đặt úp:</b> bọc bằng khăn mềm, bỏ vào hộp cứng.</li><li><b>Tìm con ốc:</b> ốc rất nhỏ, thường nằm quanh chỗ rơi. Cất vào túi nhỏ có khóa.</li><li><b>Soi mép tròng và vành gọng:</b> thấy mẻ, nứt thì dừng, đừng ép tròng vào lại.</li></ol><p>Đánh dấu bên trái, bên phải và chiều trên dưới nếu cả hai tròng cùng rời. Lắp nhầm bên có thể sai độ, sai trục loạn.</p>
+H2_2: Lắp lại theo từng loại gọng
+NOI_DUNG_2: <ul><li><b>Gọng kim loại nguyên viền:</b> nới ốc ở vành, đặt gờ tròng vào rãnh, siết lại bằng tua vít nhỏ. Siết vừa chắc tay là đủ.</li><li><b>Gọng nhựa:</b> đặt tròng từ phía sau, khớp một cạnh trước rồi ấn dần cạnh còn lại. Không hơ lửa, không dùng máy sấy nóng vì nhiệt làm hỏng lớp phủ.</li><li><b>Gọng nửa viền:</b> dây cước bung hoặc đứt thì cần thay cước mới, khó làm gọn ở nhà.</li><li><b>Kính khoan:</b> để tiệm xử lý, vì siết sai dễ nứt lỗ khoan.</li></ul><p>Keo dán không phải cách sửa. Keo dính lên tròng rất khó tẩy và khiến lần sửa sau phức tạp hơn.</p>
+H2_3: Lúc nào phải nhờ kỹ thuật viên?
+NOI_DUNG_3: <p>Hãy mang kính ra tiệm khi tròng xoay được trong vành, lắp vào lại rơi, ốc bị tuôn ren, hoặc gọng cong. Kính loạn thị cũng nên kiểm tra lại, vì tròng chỉ cần xoay lệch là nhìn mờ, mỏi mắt. Bạn có thể đối chiếu với <a href="/dau-hieu-kinh-bi-lech-tam.html">các dấu hiệu kính lệch tâm</a>.</p><p>Tròng còn tốt mà gọng hỏng thì hỏi thêm về việc <a href="/gan-trong-cu-vao-gong-moi.html">chuyển tròng sang gọng khác</a>. Tròng mẻ sát mép thì nên thay. Với kính mua tại EYEMEDI, phần siết ốc, chỉnh form nằm trong <a href="/che-do-bao-hanh.html">chế độ bảo hành</a>.</p>
+LOI_KEU_GOI: Mang gọng, tròng và con ốc còn giữ được đến EYEMEDI để kỹ thuật viên kiểm tra, báo phương án trước khi làm. Hotline 0967 190 005.
+HOI_1: Kính rớt một bên tròng, có nên đeo tạm bên còn lại không?
+DAP_1: Không nên đeo lâu, nhất là khi lái xe. Hai mắt nhìn lệch nhau dễ gây nhức đầu, chóng mặt. Hãy dùng kính dự phòng trong lúc chờ sửa.
+HOI_2: Tròng kính kêu lạch cạch trong gọng có phải sắp rơi không?
+DAP_2: Rất có thể. Tiếng kêu cho thấy ốc lỏng hoặc vành đã giãn. Siết sớm vừa nhanh vừa tránh làm mẻ mép tròng do cọ vào kim loại.
+HOI_3: Mất ốc kính thì dùng gì giữ tạm?
+DAP_3: Có thể quấn một vòng băng keo giấy quanh chỗ khép vành, tránh dính lên vùng nhìn. Đây chỉ là cách giữ tạm để đi đến tiệm, không dùng để đeo lâu dài.
+SAN_PHAM: shengdluo-62203, king-braver-61006-9670, trong-phu-vang-156, vidic-ems, kinh-xuyen-dem-night-view, vidic-night-view-p8602, da-trong-dat-theo-yeu-cau, da-trong-158-kts-can
+LIEN_QUAN: kiem-tra-kinh-moi-khi-nhan-tai-tiem | Kiểm tra kính khi nhận; thay-trong-kinh-giu-gong-cu | Thay tròng giữ gọng cũ; gong-kinh-bi-gay-co-sua-duoc-khong | Gọng gãy sửa được không?
+LINK_TRONG_BAI: các dấu hiệu kính lệch tâm → dau-hieu-kinh-bi-lech-tam; chuyển tròng sang gọng khác → gan-trong-cu-vao-gong-moi; chế độ bảo hành → che-do-bao-hanh
+LINK_VAO_TU: thay-trong-kinh-giu-gong-cu, kiem-tra-kinh-moi-khi-nhan-tai-tiem
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-eyeglasses-on-white-surface-yQpSxKF_ELA; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/silver-framed-eyeglasses-on-wooden-surface-KZa_RBuBLu4
+NGUON_THAM_KHAO: All About Vision – How to pop lenses out of glasses (https://www.allaboutvision.com/eyewear/maintenance/how-to-pop-lenses-out-of-glasses/); Eyebuydirect – How to fix a popped glasses lens (https://www.eyebuydirect.com/blog/how-to-fix-a-popped-glasses-lens/)

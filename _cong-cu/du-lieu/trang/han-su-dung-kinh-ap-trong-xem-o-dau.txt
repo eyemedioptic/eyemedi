@@ -1,0 +1,35 @@
+TIEU_DE: Hạn sử dụng của kính áp tròng: xem ở đâu, hết hạn thì sao?
+TITLE: Hạn sử dụng của kính áp tròng: xem EXP ở đâu? | EYEMEDI
+SLUG: han-su-dung-kinh-ap-trong-xem-o-dau
+TU_KHOA_CHINH: hạn sử dụng của kính áp tròng
+TU_KHOA_PHU: lens hết hạn có đeo được không, cách đọc EXP trên lens, lens chưa mở để được bao lâu, hạn dùng sau khi mở lens, lens cận hết hạn
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Hạn sử dụng của kính áp tròng in ở vỏ hộp và từng vỉ, thường ghi EXP năm/tháng. Phân biệt hạn chưa mở với hạn sau khi mở nắp và vì sao không đeo lens quá hạn.
+NGAY_DANG: 2026-12-27
+DOAN_MO_DAU: Hạn sử dụng của kính áp tròng in trên vỏ hộp và trên từng vỉ, thường sau chữ EXP theo dạng năm/tháng. Hạn này chỉ đúng khi vỉ còn kín. Mở ra rồi, bạn phải tính theo chu kỳ thay: một ngày, hai tuần hoặc một tháng.
+ANH_RIENG:
+anh-rieng/han-su-dung-kinh-ap-trong-xem-o-dau-1.jpg | Hạn sử dụng của kính áp tròng: xem ở đâu, hết hạn thì sao – minh họa do EYEMEDI thiết kế
+anh-rieng/han-su-dung-kinh-ap-trong-xem-o-dau-2.jpg | Các khay lens nhiều màu có ký hiệu trái, phải
+anh-rieng/han-su-dung-kinh-ap-trong-xem-o-dau-3.jpg | Tay cầm vỉ kính áp tròng trước khi đeo
+H2_1: Đọc hạn trên hộp và vỉ
+NOI_DUNG_1: <ul><li><b>EXP 2028/08:</b> dùng được đến hết tháng 8 năm 2028.</li><li><b>LOT:</b> số lô sản xuất, cần khi khiếu nại hoặc hãng thu hồi.</li><li><b>PWR, BC, DIA:</b> độ, độ cong, đường kính, không phải ngày tháng.</li></ul><p>Hạn của lens mềm chưa mở thường khoảng một đến bốn năm từ ngày sản xuất, tùy hãng. Mua nhiều hộp thì để hộp gần hết hạn ra ngoài dùng trước. Đừng vứt vỏ hộp khi còn vỉ lẻ bên trong.</p>
+H2_2: Hai loại hạn, đừng nhầm
+NOI_DUNG_2: <p><b>Hạn chưa mở</b> cho biết vỉ còn giữ vô trùng đến khi nào. <b>Hạn sau khi mở</b> là số ngày được phép đeo:</p><ul><li>Lens một ngày: tháo ra là bỏ, kể cả chỉ đeo hai giờ.</li><li>Lens hai tuần, một tháng: tính từ ngày mở vỉ, không tính theo số lần đeo.</li></ul><p>Ví dụ, mở lens tháng vào ngày 1 rồi chỉ đeo năm buổi, đến hết chu kỳ vẫn phải bỏ. Bạn nên ghi ngày mở lên nắp khay. Dung dịch ngâm cũng có hạn riêng, xem <a href="/nuoc-ngam-lens-mo-nap-dung-bao-lau.html">chai nước ngâm đã mở dùng bao lâu</a>.</p>
+H2_3: Vì sao không nên đeo lens quá hạn?
+NOI_DUNG_3: <p>Theo thời gian, chỗ hàn kín của vỉ có thể yếu đi, vi khuẩn lọt vào hoặc dung dịch bên trong thay đổi. Lens nhìn vẫn trong nhưng không còn chắc là vô trùng. Đeo vào có thể gây cộm, viêm, nặng hơn là nhiễm trùng giác mạc.</p><p>Bỏ ngay cả khi còn hạn nếu vỉ phồng, rò nước, lens khô, rách hoặc đổi màu. Ngâm lại bằng dung dịch mới không làm lens quá hạn an toàn trở lại. Người ít đeo nên cân nhắc <a href="/nen-chon-lens-1-ngay-hay-lens-1-thang.html">lens một ngày thay cho lens tháng</a>.</p><p>Lỡ đeo mà mắt đỏ, đau, nhìn mờ thì tháo lens và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Không chắc hộp lens ở nhà còn dùng được không? Mang cả vỏ hộp đến EYEMEDI để được đọc hạn và kiểm tra lại độ. Hotline 0967 190 005.
+HOI_1: Lens hết hạn một tuần còn đeo được không?
+DAP_1: Không nên. Mốc in trên vỉ là giới hạn cuối mà hãng còn bảo đảm. Một cặp lens mới rẻ hơn nhiều so với việc chữa viêm giác mạc.
+HOI_2: Vỉ lens bị mờ chữ, không đọc được hạn thì sao?
+DAP_2: Hãy bỏ vỉ đó. Không có hạn và số lô thì không thể biết sản phẩm còn an toàn hay không, cũng không khiếu nại được.
+HOI_3: Lens cứng có in hạn sử dụng không?
+DAP_3: Lens cứng thường được đặt làm riêng và giao khô nên có thể không in hạn như lens mềm. Thời điểm thay do bác sĩ quyết định khi tái khám.
+SAN_PHAM: lens-can-loan, eye-coffret-natural-make, eye-coffret-first-make, swallow-s12019, sun-luxury, da-trong-158-kts-vien, tommy-gold-33029, p-ormegar-2207
+LIEN_QUAN: lens-1-ngay-co-can-ngam-truoc-khi-deo | Lens 1 ngày có cần ngâm?; nen-chon-lens-1-ngay-hay-lens-1-thang | Lens 1 ngày hay 1 tháng?; cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau | Cách đeo lens cho người mới
+LINK_TRONG_BAI: chai nước ngâm đã mở dùng bao lâu → nuoc-ngam-lens-mo-nap-dung-bao-lau; lens một ngày thay cho lens tháng → nen-chon-lens-1-ngay-hay-lens-1-thang
+LINK_VAO_TU: nen-chon-lens-1-ngay-hay-lens-1-thang, lens-seed-co-tot-khong-1-ngay-1-thang-co-mau
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài di-du-lich-mang-lens-cung-the-nao (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài nuoc-cat-trang-lens-cung-duoc-khong (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: All About Vision – Why do contact lenses expire (https://www.allaboutvision.com/eyewear/contact-lenses/how-to/why-contacts-expire/); ACUVUE – Do contact lenses expire (https://www.acuvue.com/en-me/blog/do-contact-lenses-expire/)

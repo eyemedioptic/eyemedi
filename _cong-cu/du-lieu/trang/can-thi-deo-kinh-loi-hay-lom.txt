@@ -1,0 +1,35 @@
+TIEU_DE: Cận thị đeo kính lồi hay lõm? Cách nhận biết tại nhà
+TITLE: Cận thị đeo kính lồi hay lõm? Nhận biết nhanh | EYEMEDI
+SLUG: can-thi-deo-kinh-loi-hay-lom
+TU_KHOA_CHINH: cận thị đeo kính lồi hay lõm
+TU_KHOA_PHU: kính cận là thấu kính gì, thấu kính phân kỳ, kính viễn là thấu kính hội tụ, vì sao tròng cận dày ở rìa, phân biệt kính cận kính viễn
+DANH_MUC: Tròng kính
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Cận thị đeo kính lồi hay lõm? Kính cận là thấu kính lõm (phân kỳ), giữa mỏng, rìa dày. Xem lý do, cách thử nhanh kính cận với kính viễn và mẹo để rìa mỏng.
+NGAY_DANG: 2026-12-27
+DOAN_MO_DAU: Cận thị đeo kính lồi hay lõm? Câu trả lời là kính lõm, còn gọi là thấu kính phân kỳ, ghi bằng dấu trừ trong đơn kính. Tròng này mỏng ở giữa, dày dần ra rìa, giúp ảnh của vật ở xa rơi đúng lên võng mạc.
+ANH_RIENG:
+anh-rieng/can-thi-deo-kinh-loi-hay-lom-1.jpg | Cận thị đeo kính lồi hay lõm? Cách nhận biết tại nhà – minh họa do EYEMEDI thiết kế
+anh-rieng/can-thi-deo-kinh-loi-hay-lom-2.jpg | Nhìn bảng chữ cái đo thị lực qua kính gọng
+anh-rieng/can-thi-deo-kinh-loi-hay-lom-3.jpg | Bảng đo thị lực phát sáng trên nền tối
+H2_1: Vì sao mắt cận cần kính lõm?
+NOI_DUNG_1: <p>Ở mắt cận, ánh sáng từ vật ở xa hội tụ trước võng mạc nên hình bị nhòe. Kính lõm làm chùm sáng xòe nhẹ trước khi vào mắt, nhờ vậy điểm hội tụ lùi về đúng võng mạc.</p><ul><li><b>Cận thị:</b> kính lõm, dấu trừ (−).</li><li><b>Viễn thị, lão thị:</b> kính lồi, dấu cộng (+).</li><li><b>Loạn thị:</b> kính trụ, có độ khác nhau theo từng hướng.</li></ul><p>Các ký hiệu này được giải thích trong bài <a href="/cach-doc-don-kinh-can-sph-cyl-axis.html">đọc SPH, CYL, AXIS trên đơn kính</a>.</p>
+H2_2: Thử nhanh: kính trong tay là loại nào?
+NOI_DUNG_2: <p>Giữ kính cách trang chữ khoảng một gang tay rồi quan sát:</p><ol><li><b>Chữ nhỏ lại:</b> kính lõm, dành cho người cận.</li><li><b>Chữ to lên:</b> kính lồi, dành cho người viễn hoặc lão.</li><li><b>Xoay kính, chữ méo nghiêng theo:</b> tròng có độ loạn.</li></ol><p>Cách này chỉ cho biết loại kính, không cho biết số độ. Độ thấp thì khác biệt rất nhỏ, khó thấy. Muốn biết chính xác, tiệm kính sẽ đặt tròng lên máy đo.</p>
+H2_3: Rìa tròng dày: làm sao cho gọn?
+NOI_DUNG_3: <p>Độ cận càng cao, chênh lệch giữa tâm và rìa càng lớn. Bạn có thể giảm bằng cách chọn gọng nhỏ, mắt nằm gần giữa tròng, và dùng <a href="/chiet-suat-trong-kinh-nen-chon-loai-nao.html">chiết suất hợp với số độ</a>. Gọng nhựa có vành dày cũng che bớt mép.</p><p>Không mượn kính của người khác để đeo, kể cả khi cùng là kính cận, vì độ và khoảng cách đồng tử khác nhau. Nhìn mờ kéo dài thì cần đo khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Chưa rõ độ của mắt hoặc của chiếc kính cũ? EYEMEDI đo mắt miễn phí và đọc lại số độ tròng cho bạn. Hotline 0967 190 005.
+HOI_1: Người vừa cận vừa lão thì đeo kính gì?
+DAP_1: Phần nhìn xa vẫn là kính lõm, phần nhìn gần cần độ cộng thêm. Có thể dùng hai chiếc kính riêng hoặc tròng đa tròng, tùy thói quen đọc sách và làm việc.
+HOI_2: Kính áp tròng cận cũng là thấu kính lõm phải không?
+DAP_2: Đúng. Lens cận cũng có tác dụng phân kỳ, giữa mỏng hơn rìa, chỉ khác là tròng rất mỏng và nằm trực tiếp trên mắt nên khó nhận ra bằng mắt thường.
+HOI_3: Đeo nhầm kính lão khi bị cận có sao không?
+DAP_3: Bạn sẽ nhìn xa mờ hơn, dễ mỏi mắt và nhức đầu. Hãy tháo ra và dùng đúng kính của mình; đeo nhầm trong chốc lát thường chỉ gây khó chịu tạm thời.
+SAN_PHAM: trong-trang-cung-156, trong-174-blue-protect, trong-160-as-blue-control, da-trong-dat-theo-yeu-cau, p-ormegar-2207, kinh-bao-ho-victor, kinh-xuyen-dem-night-view, kinh-mat-nu-g-style
+LIEN_QUAN: kinh-vien-va-kinh-lao-khac-nhau-the-nao | Kính viễn khác kính lão thế nào?; trong-kinh-phi-cau-la-gi | Tròng phi cầu là gì?; chiet-suat-trong-kinh-nen-chon-loai-nao | Chọn chiết suất tròng kính
+LINK_TRONG_BAI: đọc SPH, CYL, AXIS trên đơn kính → cach-doc-don-kinh-can-sph-cyl-axis; chiết suất hợp với số độ → chiet-suat-trong-kinh-nen-chon-loai-nao
+LINK_VAO_TU: kinh-vien-va-kinh-lao-khac-nhau-the-nao, deo-kinh-can-co-bi-loi-mat-khong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài dau-hieu-kinh-bi-lech-tam (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài bao-lau-nen-thay-kinh-can-mot-lan (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Bệnh viện Tâm Anh – Cận thị đeo thấu kính gì (https://tamanhhospital.vn/can-thi-deo-thau-kinh-gi/)

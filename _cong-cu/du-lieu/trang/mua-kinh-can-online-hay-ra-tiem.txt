@@ -1,0 +1,35 @@
+TIEU_DE: Mua kính cận online hay ra cửa hàng mắt kính?
+TITLE: Mua kính cận online hay ra cửa hàng mắt kính? | EYEMEDI
+SLUG: mua-kinh-can-online-hay-ra-tiem
+TU_KHOA_CHINH: mua kính cận online hay ra cửa hàng
+TU_KHOA_PHU: cắt kính cận online có tốt không, đặt kính cận qua mạng, mua gọng online lắp tròng ở tiệm, shop kính mắt, đo mắt trước khi mua kính
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: không
+MO_TA_SEO: Mua kính cận online hay ra cửa hàng? Lần đầu, độ cao, loạn hoặc đa tròng nên ra tiệm; phụ kiện, gọng quen số đo có thể mua mạng. Xem cách kết hợp an toàn.
+NGAY_DANG: 2026-12-27
+DOAN_MO_DAU: Mua kính cận online hay ra cửa hàng tùy vào độ khó của cặp kính. Cắt lần đầu, độ cao, loạn nhiều hay đa tròng thì nên ra tiệm. Phụ kiện, kính mát không độ, hoặc gọng đã biết rõ số đo thì mua mạng ổn.
+ANH_RIENG:
+anh-rieng/mua-kinh-can-online-hay-ra-tiem-1.jpg | Mua kính cận online hay ra cửa hàng mắt kính – minh họa do EYEMEDI thiết kế
+anh-rieng/mua-kinh-can-online-hay-ra-tiem-2.jpg | Hai người cùng xem máy tính xách tay, minh họa việc mua kính qua mạng
+anh-rieng/mua-kinh-can-online-hay-ra-tiem-3.jpg | Chuyên viên EYEMEDI tư vấn kính trực tiếp cho khách hàng
+H2_1: Online thường sai ở khâu nào?
+NOI_DUNG_1: <p>Máy đo có thể báo đúng số độ mà người đeo vẫn khó chịu. Lý do là tâm quang học của tròng phải nằm trước đồng tử, cả chiều ngang lẫn chiều cao. Mua từ xa, bạn phải tự đo khoảng cách này và không ai xem kính ngồi trên mặt bạn ra sao.</p><p>Tổ chức nghề khúc xạ nhãn khoa Anh (College of Optometrists) dẫn một nghiên cứu cho thấy kính đặt mạng không đạt dung sai quang học nhiều gấp đôi kính làm tại cửa hàng. Đa tròng là nhóm rủi ro nhất. Số liệu này ở nước ngoài, chỉ nên xem là tham khảo.</p>
+H2_2: Trường hợp nào nên ra tiệm?
+NOI_DUNG_2: <ul><li>Lần đầu đeo kính, hoặc kính cũ đã hơn một năm.</li><li>Cận cao, loạn cao, hai mắt chênh độ nhiều.</li><li>Kính đa tròng, kính cho trẻ em.</li><li>Từng bị chóng mặt, nhức đầu với kính mới.</li></ul><p>Khi ra tiệm, bạn được đo mắt, đánh dấu tâm trên đúng gọng đã chọn và chỉnh càng, ve mũi tại chỗ. Hãy so vài nơi theo <a href="/cach-chon-cua-hang-kinh-mat-uy-tin.html">sáu tiêu chí chọn cửa hàng kính</a>.</p>
+H2_3: Cách kết hợp để vừa tiện vừa đúng
+NOI_DUNG_3: <ol><li>Đo mắt trực tiếp, xin đơn ghi đủ độ và PD.</li><li>Xem mẫu trên mạng, lọc theo <a href="/cach-doc-so-do-gong-kinh.html">ba con số ghi trên càng kính</a>.</li><li>Đến tiệm thử gọng, rồi mới chốt tròng.</li><li>Nếu đã đặt mạng, mang kính ra tiệm kiểm tra độ và tâm trước khi đeo cả ngày.</li></ol><p>Dù mua ở đâu, bạn nên hỏi rõ chính sách đổi trả khi sai độ và giữ hóa đơn. EYEMEDI là đơn vị đăng bài và có cửa hàng trực tiếp, nên bạn hãy cân nhắc thêm ý kiến từ nguồn khác.</p>
+LOI_KEU_GOI: Xem mẫu trên eyemedi.vn rồi ghé cửa hàng để đo mắt miễn phí và thử gọng. Mở cửa 08:30 – 21:30 hằng ngày, hotline 0967 190 005.
+HOI_1: Mua gọng trên mạng rồi mang ra tiệm lắp tròng được không?
+DAP_1: Thường được nếu gọng chắc và hợp với độ của bạn. Hãy hỏi trước vì có nơi không nhận gọng quá mỏng, giòn, và thường không chịu trách nhiệm nếu gọng yếu bị gãy.
+HOI_2: Gửi ảnh đơn kính cho shop cắt có đủ không?
+DAP_2: Chưa hẳn. Đơn có thể thiếu PD và không có chiều cao tâm theo gọng. Kính độ thấp ít bị ảnh hưởng, kính độ cao hoặc đa tròng thì nên đo trực tiếp.
+HOI_3: Kính đặt mạng đeo bị nhức đầu phải làm gì?
+DAP_3: Ngừng đeo khi lái xe, mang kính và đơn ra tiệm để đo lại độ, tâm tròng. Nếu kính đúng mà vẫn khó chịu, bạn nên khám mắt.
+SAN_PHAM: eyemedi-korea-metal-style, vidic-8840, pk-hop-kinh-eyemedi, p-ormegar-2207, da-trong-158-kts-vien, tomy-9555, da-trong-dat-theo-yeu-cau, p-sufiar-fc9885
+LIEN_QUAN: cach-chon-cua-hang-kinh-mat-uy-tin | Tiêu chí chọn cửa hàng kính; tu-do-khoang-cach-dong-tu-pd-tai-nha | Tự đo PD tại nhà; tiem-kinh-mat-gan-day-tai-tphcm | Tiệm kính gần đây tại TP.HCM
+LINK_TRONG_BAI: sáu tiêu chí chọn cửa hàng kính → cach-chon-cua-hang-kinh-mat-uy-tin; ba con số ghi trên càng kính → cach-doc-so-do-gong-kinh
+LINK_VAO_TU: tu-do-khoang-cach-dong-tu-pd-tai-nha, cach-doc-so-do-gong-kinh, cat-kinh-can-tphcm-gia-bao-nhieu-o-dau-tot
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao (xem NGUON_ANH của bài đó); ảnh 3 kho ảnh cửa hàng EYEMEDI (kho-anh/EYEMEDI-7)
+NGUON_THAM_KHAO: College of Optometrists – Buying spectacles online (https://www.college-optometrists.org/policy-and-influencing/position-statements/buying-spectacles-online); Ohio State Health – Should you buy prescription glasses online (https://health.osu.edu/health/eye-health/mail-order-glasses)

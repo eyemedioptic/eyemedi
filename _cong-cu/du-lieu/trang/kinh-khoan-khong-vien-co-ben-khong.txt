@@ -1,0 +1,35 @@
+TIEU_DE: Kính khoan không viền có bền không, ai nên đeo?
+TITLE: Kính khoan không viền có bền không? Ai hợp đeo | EYEMEDI
+SLUG: kinh-khoan-khong-vien-co-ben-khong
+TU_KHOA_CHINH: kính khoan không viền có bền không
+TU_KHOA_PHU: kính không gọng, kính rimless, tròng cho kính khoan, kính khoan bị lỏng ốc, kính không viền cận nặng
+DANH_MUC: Tròng kính & gọng kính
+SLUG_DANH_MUC: gong-kinh-can-nam
+Y_KHOA: không
+MO_TA_SEO: Kính khoan không viền có bền không? Bền nếu tròng đủ dai và đeo cẩn thận, nhưng kém chịu va đập hơn gọng có viền. Xem cách chọn tròng và giữ ốc khoan.
+NGAY_DANG: 2026-12-27
+DOAN_MO_DAU: Kính khoan không viền có bền không tùy vào chất liệu tròng và cách bạn đeo. Loại này nhẹ, gọn mặt, nhưng không có vành che nên chịu va đập kém hơn gọng nguyên viền. Người đeo cẩn thận dùng tốt; trẻ em và người chơi thể thao nên chọn kiểu khác.
+ANH_RIENG:
+anh-rieng/kinh-khoan-khong-vien-co-ben-khong-1.jpg | Kính khoan không viền có bền không, ai nên đeo – minh họa do EYEMEDI thiết kế
+anh-rieng/kinh-khoan-khong-vien-co-ben-khong-2.jpg | Các mẫu kính gọng mảnh xếp chồng trên nền tối
+anh-rieng/kinh-khoan-khong-vien-co-ben-khong-3.jpg | Kính gọng kim loại mảnh đặt trên giấy trắng
+H2_1: Vì sao kính khoan dễ hỏng hơn?
+NOI_DUNG_1: <p>Ở kính khoan, càng và cầu kính bắt thẳng vào lỗ trên tròng. Tròng vừa để nhìn, vừa gánh lực thay cho vành. Ba điểm yếu thường gặp:</p><ul><li><b>Quanh lỗ khoan:</b> lực dồn vào đây, tròng giòn dễ nứt chân chim.</li><li><b>Ốc và đệm nhựa:</b> lỏng dần khi mở gập, làm kính lung lay.</li><li><b>Mép tròng:</b> để trần nên dễ mẻ khi rơi.</li></ul>
+H2_2: Chọn tròng nào để khoan?
+NOI_DUNG_2: <p>Vật liệu dai quan trọng hơn vật liệu rẻ. Trivex và polycarbonate chịu va đập tốt nên hay được khuyên dùng cho kính khoan. Tròng nhựa 1.50 cơ bản thì không nên. Bạn đọc thêm <a href="/chat-lieu-trong-kinh-cr39-polycarbonate-trivex.html">so sánh CR-39, poly và Trivex</a>.</p><p>Cận càng cao, mép tròng càng dày và lộ rõ vì không có vành che. Tròng chiết suất cao giúp mép mỏng hơn, song phải hỏi kỹ loại đó có hợp để khoan không. Tròng cắt cỡ nhỏ, bo góc cũng giúp mép gọn lại.</p>
+H2_3: Giữ kính khoan bền lâu
+NOI_DUNG_3: <ul><li>Tháo và đeo bằng hai tay, không kéo một bên càng.</li><li>Khi lau, giữ ở mép tròng của bên đang lau, đừng cầm bên này lau bên kia.</li><li>Cất trong <a href="/hop-dung-mat-kinh-nen-chon-loai-nao.html">hộp cứng có lót mềm</a>, không gài lên tóc hay cổ áo.</li><li>Thấy kính rung, lệch thì mang ra tiệm siết ốc; tự siết quá tay có thể làm nứt tròng.</li></ul><p>Trước khi mua, bạn nên hỏi ba việc: tròng làm bằng gì, nứt một bên có thay riêng được không, và linh kiện của mẫu đó còn cung cấp lâu không. Nếu cần một chiếc kính nhẹ mà ít phải giữ gìn, <a href="/gong-kinh-titan-co-tot-khong.html">gọng titan mảnh</a> là phương án đáng cân nhắc.</p>
+LOI_KEU_GOI: Ghé EYEMEDI để được đo mắt miễn phí, thử kiểu gọng và hỏi loại tròng hợp với kính khoan. Hotline 0967 190 005.
+HOI_1: Kính khoan có thay tròng mới được không?
+DAP_1: Được, nhưng tròng mới phải khoan lại đúng vị trí theo bộ càng cũ. Không lấy tròng của gọng khác lắp sang được, nên chi phí và thời gian thường nhiều hơn gọng có viền.
+HOI_2: Kính khoan khác kính nửa viền thế nào?
+DAP_2: Kính khoan bắt ốc xuyên qua tròng và không có vành. Kính nửa viền có vành ở nửa trên, nửa dưới giữ tròng bằng dây cước nằm trong rãnh.
+HOI_3: Cận 6 độ có đeo kính không viền được không?
+DAP_3: Vẫn có thể, nhưng mép tròng sẽ dày và dễ thấy. Bạn nên chọn cỡ tròng nhỏ, hỏi chiết suất cao phù hợp để khoan và xem kính mẫu trước khi quyết định.
+SAN_PHAM: mayblass-s11890, tommy-gold-titanium-ip, trong-167-blue-protect, miusen-tr88095, vidic-night-view-p8602, p-ormegar-2207, kinh-xuyen-dem-night-view, p-sufiar-lv28018
+LIEN_QUAN: gong-kinh-titan-co-tot-khong | Gọng kính titan có tốt không?; gong-kinh-bi-gay-co-sua-duoc-khong | Gọng kính gãy có sửa được?; cach-chon-gong-kinh-hop-khuon-mat | Chọn gọng hợp khuôn mặt
+LINK_TRONG_BAI: so sánh CR-39, poly và Trivex → chat-lieu-trong-kinh-cr39-polycarbonate-trivex; hộp cứng có lót mềm → hop-dung-mat-kinh-nen-chon-loai-nao; gọng titan mảnh → gong-kinh-titan-co-tot-khong
+LINK_VAO_TU: cach-chon-gong-kinh-hop-khuon-mat, chat-lieu-trong-kinh-cr39-polycarbonate-trivex
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/three-pairs-of-modern-eyeglasses-on-a-dark-background-PHRe-53FyRg; ảnh 3 đã dùng ở bài bao-lau-nen-thay-kinh-can-mot-lan (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Zenni Optical – Rimless glasses: are they right for you (https://www.zennioptical.com/blog/the-pros-and-cons-of-rimless-glasses/)
