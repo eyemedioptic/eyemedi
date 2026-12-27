@@ -94,6 +94,7 @@ option,optgroup{background:var(--surface);color:var(--fg)}
 @media (pointer:coarse),(max-width:900px){input,select,textarea{font-size:16px}}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:500}
+label.f.cnote{color:var(--bad);font-weight:700}.cnote input{color:var(--bad);font-weight:700;border-color:var(--bad)}.cnote input::placeholder{color:var(--muted);font-weight:400;opacity:1}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .grid4{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
@@ -3484,7 +3485,7 @@ function editCustomer(c,after){
       <label class="f" style="margin-top:8px;max-width:160px">Khoảng cách đồng tử PD (mm)<input id="c_pd" value="${esc(rx.pd)}" inputmode="decimal"></label>
       ${c.rx?'<div class="small muted" style="margin-top:6px">Sửa ở đây là sửa toa gần nhất. Khách đo lại thì dùng nút <b>+ Đơn kính mới</b> để giữ toa cũ trong lịch sử.</div>':''}
       <label class="f" style="margin-top:8px">Ghi chú đơn kính<textarea id="c_rxnote" rows="2" placeholder="VD: kính nhìn xa, đổi màu, người đo...">${esc(rx.note)}</textarea></label></div>
-      <label class="f">Ghi chú khách hàng<input id="c_note" value="${esc(c.note)}" placeholder="VD: MP cận 2 độ, MT cận 1.5 độ · dị ứng gọng kim loại"${ro}></label>
+      <label class="f cnote">Ghi chú khách hàng<input id="c_note" value="${esc(c.note)}" placeholder="VD: MP cận 2 độ, MT cận 1.5 độ · dị ứng gọng kim loại"${ro}></label>
       <div class="small" id="c_rxauto" style="color:var(--accent);margin-top:-6px"${c._rxAuto?'':' hidden'}>Đã tự chép độ mắt phải, mắt trái trong ghi chú vào toa kính ở trên. Kiểm tra lại trước khi lưu.</div>
       <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
     </form>`,{wide:true,onMount:(m,close)=>{
