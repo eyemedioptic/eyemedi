@@ -2653,7 +2653,8 @@ function importCustomers(){
    Máy chủ: PosData kind "lead" (Code.gs 2026-12-18b, posLead*). Chưa đăng nhập máy chủ: lưu S.leads trên trình duyệt. */
 const LD_ST={moi:['Mới','warn'],dang:['Đang chăm sóc','neu'],hen:['Đã hẹn','good'],chuyen:['Đã thành khách','good'],bo:['Không tiềm năng','bad']};
 const LD_COLS=['Họ tên','Số điện thoại','Email','Địa chỉ','Nguồn','Quan tâm','Ghi chú','Ngày sinh','Hẹn gọi lại','Trạng thái','Chi nhánh','Giai đoạn','Đặt lịch','Mua gần nhất','Số đơn','Chăm sóc'];
-let LD_TRY=0,LD=null,LD_T=0,ldQ='',ldSt='open',ldSrc='all',ldBrF=null,ldSg='all';
+let LD_TRY=0,LD=null,LD_T=0,ldQ='',ldSt='open',ldSrc='all',ldBrF=null,ldSg='all',ldNet='vt';
+const isViettel=p=>/^0(86|96|97|98|3[2-9])\d{7}$/.test(String(p||'').replace(/\D/g,'').replace(/^84/,'0'));
 const ldPill=s=>{const x=LD_ST[s]||LD_ST.moi;return `<span class="pill ${x[1]}">${x[0]}</span>`};
 const ldPhone=p=>{let s=String(p||'').replace(/\D/g,'');if(s.startsWith('84')&&s.length===11)s='0'+s.slice(2);if(/^[1-9]\d{8}$/.test(s))s='0'+s;return /^0\d{9}$/.test(s)?s:''};
 const ldEmail=s=>{s=String(s||'').trim().toLowerCase();return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s)?s:''};
@@ -2932,6 +2933,7 @@ function viewLeads(box,head){
   box.innerHTML=`<div id="ldCyc" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center"></div>
     <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input id="ldq" placeholder="Tìm tên, số điện thoại, email" value="${esc(ldQ)}" style="flex:1;min-width:200px">
     <select id="ldst" style="width:auto"><option value="open">Đang theo dõi</option><option value="call">Cần gọi hôm nay</option><option value="due">Cần chăm sóc (mọi mốc)</option><option value="cs">Đã chăm sóc · chờ mốc hẹn</option>${LD_CYC.map(k=>`<option value="c${k}">Đến mốc ${k} ngày</option>`).join('')}${Object.keys(LD_ST).map(k=>`<option value="${k}">${LD_ST[k][0]}</option>`).join('')}<option value="all">Tất cả</option></select>
+    <select id="ldnet" style="width:auto"><option value="vt">Ưu tiên Viettel</option><option value="vto">Chỉ số Viettel</option><option value="all">Mọi nhà mạng</option></select>
     <select id="ldsg" style="width:auto"><option value="all">Mọi giai đoạn</option>${Object.keys(LD_STAGE).map(k=>`<option value="${k}">${LD_STAGE[k][0]}</option>`).join('')}</select>
     <select id="ldsrc" style="width:auto"></select>
     ${allC&&SERVER?`<select id="ldbr" style="width:auto"><option value="all">Tất cả chi nhánh</option>${BR().map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>`:''}</div>
@@ -2946,8 +2948,8 @@ function viewLeads(box,head){
     const call=l=>l.nextAt&&l.nextAt<=t&&l.status!=='chuyen'&&l.status!=='bo';
     const cared=({l,i})=>!!l.lastAt&&!i.due&&!call(l),open=({l,i})=>(l.status!=='chuyen'||!!i.due)&&l.status!=='bo';
     const ok=x=>{const {l,i}=x;return ldSt==='all'||(ldSt==='open'?open(x)&&!cared(x):ldSt==='cs'?open(x)&&cared(x):ldSt==='call'?call(l):ldSt==='due'?!!i.due:/^c\d+$/.test(ldSt)?i.due===+ldSt.slice(1):(l.status||'moi')===ldSt)};
-    const rows=base.filter(ok).filter(x=>ldSg==='all'||x.i.stage===ldSg).filter(x=>ldSrc==='all'||x.l.source===ldSrc).filter(x=>!q||norm([x.l.name,x.l.phone,x.l.email].join(' ')).includes(q))
-      .sort(ldSt==='cs'?(a,b)=>((a.i.next?a.i.toNext:1e9)-(b.i.next?b.i.toNext:1e9))||((b.l.lastAt||0)-(a.l.lastAt||0)):(a,b)=>((b.l.createdAt||0)-(a.l.createdAt||0)));
+    const rows=base.filter(ok).filter(x=>ldSg==='all'||x.i.stage===ldSg).filter(x=>ldSrc==='all'||x.l.source===ldSrc).filter(x=>ldNet!=='vto'||isViettel(x.l.phone)).filter(x=>!q||norm([x.l.name,x.l.phone,x.l.email].join(' ')).includes(q))
+      .sort((a,b)=>(ldNet==='vt'?(isViettel(b.l.phone)?1:0)-(isViettel(a.l.phone)?1:0):0)||(ldSt==='cs'?(a,b)=>((a.i.next?a.i.toNext:1e9)-(b.i.next?b.i.toNext:1e9))||((b.l.lastAt||0)-(a.l.lastAt||0)):(a,b)=>((b.l.createdAt||0)-(a.l.createdAt||0)))(a,b));
     const ncs=base.filter(x=>open(x)&&cared(x)).length;
     const cn=k=>base.filter(x=>x.i.due===k).length,nd=base.filter(x=>x.i.due).length;
     $('#ldCyc',box).innerHTML=`<span class="small" style="font-weight:600">Báo động chăm sóc:</span>${LD_CYC.map(k=>`<button class="btn sm${ldSt==='c'+k?' pri':''}" data-cy="c${k}">${k} ngày <b style="color:${cn(k)&&ldSt!=='c'+k?'var(--bad)':'inherit'}">${cn(k)}</b></button>`).join('')}${nd?`<button class="btn sm${ldSt==='due'?' pri':''}" data-cy="due">Tất cả mốc (${nd})</button>`:''}${ncs?`<button class="btn sm${ldSt==='cs'?' pri':''}" data-cy="cs">✓ Đã chăm sóc · chờ mốc hẹn (${ncs})</button>`:''}`;
@@ -2968,7 +2970,7 @@ function viewLeads(box,head){
     $$('[data-ld]',list).forEach(r=>r.onclick=()=>{const l=LD.find(x=>x.id===r.dataset.ld);l&&leadDetail(l,draw)});
   };
   $('#ldq',box).oninput=e=>{ldQ=e.target.value;draw()};
-  st.onchange=()=>{ldSt=st.value;draw()};sg.onchange=()=>{ldSg=sg.value;draw()};sr.onchange=()=>{ldSrc=sr.value;draw()};bf&&(bf.onchange=()=>{ldBrF=bf.value;draw()});
+  st.onchange=()=>{ldSt=st.value;draw()};sg.onchange=()=>{ldSg=sg.value;draw()};{const ne=$('#ldnet',box);ne.value=ldNet;ne.onchange=()=>{ldNet=ne.value;draw()}}sr.onchange=()=>{ldSrc=sr.value;draw()};bf&&(bf.onchange=()=>{ldBrF=bf.value;draw()});
   $('#ldAdd',head).onclick=()=>leadEdit(null,draw);
   const im=$('#ldImp',head);im&&(im.onclick=()=>leadImport(draw));
   const ex=$('#ldExp',head);ex&&(ex.onclick=()=>leadExport());
