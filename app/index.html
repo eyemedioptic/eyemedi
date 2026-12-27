@@ -2785,9 +2785,9 @@ function viewLeads(box,head){
     const shown=rows.slice(0,300);
     list.innerHTML=rows.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách hàng</th><th>SĐT</th>${allC&&SERVER?'<th>Chi nhánh</th>':''}<th>Chăm sóc</th><th>Mua gần nhất</th><th>Đặt lịch</th><th>Trạng thái</th><th>Nguồn / quan tâm</th></tr></thead><tbody>${shown.map(({l,i})=>`<tr class="click" data-ld="${esc(l.id)}">
       <td><b>${esc(l.name)}</b></td>
-      <td class="num" style="white-space:nowrap">${esc(l.phone||l.email||'')}${l.phone?phoneLinks(l.phone,false,'lead'):''}</td>
+      <td class="num" style="white-space:nowrap">${esc(l.phone||l.email||'')}${l.phone?leadLinks(l.phone,false,l.id):''}</td>
       ${allC&&SERVER?`<td class="small">${esc(l.branchId?brName(l.branchId):'')}</td>`:''}
-      <td class="small" style="white-space:nowrap">${i.due?ldDuePill(i):`<span class="muted">${i.next?`Mốc ${i.next} ngày còn ${i.toNext} ngày`:'—'}</span>`}${call(l)?' <span class="pill bad">Cần gọi</span>':''}</td>
+      <td class="small" style="white-space:nowrap">${i.due?ldDuePill(i):`<span class="muted">${i.next?`Mốc ${i.next} ngày còn ${i.toNext} ngày`:'—'}</span>`}${call(l)?' <span class="pill bad">Cần gọi</span>':''}${(g=>g?`<div class="muted">Đã CS ${fmtDate(g.at)} · ${esc(g.ch)}</div>`:'')(ldLastCare(l))}</td>
       <td class="num small" style="white-space:nowrap">${i.n?`<b>${fmtDate(i.buyLast)}</b>`:'<span class="muted">Chưa</span>'}</td>
       <td class="num small" style="white-space:nowrap">${i.book?esc(bkDay(i.book)):'<span class="muted">Chưa</span>'}</td>
       <td style="white-space:nowrap">${ldPill(l.status)}</td>
@@ -2841,7 +2841,7 @@ function leadEdit(l,after){
 function leadDetail(l,after){
   const isC=l.customerId&&cust(l.customerId),I=ldInfo(l);
   modal(`<div class="mhead"><h2>${esc(l.name)} ${ldPill(l.status)}</h2><button class="mx" data-close aria-label="Đóng">✕</button></div>
-    <div class="small" style="margin-bottom:10px;line-height:1.7">${l.phone?`<span class="num"><b>${esc(l.phone)}</b></span>${phoneLinks(l.phone,true,'lead')}<br>`:''}${l.email?esc(l.email)+'<br>':''}${l.addr?esc(l.addr)+'<br>':''}
+    <div class="small" style="margin-bottom:10px;line-height:1.7">${l.phone?`<span class="num"><b>${esc(l.phone)}</b></span>${leadLinks(l.phone,true,l.id)}<br>`:''}${l.email?esc(l.email)+'<br>':''}${l.addr?esc(l.addr)+'<br>':''}
       ${l.source?'Nguồn: <b>'+esc(l.source)+'</b><br>':''}${(()=>{const x=ldSplit(l);return (x.prod?'Sản phẩm quan tâm: <b>'+esc(x.prod)+'</b><br>':'')+(x.od||x.os?'Độ MP: <b class="num">'+esc(x.od||'—')+'</b> · Độ MT: <b class="num">'+esc(x.os||'—')+'</b>'+(x.many?' <span class="muted">(nhiều độ, kiểm tra lại)</span>':'')+'<br>':'')+(x.rest?'Quan tâm: '+esc(x.rest)+'<br>':'')})()}${l.birth?'Ngày sinh: '+esc(l.birth)+'<br>':''}${l.note?'<span class="muted">'+esc(l.note)+'</span><br>':''}
       <span class="muted">${l.branchId&&SERVER?esc(brName(l.branchId))+' · ':''}Thêm ${l.createdAt?fmtDate(l.createdAt):''}${l.createdBy?' bởi '+esc(l.createdBy):''}</span></div>
     <div class="receipt small" style="margin-bottom:12px;line-height:1.8">${ldStage(I.stage)}<br>
@@ -3239,6 +3239,13 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   const ok=()=>toast('Đã sao chép tin nhắn mời tái đo, dán vào ô chat Zalo');
   try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(CARE_MSG).then(ok,()=>{fallbackCopy(CARE_MSG)&&ok()})}else if(fallbackCopy(CARE_MSG))ok()}catch(_){}},true);
 function fallbackCopy(t){try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);const r=document.execCommand('copy');x.remove();return r}catch(_){return false}}
+const LD_CH={tel:'Gọi điện',sms:'Nhắn tin',zalo:'Zalo',wa:'WhatsApp'};
+function leadLinks(p,big,id){const t=telNum(p);if(!t)return '';const z=zaloNum(p),w='84'+z.replace(/^0/,''),d=` data-lid="${esc(id||'')}" onclick="event.stopPropagation()"`;
+  return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" data-lch="tel"${d} title="Gọi điện, tự ghi đã chăm sóc">📞${big?' Gọi':''}</a><a class="btn sm" href="sms:${t}${/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(LEAD_MSG)}" data-lead-msg data-lch="sms"${d} title="Chép tin ưu đãi rồi mở tin nhắn">💬${big?' Nhắn tin':''}</a><a class="btn sm" href="https://zalo.me/${z}" target="_blank" rel="noopener" data-lead-msg data-lch="zalo"${d} title="Chép tin ưu đãi rồi mở Zalo">Zalo</a><a class="btn sm" href="https://wa.me/${w}?text=${encodeURIComponent(LEAD_MSG)}" target="_blank" rel="noopener" data-lead-msg data-lch="wa"${d} title="Chép tin ưu đãi rồi mở WhatsApp">WhatsApp</a></span>`}
+function ldLastCare(l){const g=(l.log||[]).slice().reverse().find(x=>/^Chăm sóc qua /.test(x.text||''));return g?{at:g.at,ch:g.text.replace(/^Chăm sóc qua /,'').split(/[:(]/)[0].trim()}:null}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-lch]');if(!a)return;
+  const l=(LD||[]).find(x=>x.id===a.dataset.lid);if(!l)return;const ch=LD_CH[a.dataset.lch]||a.dataset.lch,I=ldInfo(l);
+  ldSave({id:l.id,logText:'Chăm sóc qua '+ch+(I.due?' (mốc '+I.due+' ngày)':''),...(I.due?{careKeys:I.doneKeys}:{})}).then(()=>{toast((a.hasAttribute('data-lead-msg')?'Đã chép tin ưu đãi, dán vào hội thoại. ':'')+'Đã ghi chăm sóc qua '+ch+' ngày '+fmtDate(Date.now()));const s=document.getElementById('ldst');s&&s.dispatchEvent(new Event('change'))}).catch(er=>toast(er.message))},true);
 function phoneLinks(p,big,care){const t=telNum(p);if(!t)return '';
   return `<span class="plinks" style="display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle"><a class="btn sm" href="tel:${t}" onclick="event.stopPropagation()" title="Gọi điện">📞${big?' Gọi':''}</a><a class="btn sm" href="https://zalo.me/${zaloNum(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"${care==='lead'?' data-lead-msg title="Chép tin nhắn ưu đãi rồi mở Zalo"':care?' data-care-zalo title="Chép tin nhắn mời tái đo rồi mở Zalo"':' title="Mở Zalo"'}>Zalo</a>${care==='lead'?`<a class="btn sm" href="sms:${t}${/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(LEAD_MSG)}" onclick="event.stopPropagation()" data-lead-msg title="Chép tin nhắn ưu đãi rồi mở tin nhắn">💬${big?' Nhắn tin':''}</a>`:''}</span>`}
 function viewCustomers(el){
