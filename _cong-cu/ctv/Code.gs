@@ -2564,8 +2564,8 @@ API.posLeadConvert = function (r) {
    File xuất chỉ có tên + ngày giờ, không có mã hội thoại. Nằm ở tab riêng LeadMess (không để trong PosData vì
    hàng chục nghìn dòng sẽ làm chậm mọi thao tác bán hàng). posMsgSync đọc danh sách hội thoại của Page đã nối ở
    Chát đa kênh, khớp theo tên, lưu tối đa 8 hội thoại gần ngày tạo lead nhất vào cột cands: [[link, lúc nhắn gần nhất], …]. */
-SHEETS.LeadMess = ['id', 'page', 'ch', 'name', 'created', 'stage', 'labels', 'phone', 'br', 'status', 'cared_at', 'cared_by', 'cands'];
-// chua = chưa làm gì, tt = đã mở trang cá nhân, kb = đã kết bạn, da = đã nhắn tin, ca = kết bạn + nhắn tin, bo = bỏ qua. Đã thực hiện (xong) = tt, kb, da, ca
+SHEETS.LeadMess = ['id', 'page', 'ch', 'name', 'created', 'stage', 'labels', 'phone', 'br', 'status', 'cared_at', 'cared_by', 'cands', 'fb'];   // fb = link trang cá nhân nhân viên dán vào
+// chua = chưa làm gì, tt = đã lưu link trang cá nhân, kb = đã kết bạn, da = đã nhắn tin, ca = kết bạn + nhắn tin, bo = bỏ qua. Đã thực hiện (xong) = tt, kb, da, ca
 var POS_MSG_ST = { chua: 1, tt: 1, kb: 1, da: 1, ca: 1, bo: 1 }, POS_MSG_XONG = { tt: 1, kb: 1, da: 1, ca: 1 }, POS_MSG_STAGE = ['tiep', 'du', 'dang', 'mua'];
 function posMsgSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName('LeadMess'), head = SHEETS.LeadMess;
@@ -2575,6 +2575,13 @@ function posMsgSheet_() {
     sh.setFrozenRows(1); sh.getRange('A:Z').setNumberFormat('@');
   }
   return sh;
+}
+function posMsgFb_(s) {   // link trang cá nhân Facebook, bỏ trống = xóa link
+  s = String(s || '').trim(); if (!s) return '';
+  if (!/^https?:/i.test(s)) s = 'https://' + s;
+  s = s.replace(/^http:/i, 'https:');
+  if (s.length > 400 || /\s/.test(s) || !/^https:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.com|fb\.me)\/[^\/?#]/i.test(s) || /\.com\/search\b/i.test(s)) throw new Error('Link chưa đúng. Mở trang cá nhân của khách rồi sao chép link facebook.com/...');
+  return s;
 }
 function posMsgCol_(k) { return SHEETS.LeadMess.indexOf(k) + 1; }
 function posMsgRead_(sh, from, to) {   // đọc các cột from..to (tên cột) của mọi dòng
@@ -2612,12 +2619,12 @@ API.posMsgList = function (r) {
   var out = hit.slice(off, off + size), cs = {};
   if (out.length) {
     var lo = Math.min.apply(null, out.map(function (x) { return x.row; })), hi = Math.max.apply(null, out.map(function (x) { return x.row; }));
-    sh.getRange(lo, posMsgCol_('cands'), hi - lo + 1, 1).getValues().forEach(function (v, i) { cs[lo + i] = v[0]; });
+    sh.getRange(lo, posMsgCol_('cands'), hi - lo + 1, 2).getValues().forEach(function (v, i) { cs[lo + i] = v; });
   }
   var conn = posIbxPages_(posIbxCfg_()).map(function (p) { return { id: p.id, name: p.name }; });
   return { total: hit.length, off: off, size: size, n: n, pages: pages, conn: conn, map: posMsgPages_(),
-    list: out.map(function (x) { var o = {}; C.forEach(function (k, i) { if (k !== 'cands') o[k] = String(x.v[i] == null ? '' : x.v[i]); });
-      o.created = x.t; o.cared_at = Number(o.cared_at) || 0; o.status = o.status || 'chua'; o.cands = posMsgCands_(cs[x.row]); return o; }) };
+    list: out.map(function (x) { var o = {}; C.forEach(function (k, i) { if (k !== 'cands' && k !== 'fb') o[k] = String(x.v[i] == null ? '' : x.v[i]); });
+      o.created = x.t; o.cared_at = Number(o.cared_at) || 0; o.status = o.status || 'chua'; o.cands = posMsgCands_(cs[x.row][0]); o.fb = String(cs[x.row][1] || ''); return o; }) };
 };
 // Nhập tối đa 2.000 dòng mỗi lần. Trùng (cùng danh sách, tên, ngày giờ tạo): bỏ qua, giữ nguyên trạng thái đã chăm sóc.
 API.posMsgImport = function (r) {
@@ -2632,7 +2639,7 @@ API.posMsgImport = function (r) {
     var k = key(page, name, t, normPhone_(it.phone)); if (seen[k]) { same++; return; } seen[k] = 1;
     add.push([Utilities.getUuid().slice(0, 13), page, it.ch === 'ig' ? 'ig' : 'fb', name, t, POS_MSG_STAGE.indexOf(it.stage) >= 0 ? it.stage : 'tiep',
       clean_(it.labels, 120), normPhone_(it.phone), br, 'chua', '', '',
-      link.length < 500 && /^https:\/\/([a-z0-9-]+\.)*(facebook\.com|messenger\.com|m\.me)\//i.test(link) ? JSON.stringify([[link, 0, 1]]) : ''].map(cell_));
+      link.length < 500 && /^https:\/\/([a-z0-9-]+\.)*(facebook\.com|messenger\.com|m\.me)\//i.test(link) ? JSON.stringify([[link, 0, 1]]) : '', ''].map(cell_));
   });
   if (add.length) {
     var at = sh.getLastRow() + 1, need = at + add.length - 1 - sh.getMaxRows();
@@ -2641,21 +2648,29 @@ API.posMsgImport = function (r) {
   }
   return { added: add.length, same: same, invalid: bad };
 };
-// Ghi đã kết bạn / đã nhắn / cả hai / bỏ qua / chưa làm; r.pick = link hội thoại nhân viên chọn khi có nhiều người trùng tên
+// Ghi đã kết bạn / đã nhắn / cả hai / bỏ qua / chưa làm; r.pick = link hội thoại nhân viên chọn khi có nhiều người trùng tên; r.fb = link trang cá nhân
 API.posMsgSet = function (r) {
   var nv = posLeadAuth_(r), sh = posMsgSheet_(), row = posMsgFind_(sh, r.id), ok = posMsgBrOk_(nv);
   if (!ok(sh.getRange(row, posMsgCol_('br')).getValue())) throw new Error('Lead này thuộc chi nhánh khác');
   var cc = sh.getRange(row, posMsgCol_('cands')), cands = posMsgCands_(cc.getValue());
   if (r.pick) { var one = cands.filter(function (c) { return c[0] === String(r.pick); }); if (one.length) { cands = [[one[0][0], one[0][1], 1]]; cc.setValue(JSON.stringify(cands)); } }
+  var fb = null;
+  if (r.fb !== undefined) {
+    fb = posMsgFb_(r.fb);
+    var h = sh.getRange(1, posMsgCol_('fb')); if (!h.getValue()) h.setValue('fb');   // tab tạo từ bản trước chưa có cột này
+    sh.getRange(row, posMsgCol_('fb')).setValue(cell_(fb));
+  }
   var st = POS_MSG_ST[r.status] ? r.status : 'da', at = st === 'chua' ? '' : Date.now();
   sh.getRange(row, posMsgCol_('status'), 1, 3).setValues([[st, String(at), st === 'chua' ? '' : cell_(nv.full_name)]]);
-  return { id: r.id, status: st, cared_at: at || 0, cared_by: st === 'chua' ? '' : nv.full_name, cands: cands };
+  var out = { id: r.id, status: st, cared_at: at || 0, cared_by: st === 'chua' ? '' : nv.full_name, cands: cands };
+  if (fb !== null) out.fb = fb;
+  return out;
 };
 // Xóa cả một danh sách (nhập nhầm file)
 API.posMsgDelete = function (r) {
   var nv = posLeadAuth_(r, 'kh_xoa'), sh = posMsgSheet_(), ok = posMsgBrOk_(nv), C = SHEETS.LeadMess, page = String(r.page || '');
   if (!page) throw new Error('Chọn danh sách cần xóa');
-  var all = posMsgRead_(sh, 'id', 'cands');
+  var all = posMsgRead_(sh, 'id', 'fb');
   var keep = all.filter(function (v) { return String(v[1]) !== page || !ok(v[C.indexOf('br')]); });
   if (keep.length < all.length) {
     if (keep.length) sh.getRange(2, 1, keep.length, C.length).setValues(keep.map(function (v) { return v.map(cell_); }));
