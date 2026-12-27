@@ -2760,11 +2760,11 @@ const ldDuePill=i=>i.due?`<span class="pill bad">Chăm sóc mốc ${i.due} ngày
    File chỉ có tên và ngày giờ, không có mã hội thoại. "Tìm hội thoại" khớp tên với hội thoại của Page đã nối ở Chát đa kênh.
    Khớp 1 người: nút mở thẳng hội thoại. Trùng tên: cho chọn theo ngày nhắn. Chưa khớp: tìm trang cá nhân Facebook theo tên. */
 const MS_STAGE={tiep:['Tiếp nhận','neu'],du:['Đủ tiêu chuẩn','warn'],dang:['Đang xử lý','warn'],mua:['Đã chuyển đổi','good']};
-const MS_ST={chua:['Chưa thực hiện','warn'],kb:['Đã kết bạn','good'],da:['Đã nhắn tin','good'],ca:['Kết bạn + nhắn tin','good'],bo:['Bỏ qua','bad']};
-/* Trạng thái gồm 2 dấu: kết bạn (kb, ca) và nhắn tin (da, ca). Có ít nhất một dấu là đã thực hiện */
-const msKb=s=>s==='kb'||s==='ca',msNt=s=>s==='da'||s==='ca',msMk=(k,n)=>k&&n?'ca':k?'kb':n?'da':'chua',msIn=s=>!msSt||(msSt==='xong'?msKb(s)||msNt(s):s===msSt);
+const MS_ST={chua:['Chưa thực hiện','warn'],tt:['Đã mở trang','neu'],kb:['Đã kết bạn','good'],da:['Đã nhắn tin','good'],ca:['Kết bạn + nhắn tin','good'],bo:['Bỏ qua','bad']};
+/* Trạng thái gồm 2 dấu: kết bạn (kb, ca) và nhắn tin (da, ca); tt = mới mở trang cá nhân, chưa có dấu nào. Tất cả các trạng thái đó là đã thực hiện */
+const msKb=s=>s==='kb'||s==='ca',msNt=s=>s==='da'||s==='ca',msMk=(k,n)=>k&&n?'ca':k?'kb':n?'da':'chua',msXong=s=>s==='tt'||msKb(s)||msNt(s),msIn=(s,t)=>!t||(t==='xong'?msXong(s):s===t);
 const msTick=(k,on,t)=>`<button class="btn sm${on?' pri':''}" data-ms="${k}" aria-pressed="${on}" title="${on?'Bấm để bỏ đánh dấu':'Đánh dấu '+t.toLowerCase()}">${on?'☑':'☐'} ${t}</button>`;
-let msLoad=()=>{},MS=null,msQ='',msPage='',msStage='',msSt='chua',msOff=0;
+let msLoad=()=>{},msMode='',MS=null,msQ='',msPage='',msStage='',msSt='chua',msOff=0;
 const msErr=e=>/Yêu cầu không hợp lệ/.test(e.message)?new Error('Máy chủ chưa cập nhật bản Code.gs 2026-12-27c có mục Meta Lead'):e;
 /* Ngày giờ (giờ Việt Nam) từ nhiều kiểu: "12/27/2026 3:30am" của Meta, "27/12/2026 03:30:00" của Sheet, "2026-12-27 03:30", số ngày của Excel.
    mdy: file viết tháng trước ngày. */
@@ -2797,41 +2797,46 @@ function msBtn(l){const n=l.cands.length,nm=l.ch==='ig'?'Instagram':'Messenger';
   if(n===1)return `<a class="btn sm pri" target="_blank" rel="noopener" href="${esc(msHref(l.cands[0][0]))}" data-lead-msg="ms" data-ms="mo" title="Chép tin ưu đãi rồi mở đúng hội thoại">💬 ${nm}</a>`;
   if(n>1)return `<button class="btn sm pri" data-ms="chon" title="Có ${n} người trùng tên, chọn đúng người">💬 ${nm} (${n})</button>`;
   return `<a class="btn sm" target="_blank" rel="noopener" href="${esc(msPeople(l))}" data-lead-msg="ms" data-ms="tim" title="Chép tin ưu đãi rồi mở Facebook tìm người tên ${esc(l.name)}. Có thể có nhiều người trùng tên">👤 Tìm trang cá nhân</a>`}
-function viewMsg(box,head){
+/* fix='xong': bản nhúng ở Chát đa kênh, chỉ liệt kê lead đã thực hiện */
+function viewMsg(box,head,fix){
+  fix=fix||'';const ST=()=>fix||msSt;if(msMode!==fix){msMode=fix;msQ='';msPage='';msStage='';msOff=0}
   if(!SERVER){head.innerHTML='';box.innerHTML='<div class="small muted">Meta Lead cần đăng nhập máy chủ.</div>';return}
   head.innerHTML=can('kh_sua')?'<button class="btn" id="msSync">Tìm hội thoại</button><button class="btn pri" id="msImp">Nhập từ Excel / Sheet</button>':'';
   box.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input id="msq" placeholder="Tìm tên hoặc số điện thoại" value="${esc(msQ)}" style="flex:1;min-width:200px">
     <select id="mspg" style="width:auto"><option value="">Mọi danh sách</option></select>
     <select id="mssg" style="width:auto"><option value="">Mọi giai đoạn</option>${Object.keys(MS_STAGE).map(k=>`<option value="${k}">${MS_STAGE[k][0]}</option>`).join('')}</select></div>
-    <div class="tabs" id="msst" style="margin-bottom:8px"></div><div id="msSum" class="small muted" style="margin-bottom:8px"></div><div id="msList"><div class="small muted" style="padding:20px 0">Đang tải Meta Lead…</div></div>`;
+    <div class="tabs" id="msst" style="margin-bottom:8px"${fix?' hidden':''}></div><div id="msSum" class="small muted" style="margin-bottom:8px"></div><div id="msList"><div class="small muted" style="padding:20px 0">Đang tải Meta Lead…</div></div>`;
   const list=$('#msList',box),pg=$('#mspg',box),st=$('#msst',box),sg=$('#mssg',box);sg.value=msStage;let seq=0,tm,tr;
   const draw=()=>{const d=MS,mc=$('#msCnt');mc&&(mc.textContent=' ('+Object.values(d.pages).reduce((a,b)=>a+b,0).toLocaleString('vi-VN')+')');const names=Object.keys(d.pages).sort(),nf=x=>(x||0).toLocaleString('vi-VN');
     pg.innerHTML=`<option value="">Mọi danh sách</option>${names.map(p=>`<option value="${esc(p)}">${esc(p)} (${nf(d.pages[p])})</option>`).join('')}`;pg.value=names.includes(msPage)?msPage:'';
-    $('#msSum',box).innerHTML=`${nf(d.n.all)} lead · Đã kết bạn ${nf((d.n.kb||0)+(d.n.ca||0))} · Đã nhắn tin ${nf((d.n.da||0)+(d.n.ca||0))}${d.conn.length?'':' · <b style="color:var(--warn)">Chưa nối Page Facebook nào ở Chát đa kênh nên chưa mở thẳng được từng hội thoại</b>'}${msPage&&can('kh_xoa')?' · <a href="#" id="msDel" style="color:var(--bad)">Xóa danh sách này</a>':''}`;
-    st.innerHTML=[['chua','Cần thực hiện',d.n.chua],['xong','Đã thực hiện',(d.n.kb||0)+(d.n.da||0)+(d.n.ca||0)],['bo','Bỏ qua',d.n.bo],['','Tất cả',d.n.all]].map(([k,t,c])=>`<button data-st="${k}"${k===msSt?' class="on"':''}>${t} (${nf(c)})</button>`).join('');
-    list.innerHTML=d.list.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách</th><th>Liên hệ và đánh dấu</th><th>Tạo lúc</th><th>Giai đoạn</th><th>Trạng thái</th><th>SĐT</th><th>Danh sách / nhãn</th></tr></thead><tbody>${d.list.map(l=>`<tr data-id="${esc(l.id)}"${msIn(l.status)?'':' style="opacity:.5"'}>
+    $('#msSum',box).innerHTML=`${nf(d.n.all)} lead · Đã mở trang ${nf(d.n.tt)} · Đã kết bạn ${nf((d.n.kb||0)+(d.n.ca||0))} · Đã nhắn tin ${nf((d.n.da||0)+(d.n.ca||0))}${d.conn.length?'':' · <b style="color:var(--warn)">Chưa nối Page Facebook nào ở Chát đa kênh nên chưa mở thẳng được từng hội thoại</b>'}${msPage&&can('kh_xoa')?' · <a href="#" id="msDel" style="color:var(--bad)">Xóa danh sách này</a>':''}`;
+    const xong=(d.n.tt||0)+(d.n.kb||0)+(d.n.da||0)+(d.n.ca||0),nl=fix&&$('[data-n="lead"]');nl&&(nl.textContent='('+nf(xong)+')');
+    st.innerHTML=[['chua','Cần thực hiện',d.n.chua],['xong','Đã thực hiện',xong],['bo','Bỏ qua',d.n.bo],['','Tất cả',d.n.all]].map(([k,t,c])=>`<button data-st="${k}"${k===msSt?' class="on"':''}>${t} (${nf(c)})</button>`).join('');
+    list.innerHTML=d.list.length?`<div class="tbl-wrap"><table><thead><tr><th>Khách</th><th>Liên hệ và đánh dấu</th><th>Tạo lúc</th><th>Giai đoạn</th><th>Trạng thái</th><th>SĐT</th><th>Danh sách / nhãn</th></tr></thead><tbody>${d.list.map(l=>`<tr data-id="${esc(l.id)}"${msIn(l.status,ST())?'':' style="opacity:.5"'}>
       <td><b class="ldnm" title="${esc(l.name)}">${esc(l.name)}</b></td>
-      <td><div style="display:flex;gap:6px;${isMob()?'flex-wrap:wrap;width:176px':'white-space:nowrap'}">${msBtn(l)} ${l.status==='bo'?'<button class="btn sm" data-ms="chua" title="Đưa về Cần thực hiện">↺ Lấy lại</button>':msTick('kb',msKb(l.status),'Đã kết bạn')+' '+msTick('nt',msNt(l.status),'Đã nhắn tin')+(l.status==='chua'?' <button class="btn sm" data-ms="bo" title="Bỏ qua lead này">✕</button>':'')}</div></td>
+      <td><div style="display:flex;gap:6px;${isMob()?'flex-wrap:wrap;width:176px':'white-space:nowrap'}">${msBtn(l)} ${l.status==='bo'?'<button class="btn sm" data-ms="chua" title="Đưa về Cần thực hiện">↺ Lấy lại</button>':msTick('kb',msKb(l.status),'Đã kết bạn')+' '+msTick('nt',msNt(l.status),'Đã nhắn tin')+(l.status==='chua'?' <button class="btn sm" data-ms="bo" title="Bỏ qua lead này">✕</button>':l.status==='tt'?' <button class="btn sm" data-ms="chua" title="Đưa về Cần thực hiện">↺</button>':'')}</div></td>
       <td class="num small" style="white-space:nowrap">${l.created?fmtDTY(l.created):''}</td>
       <td><span class="pill ${(MS_STAGE[l.stage]||MS_STAGE.tiep)[1]}">${(MS_STAGE[l.stage]||MS_STAGE.tiep)[0]}</span></td>
       <td class="small" style="white-space:nowrap"><span class="pill ${(MS_ST[l.status]||MS_ST.chua)[1]}">${(MS_ST[l.status]||MS_ST.chua)[0]}</span>${l.cared_at?`<div class="muted">${fmtDate(l.cared_at)} · ${esc(l.cared_by)}</div>`:''}</td>
       <td class="num small" style="white-space:nowrap">${l.phone?esc(l.phone)+phoneLinks(l.phone,false,'lead'):''}</td>
       <td class="small muted">${esc([l.page,l.labels].filter(Boolean).join(' · ').slice(0,80))}</td></tr>`).join('')}</tbody></table></div>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="btn sm" id="msPrev"${d.off?'':' disabled'}>‹ Trước</button><span class="small muted">${nf(d.off+1)}–${nf(d.off+d.list.length)} / ${nf(d.total)}</span><button class="btn sm" id="msNext"${d.off+d.list.length<d.total?'':' disabled'}>Sau ›</button></div>`
-      :`<div class="empty">${d.n.all?'Không có lead nào khớp bộ lọc.':'Chưa có Meta Lead. Bấm "Nhập từ Excel / Sheet" để thêm từ file hoặc link Google Sheet.'}</div>`;
+      :`<div class="empty">${fix?'Chưa có lead nào đã thực hiện.':d.n.all?'Không có lead nào khớp bộ lọc.':'Chưa có Meta Lead. Bấm "Nhập từ Excel / Sheet" để thêm từ file hoặc link Google Sheet.'}</div>`;
     const pv=$('#msPrev',list),nx=$('#msNext',list);pv&&(pv.onclick=()=>{msOff=Math.max(0,d.off-d.size);load()});nx&&(nx.onclick=()=>{msOff=d.off+d.list.length;load()});
     const dl=$('#msDel',box);dl&&(dl.onclick=e=>{e.preventDefault();const p=msPage;confirmBox(`Xóa toàn bộ ${nf(d.pages[p])} lead của danh sách "${p}"? Không lấy lại được, phải nhập lại file.`,'Xóa',async()=>{try{const r=await api('posMsgDelete',{page:p});toast('Đã xóa '+nf(r.deleted)+' lead');msPage='';msOff=0;load()}catch(e){toast(msErr(e).message)}})});
     $$('[data-ms]',list).forEach(b=>b.onclick=()=>{const l=d.list.find(x=>x.id===b.closest('tr').dataset.id),k=b.dataset.ms;
-      if(k==='tim')return;
+      if(k==='tim'){msXong(l.status)||set(l,'tt');return}
       if(k==='chon'){msPick(l,set);return}
       set(l,k==='mo'?msMk(msKb(l.status),true):k==='kb'?msMk(!msKb(l.status),msNt(l.status)):k==='nt'?msMk(msKb(l.status),!msNt(l.status)):k)});
     $$('[data-st]',st).forEach(b=>b.onclick=()=>{msSt=b.dataset.st;msOff=0;$$('[data-st]',st).forEach(x=>x.classList.toggle('on',x===b));list.innerHTML='<div class="small muted" style="padding:20px 0">Đang tải Meta Lead…</div>';load()});
   };
-  const set=async(l,status,pick)=>{try{const r=await api('posMsgSet',{id:l.id,status,pick:pick||''}),o=l.status;Object.assign(l,r);MS.n[o]--;MS.n[r.status]=(MS.n[r.status]||0)+1;if(!list.isConnected)return;draw();if(!msIn(l.status))toast(l.status==='chua'?'Đã đưa về Cần thực hiện':l.status==='bo'?'Đã bỏ qua':'Đã chuyển qua Đã thực hiện');
+  const set=async(l,status,pick)=>{try{const r=await api('posMsgSet',{id:l.id,status,pick:pick||''}),o=l.status;Object.assign(l,r);MS.n[o]--;MS.n[r.status]=(MS.n[r.status]||0)+1;if(!list.isConnected)return;draw();if(!msIn(l.status,ST())&&l.status!=='tt')toast(l.status==='chua'?'Đã đưa về Cần thực hiện':l.status==='bo'?'Đã bỏ qua':'Đã chuyển qua Đã thực hiện');
       // dòng vừa chuyển phần mờ đi 5 giây để kịp đánh dấu nốt hoặc bỏ dấu, rồi mới rời danh sách
-      clearTimeout(tr);tr=setTimeout(()=>{const d=MS;if(!list.isConnected||d.list.every(x=>msIn(x.status)))return;const n=d.list.length;d.list=d.list.filter(x=>msIn(x.status));d.total-=n-d.list.length;
+      clearTimeout(tr);tr=setTimeout(function don(){const d=MS;if(!list.isConnected||d.list.every(x=>msIn(x.status,ST())))return;
+        if(document.hidden){document.addEventListener('visibilitychange',()=>{clearTimeout(tr);tr=setTimeout(don,5000)},{once:true});return}   // đang xem Facebook: đợi quay lại
+        const n=d.list.length;d.list=d.list.filter(x=>msIn(x.status,ST()));d.total-=n-d.list.length;
         if(d.list.length||!d.total)draw();else{msOff=Math.min(msOff,Math.max(0,d.total-d.size));load()}},5000)}catch(e){toast(msErr(e).message)}};
-  const load=async()=>{const k=++seq;try{const d=await api('posMsgList',{q:msQ,page:msPage,stage:msStage,st:msSt,off:msOff,br:CUR_BR==='all'?'':CUR_BR||''});if(k!==seq||!list.isConnected)return;MS=d;draw()}
+  const load=async()=>{const k=++seq;try{const d=await api('posMsgList',{q:msQ,page:msPage,stage:msStage,st:ST(),off:msOff,br:CUR_BR==='all'?'':CUR_BR||''});if(k!==seq||!list.isConnected)return;MS=d;draw()}
     catch(e){if(k===seq)list.innerHTML=`<div class="banner"><span class="grow">${esc(msErr(e).message)}</span></div>`}};
   $('#msq',box).oninput=e=>{msQ=e.target.value;msOff=0;clearTimeout(tm);tm=setTimeout(load,500)};
   pg.onchange=()=>{msPage=pg.value;msOff=0;load()};sg.onchange=()=>{msStage=sg.value;msOff=0;load()};
@@ -5418,11 +5423,12 @@ function ibxWhen(x){if(!x.t)return x.when||'';const d=new Date(x.t),m=(Date.now(
 function viewInbox(el){
   if(!SERVER){el.innerHTML='<div class="head"><h1>Chát đa kênh</h1></div><div class="card small muted">Chát đa kênh cần nối máy chủ (đăng nhập tài khoản nhân viên).</div>';return}
   el.innerHTML=`<div class="head"><h1>Chát đa kênh</h1><span class="grow"></span><button class="btn" id="ibRe">Tải lại</button>${can('quan_tri')?'<button class="btn" id="ibCfg">Nối kênh</button>':''}<a class="btn" id="ibTk" target="_blank" rel="noopener" href="https://www.tiktok.com/messages">TikTok ↗</a></div>
-    <div class="card"><div class="tabs" id="ibTabs">${[['moi','Chưa xử lý'],['xong','Đã xử lý'],['all','Tất cả']].map(([k,l])=>`<button data-t="${k}" class="${ibxTab===k?'on':''}">${l} <span data-n="${k}"></span></button>`).join('')}</div>
-    <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><select id="ibS" style="min-width:160px"><option value="all">Mọi nguồn</option>${Object.entries(IBX_SRC).map(([k,v])=>`<option value="${k}"${ibxSrc===k?' selected':''}>${v[0]} ${v[1]}</option>`).join('')}</select><input id="ibq" placeholder="Tìm tên, SĐT, nội dung" value="${esc(ibxQ)}" style="flex:1;min-width:200px"></div>
-    <div id="ibWarn"></div><div id="ibList"><div class="small muted" style="padding:20px 0">Đang gom tin…</div></div>
+    <div class="card"><div class="tabs" id="ibTabs">${[['moi','Chưa xử lý'],['xong','Đã xử lý'],['all','Tất cả'],...(can('tiem_nang')?[['lead','Lead đã thực hiện']]:[])].map(([k,l])=>`<button data-t="${k}" class="${ibxTab===k?'on':''}">${l} <span data-n="${k}"></span></button>`).join('')}</div>
+    <div id="ibF" style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><select id="ibS" style="min-width:160px"><option value="all">Mọi nguồn</option>${Object.entries(IBX_SRC).map(([k,v])=>`<option value="${k}"${ibxSrc===k?' selected':''}>${v[0]} ${v[1]}</option>`).join('')}</select><input id="ibq" placeholder="Tìm tên, SĐT, nội dung" value="${esc(ibxQ)}" style="flex:1;min-width:200px"></div>
+    <div id="ibWarn"></div><div id="ibList"><div class="small muted" style="padding:20px 0">Đang gom tin…</div></div><div id="ibLead" style="margin-top:12px" hidden></div>
     <div class="small muted" style="margin-top:8px">Tự gom form đặt lịch / bảo hành, chatbot, tin nhắn Facebook, Instagram và bình luận Threads. Tin mới hiện ở khung thông báo và báo trên máy (kiểm tra mỗi phút). TikTok chưa cho phần mềm ngoài đọc tin nhắn, bấm nút TikTok để mở hộp thư.</div></div>`;
-  const box=$('#ibList',el);
+  const box=$('#ibList',el),lb=$('#ibLead',el);if(ibxTab==='lead'&&!can('tiem_nang'))ibxTab='moi';
+  const show=()=>{const L=ibxTab==='lead';['#ibF','#ibWarn','#ibList'].forEach(q=>$(q,el).style.display=L?'none':'');$('#ibF',el).style.display=L?'none':'flex';lb.hidden=!L;L?viewMsg(lb,document.createElement('div'),'xong'):lb.innerHTML=''};
   const draw=()=>{if(!IBX)return;const q=norm(ibxQ);
     const tk=$('#ibTk',el);tk&&IBX.tiktok&&(tk.href=IBX.tiktok);
     const off=Object.keys(IBX_SRC).filter(k=>!IBX.on[k]),er=Object.entries(IBX.errs||{});
@@ -5430,7 +5436,7 @@ function viewInbox(el){
     const bySrc=IBX.items.filter(x=>IBX_SRC[x.src]&&(ibxSrc==='all'||x.src===ibxSrc));
     const ok={moi:x=>!x.done,xong:x=>x.done,all:()=>true};
     Object.keys(ok).forEach(k=>{const n=bySrc.filter(ok[k]).length,sp=$(`[data-n="${k}"]`,el);sp&&(sp.textContent=k==='all'?'':'('+n+')')});
-    const list=bySrc.filter(ok[ibxTab]).filter(x=>!q||norm([x.name,x.phone,x.text,x.title].join(' ')).includes(q)).slice(0,200);
+    const list=bySrc.filter(ok[ibxTab]||ok.all).filter(x=>!q||norm([x.name,x.phone,x.text,x.title].join(' ')).includes(q)).slice(0,200);
     box.innerHTML=list.length?`<div class="tbl-wrap"><table class="stbl ibtbl"><thead><tr><th>Nguồn</th><th>Khách</th><th>Nội dung</th><th>Lúc</th><th class="r">Thao tác</th></tr></thead><tbody>${list.map(x=>{const s=IBX_SRC[x.src]||['💬',x.src];const c=x.phone&&S.customers.find(y=>y.phone===normPhone(x.phone));
       return `<tr data-ib="${esc(x.id)}"${x.done?' style="opacity:.7"':''}><td data-l="Nguồn">${s[0]} <b>${esc(s[1])}</b><div class="small muted">${esc(x.title||'')}</div></td>
       <td data-l="Khách"><b>${esc(x.name||'')}</b>${x.phone?`<div class="num small">${esc(x.phone)}${phoneLinks(x.phone)}</div>`:''}${c?`<div class="small"><a href="#" data-a="kh">Khách: ${esc(c.name)}</a></div>`:''}</td>
@@ -5444,12 +5450,12 @@ function viewInbox(el){
       ibxSet(x,bt.dataset.a==='xong',draw,bt)});
   };
   const load=force=>ibxLoad(force).then(draw).catch(e=>{box.innerHTML=`<div class="banner"><span class="grow">${esc(e.message)}</span></div>`});
-  $$('#ibTabs button',el).forEach(b=>b.onclick=()=>{ibxTab=b.dataset.t;$$('#ibTabs button',el).forEach(x=>x.classList.toggle('on',x===b));draw()});
+  $$('#ibTabs button',el).forEach(b=>b.onclick=()=>{ibxTab=b.dataset.t;$$('#ibTabs button',el).forEach(x=>x.classList.toggle('on',x===b));show();draw()});
   $('#ibS',el).onchange=e=>{ibxSrc=e.target.value;draw()};
   $('#ibq',el).oninput=e=>{ibxQ=e.target.value;draw()};
-  $('#ibRe',el).onclick=()=>{box.innerHTML='<div class="small muted" style="padding:20px 0">Đang gom tin…</div>';load(true)};
+  $('#ibRe',el).onclick=()=>{if(ibxTab==='lead'){msLoad();return}box.innerHTML='<div class="small muted" style="padding:20px 0">Đang gom tin…</div>';load(true)};
   const cb=$('#ibCfg',el);cb&&(cb.onclick=()=>ibxCfgForm(()=>load(true)));
-  if(IBX)draw();load(false);
+  show();if(IBX)draw();load(false);
   try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(_){}
 }
 async function ibxSet(x,done,after,btn,note){

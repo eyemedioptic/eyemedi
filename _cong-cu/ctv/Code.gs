@@ -2565,8 +2565,8 @@ API.posLeadConvert = function (r) {
    hàng chục nghìn dòng sẽ làm chậm mọi thao tác bán hàng). posMsgSync đọc danh sách hội thoại của Page đã nối ở
    Chát đa kênh, khớp theo tên, lưu tối đa 8 hội thoại gần ngày tạo lead nhất vào cột cands: [[link, lúc nhắn gần nhất], …]. */
 SHEETS.LeadMess = ['id', 'page', 'ch', 'name', 'created', 'stage', 'labels', 'phone', 'br', 'status', 'cared_at', 'cared_by', 'cands'];
-// chua = chưa làm gì, kb = đã kết bạn, da = đã nhắn tin, ca = cả hai, bo = bỏ qua. Đã thực hiện (xong) = kb, da hoặc ca
-var POS_MSG_ST = { chua: 1, kb: 1, da: 1, ca: 1, bo: 1 }, POS_MSG_XONG = { kb: 1, da: 1, ca: 1 }, POS_MSG_STAGE = ['tiep', 'du', 'dang', 'mua'];
+// chua = chưa làm gì, tt = đã mở trang cá nhân, kb = đã kết bạn, da = đã nhắn tin, ca = kết bạn + nhắn tin, bo = bỏ qua. Đã thực hiện (xong) = tt, kb, da, ca
+var POS_MSG_ST = { chua: 1, tt: 1, kb: 1, da: 1, ca: 1, bo: 1 }, POS_MSG_XONG = { tt: 1, kb: 1, da: 1, ca: 1 }, POS_MSG_STAGE = ['tiep', 'du', 'dang', 'mua'];
 function posMsgSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName('LeadMess'), head = SHEETS.LeadMess;
   if (!sh) {
@@ -2597,7 +2597,7 @@ API.posMsgList = function (r) {
   var nv = posLeadAuth_(r), sh = posMsgSheet_(), ok = posMsgBrOk_(nv), C = SHEETS.LeadMess, ix = {};
   C.forEach(function (k, i) { ix[k] = i; });
   var q = posBkNorm_(r.q), page = String(r.page || ''), stage = String(r.stage || ''), st = String(r.st || ''), br = String(r.br || '');
-  var size = 100, off = Math.max(0, Number(r.off) || 0), pages = {}, n = { all: 0, chua: 0, kb: 0, da: 0, ca: 0, bo: 0 }, hit = [];
+  var size = 100, off = Math.max(0, Number(r.off) || 0), pages = {}, n = { all: 0, chua: 0, tt: 0, kb: 0, da: 0, ca: 0, bo: 0 }, hit = [];
   posMsgRead_(sh, 'id', 'cared_by').forEach(function (v, i) {
     if (!ok(v[ix.br]) || (br && br !== 'all' && String(v[ix.br]) !== br)) return;
     pages[v[ix.page]] = (pages[v[ix.page]] || 0) + 1;
@@ -2606,9 +2606,9 @@ API.posMsgList = function (r) {
     if (q && posBkNorm_(v[ix.name] + ' ' + v[ix.phone]).indexOf(q) < 0) return;
     var s = String(v[ix.status] || 'chua'); n.all++; n[s] = (n[s] || 0) + 1;
     if (st && (st === 'xong' ? !POS_MSG_XONG[s] : s !== st)) return;
-    hit.push({ v: v, row: i + 2, t: Number(v[ix.created]) || 0 });
+    hit.push({ v: v, row: i + 2, t: Number(v[ix.created]) || 0, c: st === 'xong' ? Number(v[ix.cared_at]) || 0 : 0 });
   });
-  hit.sort(function (a, b) { return b.t - a.t; });
+  hit.sort(function (a, b) { return b.c - a.c || b.t - a.t; });   // phần đã thực hiện: vừa làm xong nằm trên
   var out = hit.slice(off, off + size), cs = {};
   if (out.length) {
     var lo = Math.min.apply(null, out.map(function (x) { return x.row; })), hi = Math.max.apply(null, out.map(function (x) { return x.row; }));
