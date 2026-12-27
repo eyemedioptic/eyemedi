@@ -2802,10 +2802,10 @@ function msUid(u){try{const x=new URL(/^https?:/i.test(u)?u:'https://'+u),p=x.pa
   if(p[0]==='groups')return p[2]==='user'?num(p[3]):'';if(p[0]==='messages')return num(p[p.length-1]);
   return /^[a-z0-9.]{3,60}$/i.test(p[0])&&!/\.php$|^(share|sharer|photo|photos|watch|reel|reels|events|pages|marketplace|login|hashtag|search|story|video|videos|media|help|settings|friends|gaming|permalink|posts)$/i.test(p[0])?p[0]:''}catch(_){return ''}}
 const msChat=l=>{const id=msUid(l.fb);return id?(/Android|iPhone|iPad|iPod/.test(navigator.userAgent)?'https://m.me/':'https://www.facebook.com/messages/t/')+encodeURIComponent(id):''};
-function msBtn(l){const n=l.cands.length,nm=l.ch==='ig'?'Instagram':'Messenger',F=l.fb&&msFbOk(l.fb)?`${n?'':`<a class="btn sm pri" target="_blank" rel="noopener" href="${esc(msChat(l)||l.fb)}" data-lead-msg="ms" data-ms="mo" title="${msChat(l)?'Chép tin ưu đãi rồi mở thẳng cuộc trò chuyện Messenger':'Link này không có tên hay ID nên mở trang cá nhân, bấm Nhắn tin ở đó'}">💬 Gửi tin nhắn</a>`}<a class="btn sm" target="_blank" rel="noopener" href="${esc(l.fb)}" data-lead-msg="ms" title="Chép tin ưu đãi rồi mở trang cá nhân đã lưu">👤 Mở trang cá nhân</a><button class="btn sm" data-ms="sua" title="Sửa link Facebook">✎</button>`:'';
-  if(n===1)return F+`<a class="btn sm pri" target="_blank" rel="noopener" href="${esc(msHref(l.cands[0][0]))}" data-lead-msg="ms" data-ms="mo" title="Chép tin ưu đãi rồi mở đúng hội thoại">💬 ${nm}</a>`;
+function msBtn(l){const n=l.cands.length,nm=l.ch==='ig'?'Instagram':'Messenger',F=l.fb&&msFbOk(l.fb)?`${n?'':`<a class="btn sm pri" target="_blank" rel="noopener" href="${esc(msChat(l)||l.fb)}" data-lead-msg data-ms="mo" title="${msChat(l)?'Chép tin ưu đãi rồi mở thẳng cuộc trò chuyện Messenger':'Link này không có tên hay ID nên mở trang cá nhân, bấm Nhắn tin ở đó'}">💬 Gửi tin nhắn</a>`}<a class="btn sm" target="_blank" rel="noopener" href="${esc(l.fb)}" data-lead-msg title="Chép tin ưu đãi rồi mở trang cá nhân đã lưu">👤 Mở trang cá nhân</a><button class="btn sm" data-ms="sua" title="Sửa link Facebook">✎</button>`:'';
+  if(n===1)return F+`<a class="btn sm pri" target="_blank" rel="noopener" href="${esc(msHref(l.cands[0][0]))}" data-lead-msg data-ms="mo" title="Chép tin ưu đãi rồi mở đúng hội thoại">💬 ${nm}</a>`;
   if(n>1)return F+`<button class="btn sm pri" data-ms="chon" title="Có ${n} người trùng tên, chọn đúng người">💬 ${nm} (${n})</button>`;
-  return F||`<a class="btn sm" target="_blank" rel="noopener" href="${esc(msPeople(l))}" data-lead-msg="ms" data-ms="tim" title="Chép tin ưu đãi rồi mở Facebook tìm người tên ${esc(l.name)}. Có thể có nhiều người trùng tên">👤 Tìm trang cá nhân</a>`}
+  return F||`<a class="btn sm" target="_blank" rel="noopener" href="${esc(msPeople(l))}" data-lead-msg data-ms="tim" title="Chép tin ưu đãi rồi mở Facebook tìm người tên ${esc(l.name)}. Có thể có nhiều người trùng tên">👤 Tìm trang cá nhân</a>`}
 function viewMsg(box,head){
   if(!SERVER){head.innerHTML='';box.innerHTML='<div class="small muted">Meta Lead cần đăng nhập máy chủ.</div>';return}
   head.innerHTML=can('kh_sua')?'<button class="btn" id="msSync">Tìm hội thoại</button><button class="btn pri" id="msImp">Nhập từ Excel / Sheet</button>':'';
@@ -2855,7 +2855,7 @@ function msFb(l,set){
     <div class="small muted" style="margin-bottom:10px">Mở đúng trang cá nhân của khách, sao chép link rồi dán vào đây. ${l.fb?'Để trống rồi lưu là xóa link.':'Bấm Lưu thì lead chuyển qua Đã thực hiện.'}</div>
     <label class="f">Link Facebook<input id="mf_u" inputmode="url" autocomplete="off" placeholder="https://www.facebook.com/..." value="${esc(l.fb||'')}"></label>
     <div id="mf_e" class="small" style="color:var(--bad);margin-top:6px"></div>
-    <div class="acts"><a class="btn" target="_blank" rel="noopener" href="${esc(msPeople(l))}" data-lead-msg="ms">Tìm lại</a><span class="grow"></span><button class="btn" data-close>Đóng</button><button class="btn pri" id="mf_ok">Lưu</button></div>`,
+    <div class="acts"><a class="btn" target="_blank" rel="noopener" href="${esc(msPeople(l))}" data-lead-msg>Tìm lại</a><span class="grow"></span><button class="btn" data-close>Đóng</button><button class="btn pri" id="mf_ok">Lưu</button></div>`,
   {onMount:(m,close)=>{const u=$('#mf_u',m),ok=$('#mf_ok',m),er=$('#mf_e',m);setTimeout(()=>u.focus(),50);u.oninput=()=>er.textContent='';
     ok.onclick=async()=>{const v=u.value.trim();if(!v&&!l.fb){er.textContent='Dán link trang cá nhân trước khi lưu.';return}
       if(v&&!msFbOk(v)){er.textContent=/\/search\b/i.test(v)?'Đây là link trang tìm kiếm. Bấm vào đúng người rồi sao chép link trang của họ.':'Link chưa đúng, cần dạng facebook.com/...';return}
@@ -2867,7 +2867,7 @@ function msFb(l,set){
 function msPick(l,set){
   modal(`<div class="mhead"><h2>Chọn đúng ${esc(l.name)}</h2><button class="mx" data-close aria-label="Đóng">✕</button></div>
     <div class="small muted" style="margin-bottom:10px">${l.created?'Lead tạo lúc '+fmtDTY(l.created)+'. ':''}Có ${l.cands.length} người trùng tên, xếp theo ngày gần lead nhất.</div>
-    ${l.cands.map((c,i)=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span class="grow small">Nhắn gần nhất: <b class="num">${c[1]?fmtDTY(c[1]):'không rõ'}</b></span><a class="btn sm" target="_blank" rel="noopener" href="${esc(msHref(c[0]))}" data-lead-msg="ms">Mở xem</a><button class="btn sm pri" data-i="${i}">Đúng người này</button></div>`).join('')}`,
+    ${l.cands.map((c,i)=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span class="grow small">Nhắn gần nhất: <b class="num">${c[1]?fmtDTY(c[1]):'không rõ'}</b></span><a class="btn sm" target="_blank" rel="noopener" href="${esc(msHref(c[0]))}" data-lead-msg>Mở xem</a><button class="btn sm pri" data-i="${i}">Đúng người này</button></div>`).join('')}`,
   {onMount:(m,close)=>{$$('[data-i]',m).forEach(b=>b.onclick=()=>{close();set(l,msMk(msKb(l.status),true),l.cands[+b.dataset.i][0])})}});
 }
 function msImport(after){
@@ -3406,12 +3406,10 @@ function carePanel(){
 }
 const CARE_MSG='Eyemedi xin chào Anh/chị. Đây là thông báo lịch kiểm tra thị lực mắt định kỳ. Mời anh/ chị sắp xếp thời gian để đặt lịch hẹn đo mắt tại EYEMEDI - 63C Lạc Long Quân, Phường Hoà Bình, TP HCM - Hotline 0967 190005';
 /* Khách tới lịch tái đo: bấm Zalo thì chép sẵn tin nhắn mời tái đo để dán vào chat */
-const LEAD_MSG='ƯU ĐÃI ĐẶC BIỆT DÀNH CHO BẠN! 💙\n\n🎁 Nhận ngay GỌNG KÍNH hoặc TRÒNG KÍNH 0Đ khi mua hàng tại EYEMEDI.\n\n✨ Thỏa sức lựa chọn – Tự tin tỏa sáng – Chăm sóc đôi mắt mỗi ngày!\n\n📩 Inbox ngay để được tư vấn và nhận ưu đãi nhé!';
-/* Meta Lead (data-lead-msg="ms") dùng tin có thêm link khuyến mãi */
-const MS_MSG='🎉 '+LEAD_MSG+'\n\n👉 https://eyemedi.vn/khuyen-mai';
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-lead-msg]');if(!a)return;const M=a.dataset.leadMsg==='ms'?MS_MSG:LEAD_MSG;
+const LEAD_MSG='🎉 ƯU ĐÃI ĐẶC BIỆT DÀNH CHO BẠN! 💙\n\n🎁 Nhận ngay GỌNG KÍNH hoặc TRÒNG KÍNH 0Đ khi mua hàng tại EYEMEDI.\n\n✨ Thỏa sức lựa chọn – Tự tin tỏa sáng – Chăm sóc đôi mắt mỗi ngày!\n\n📩 Inbox ngay để được tư vấn và nhận ưu đãi nhé!\n\n👉 https://eyemedi.vn/khuyen-mai';
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-lead-msg]');if(!a)return;
   const ok=()=>toast('Đã sao chép tin nhắn ưu đãi, dán vào ô chat là xong');
-  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(M).then(ok,()=>{fallbackCopy(M)&&ok()})}else if(fallbackCopy(M))ok()}catch(_){}},true);
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(LEAD_MSG).then(ok,()=>{fallbackCopy(LEAD_MSG)&&ok()})}else if(fallbackCopy(LEAD_MSG))ok()}catch(_){}},true);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-care-zalo]');if(!a)return;
   const ok=()=>toast('Đã sao chép tin nhắn mời tái đo, dán vào ô chat Zalo');
   try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(CARE_MSG).then(ok,()=>{fallbackCopy(CARE_MSG)&&ok()})}else if(fallbackCopy(CARE_MSG))ok()}catch(_){}},true);
