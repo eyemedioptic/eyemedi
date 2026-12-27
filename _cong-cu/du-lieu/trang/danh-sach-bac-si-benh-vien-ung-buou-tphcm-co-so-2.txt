@@ -1,0 +1,35 @@
+TIEU_DE: Bác sĩ Ung bướu giỏi ở TPHCM: danh sách bác sĩ Bệnh viện Ung Bướu cơ sở 2 và phòng khám ngoài giờ
+TITLE: Danh sách bác sĩ Bệnh viện Ung Bướu TPHCM cơ sở 2 | EYEMEDI
+SLUG: danh-sach-bac-si-benh-vien-ung-buou-tphcm-co-so-2
+TU_KHOA_CHINH: danh sách bác sĩ Bệnh viện Ung Bướu TPHCM cơ sở 2
+TU_KHOA_PHU: bác sĩ Ung bướu giỏi ở TPHCM, bác sĩ Ung Bướu cơ sở 2, phòng khám ung bướu ngoài giờ, phòng khám bác sĩ ung bướu, 5 bác sĩ giỏi Bệnh viện Ung bướu, bác sĩ Nguyễn Anh Khôi ung bướu
+DANH_MUC: Bác sĩ – phòng khám
+SLUG_DANH_MUC: bac-si
+Y_KHOA: có
+MO_TA_SEO: Danh sách bác sĩ Bệnh viện Ung Bướu TPHCM cơ sở 2: BS.CKII Nguyễn Duy Trì, TS.BS Nguyễn Anh Khôi và các chuyên gia; phòng khám ung bướu ngoài giờ gần cơ sở 2.
+NGAY_DANG: 2026-12-27
+DOAN_MO_DAU: Tìm bác sĩ Ung bướu giỏi ở TPHCM, nhiều người bệnh bắt đầu từ đội ngũ Bệnh viện Ung Bướu TP.HCM. Nổi bật trong danh sách là BS.CKII Nguyễn Duy Trì – Phó Trưởng khoa Y học hạt nhân, đồng thời phụ trách chuyên môn ngoài giờ tại Phòng khám Ung bướu Medilabo, gần Bệnh viện Ung Bướu cơ sở 2.
+ANH_RIENG:
+images/phongkhammedilabo.webp | Phòng khám Ung bướu Medilabo, 486 Hoàng Hữu Nam – phòng khám ung bướu ngoài giờ gần Bệnh viện Ung Bướu cơ sở 2
+images/bac-si-nguyen-duy-tri-chuyen-khoa-2-ung-buou-tphcm-1.webp | BS.CKII Nguyễn Duy Trì – bác sĩ Ung bướu giỏi ở TPHCM, Phó Trưởng khoa Y học hạt nhân Bệnh viện Ung Bướu
+images/bac-si-gioi-dieu-tri-ung-buou-tuyen-giap-tai-tphcm-2.webp | Đội ngũ y bác sĩ tại Phòng khám Ung bướu Medilabo cùng BS.CKII Nguyễn Duy Trì
+H2_1: 1. BS.CKII Nguyễn Duy Trì – bác sĩ Ung bướu nổi bật
+NOI_DUNG_1: <p><a href="/bac-si-nguyen-duy-tri-chuyen-khoa-2-ung-buou-tphcm.html">BS.CKII Nguyễn Duy Trì</a> là Phó Trưởng khoa Y học hạt nhân, Bệnh viện Ung Bướu TP.HCM, chuyên tầm soát, chẩn đoán và điều trị bệnh lý khối u, đặc biệt nhân giáp, bướu giáp và <a href="/bac-si-gioi-dieu-tri-ung-buou-tuyen-giap-tai-tphcm.html">ung thư tuyến giáp</a> (điều trị I-131 sau phẫu thuật, theo dõi tái phát).</p><p><b>Khám ngoài giờ:</b> bác sĩ phụ trách chuyên môn tại <b>Phòng khám Ung bướu Medilabo</b>, 486 Hoàng Hữu Nam, Phường Long Bình, TP.HCM – cách Bệnh viện Ung Bướu cơ sở 2 khoảng 400 m. Giờ mở cửa 06:00 – 19:00 thứ 2 – thứ 7, 06:00 – 12:00 chủ nhật; hotline 0938 524 133.</p>
+H2_2: 2. Các bác sĩ giỏi khác gắn với Bệnh viện Ung Bướu TP.HCM
+NOI_DUNG_2: <ul><li><b>TS.BS Nguyễn Anh Khôi</b> – Trưởng khoa Ngoại Đầu cổ – Hàm mặt; nhóm của bác sĩ đoạt giải nhất Giải thưởng Sáng tạo TP.HCM 2023 với đề tài tái tạo lưỡi sau phẫu thuật ung thư (theo báo Thanh Niên).</li><li><b>BS Phùng Thị Phương Chi</b> – từng là Phó Trưởng khoa Ngoại 1 Bệnh viện Ung Bướu, chuyên ung thư phụ khoa (hồ sơ Hello Bacsi).</li><li><b>PGS.TS.BS Phạm Hùng Cường</b> – nguyên Trưởng khoa Ngoại ngực – bụng, hơn 40 năm khám chữa ung thư.</li><li><b>TTND.TS.BS.CKII Phạm Xuân Dũng</b> – nguyên Giám đốc Bệnh viện Ung Bướu TP.HCM, gần 40 năm kinh nghiệm.</li></ul><p>Chức vụ và nơi khám có thể thay đổi; người bệnh nên gọi xác nhận lịch trước khi đến.</p>
+H2_3: 3. Bệnh viện Ung Bướu cơ sở 2 và lựa chọn khám ngoài giờ
+NOI_DUNG_3: <p>Bệnh viện Ung Bướu TP.HCM cơ sở 2 ở số 12 đường D400, Phường Tăng Nhơn Phú, khám giờ hành chính 07:30 – 16:30, khám ngoài giờ sáng sớm từ thứ 2 đến thứ 6 (theo Medpro). Người đi làm, cần tái khám buổi tối hoặc chủ nhật có thể chọn <a href="/phong-kham-ung-buou.html">phòng khám ung bướu ngoài giờ</a> gần bệnh viện như Medilabo để được bác sĩ chuyên khoa tư vấn, xét nghiệm, siêu âm. Nên mang theo kết quả cũ và giấy ra viện khi đi khám.</p>
+LOI_KEU_GOI: Cần tư vấn khối u, tuyến giáp ngoài giờ: liên hệ Phòng khám Ung bướu Medilabo – hotline 0938 524 133, 486 Hoàng Hữu Nam, Long Bình, TP.HCM.
+HOI_1: Bác sĩ Ung bướu giỏi ở TPHCM khám ngoài giờ ở đâu?
+DAP_1: BS.CKII Nguyễn Duy Trì (Bệnh viện Ung Bướu TP.HCM) phụ trách chuyên môn ngoài giờ tại Phòng khám Ung bướu Medilabo, 486 Hoàng Hữu Nam, Long Bình, gần Bệnh viện Ung Bướu cơ sở 2.
+HOI_2: Bệnh viện Ung Bướu cơ sở 2 ở đâu, khám giờ nào?
+DAP_2: Cơ sở 2 ở số 12 đường D400, Phường Tăng Nhơn Phú, TP.HCM; khám giờ hành chính 07:30 – 16:30 và có khám ngoài giờ sáng sớm thứ 2 – thứ 6.
+HOI_3: Phòng khám Ung bướu Medilabo mở cửa giờ nào?
+DAP_3: 06:00 – 19:00 từ thứ 2 đến thứ 7 và 06:00 – 12:00 chủ nhật; hotline 0938 524 133.
+SAN_PHAM: kinh-bao-ho-victor, kinh-mat-nam-g-style, kinh-mat-nu-oval, kinh-mat-retro-y2k, kinh-xuyen-dem-night-view, p-rrolexr, gala-21061, eyemedi-korea-metal-style
+LIEN_QUAN: bac-si-nguyen-duy-tri-chuyen-khoa-2-ung-buou-tphcm | BS.CKII Nguyễn Duy Trì – Chuyên gia Y học hạt nhân; phong-kham-ung-buou | Bác sĩ và phòng khám ung bướu tại TP.HCM; bac-si-gioi-dieu-tri-ung-buou-tuyen-giap-tai-tphcm | Bác sĩ giỏi điều trị ung bướu tuyến giáp tại TPHCM
+LINK_TRONG_BAI: BS.CKII Nguyễn Duy Trì là Phó Trưởng khoa → bac-si-nguyen-duy-tri-chuyen-khoa-2-ung-buou-tphcm; ung thư tuyến giáp → bac-si-gioi-dieu-tri-ung-buou-tuyen-giap-tai-tphcm; phòng khám ung bướu ngoài giờ → phong-kham-ung-buou
+LINK_VAO_TU: bac-si-nguyen-duy-tri-chuyen-khoa-2-ung-buou-tphcm, toplist-bac-si-phong-kham-ung-buou-uy-tin-dieu-tri-hieu-qua-tphcm, top-9-phong-kham-ung-buou-uy-tin-tai-quan-thu-duc-tphcm
+KIEM_TRA_TRUNG: không trùng slug; Jaccard tiêu đề cao nhất ~0,3 (bac-si-ung-buou); từ khóa chính "danh sách bác sĩ Bệnh viện Ung Bướu TPHCM cơ sở 2" chưa trang nào nhắm
+NGUON_ANH: ảnh Phòng khám Medilabo và BS Nguyễn Duy Trì do EYEMEDI cung cấp (đã dùng trên web)
+NGUON_THAM_KHAO: Thanh Niên (2023) – TS.BS Nguyễn Anh Khôi tái tạo lưỡi; Hello Bacsi – hồ sơ BS Phùng Thị Phương Chi; Tâm Anh – hồ sơ PGS.TS.BS Phạm Hùng Cường, TS.BS.CKII Phạm Xuân Dũng; Medpro – Bệnh viện Ung bướu cơ sở 2.
