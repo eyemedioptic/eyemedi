@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-25c';
+var POS_CODE_VERSION = '2026-12-27a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2428,6 +2428,7 @@ function posLeadClean_(it, old) {
   set('birth', clean_(it.birth, 20));
   ['product', 'odPow', 'osPow'].forEach(function (k) { if (it[k] !== undefined) o[k] = clean_(it[k], k === 'product' ? 200 : 20); });   // sản phẩm quan tâm, độ MP, độ MT
   if (it.nextAt !== undefined) o.nextAt = posLeadDay_(it.nextAt);
+  if (it.chans && typeof it.chans === 'object') { o.chans = {}; ['zalo', 'wa', 'tg'].forEach(function (k) { if (it.chans[k]) o.chans[k] = 1; }); }   // kênh khách đang dùng (NV đánh dấu)
   if (it.status !== undefined && POS_LEAD_ST[it.status]) o.status = it.status;
   if (it.buys) o.buys = posLeadBuys_((o.buys || []).concat(it.buys));
   if (!o.phone && !o.email) throw new Error('Cần số điện thoại hoặc email');
