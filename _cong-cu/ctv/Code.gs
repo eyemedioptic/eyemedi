@@ -2560,7 +2560,7 @@ API.posLeadConvert = function (r) {
   posPut_('lead', l, nv);
   return { lead: l, customer: posCustOk_(nv, c) ? c : null, created: created };
 };
-/* ---------- Lead Messenger (danh sách xuất từ Trung tâm khách hàng tiềm năng của Meta) ----------
+/* ---------- Meta Lead (danh sách xuất từ Trung tâm khách hàng tiềm năng của Meta) ----------
    File xuất chỉ có tên + ngày giờ, không có mã hội thoại. Nằm ở tab riêng LeadMess (không để trong PosData vì
    hàng chục nghìn dòng sẽ làm chậm mọi thao tác bán hàng). posMsgSync đọc danh sách hội thoại của Page đã nối ở
    Chát đa kênh, khớp theo tên, lưu tối đa 8 hội thoại gần ngày tạo lead nhất vào cột cands: [[link, lúc nhắn gần nhất], …]. */
