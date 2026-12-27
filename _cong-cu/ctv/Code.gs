@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-27c';
+var POS_CODE_VERSION = '2026-12-27d';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -2565,7 +2565,8 @@ API.posLeadConvert = function (r) {
    hàng chục nghìn dòng sẽ làm chậm mọi thao tác bán hàng). posMsgSync đọc danh sách hội thoại của Page đã nối ở
    Chát đa kênh, khớp theo tên, lưu tối đa 8 hội thoại gần ngày tạo lead nhất vào cột cands: [[link, lúc nhắn gần nhất], …]. */
 SHEETS.LeadMess = ['id', 'page', 'ch', 'name', 'created', 'stage', 'labels', 'phone', 'br', 'status', 'cared_at', 'cared_by', 'cands'];
-var POS_MSG_ST = { chua: 'Chưa nhắn', da: 'Đã nhắn', bo: 'Bỏ qua' }, POS_MSG_STAGE = ['tiep', 'du', 'dang', 'mua'];
+// chua = chưa làm gì, kb = đã kết bạn, da = đã nhắn tin, ca = cả hai, bo = bỏ qua. Đã thực hiện (xong) = kb, da hoặc ca
+var POS_MSG_ST = { chua: 1, kb: 1, da: 1, ca: 1, bo: 1 }, POS_MSG_XONG = { kb: 1, da: 1, ca: 1 }, POS_MSG_STAGE = ['tiep', 'du', 'dang', 'mua'];
 function posMsgSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName('LeadMess'), head = SHEETS.LeadMess;
   if (!sh) {
@@ -2596,7 +2597,7 @@ API.posMsgList = function (r) {
   var nv = posLeadAuth_(r), sh = posMsgSheet_(), ok = posMsgBrOk_(nv), C = SHEETS.LeadMess, ix = {};
   C.forEach(function (k, i) { ix[k] = i; });
   var q = posBkNorm_(r.q), page = String(r.page || ''), stage = String(r.stage || ''), st = String(r.st || ''), br = String(r.br || '');
-  var size = 100, off = Math.max(0, Number(r.off) || 0), pages = {}, n = { all: 0, chua: 0, da: 0, bo: 0 }, hit = [];
+  var size = 100, off = Math.max(0, Number(r.off) || 0), pages = {}, n = { all: 0, chua: 0, kb: 0, da: 0, ca: 0, bo: 0 }, hit = [];
   posMsgRead_(sh, 'id', 'cared_by').forEach(function (v, i) {
     if (!ok(v[ix.br]) || (br && br !== 'all' && String(v[ix.br]) !== br)) return;
     pages[v[ix.page]] = (pages[v[ix.page]] || 0) + 1;
@@ -2604,7 +2605,7 @@ API.posMsgList = function (r) {
     if (stage && String(v[ix.stage]) !== stage) return;
     if (q && posBkNorm_(v[ix.name] + ' ' + v[ix.phone]).indexOf(q) < 0) return;
     var s = String(v[ix.status] || 'chua'); n.all++; n[s] = (n[s] || 0) + 1;
-    if (st && s !== st) return;
+    if (st && (st === 'xong' ? !POS_MSG_XONG[s] : s !== st)) return;
     hit.push({ v: v, row: i + 2, t: Number(v[ix.created]) || 0 });
   });
   hit.sort(function (a, b) { return b.t - a.t; });
@@ -2640,7 +2641,7 @@ API.posMsgImport = function (r) {
   }
   return { added: add.length, same: same, invalid: bad };
 };
-// Ghi đã nhắn / bỏ qua / chưa nhắn; r.pick = link hội thoại nhân viên chọn khi có nhiều người trùng tên
+// Ghi đã kết bạn / đã nhắn / cả hai / bỏ qua / chưa làm; r.pick = link hội thoại nhân viên chọn khi có nhiều người trùng tên
 API.posMsgSet = function (r) {
   var nv = posLeadAuth_(r), sh = posMsgSheet_(), row = posMsgFind_(sh, r.id), ok = posMsgBrOk_(nv);
   if (!ok(sh.getRange(row, posMsgCol_('br')).getValue())) throw new Error('Lead này thuộc chi nhánh khác');
