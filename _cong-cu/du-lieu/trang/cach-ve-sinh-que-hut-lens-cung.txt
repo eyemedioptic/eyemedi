@@ -1,0 +1,35 @@
+TIEU_DE: Vệ sinh que hút lens cứng: lau gì, phơi ra sao, khi nào bỏ?
+TITLE: Cách vệ sinh que hút lens cứng và khi nào cần thay | EYEMEDI
+SLUG: cach-ve-sinh-que-hut-lens-cung
+TU_KHOA_CHINH: cách vệ sinh que hút lens cứng
+TU_KHOA_PHU: rửa que hút lens, que hút lens bị mốc, bao lâu thay que hút lens, lau que hút bằng cồn, bảo quản que tháo lens Ortho-K
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: có
+MO_TA_SEO: Cách vệ sinh que hút lens cứng: lau cồn 70% cả trong lẫn ngoài, phơi khô hẳn, cất hộp thoáng, không rửa nước máy. Xem lịch làm sạch và dấu hiệu phải bỏ que.
+NGAY_DANG: 2026-12-28
+DOAN_MO_DAU: Cách vệ sinh que hút lens cứng an toàn là lau bằng cồn isopropyl 70%, để bay hơi và khô hoàn toàn rồi mới dùng. Không rửa bằng nước máy. Lòng ống hút là chỗ ẩm, khó nhìn thấy, nên cần làm sạch cả bên trong chứ không chỉ đầu cao su.
+ANH_RIENG:
+anh-rieng/cach-ve-sinh-que-hut-lens-cung-1.jpg | Vệ sinh que hút lens cứng bằng cồn 70% – minh họa do EYEMEDI thiết kế
+anh-rieng/cach-ve-sinh-que-hut-lens-cung-2.jpg | Rửa tay bằng xà phòng trước khi lau que hút lens
+anh-rieng/cach-ve-sinh-que-hut-lens-cung-3.jpg | Khay ngâm lens để riêng cùng phụ kiện
+H2_1: Làm sạch que theo từng bước
+NOI_DUNG_1: <ol><li>Rửa tay bằng xà phòng, lau khô bằng khăn không xơ.</li><li>Lau đầu hút và thân que bằng miếng tẩm cồn 70%.</li><li>Với que rỗng, dùng chổi thật nhỏ thấm cồn làm sạch bên trong; tăm bông thường quá to.</li><li>Bóp vài lần đẩy hết dịch ra, đặt lên khăn giấy sạch.</li><li>Chờ khô hẳn, không còn mùi cồn rồi mới cất.</li></ol><p><b>Quan trọng:</b> cồn còn sót gây rát mắt và có thể ảnh hưởng tới lens. Vì vậy hãy vệ sinh <b>sau</b> khi tháo lens, đừng lau sát giờ dùng. Nếu tờ hướng dẫn của que ghi cách khác, làm theo hãng.</p>
+H2_2: Bao lâu lau một lần, bao lâu thay que?
+NOI_DUNG_2: <ul><li><b>Làm sạch:</b> một trung tâm mắt ở Mỹ (OHSU Casey) hướng dẫn 2–3 lần mỗi tuần cho dụng cụ của lens củng mạc; dùng hằng ngày thì lau sau mỗi lần càng tốt.</li><li><b>Thay mới:</b> nơi này khuyên 2–3 tháng, còn hướng dẫn của một hãng que ghi 6 tháng. Hãy hỏi nơi cấp lens để chọn mốc phù hợp.</li><li><b>Bỏ ngay:</b> cao su cứng, nứt, dính, đổi màu; có đốm đen, mùi lạ; hoặc vừa bị nhiễm trùng mắt.</li></ul><p>Tiện nhất là ghi ngày mở lên hộp và thay cùng dịp với <a href="/bao-lau-thay-khay-ngam-lens-cung.html">khay ngâm lens cứng</a>.</p>
+H2_3: Những lỗi khiến que thành ổ bẩn
+NOI_DUNG_3: <ul><li>Rửa vòi nước rồi cất khi còn ướt.</li><li>Đậy hộp kín lúc que chưa khô; nên dùng hộp có lỗ thoáng.</li><li>Để que trong phòng tắm, chung cốc bàn chải.</li><li>Dùng chung que giữa anh chị em trong nhà.</li><li>Lấy dung dịch đã ngâm lens để rửa que.</li></ul><p>Que sạch nhưng thao tác sai vẫn gây hại: không chạm đầu hút trực tiếp lên mắt, xem lại <a href="/cach-dung-que-hut-lens-cung.html">các bước tháo lens bằng que</a>. Mắt đỏ, đau, nhìn mờ thì ngừng đeo và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Không chắc que đang dùng còn an toàn không? Mang que và khay đến EYEMEDI để được xem giúp. Hotline 0967 190 005.
+HOI_1: Luộc que hút lens cứng bằng nước sôi được không?
+DAP_1: Không nên nếu hãng không cho phép. Nhiệt cao có thể làm cao su biến dạng, giảm lực hút; hơi nước còn đọng lại trong lòng ống.
+HOI_2: Dùng oxy già ngâm lens để làm sạch que hút được không?
+DAP_2: Có nơi chấp nhận lau dụng cụ bằng hydrogen peroxide. Tuy vậy phải để khô hẳn, và tuyệt đối không để oxy già chưa trung hòa dính vào lens hay mắt.
+HOI_3: Que đặt lens và que tháo lens có vệ sinh giống nhau không?
+DAP_3: Về cơ bản giống: lau cồn, phơi khô, cất thoáng. Hãy đánh dấu riêng vì hai loại có lực hút khác nhau, dùng nhầm dễ khó nhả lens.
+SAN_PHAM: pk-khan-lau-a03, panda-tr90, miusen-tr88095, da-trong-dat-theo-yeu-cau, eyemedi-korea-metal-style, da-trong-156-photo-gray, eye-coffret-rich-make, da-trong-158-kts-vien
+LIEN_QUAN: bo-phu-kien-bao-quan-lens-cung | Bộ phụ kiện bảo quản lens cứng; di-du-lich-mang-lens-cung-the-nao | Mang lens cứng khi du lịch; nuoc-cat-trang-lens-cung-duoc-khong | Nước cất tráng lens cứng?
+LINK_TRONG_BAI: khay ngâm lens cứng → bao-lau-thay-khay-ngam-lens-cung; các bước tháo lens bằng que → cach-dung-que-hut-lens-cung
+LINK_VAO_TU: cach-dung-que-hut-lens-cung, bao-lau-thay-khay-ngam-lens-cung, di-du-lich-mang-lens-cung-the-nao
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài bao-lau-thay-khay-ngam-lens-cung (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài ortho-k-dung-oxy-gia-hay-dung-dich-da-nang (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: OHSU Casey Eye Institute – Scleral lens care (https://www.ohsu.edu/casey-eye-institute/scleral-lens-care-instructions); DryEyeShop – DMV scleral cup (https://dryeyeshop.com/blogs/news/whats-lurking-deep-down-inside-your-dmv-scleral-cup); Moorfields Eye Hospital – Care of RGP lenses (https://moorfields.nhs.uk/for-patients/visual-aids/contact-lenses/care-of-your-rigid-gas-permeable-contact-lenses)

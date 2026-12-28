@@ -1,0 +1,35 @@
+TIEU_DE: Đeo lens cận có bị tăng độ không? Nghiên cứu nói gì
+TITLE: Đeo lens cận có bị tăng độ không? Sự thật cần biết | EYEMEDI
+SLUG: deo-lens-can-co-bi-tang-do-khong
+TU_KHOA_CHINH: đeo lens cận có bị tăng độ không
+TU_KHOA_PHU: đeo kính áp tròng có tăng độ cận, đeo lens nhiều có hại mắt, lens cận và kính gọng, độ lens thấp hơn độ kính, đeo lens nhìn mờ dần
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Đeo lens cận có bị tăng độ không? Nghiên cứu ở trẻ 8–11 tuổi cho thấy lens mềm không làm cận tiến triển đáng kể so với kính gọng. Xem vì sao mắt vẫn mờ đi.
+NGAY_DANG: 2026-12-28
+DOAN_MO_DAU: Đeo lens cận có bị tăng độ không? Theo bằng chứng hiện có, lens mềm đúng độ không khiến cận nặng thêm một cách đáng kể so với kính gọng. Độ vẫn có thể tăng do tuổi, do bẩm sinh và do thói quen nhìn gần, dù bạn đeo loại kính nào.
+ANH_RIENG:
+anh-rieng/deo-lens-can-co-bi-tang-do-khong-1.jpg | So sánh độ cận tăng sau 3 năm giữa kính gọng và lens mềm – minh họa do EYEMEDI thiết kế
+anh-rieng/deo-lens-can-co-bi-tang-do-khong-2.jpg | Cầm vỉ kính áp tròng bên bồn rửa
+anh-rieng/deo-lens-can-co-bi-tang-do-khong-3.jpg | Bảng đo thị lực phát sáng
+H2_1: Nghiên cứu so lens với kính gọng
+NOI_DUNG_1: <p>Thử nghiệm ACHIEVE chia ngẫu nhiên 484 trẻ 8–11 tuổi thành hai nhóm, một nhóm đeo lens mềm, một nhóm đeo kính gọng, theo dõi 3 năm. Nhóm lens tăng nhiều hơn khoảng 0,2 độ, mức được đánh giá là không có ý nghĩa lâm sàng; chiều dài mắt không khác biệt đáng kể. Nghiên cứu này do một hãng lens tài trợ.</p><p>Một nghiên cứu theo dõi khác (nhóm COMET) cũng ghi nhận chênh lệch nhỏ sau hai năm. Các kết quả này nói về trẻ em và lens mềm thông thường, không phải lens kiểm soát cận thị.</p>
+H2_2: Vì sao đeo lens lại thấy mờ dần?
+NOI_DUNG_2: <ul><li><b>Độ cận tăng tự nhiên:</b> hay gặp ở tuổi đi học, khi nhãn cầu còn dài ra.</li><li><b>Lens sai độ, sai độ cong:</b> mỏi mắt, nhìn lúc rõ lúc mờ.</li><li><b>Có loạn nhưng đeo lens cầu:</b> hình nhòe; bạn có thể cần <a href="/kinh-ap-trong-loan-thi-toric-la-gi.html">lens dành cho mắt loạn</a>.</li><li><b>Khô mắt, lens đóng cặn:</b> mờ tăng dần về chiều, chớp mắt thì rõ lại đôi chút.</li><li><b>Viêm giác mạc:</b> mờ kèm đỏ, đau, chói. Đây là tình huống phải khám gấp.</li></ul>
+H2_3: Đeo lens thế nào cho an toàn?
+NOI_DUNG_3: <ol><li>Đo mắt định kỳ, khoảng mỗi năm một lần hoặc theo lịch bác sĩ hẹn.</li><li>Đo riêng độ lens, không chép nguyên độ kính gọng.</li><li>Rửa tay trước khi chạm lens, thay dung dịch mới mỗi lần, thay khay định kỳ.</li><li>Tháo lens trước khi ngủ, không đeo quá số giờ được hướng dẫn.</li><li>Xen kẽ <a href="/nen-chon-lens-1-ngay-hay-lens-1-thang.html">ngày đeo lens</a> với ngày đeo kính gọng.</li></ol><p>Trẻ đang tăng độ nhanh cần được bác sĩ tư vấn <a href="/can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat.html">cách kiểm soát cận thị</a>. Đỏ, đau, nhìn mờ thì tháo lens và đi khám ngay. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đo lại độ kính gọng và độ lens tại EYEMEDI, miễn phí đo thị lực. Đặt lịch hoặc gọi 0967 190 005.
+HOI_1: Độ lens thấp hơn độ kính gọng có phải là đeo thiếu độ?
+DAP_1: Thường không. Lens nằm sát mắt nên người cận từ khoảng 4 độ trở lên hay cần độ lens thấp hơn. Người đo sẽ quy đổi, bạn đừng tự giảm.
+HOI_2: Cố ý đeo lens thấp độ có giúp cận chậm lại không?
+DAP_2: Không nên. Đeo thiếu độ khiến nhìn mờ, mỏi mắt và chưa được chứng minh là làm chậm cận. Hãy dùng đúng độ và hỏi bác sĩ về phương pháp kiểm soát cận.
+HOI_3: Tháo lens ra nhìn mờ hơn trước có phải đã tăng độ?
+DAP_3: Chưa chắc. Mắt vừa quen nhìn rõ nên thấy mờ hơn, hoặc mắt đang khô. Nghỉ lens một lúc rồi đo lại độ mới kết luận được.
+SAN_PHAM: lens-can-loan, eye-coffret-sheer-make, eye-coffret-base-make, trong-156-uv420-blue-cut, eyemedi-korea-metal-style, p-rrolexr, da-trong-158-kts-vien, vidic-8840
+LIEN_QUAN: deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao | Đeo lens bị khô mắt; lens-cung-khac-lens-mem-the-nao | Lens cứng khác lens mềm; deo-kinh-can-co-bi-loi-mat-khong | Đeo kính cận có bị lồi mắt?
+LINK_TRONG_BAI: lens dành cho mắt loạn → kinh-ap-trong-loan-thi-toric-la-gi; ngày đeo lens → nen-chon-lens-1-ngay-hay-lens-1-thang; cách kiểm soát cận thị → can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat
+LINK_VAO_TU: kinh-ap-trong-loan-thi-toric-la-gi, deo-kinh-can-co-bi-loi-mat-khong, nen-chon-lens-1-ngay-hay-lens-1-thang
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài han-su-dung-kinh-ap-trong-xem-o-dau (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài bao-lau-nen-thay-kinh-can-mot-lan (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Healio – ACHIEVE study (https://www.healio.com/news/ophthalmology/20120331/study-shows-soft-contact-lens-wear-does-not-increase-myopia-in-children); Marsh-Tootle 2009, COMET (https://pmc.ncbi.nlm.nih.gov/articles/PMC4141039); Bệnh viện Tâm Anh – Đeo lens cận có bị tăng độ không (https://tamanhhospital.vn/deo-lens-can-co-bi-tang-do-khong/)

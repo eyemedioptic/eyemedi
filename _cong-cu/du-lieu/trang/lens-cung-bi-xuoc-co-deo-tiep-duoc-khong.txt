@@ -1,0 +1,35 @@
+TIEU_DE: Lens cứng bị xước, mẻ cạnh có đeo tiếp được không?
+TITLE: Lens cứng bị xước, mẻ có đeo tiếp được không? | EYEMEDI
+SLUG: lens-cung-bi-xuoc-co-deo-tiep-duoc-khong
+TU_KHOA_CHINH: lens cứng bị xước có đeo tiếp được không
+TU_KHOA_PHU: Ortho-K bị xước, lens cứng bị mẻ, lens cứng bị rơi, đánh bóng lens cứng, khi nào thay lens Ortho-K, kính RGP bị trầy
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Lens cứng bị xước có đeo tiếp được không? Mẻ, nứt thì ngừng ngay; xước mờ phải mang kiểm tra. Xem cách soi lens, việc cần làm khi lỡ rơi và mẹo tránh trầy.
+NGAY_DANG: 2026-12-28
+DOAN_MO_DAU: Lens cứng bị xước có đeo tiếp được không còn tùy vết. Lens mẻ, nứt hoặc sắc cạnh thì ngừng đeo ngay. Vết xước mờ trên bề mặt cũng nên để nơi cấp lens soi bằng kính hiển vi rồi mới quyết định, vì mắt thường khó thấy hết.
+ANH_RIENG:
+anh-rieng/lens-cung-bi-xuoc-co-deo-tiep-duoc-khong-1.jpg | Lens cứng bị xước, mẻ cạnh – minh họa do EYEMEDI thiết kế
+anh-rieng/lens-cung-bi-xuoc-co-deo-tiep-duoc-khong-2.jpg | Khay ngâm lens chia bên trái, bên phải
+anh-rieng/lens-cung-bi-xuoc-co-deo-tiep-duoc-khong-3.jpg | Cận cảnh giác mạc và lòng đen
+H2_1: Soi lens tại nhà trước mỗi lần đeo
+NOI_DUNG_1: <ol><li>Rửa tay, lau khô, đứng dưới đèn sáng.</li><li>Đặt lens lên đầu ngón tay, xoay chậm và nhìn hết vòng cạnh.</li><li>Cạnh gợn, khuyết hoặc có đường nứt: <b>bỏ riêng, không đeo</b>.</li><li>Bề mặt có vệt: chà với dung dịch rửa rồi soi lại. Vệt mất đi là cặn, còn nguyên có thể là xước.</li></ol><p>Màng trắng đục khắp mặt lens thường do chất cặn, khi đó hãy xem <a href="/cach-tay-protein-lens-cung.html">quy trình tẩy protein</a> thay vì chà mạnh.</p>
+H2_2: Lỡ làm rơi hoặc nghi lens hỏng: làm gì?
+NOI_DUNG_2: <p>Lens cứng rơi xuống bàn, sàn thì đừng kéo lê. Làm ướt đầu ngón tay bằng dung dịch, chạm nhẹ vào giữa lens để nhấc lên. Sau đó rửa, khử khuẩn đủ giờ theo nhãn và soi lại cạnh; không tráng nước máy rồi đeo ngay.</p><ul><li><b>Đeo vào thấy cộm, nhói:</b> tháo ra, làm sạch, kiểm tra lại. Vẫn đau thì ngừng dùng chiếc đó.</li><li><b>Mắt đỏ, đau, chói, nhìn mờ:</b> tháo lens, đi khám ngay và mang lens theo.</li><li><b>Chờ lens mới:</b> đeo kính gọng, không đeo tạm lens mẻ.</li></ul>
+H2_3: Thói quen giúp lens ít trầy
+NOI_DUNG_3: <ul><li>Trải khăn mềm, sạch lên bàn và đậy lỗ thoát nước trước khi thao tác.</li><li>Lấy lens bằng đầu ngón tay, không cạy bằng móng, không kéo lens dọc thành khay.</li><li>Chà bằng lòng bàn tay hoặc đầu ngón, không dùng khăn giấy thô, kem đánh răng.</li><li>Tháo bằng que thì theo <a href="/cach-dung-que-hut-lens-cung.html">cách dùng que hút lens</a>, để riêng khay trái và phải.</li></ul><p>Không tự đánh bóng lens. Với Ortho-K, mặt trong được thiết kế theo giác mạc từng người, mài sai sẽ hỏng tác dụng. Lịch thay lens do nơi theo dõi quyết định. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Cần hỏi về khay, que hút và dung dịch cho lens cứng? Gọi EYEMEDI 0967 190 005 hoặc ghé cửa hàng 08:30 – 21:30.
+HOI_1: Chỉ một bên lens Ortho-K bị mẻ thì có phải làm lại cả cặp?
+DAP_1: Thường có thể đặt lại riêng bên hỏng theo thông số đang lưu. Nơi theo dõi sẽ khám, đo lại giác mạc rồi cho biết giữ nguyên hay chỉnh thông số.
+HOI_2: Nghỉ đeo Ortho-K vài đêm chờ lens mới có sao không?
+DAP_2: Giác mạc trở dần về dạng cũ nên ban ngày sẽ mờ lại. Hãy báo bác sĩ để biết nên đeo kính gọng độ nào trong thời gian chờ.
+HOI_3: Vết xước trên lens cứng có làm nhiễm trùng mắt không?
+DAP_3: Vết xước là chỗ cặn và vi khuẩn dễ bám, còn cạnh mẻ có thể làm trầy giác mạc. Vì vậy nên đưa lens đi kiểm tra sớm, đừng cố đeo.
+SAN_PHAM: pk-hop-kinh-eyemedi, baby-2212, trong-perfect-uv-u6, panda-tr90, p-sufiar-2804, pk-nuoc-xit-ao, kinh-mat-retro-y2k, da-trong-156-photo-gray
+LIEN_QUAN: bao-lau-thay-khay-ngam-lens-cung | Bao lâu thay khay lens cứng; nuoc-ngam-kinh-ap-trong-cung | Nước ngâm kính áp tròng cứng; kinh-ap-trong-cung-ortho-k-la-gi | Ortho-K là gì, ai nên đeo?
+LINK_TRONG_BAI: quy trình tẩy protein → cach-tay-protein-lens-cung; cách dùng que hút lens → cach-dung-que-hut-lens-cung
+LINK_VAO_TU: cach-tay-protein-lens-cung, kinh-ap-trong-cung-ortho-k-la-gi, lens-cung-khac-lens-mem-the-nao
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài han-su-dung-kinh-ap-trong-xem-o-dau (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài nuoc-cat-trang-lens-cung-duoc-khong (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Oxford University Hospitals – RGP lenses (https://www.ouh.nhs.uk/media/5endzedl/112306lenses.pdf); Moorfields Eye Hospital – Care of RGP lenses (https://moorfields.nhs.uk/for-patients/visual-aids/contact-lenses/care-of-your-rigid-gas-permeable-contact-lenses); Royal Berkshire NHS (https://royalberkshire.nhs.uk/media/1o2df2fk/rigid-gas-permeable-contact-lens-care_jan25.pdf)

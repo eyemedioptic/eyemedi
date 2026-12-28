@@ -1,0 +1,35 @@
+TIEU_DE: Kính bị mờ hơi nước khi đeo khẩu trang: 6 cách xử lý
+TITLE: Kính bị mờ khi đeo khẩu trang: 6 cách xử lý nhanh | EYEMEDI
+SLUG: kinh-bi-mo-khi-deo-khau-trang
+TU_KHOA_CHINH: kính bị mờ khi đeo khẩu trang
+TU_KHOA_PHU: kính cận bị hấp hơi, chống mờ kính khi đeo khẩu trang, xịt chống mờ kính, kính đọng hơi nước, đeo khẩu trang không mờ kính
+DANH_MUC: Kiến thức mắt
+SLUG_DANH_MUC: kien-thuc-mat
+Y_KHOA: không
+MO_TA_SEO: Kính bị mờ khi đeo khẩu trang vì hơi thở ấm thoát lên tròng lạnh. Xem 6 cách bịt khe hở, chỉnh gọng, dùng xịt chống mờ và những thứ không nên bôi lên tròng.
+NGAY_DANG: 2026-12-28
+DOAN_MO_DAU: Kính bị mờ khi đeo khẩu trang là do hơi thở ấm lọt qua mép trên, gặp mặt tròng mát hơn rồi đọng thành sương. Cách hiệu quả nhất là bịt kín khe ở sống mũi, sau đó mới tính đến xịt chống mờ hay chỉnh gọng.
+ANH_RIENG:
+anh-rieng/kinh-bi-mo-khi-deo-khau-trang-1.jpg | Người phụ nữ đeo kính cận và khẩu trang y tế
+anh-rieng/kinh-bi-mo-khi-deo-khau-trang-2.jpg | Mép khẩu trang nằm dưới gọng kính
+anh-rieng/kinh-bi-mo-khi-deo-khau-trang-3.jpg | Tròng kính nhìn gần dưới ánh sáng tự nhiên
+H2_1: Bịt khe hở ở mép trên khẩu trang
+NOI_DUNG_1: <ol><li><b>Ép nẹp mũi:</b> dùng hai ngón tay miết thanh kim loại theo sống mũi, không bẻ gập ở giữa.</li><li><b>Đặt kính đè lên khẩu trang:</b> kéo khẩu trang lên cao, che kín mũi miệng rồi mới đeo kính, để gọng giữ mép vải.</li><li><b>Lót khăn giấy:</b> gấp một dải nhỏ đặt dưới mép trên để thấm hơi ẩm.</li></ol><p>Khẩu trang quá rộng thì vặn chéo dây đeo tai một vòng hoặc đổi cỡ nhỏ hơn. Loại vải không có nẹp mũi gần như luôn để hơi thoát lên mắt.</p>
+H2_2: Chỉnh kính và dùng xịt chống mờ
+NOI_DUNG_2: <ol start="4"><li><b>Nhích kính ra trước một chút</b> khi đang ngồi yên để không khí lưu thông. Không làm vậy lúc chạy xe vì dễ nhìn lệch tâm tròng.</li><li><b>Nhờ tiệm chỉnh ve mũi, càng kính</b> cho hợp với khẩu trang hay dùng.</li><li><b>Dùng xịt hoặc khăn chống mờ</b> ghi rõ hợp với tròng có lớp phủ. Tác dụng chỉ tạm thời, cần dùng lại theo nhãn.</li></ol><p>Tròng bám dầu, dấu tay trông càng mờ hơn, nên hãy <a href="/cach-ve-sinh-kinh-mat-dung-cach.html">rửa kính đúng cách</a> trước khi xịt.</p>
+H2_3: Đừng bôi những thứ này lên tròng
+NOI_DUNG_3: <ul><li><b>Kem đánh răng:</b> có hạt mài, dễ làm xước.</li><li><b>Giấm, nước rửa tay khô:</b> có thể ăn vào lớp phủ.</li><li><b>Nước bọt:</b> mất vệ sinh, để lại vệt.</li><li><b>Nước rửa chén bôi làm màng chống mờ:</b> hiệp hội khúc xạ Anh (AOP) khuyên tránh vì có thể làm hỏng dần lớp chống phản quang.</li></ul><p>Đang chạy xe mà kính mờ đột ngột, hãy giảm tốc, tấp vào lề rồi mới lau; đừng vừa lái vừa chùi bằng tay. Nếu tròng mờ cả khi không đeo khẩu trang, có thể <a href="/trong-kinh-bi-ran-lop-phu.html">lớp phủ đã rạn</a> và cần thay.</p>
+LOI_KEU_GOI: Ghé EYEMEDI để được chỉnh ve mũi, càng kính và tư vấn nước vệ sinh hợp với lớp phủ tròng bạn đang dùng.
+HOI_1: Có tròng kính chống mờ sẵn không?
+DAP_1: Có loại tròng phủ chống đọng sương từ nhà sản xuất, nhưng phải đặt khi làm tròng mới. Hãy hỏi trước loại đang có và cách chăm sóc riêng của lớp phủ.
+HOI_2: Vì sao từ phòng lạnh bước ra đường kính cũng mờ?
+DAP_2: Tròng còn lạnh gặp không khí nóng ẩm nên hơi nước đọng lại. Chờ một lát cho tròng ấm lên rồi thấm khô, đừng chà mạnh khi còn bụi.
+HOI_3: Đeo lens thay kính để khỏi mờ được không?
+DAP_3: Lens không bị mờ vì khẩu trang, nhưng chỉ nên dùng khi mắt khỏe, đã được đo và biết vệ sinh lens. Vẫn cần mang theo kính gọng dự phòng.
+SAN_PHAM: pk-nuoc-xit-ao, pk-khan-lau-a03, trong-phu-vang-156, pk-dem-mui-silicon, vidic-ems, panda-tr90, p-rrolexr, swallow-s12019
+LIEN_QUAN: bao-lau-nen-thay-kinh-can-mot-lan | Bao lâu nên thay kính cận?; gong-kinh-bi-rong-tuot-mui | Kính bị tuột xuống mũi; hop-kinh-bi-am-moc-hap-hoi | Hộp kính bị hấp hơi, ẩm mốc
+LINK_TRONG_BAI: rửa kính đúng cách → cach-ve-sinh-kinh-mat-dung-cach; lớp phủ đã rạn → trong-kinh-bi-ran-lop-phu
+LINK_VAO_TU: cach-ve-sinh-kinh-mat-dung-cach, bao-lau-nen-thay-kinh-can-mot-lan
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/a-woman-wearing-a-face-mask-and-glasses-fD2lPVDiEpY; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/close-up-of-man-wearing-glasses-and-face-mask-odKLmCn7Mt8; ảnh 3 đã dùng ở bài trong-kinh-bi-ran-lop-phu (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: AAO – Face masks and foggy glasses (https://www.aao.org/eye-health/tips-prevention/face-mask-foggy-glasses-coronavirus-covid); University of Utah Health (https://healthcare.utah.edu/healthfeed/postings/2020/06/foggy-glasses-face-masks.php); AOP (https://www.aop.org.uk/our-voice/media-centre/press-releases/2020/07/16/optometrists-advise-how-to-wear-glasses-with-face-masks-to-prevent-fogging); Warby Parker (https://www.warbyparker.com/learn/how-to-keep-glasses-from-fogging)

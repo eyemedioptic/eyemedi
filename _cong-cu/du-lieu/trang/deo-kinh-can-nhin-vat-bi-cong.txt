@@ -1,0 +1,35 @@
+TIEU_DE: Đeo kính cận nhìn vật bị cong: do kính hay do mắt?
+TITLE: Đeo kính cận nhìn vật bị cong: do kính hay mắt? | EYEMEDI
+SLUG: deo-kinh-can-nhin-vat-bi-cong
+TU_KHOA_CHINH: đeo kính cận nhìn vật bị cong
+TU_KHOA_PHU: kính cận bị méo hình, đeo kính mới thấy sàn nhà cong, nhìn đường thẳng bị cong, kính cận độ cao bị méo rìa, kính mới bị méo
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Đeo kính cận nhìn vật bị cong ở rìa thường do tròng độ cao, kính mới. Xem cách thử từng mắt để phân biệt lỗi kính với bệnh võng mạc và khi nào đi khám.
+NGAY_DANG: 2026-12-28
+DOAN_MO_DAU: Đeo kính cận nhìn vật bị cong nhẹ ở rìa, nhất là vài ngày đầu đeo kính mới, thường do đặc tính của tròng cận và sẽ giảm khi quen. Nếu đường thẳng cong ngay chính giữa hoặc chỉ ở một mắt, bạn cần đi khám sớm.
+ANH_RIENG:
+anh-rieng/deo-kinh-can-nhin-vat-bi-cong-1.jpg | Cầm kính cận soi nền gạch để xem đường thẳng có bị cong không
+anh-rieng/deo-kinh-can-nhin-vat-bi-cong-2.jpg | Nhìn bảng thị lực qua tròng kính
+anh-rieng/deo-kinh-can-nhin-vat-bi-cong-3.jpg | Kính cận gọng đen trên mặt bàn gỗ
+H2_1: Vì sao tròng cận làm cong đường thẳng?
+NOI_DUNG_1: <p>Tròng cận mỏng ở giữa, dày ở rìa nên thu nhỏ hình, và rìa thu nhỏ nhiều hơn tâm. Vì vậy khung cửa, gạch lát nhìn qua mép kính hơi phình ra. Hiện tượng rõ hơn khi:</p><ul><li>Độ cận cao hoặc vừa tăng nhiều độ.</li><li>Đổi sang gọng to, gọng ôm cong hay vật liệu tròng khác.</li><li>Kính ngồi xa mắt, bị lệch hoặc <a href="/dau-hieu-kinh-bi-lech-tam.html">cắt lệch tâm</a>.</li></ul>
+H2_2: Thử tại nhà: lỗi do kính hay do mắt?
+NOI_DUNG_2: <ol><li>Đeo kính, đứng nhìn ô gạch hoặc khung cửa sổ.</li><li>Che một mắt, nhìn vào một điểm ở chính giữa, rồi đổi bên.</li><li>Nhìn lại bằng chiếc kính cũ.</li></ol><p><b>Cong ở rìa, cả hai mắt, kính cũ thì thẳng:</b> khả năng cao do kính mới. <b>Cong, mờ hoặc có vùng tối ngay chỗ đang nhìn, đổi kính vẫn vậy:</b> có thể liên quan đến võng mạc, hãy gặp bác sĩ mắt ngay. Cách thử này chỉ để định hướng, không loại trừ được bệnh.</p>
+H2_3: Làm gì để bớt cong?
+NOI_DUNG_3: <ul><li>Đeo đều mỗi ngày, xoay đầu thay vì liếc qua mép tròng.</li><li>Chưa quen thì chưa lái xe, cẩn thận khi xuống cầu thang.</li><li>Nhờ tiệm chỉnh ve mũi, càng để kính ngồi gần mắt và cân hơn.</li><li>Lần sau chọn gọng nhỏ, tròng nằm giữa mắt; độ cao nên hỏi <a href="/trong-kinh-phi-cau-la-gi.html">tròng phi cầu</a>.</li></ul><p>Phần lớn người đeo quen trong vài ngày. Quá hai tuần vẫn thấy cong, hoặc kèm nhức đầu, chóng mặt, hãy mang kính đi đo lại độ và tâm. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mang cả kính cũ lẫn kính mới đến EYEMEDI để được đo lại độ, kiểm tra tâm tròng và chỉnh gọng. Hotline 0967 190 005.
+HOI_1: Người loạn thị đeo kính mới thấy sàn nhà nghiêng có phải do cắt sai không?
+DAP_1: Chưa chắc. Độ loạn hoặc trục loạn thay đổi cũng làm mặt sàn như nghiêng lúc đầu. Nếu sau hai tuần không bớt, nên kiểm tra lại độ, trục và tâm tròng.
+HOI_2: Đeo lens có hết bị cong rìa như kính gọng không?
+DAP_2: Thường ít hơn nhiều vì lens nằm sát mắt và di chuyển theo mắt. Tuy vậy lens cần đo, thử và chăm sóc riêng, không phải ai cũng hợp.
+HOI_3: Độ cận thấp có bị cong hình không?
+DAP_3: Có thể nhưng thường rất nhẹ. Cận thấp mà thấy cong rõ thì nên kiểm tra kính có bị vênh, lắp ngược hay lệch tâm, rồi khám mắt nếu kính vẫn chuẩn.
+SAN_PHAM: trong-160-as-blue-control, trong-167-blue-protect, trong-174-blue-protect, swallow-s12019, ventor-g, miusen-tr88095, pk-boc-cang-silicon, eyemedi-korea-metal-style
+LIEN_QUAN: deo-kinh-loan-thi-bi-chong-mat | Đeo kính loạn thị bị chóng mặt; cach-doc-don-kinh-can-sph-cyl-axis | Cách đọc đơn kính cận; chiet-suat-trong-kinh-nen-chon-loai-nao | Chọn chiết suất tròng kính
+LINK_TRONG_BAI: cắt lệch tâm → dau-hieu-kinh-bi-lech-tam; tròng phi cầu → trong-kinh-phi-cau-la-gi
+LINK_VAO_TU: trong-kinh-phi-cau-la-gi, dau-hieu-kinh-bi-lech-tam
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/person-holding-black-framed-eyeglasses-Fd5J-1A2Ilw; ảnh 2 đã dùng ở bài can-thi-deo-kinh-loi-hay-lom (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài deo-kinh-can-co-bi-loi-mat-khong (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Lens.com – Barrel distortion (https://www.lens.com/what-is/what-is-barrel-distortion/); Nhà thuốc Long Châu – Đeo kính cận nhìn vật bị cong (https://nhathuoclongchau.com.vn/bai-viet/deo-kinh-can-nhin-vat-bi-cong-la-bi-gi-co-cach-nao-khac-phuc-hay-khong.html); AAO – Wavy Amsler grid (https://www.aao.org/eye-health/ask-ophthalmologist-q/wavy-amsler-grid); AAO – Amsler grid daily test (https://www.aao.org/eye-health/tips-prevention/facts-about-amsler-grid-daily-vision-test)

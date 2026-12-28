@@ -1,0 +1,35 @@
+TIEU_DE: Ve mũi kính bị vàng, đóng xanh: nên rửa hay thay mới?
+TITLE: Ve mũi kính bị vàng: nên rửa sạch hay thay mới? | EYEMEDI
+SLUG: ve-mui-kinh-bi-vang-lam-sao
+TU_KHOA_CHINH: ve mũi kính bị vàng
+TU_KHOA_PHU: đệm mũi kính bị ố vàng, miếng lót mũi kính bị xanh, thay ve mũi kính, đệm mũi silicon, gọng kính đóng ten xanh
+DANH_MUC: Gọng kính cận
+SLUG_DANH_MUC: gong-kinh-can-nam
+Y_KHOA: có
+MO_TA_SEO: Ve mũi kính bị vàng do dầu da, mồ hôi; lớp xanh là gỉ đồng từ gọng. Xem cách rửa an toàn, dấu hiệu phải thay, loại ve nên chọn và giá đệm mũi silicon.
+NGAY_DANG: 2026-12-28
+DOAN_MO_DAU: Ve mũi kính bị vàng thường không rửa trắng lại được, vì vật liệu đã ngấm dầu da và lão hóa. Lớp bẩn hoặc gỉ xanh bám ngoài thì lau sạch được. Ve đã ngả màu, cứng hoặc lệch thì thay mới vừa nhanh vừa ít tốn kém.
+ANH_RIENG:
+anh-rieng/ve-mui-kinh-bi-vang-lam-sao-1.jpg | Đệm mũi trên gọng kính kim loại vàng nhìn gần
+anh-rieng/ve-mui-kinh-bi-vang-lam-sao-2.jpg | Gọng kính kim loại có hai ve mũi rời
+anh-rieng/ve-mui-kinh-bi-vang-lam-sao-3.jpg | Gọng kính trong đặt trên nền sáng
+H2_1: Vàng và xanh là hai chuyện khác nhau
+NOI_DUNG_1: <ul><li><b>Ngả vàng đều:</b> ve nhựa, silicon tiếp xúc lâu ngày với mồ hôi, dầu da, mỹ phẩm.</li><li><b>Đóng xanh quanh chân ve:</b> đồng trong hợp kim gọng gặp mồ hôi, hơi ẩm rồi bị ăn mòn. Đây là gỉ kim loại, không phải nấm mốc.</li><li><b>Bẩn nâu đen ở khe:</b> bụi trộn với da chết và kem nền.</li></ul><p>Vết xanh dính trên da rửa là trôi. Riêng da mũi nổi mẩn đỏ, ngứa đúng chỗ chạm kim loại thì có thể do dị ứng niken, nên hỏi bác sĩ da liễu.</p>
+H2_2: Rửa ve mũi thế nào cho sạch mà không hại tròng?
+NOI_DUNG_2: <ol><li>Nhỏ chút xà phòng dịu nhẹ lên ngón tay ướt, xoa hai mặt ve.</li><li>Dùng bàn chải lông mềm quét khe giữa ve và chân ve, tránh chạm tròng.</li><li>Xả nước mát, thấm khô bằng khăn sạch.</li></ol><p>Khăn tẩm cồn chỉ nên chấm riêng lên ve, vì cồn mạnh có thể làm hỏng lớp phủ của tròng. Lau ve vài ngày một lần giúp lớp xanh khó tích lại. Nếu thân gọng cũng loang màu, xem <a href="/gong-kinh-bi-o-trang-bac-mau.html">cách xử lý gọng bị ố, bạc màu</a>.</p>
+H2_3: Khi nào phải thay, thay loại nào?
+NOI_DUNG_3: <p>Nên thay khi ve ngả vàng đậm, cứng, nứt, rơi mất một bên hoặc khiến kính ngồi lệch. Có ba kiểu gắn: bắt ốc, bấm và trượt; mua sai kiểu sẽ không lắp được.</p><ul><li><b>Silicon:</b> mềm, bám mũi, hợp da nhạy cảm nhưng dễ ngả màu.</li><li><b>Nhựa cứng:</b> dễ lau, kém êm hơn.</li></ul><p>EYEMEDI bán <a href="/phu-kien-mat-kinh.html">đệm mũi silicon</a> giá tham khảo 25.000đ; thay ve mũi cũng nằm trong <a href="/che-do-bao-hanh.html">quyền lợi bảo hành gọng</a>. Hãy mang kính theo để thử đúng cỡ. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mang gọng đến EYEMEDI để được xem chân ve, thay đệm mũi đúng cỡ và cân lại kính. Mở cửa 08:30 – 21:30 hằng ngày.
+HOI_1: Có nên tự thay ve mũi kính tại nhà không?
+DAP_1: Được nếu là loại bắt ốc và bạn có tua vít nhỏ. Ốc rất dễ rơi, vặn quá tay làm hỏng ren; gọng mảnh hoặc loại bấm nên nhờ tiệm làm.
+HOI_2: Ngâm ve mũi trong thuốc tẩy có trắng lại không?
+DAP_2: Không nên. Thuốc tẩy làm giòn ve, ăn mòn chân kim loại và có thể gây rát da. Màu vàng do vật liệu lão hóa nên thay ve mới là cách chắc chắn hơn.
+HOI_3: Gọng nhựa liền khối không có ve rời thì làm sao?
+DAP_3: Bạn lau kỹ phần sống mũi bằng xà phòng dịu. Nếu bị trượt hoặc cấn, có thể hỏi tiệm về miếng dán silicon, tùy kiểu gọng.
+SAN_PHAM: pk-dem-mui-silicon, pk-combo-ve-sinh, mayblass-s11890, eyemedi-korea-metal-style, tommy-gold-33029, gold-optic-2231, panda-tr90, kinh-xuyen-dem-night-view
+LIEN_QUAN: gong-kinh-bi-rong-tuot-mui | Kính bị tuột mũi vì gọng rộng; gong-kinh-titan-co-tot-khong | Gọng titan có tốt không?; cach-ve-sinh-kinh-mat-dung-cach | Vệ sinh kính đúng cách
+LINK_TRONG_BAI: cách xử lý gọng bị ố, bạc màu → gong-kinh-bi-o-trang-bac-mau; đệm mũi silicon → phu-kien-mat-kinh; quyền lợi bảo hành gọng → che-do-bao-hanh
+LINK_VAO_TU: gong-kinh-bi-o-trang-bac-mau, gong-kinh-bi-rong-tuot-mui
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/close-up-of-gold-rimmed-eyeglasses-on-gray-background-xI0dlqQyoms; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/gold-framed-eyeglasses-on-white-paper-0GfPlommtxM; ảnh 3 đã dùng ở bài gong-kinh-bi-rong-tuot-mui (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: All About Vision – Adjust or replace nose pads (https://www.allaboutvision.com/eyewear/maintenance/adjust-or-replace-eyeglass-nose-pads/); Specialty Vision – Why nose pads turn green (https://specialty.vision/article/why-the-nose-pads-on-your-glasses-turn-green-and-whether-it-is-getting-into-your-skin/); Hoya Vision – Everyday habits that ruin glasses (https://www.hoyavision.com/en-us/blog/blogs-and-article/everyday-habits-that-ruin-your-glasses/); giá, bảo hành: dữ liệu EYEMEDI

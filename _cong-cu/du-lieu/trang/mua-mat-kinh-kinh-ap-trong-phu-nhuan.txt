@@ -1,0 +1,35 @@
+TIEU_DE: Ở Phú Nhuận mua mắt kính, lens: qua cầu Kiệu tới EYEMEDI
+TITLE: Mua mắt kính, kính áp tròng gần Phú Nhuận ở đâu? | EYEMEDI
+SLUG: mua-mat-kinh-kinh-ap-trong-phu-nhuan
+TU_KHOA_CHINH: mua mắt kính, kính áp tròng gần Phú Nhuận
+TU_KHOA_PHU: tiệm mắt kính gần Phú Nhuận, mua lens Phú Nhuận, cắt kính gần cầu Kiệu, đo mắt gần Phan Đình Phùng, EYEMEDI Trần Khắc Chân
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: có
+MO_TA_SEO: Mua mắt kính, kính áp tròng gần Phú Nhuận: EYEMEDI 111 Trần Khắc Chân, Tân Định, bên kia cầu Kiệu. Xem đường đi, tránh nhầm tên đường và cách xếp lịch lấy kính.
+NGAY_DANG: 2026-12-28
+DOAN_MO_DAU: Cần mua mắt kính, kính áp tròng gần Phú Nhuận, bạn có thể qua cầu Kiệu đến EYEMEDI tại 111 Trần Khắc Chân, Phường Tân Định, Quận 1 cũ. Cửa hàng mở 08:30 – 21:30 hằng ngày và đo mắt miễn phí. EYEMEDI không có chi nhánh nằm trong Phú Nhuận.
+ANH_RIENG:
+anh-rieng/mua-mat-kinh-kinh-ap-trong-phu-nhuan-1.jpg | Đường qua cầu Kiệu từ Phú Nhuận đến EYEMEDI 111 Trần Khắc Chân – minh họa do EYEMEDI thiết kế
+anh-rieng/mua-mat-kinh-kinh-ap-trong-phu-nhuan-2.jpg | Kệ gọng kính trưng bày – ảnh minh họa
+anh-rieng/mua-mat-kinh-kinh-ap-trong-phu-nhuan-3.jpg | Không gian cửa hàng mắt kính EYEMEDI
+H2_1: Đường đi và chỗ dễ nhầm nhất
+NOI_DUNG_1: <p>Từ Phan Đình Phùng, bạn qua cầu Kiệu là sang Hai Bà Trưng, rẽ vào Trần Quang Khải rồi tìm Trần Khắc Chân. Cầu bắc qua kênh Nhiêu Lộc, nên đi dọc Trường Sa, Hoàng Sa cũng dùng cầu này làm mốc.</p><p><b>Lưu ý:</b> Phú Nhuận cũng có một đường tên Trần Khắc Chân. Khi mở bản đồ hoặc đặt xe, hãy gõ đủ “111 Trần Khắc Chân, Tân Định” để khỏi bị dẫn nhầm chỗ. Chưa chắc đường thì gọi <a href="tel:0967190005">0967 190 005</a>.</p>
+H2_2: Ghé giờ trưa hay sau giờ làm?
+NOI_DUNG_2: <ul><li><b>Giờ nghỉ trưa:</b> hợp để đo mắt, chọn gọng, chỉnh kính hoặc mua dung dịch lens. Nên gọi trước hỏi mẫu.</li><li><b>Sau giờ làm:</b> cầu Kiệu và Hai Bà Trưng thường đông; ghé sau 19 giờ sẽ thong thả hơn.</li><li><b>Cuối tuần:</b> hợp với người đo lần đầu hoặc đi cả nhà.</li></ul><p>Tròng phổ thông có sẵn thường làm trong ngày; độ cao, đa tròng phải đặt. Bạn xem <a href="/cat-kinh-can-mat-bao-lau.html">loại tròng nào lấy ngay, loại nào phải chờ</a> để khỏi đi lại nhiều lần.</p>
+H2_3: Mua kính gọng và lens cùng lúc cần gì?
+NOI_DUNG_3: <ol><li>Mang kính đang đeo và đơn cũ để so độ.</li><li>Đang đeo lens thì mang khay, dung dịch để tháo ra trước khi đo.</li><li>Hỏi riêng độ lens, vì có thể khác độ kính gọng.</li><li>Tập tháo lắp tại quầy nếu mới đeo; đọc trước <a href="/cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau.html">hướng dẫn đeo lens lần đầu</a>.</li></ol><p>Giá tham khảo: tròng 1.56 tráng cứng từ 150.000đ, lens trong suốt 80.000đ. Mắt đang đỏ, đau hoặc nhìn mờ thì đi khám, chưa mua lens. EYEMEDI là đơn vị đăng bài này. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Gõ “111 Trần Khắc Chân, Tân Định” hoặc gọi 0967 190 005 để EYEMEDI chỉ đường và giữ mẫu gọng, lens bạn cần.
+HOI_1: EYEMEDI có cửa hàng ngay trong Phú Nhuận không?
+DAP_1: Không. Địa chỉ thuận đường nhất cho người ở gần cầu Kiệu, Phan Đình Phùng là 111 Trần Khắc Chân, Phường Tân Định, phía bên kia kênh Nhiêu Lộc.
+HOI_2: Có thể chọn gọng hôm nay rồi quay lại lấy kính sau không?
+DAP_2: Được. Bạn đo mắt, chọn gọng và tròng rồi hẹn ngày lấy. Nên tự đến nhận để thử kính, chỉnh càng và ve mũi cho vừa.
+HOI_3: Từ Phú Nhuận đi mua dung dịch ngâm lens có cần đo mắt lại không?
+DAP_3: Không cần nếu chỉ mua dung dịch, nhưng hãy mang vỏ chai cũ hoặc cho biết đang đeo lens mềm hay lens cứng để lấy đúng loại.
+SAN_PHAM: lens-can-loan, trong-trang-cung-156, eye-coffret-natural-make, merriandy-29392, pk-dem-mui-silicon, vision-one, vidic-p9602, p-sufiar-lv28018
+LIEN_QUAN: mua-mat-kinh-kinh-ap-trong-tan-dinh-quan-1 | Mua kính, lens gần chợ Tân Định; mua-mat-kinh-kinh-ap-trong-buoi-toi-chu-nhat | Tiệm kính mở buổi tối, Chủ nhật; cach-chon-cua-hang-kinh-mat-uy-tin | Cách chọn cửa hàng kính mắt
+LINK_TRONG_BAI: loại tròng nào lấy ngay, loại nào phải chờ → cat-kinh-can-mat-bao-lau; hướng dẫn đeo lens lần đầu → cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau
+LINK_VAO_TU: mua-mat-kinh-kinh-ap-trong-buoi-toi-chu-nhat, tiem-kinh-mat-gan-day-tai-tphcm
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài mua-mat-kinh-kinh-ap-trong-tan-dinh-quan-1 (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài mua-kinh-ap-trong-o-di-an (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Wikipedia – Kiệu Bridge (https://en.wikipedia.org/wiki/Ki%E1%BB%87u_Bridge); Thư viện nhà đất – đường Trần Khắc Chân, Phú Nhuận (https://thuviennhadat.vn/bang-gia-dat/ho-chi-minh/quan-phu-nhuan/tran-khac-chan) và Quận 1 (https://thuviennhadat.vn/bang-gia-dat/ho-chi-minh/quan-1/tran-khac-chan); địa chỉ, giờ, giá: dữ liệu EYEMEDI

@@ -11,7 +11,7 @@ nước ngâm lens oxy già,nước ngâm lens,hướng dẫn sử dụng,nuoc-n
 bộ phụ kiện bảo quản lens cứng,bộ phụ kiện lens cứng,danh sách – chuẩn bị mua,bo-phu-kien-bao-quan-lens-cung,da-dang,2026-12-22
 gọng kính TR90 là gì,gọng kính,thông tin,gong-kinh-tr90-la-gi,da-dang,2026-12-23
 gọng kính bị rộng tuột mũi,gọng kính,xử lý vấn đề,gong-kinh-bi-rong-tuot-mui,da-dang,2026-12-25
-đeo kính cận nhìn vật bị cong,"tròng kính cận, viễn, loạn",xử lý vấn đề,,cho,
+đeo kính cận nhìn vật bị cong,"tròng kính cận, viễn, loạn",xử lý vấn đề,deo-kinh-can-nhin-vat-bi-cong,da-dang,2026-12-28
 kính viễn và kính lão khác nhau thế nào,"tròng kính cận, viễn, loạn",so sánh,kinh-vien-va-kinh-lao-khac-nhau-the-nao,da-dang,2026-12-23
 bao lâu nên thay kính cận một lần,mắt kính nói chung,thông tin,bao-lau-nen-thay-kinh-can-mot-lan,da-dang,2026-12-23
 tròng kính trầy xước có đánh bóng được không,mắt kính nói chung,hỏi – xử lý,,bo-qua,
@@ -40,7 +40,7 @@ có nên dùng nước cất tráng lens cứng,nước ngâm lens cứng,hỏi,
 cửa hàng mắt kính Hà Đông,cửa hàng mắt kính,địa phương – tìm cửa hàng,cua-hang-mat-kinh-ha-dong-yen-nghia,da-dang,2026-12-24
 tròng kính bị vàng phải làm sao,các loại tròng mắt kính,xử lý vấn đề,trong-kinh-bi-vang-phai-lam-sao,da-dang,2026-12-26
 kính phân cực là gì,các loại tròng mắt kính,thông tin – so sánh,trong-kinh-phan-cuc-la-gi,da-dang,2026-12-25
-ve mũi kính bị vàng thay ở đâu,gọng kính,hỏi – mua dịch vụ,,cho,
+ve mũi kính bị vàng,gọng kính,hỏi – mua dịch vụ,ve-mui-kinh-bi-vang-lam-sao,da-dang,2026-12-28
 gọng kính bị gãy có sửa được không,gọng kính,xử lý vấn đề,gong-kinh-bi-gay-co-sua-duoc-khong,da-dang,2026-12-26
 kính cận kèm kính mát 2 trong 1,mắt kính nói chung,so sánh – mua hàng,kinh-can-kem-kinh-mat-kep-2-trong-1,da-dang,2026-12-26
 thời gian cắt kính cận mất bao lâu,địa chỉ thay tròng kính,hỏi – chuẩn bị mua dịch vụ,cat-kinh-can-mat-bao-lau,da-dang,2026-12-25
@@ -66,7 +66,7 @@ có nên rửa kính cận bằng nước,mắt kính nói chung,hỏi,,cho,
 đeo kính vẫn nhìn mờ do đâu,"tròng kính cận, viễn, loạn",xử lý vấn đề,,cho,
 cận thị đeo kính lồi hay lõm,"tròng kính cận, viễn, loạn",hỏi,can-thi-deo-kinh-loi-hay-lom,da-dang,2026-12-27
 kính Ortho-K dùng được bao lâu,kính áp tròng,hỏi,,cho,
-lens cứng bị xước có đeo tiếp được không,nước ngâm lens cứng,hỏi – an toàn,,cho,
+lens cứng bị xước có đeo tiếp được không,nước ngâm lens cứng,hỏi – an toàn,lens-cung-bi-xuoc-co-deo-tiep-duoc-khong,da-dang,2026-12-28
 ngâm Ortho-K bằng oxy già hay đa năng,nước ngâm lens cứng,so sánh – mua hàng,ortho-k-dung-oxy-gia-hay-dung-dich-da-nang,da-dang,2026-12-27
 hạn sử dụng của kính áp tròng,kính áp tròng,thông tin,han-su-dung-kinh-ap-trong-xem-o-dau,da-dang,2026-12-27
 cách nắn gọng kính bị cong,gọng kính,hướng dẫn,,cho,
@@ -76,10 +76,20 @@ mua kính cận online hay ra cửa hàng,cửa hàng mắt kính,so sánh – c
 tròng kính bị rơi ra khỏi gọng,địa chỉ thay tròng kính,xử lý vấn đề,trong-kinh-bi-roi-ra-khoi-gong,da-dang,2026-12-27
 nhỏ mắt bằng nước ngâm lens,nước ngâm lens,hỏi – an toàn,nho-mat-bang-nuoc-ngam-lens,da-dang,2026-12-27
 "đeo kính bị hằn mũi, đau mũi",gọng kính,xử lý vấn đề,,cho,
-kính cận bị mờ hơi nước khi đeo khẩu trang,mắt kính nói chung,xử lý vấn đề,,cho,
-đeo kính cận thấy hình phía sau phản lên tròng,các loại tròng mắt kính,hỏi,,cho,
+kính bị mờ khi đeo khẩu trang,mắt kính nói chung,xử lý vấn đề,kinh-bi-mo-khi-deo-khau-trang,da-dang,2026-12-28
+kính cận bị phản chiếu hình phía sau,các loại tròng mắt kính,hỏi,kinh-can-bi-phan-chieu-hinh-phia-sau,da-dang,2026-12-28
 đeo kính cận nhìn xa rõ hơn nhìn gần,"tròng kính cận, viễn, loạn",hỏi,,cho,
 mới mua lens về đeo luôn được không,kính áp tròng,hỏi,,cho,
-đeo lens cận có bị tăng độ không,kính áp tròng,hỏi,,cho,
-cách vệ sinh que hút lens cứng,bộ phụ kiện lens cứng,hướng dẫn,,cho,
+đeo lens cận có bị tăng độ không,kính áp tròng,hỏi,deo-lens-can-co-bi-tang-do-khong,da-dang,2026-12-28
+cách vệ sinh que hút lens cứng,bộ phụ kiện lens cứng,hướng dẫn,cach-ve-sinh-que-hut-lens-cung,da-dang,2026-12-28
 đổi nhãn nước ngâm lens có được không,nước ngâm lens,hỏi,,cho,
+"mua mắt kính, kính áp tròng gần Phú Nhuận",địa chỉ bán mắt kính và kính áp tròng,địa phương – mua hàng,mua-mat-kinh-kinh-ap-trong-phu-nhuan,da-dang,2026-12-28
+thay 1 bên tròng kính,địa chỉ thay tròng kính,hỏi – chuẩn bị mua dịch vụ,thay-mot-ben-trong-kinh-duoc-khong,da-dang,2026-12-28
+để kính trong cốp xe,hộp đựng mắt kính,hỏi – bảo quản,de-kinh-trong-cop-xe-co-hong-khong,da-dang,2026-12-28
+mua kính cho cha mẹ lớn tuổi cần chuẩn bị gì,cửa hàng mắt kính,hướng dẫn,,cho,
+đi cắt kính cận cần mang theo gì,cửa hàng mắt kính,hướng dẫn – chuẩn bị mua,,cho,
+lens cứng bị rơi xuống bồn rửa,bộ phụ kiện lens cứng,xử lý vấn đề,,cho,
+có tròng kính chống mờ hơi nước không,các loại tròng mắt kính,thông tin – mua hàng,,cho,
+chụp ảnh thẻ đeo kính bị lóa,mắt kính nói chung,xử lý vấn đề,,cho,
+nghỉ đeo Ortho-K bao lâu thì mờ lại,kính áp tròng,hỏi,,cho,
+"hộp kính bị hỏng nam châm, bản lề",hộp đựng mắt kính,xử lý vấn đề,,cho,

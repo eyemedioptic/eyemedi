@@ -1,0 +1,35 @@
+TIEU_DE: Để kính trong cốp xe máy, ô tô có hỏng không?
+TITLE: Để kính trong cốp xe máy, ô tô có làm hỏng không? | EYEMEDI
+SLUG: de-kinh-trong-cop-xe-co-hong-khong
+TU_KHOA_CHINH: để kính trong cốp xe
+TU_KHOA_PHU: để mắt kính trong ô tô, kính mát để cốp xe máy, hộp đựng kính trên xe, kính bị nóng cong gọng, bảo quản kính khi đi xe
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: không
+MO_TA_SEO: Để kính trong cốp xe phơi nắng dễ làm cong gọng nhựa, yếu lớp phủ tròng; hộp chỉ chống va đập, không chống nóng. Xem chỗ cất tốt hơn trên xe máy, ô tô.
+NGAY_DANG: 2026-12-28
+DOAN_MO_DAU: Để kính trong cốp xe phơi nắng lâu có thể làm hỏng kính: hơi nóng khiến gọng nhựa cong vênh, tròng lỏng và lớp phủ xuống cấp dần. Hộp cứng giúp chống va đập nhưng không ngăn được nhiệt. Khi rời xe, tốt nhất bạn cầm kính theo người.
+ANH_RIENG:
+anh-rieng/de-kinh-trong-cop-xe-co-hong-khong-1.jpg | Yên và cốp xe máy đỗ ngoài trời
+anh-rieng/de-kinh-trong-cop-xe-co-hong-khong-2.jpg | Xe tay ga đỗ trên vỉa hè TP.HCM lúc có nắng
+anh-rieng/de-kinh-trong-cop-xe-co-hong-khong-3.jpg | Kính nằm trong hộp cứng lót mềm
+H2_1: Hơi nóng làm hỏng phần nào của kính?
+NOI_DUNG_1: <ul><li><b>Gọng nhựa:</b> mềm ra, càng choãi, mất dáng ban đầu.</li><li><b>Lớp phủ:</b> tròng và lớp phủ giãn nở không đều, lâu ngày sinh vết rạn li ti.</li><li><b>Khớp giữ tròng:</b> gọng giãn làm tròng xê dịch, dễ rơi.</li><li><b>Keo dán, phụ kiện:</b> ve dán, đá trang trí dễ bong.</li></ul><p>Cốp xe máy còn rung, xóc và có thể đọng nước mưa. Trên ô tô, mặt táp-lô phía sau kính lái là chỗ tệ nhất vì nắng chiếu thẳng.</p>
+H2_2: Cất kính ở đâu khi đi xe máy, ô tô?
+NOI_DUNG_2: <ul><li><b>Xe máy:</b> để hộp cứng trong balo, túi đeo. Buộc phải bỏ cốp thì bọc hộp bằng khăn, để trên áo mưa khô, tránh xa chìa khóa, dụng cụ và chỉ để quãng ngắn.</li><li><b>Ô tô:</b> khi đang chạy có máy lạnh, ngăn đựng kính hoặc hộc giữa dùng được. Tắt máy, đỗ nắng thì mang kính theo.</li><li><b>Đỗ cả ngày:</b> không để kính độ duy nhất trên xe.</li></ul><p>Chọn hộp vỏ cứng, lót mềm, đóng kín; EYEMEDI có <a href="/phu-kien-mat-kinh.html">hộp đựng kính vỏ cứng</a> giá 50.000đ. Người hay để kính trong túi xem thêm <a href="/hop-dung-mat-kinh-nen-chon-loai-nao.html">cách chọn hộp cứng, bao mềm</a>.</p>
+H2_3: Kính lỡ bị nóng thì kiểm tra gì?
+NOI_DUNG_3: <ol><li>Mang vào chỗ mát, để nguội tự nhiên. Không dội nước lạnh, không bỏ tủ lạnh.</li><li>Đặt kính lên mặt bàn phẳng xem hai càng có chạm đều không.</li><li>Soi tròng dưới đèn, tìm vết rạn như mạng nhện hoặc vùng loang màu.</li><li>Lắc nhẹ nghe tròng có lỏng trong khung không.</li></ol><p>Gọng vênh hãy để tiệm chỉnh, tự bẻ lúc còn nóng dễ biến dạng thêm. Nếu <a href="/trong-kinh-bi-ran-lop-phu.html">lớp phủ tròng đã rạn</a>, lau chùi không hết được và cần cân nhắc thay tròng.</p>
+LOI_KEU_GOI: Kính bị vênh, lỏng tròng vì để trên xe? Mang đến EYEMEDI để được chỉnh form, siết ốc và xem lại lớp phủ.
+HOI_1: Kính mát để trên xe có bền hơn kính cận không?
+DAP_1: Không hẳn. Kính mát cũng có gọng nhựa, lớp phủ hoặc màng phân cực, đều chịu ảnh hưởng của nhiệt. Nếu cần để sẵn trên xe, chỉ nên để chiếc dự phòng.
+HOI_2: Treo kính lên tấm chắn nắng ô tô được không?
+DAP_2: Tiện khi đang lái nhưng kính dễ rơi và phơi nắng lúc đỗ. Kẹp giữ phải có lót mềm, và nên lấy kính xuống khi rời xe.
+HOI_3: Gọng kim loại hoặc titan để cốp nóng có sao không?
+DAP_3: Khung kim loại ít bị mềm hơn nhựa, nhưng tròng, lớp phủ, ve mũi và đuôi càng vẫn chịu nóng. Kim loại nóng còn có thể làm rát da khi đeo ngay.
+SAN_PHAM: pk-hop-kinh-eyemedi, kinh-mat-nam-oxfrd, kinh-mat-noi8, razza-sports, pk-nuoc-xit-ao, vidic-ems, p-rrolexr, mayblass-s11890
+LIEN_QUAN: tui-dung-kinh-mat-di-du-lich | Túi đựng kính mát khi du lịch; hop-kinh-nhieu-ngan-cho-nguoi-nhieu-kinh | Hộp kính nhiều ngăn; trong-kinh-phan-cuc-la-gi | Kính phân cực là gì?
+LINK_TRONG_BAI: hộp đựng kính vỏ cứng → phu-kien-mat-kinh; cách chọn hộp cứng, bao mềm → hop-dung-mat-kinh-nen-chon-loai-nao; lớp phủ tròng đã rạn → trong-kinh-bi-ran-lop-phu
+LINK_VAO_TU: hop-dung-mat-kinh-nen-chon-loai-nao, tui-dung-kinh-mat-di-du-lich
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/many-parked-scooters-fill-a-city-street-fp8Du5AcSxc; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/vintage-scooter-on-ho-chi-minh-sidewalk-CsLD4DEI3uE; ảnh 3 đã dùng ở bài hop-dung-kinh-cho-hoc-sinh (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Zenni Optical (https://www.zennioptical.com/blog/can-i-leave-my-glasses-or-sunglasses-in-the-car); Hoya Vision – Everyday habits that ruin glasses (https://www.hoyavision.com/en-us/blog/blogs-and-article/everyday-habits-that-ruin-your-glasses/); All About Vision – What is crazing (https://www.allaboutvision.com/eyewear/eyeglasses/lenses/what-is-crazing/); giá: dữ liệu EYEMEDI

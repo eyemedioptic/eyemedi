@@ -1,0 +1,35 @@
+TIEU_DE: Thay 1 bên tròng kính cận được không, khi nào phải thay cả cặp?
+TITLE: Thay 1 bên tròng kính được không, khi nào thay cặp | EYEMEDI
+SLUG: thay-mot-ben-trong-kinh-duoc-khong
+TU_KHOA_CHINH: thay 1 bên tròng kính
+TU_KHOA_PHU: thay một bên mắt kính cận, vỡ một bên tròng kính, thay lẻ tròng kính, thay cả cặp tròng, kính bị vỡ một bên
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Thay 1 bên tròng kính được nếu bên còn lại còn trong, đúng độ và tìm được tròng cùng loại. Xem 5 điểm cần so khớp, trường hợp nên thay cả cặp và cách hỏi giá.
+NGAY_DANG: 2026-12-28
+DOAN_MO_DAU: Thay 1 bên tròng kính được, với điều kiện bên còn lại còn tốt, độ mắt chưa đổi và tìm được tròng cùng chiết suất, cùng lớp phủ. Tròng đổi màu, tròng đã trầy hoặc dùng lâu thì nên thay cả cặp để hai mắt nhìn giống nhau.
+ANH_RIENG:
+anh-rieng/thay-mot-ben-trong-kinh-duoc-khong-1.jpg | Thay 1 bên tròng kính hay cả cặp – minh họa do EYEMEDI thiết kế
+anh-rieng/thay-mot-ben-trong-kinh-duoc-khong-2.jpg | Kính cận gọng đen với hai tròng trong
+anh-rieng/thay-mot-ben-trong-kinh-duoc-khong-3.jpg | Kính gọng tròn đặt trên bàn gỗ
+H2_1: Năm điểm phải khớp với tròng cũ
+NOI_DUNG_1: <ul><li><b>Độ:</b> cận, loạn, trục loạn theo kết quả đo mới nhất.</li><li><b>Chiết suất:</b> 1.56 ghép với 1.67 sẽ lệch độ dày, trọng lượng.</li><li><b>Thiết kế:</b> cầu hay phi cầu ảnh hưởng độ cong mặt kính.</li><li><b>Lớp phủ:</b> ánh phản quang xanh lá, xanh dương hay tím phải giống nhau.</li><li><b>Màu nền:</b> tròng lọc ánh sáng xanh thường hơi ngả vàng.</li></ul><p>Còn bao tròng hoặc phiếu mua cũ thì việc so khớp nhanh hơn nhiều. <a href="/chiet-suat-trong-kinh-nen-chon-loai-nao.html">Chiết suất tròng</a> thường được in ngay trên bao.</p>
+H2_2: Trường hợp nên thay cả cặp
+NOI_DUNG_2: <ul><li><b>Tròng đổi màu:</b> Viện Nhãn khoa Hoa Kỳ (AAO) khuyên thay cả hai để chúng sậm và nhạt màu đều nhau.</li><li><b>Độ đã thay đổi:</b> giữ tròng cũ sai độ khiến hai mắt nhìn chênh.</li><li><b>Bên còn lại trầy, ố vàng, rạn phủ:</b> tròng mới sẽ làm sự khác biệt càng rõ.</li><li><b>Đa tròng:</b> cùng hãng, cùng thiết kế mới khớp vùng nhìn, khó thay lẻ.</li><li><b>Mẫu cũ ngừng bán</b> hoặc không rõ loại.</li></ul>
+H2_3: Hỏi giá và làm sao cho nhanh?
+NOI_DUNG_3: <ol><li>Giữ lại mảnh vỡ và tròng còn nguyên để tiệm đo.</li><li>Đo lại mắt, nhất là khi kính đã đeo trên một năm.</li><li>Hỏi rõ tiệm có bán lẻ một tròng không. Giá tròng niêm yết ở EYEMEDI là <b>giá theo cặp</b>, tròng 1.56 tráng cứng từ 150.000đ; thay lẻ cần gọi hỏi trước.</li><li>So chi phí thay lẻ với thay cặp. Chênh ít thì thay cặp có lợi hơn.</li></ol><p>Gọng nứt có thể gãy khi tháo lắp, nên nhờ kiểm tra trước. Xem thêm <a href="/thay-trong-kinh-giu-gong-cu.html">điều kiện thay tròng giữ gọng</a>. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mang kính vỡ cùng tròng còn lại đến EYEMEDI để được đo độ, so loại tròng và báo giá trước khi làm. Hotline 0967 190 005.
+HOI_1: Kính vỡ một bên, đeo tạm bên còn lại vài ngày được không?
+DAP_1: Không nên. Một mắt rõ, một mắt mờ dễ gây nhức đầu và ước lượng khoảng cách kém. Hãy dùng kính dự phòng, đừng lái xe với kính thiếu tròng.
+HOI_2: Hai mắt lệch độ thì thay lẻ một bên có sao không?
+DAP_2: Lệch độ không cản trở việc thay lẻ. Quan trọng là độ mới đo đúng và tròng mới cùng loại với bên còn lại để độ dày, màu không chênh thêm.
+HOI_3: Tròng hai bên khác màu phản quang có hại mắt không?
+DAP_3: Thường không gây hại nếu đúng độ, chủ yếu kém thẩm mỹ và có thể gây khó chịu khi nhìn đèn. Nếu thấy vướng, nên đổi về cùng một lớp phủ.
+SAN_PHAM: trong-trang-cung-156, trong-156-uv420-blue-cut, trong-phu-vang-156, trong-167-blue-protect, kinh-mat-nu-oval, vidic-night-view-p8602, eye-coffret-rich-make, kinh-mat-nu-350
+LIEN_QUAN: trong-kinh-bi-roi-ra-khoi-gong | Tròng kính bị rơi ra khỏi gọng; gan-trong-cu-vao-gong-moi | Gắn tròng cũ vào gọng mới; gia-thay-trong-kinh-can-vien-loan-chinh-hang | Giá thay tròng kính cận
+LINK_TRONG_BAI: Chiết suất tròng → chiet-suat-trong-kinh-nen-chon-loai-nao; điều kiện thay tròng giữ gọng → thay-trong-kinh-giu-gong-cu
+LINK_VAO_TU: trong-kinh-bi-roi-ra-khoi-gong, gia-thay-trong-kinh-can-vien-loan-chinh-hang
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài cat-kinh-can-mat-bao-lau (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài gong-kinh-bi-gay-co-sua-duoc-khong (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: AAO – Do both transition lenses need replacement? (https://aao.org/eye-health/ask-ophthalmologist-q/do-both-transition-lenses-in-your-glasses-need-rep); All About Vision – Replacing lenses in glasses (https://www.allaboutvision.com/eyewear/eyeglasses/lenses/replacement-lenses/); kinh nghiệm cắt lắp và giá của EYEMEDI
