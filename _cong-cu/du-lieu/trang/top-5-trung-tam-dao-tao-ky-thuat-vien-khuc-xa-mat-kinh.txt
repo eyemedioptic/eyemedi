@@ -1,0 +1,51 @@
+TIEU_DE: Top 5 trung tâm đào tạo kỹ thuật viên khúc xạ mắt kính và hướng dẫn thực hành gia công mài lắp kính mắt
+TITLE: Top 5 trung tâm đào tạo khúc xạ, mài lắp kính | EYEMEDI
+SLUG: top-5-trung-tam-dao-tao-ky-thuat-vien-khuc-xa-mat-kinh
+TU_KHOA_CHINH: trung tâm đào tạo kỹ thuật viên khúc xạ mắt kính
+TU_KHOA_PHU: khóa học kỹ thuật viên khúc xạ, học mài lắp kính mắt, khóa học kỹ thuật viên kính thuốc, gia công mài lắp kính, học nghề mắt kính
+DANH_MUC: Kiến thức mắt
+SLUG_DANH_MUC: kien-thuc-mat
+Y_KHOA: không
+MO_TA_SEO: Top 5 trung tâm đào tạo kỹ thuật viên khúc xạ mắt kính: nội dung, thời lượng, địa điểm học, kèm 7 bước thực hành gia công mài lắp kính cho người mới vào nghề.
+NGAY_DANG: 2026-12-29
+DOAN_MO_DAU: Muốn làm nghề mắt kính, bạn cần nơi dạy cả đo khúc xạ lẫn gia công mài lắp, và cho bạn làm thật nhiều trên máy thật. Bài viết tổng hợp 5 trung tâm đào tạo kỹ thuật viên khúc xạ mắt kính theo thông tin các đơn vị tự công bố, kèm 7 bước thực hành mài lắp kính cho người mới.
+ANH_RIENG:
+anh-rieng/top-5-trung-tam-dao-tao-ky-thuat-vien-khuc-xa-mat-kinh-card.jpg | Top 5 trung tâm đào tạo kỹ thuật viên khúc xạ mắt kính – EYEMEDI tổng hợp
+kho-anh/EYEMEDI-2.webp | Đo khúc xạ bằng máy tự động tại EYEMEDI
+kho-anh/EYEMEDI-7.webp | Chuyên viên EYEMEDI tư vấn kính cho khách hàng
+H2_1: Top 5 trung tâm đào tạo kỹ thuật viên khúc xạ mắt kính
+NOI_DUNG_1: <p><i>Danh sách do EYEMEDI tổng hợp và EYEMEDI cũng là một đơn vị trong danh sách, nên chúng tôi giới thiệu mình trước. Bốn đơn vị còn lại không xếp theo thứ hạng.</i></p>
+<h3>1. EYEMEDI – nơi thực hành cho bạn trẻ yêu thích ngành mắt kính</h3>
+<p>EYEMEDI hướng đến là nơi các bạn trẻ được cầm máy, làm kính và sửa lỗi ngay tại chỗ, thay vì chỉ học trên giấy. <a href="/dao-tao-ky-thuat-khuc-xa-mat-kinh-mai-lap.html">Chương trình hướng dẫn và thực hành tại EYEMEDI</a> có bốn khoá:</p>
+<ul><li><b>Đo khúc xạ:</b> khoảng 122 giờ, trong đó 70 giờ thực hành, không yêu cầu kinh nghiệm.</li><li><b>Mài lắp tròng kính:</b> khoảng 94 giờ, trong đó 70 giờ thực hành. Học viên tự làm có giám sát 30 đôi đơn tròng, 10 đôi gọng cước, 10 đôi gọng khoan và 10 đôi đa tròng.</li><li><b>Kỹ thuật gọng kính:</b> 9 bài thực hành theo từng loại gọng, chấm bằng checklist.</li><li><b>Kính áp tròng:</b> khoảng 102 giờ, dành cho người đã biết đo khúc xạ.</li></ul>
+<p>Hoàn thành khoá và đạt checklist kỹ năng, học viên được cơ sở chứng nhận đã được hướng dẫn và thực hành. Hotline đăng ký: <a href="tel:0869222638">0869 222 638</a>.</p>
+<h3>2. Trường Cao đẳng Quốc tế TP.HCM</h3>
+<p>Trường mở lớp ngắn hạn "Kỹ thuật lắp kính mắt và kỹ thuật khúc xạ mắt", tổng 290 giờ với 7 môn học, mô-đun: giải phẫu và quang học mắt, đo khúc xạ, các loại kính thuốc, thực hành đo và mài lắp kính, quy định kinh doanh kính thuốc. Lớp nhận học viên từ 15 tuổi, trình độ THCS trở lên. Trụ sở: 460D Kinh Dương Vương, phường An Lạc, TP.HCM.</p>
+<h3>3. Trường Trung cấp Y Khoa Việt Nam</h3>
+<p>Trường có các chương trình riêng cho kỹ thuật viên khúc xạ, mài lắp kính và kỹ thuật viên kính thuốc. Hai khoá khúc xạ và mài lắp kính được công bố dài 2,5 tháng mỗi khoá, dành cho người đã tốt nghiệp THPT. Địa điểm: Hà Nội, Bắc Ninh và Hải Phòng, phù hợp với học viên phía Bắc.</p>
+<h3>4. Trung cấp Công nghệ Bách Khoa (hệ sơ cấp nghề)</h3>
+<p>Khoá Kỹ thuật viên kính thuốc dài 6 tháng, gồm 8 học phần từ giải phẫu mắt, bệnh khúc xạ, thiết bị đo và mài lắp đến kỹ năng bán hàng, quản lý cửa hàng. Trang web của khoá công bố lịch học sáng, chiều, tối và địa điểm ở nhiều tỉnh thành, trong đó có TP.HCM và Hà Nội.</p>
+<h3>5. OPTIFA Việt Nam</h3>
+<p>Đơn vị tại TP.HCM có lớp kỹ thuật viên khúc xạ mắt kính: kiến thức về mắt và tật khúc xạ, đo mắt bằng bảng thị lực, máy đo và tròng thử, tư vấn tròng và gọng, chỉnh sửa và lắp kính. Thời lượng và chi phí chưa được nêu trên trang giới thiệu, bạn nên hỏi trực tiếp.</p>
+H2_2: So sánh nhanh để chọn nơi học
+NOI_DUNG_2: <div style="overflow-x:auto;margin:0 0 14px"><table style="width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5"><thead><tr style="background:#0f4a50;color:#fff;text-align:left"><th style="padding:9px 7px">Đơn vị</th><th style="padding:9px 7px">Thời lượng công bố</th><th style="padding:9px 7px">Khu vực</th></tr></thead><tbody><tr style="background:#eef7f7"><td style="padding:9px 7px"><b>EYEMEDI</b></td><td style="padding:9px 7px">Khúc xạ 122 giờ, mài lắp 94 giờ (mỗi khoá 70 giờ thực hành)</td><td style="padding:9px 7px">TP.HCM</td></tr><tr style="border-bottom:1px solid #d9e5e6"><td style="padding:9px 7px">Cao đẳng Quốc tế TP.HCM</td><td style="padding:9px 7px">290 giờ</td><td style="padding:9px 7px">TP.HCM</td></tr><tr style="border-bottom:1px solid #d9e5e6"><td style="padding:9px 7px">Trung cấp Y Khoa Việt Nam</td><td style="padding:9px 7px">2,5 tháng mỗi khoá</td><td style="padding:9px 7px">Hà Nội, Bắc Ninh, Hải Phòng</td></tr><tr style="border-bottom:1px solid #d9e5e6"><td style="padding:9px 7px">Trung cấp Công nghệ Bách Khoa</td><td style="padding:9px 7px">6 tháng</td><td style="padding:9px 7px">TP.HCM, Hà Nội và tỉnh khác</td></tr><tr style="border-bottom:1px solid #d9e5e6"><td style="padding:9px 7px">OPTIFA Việt Nam</td><td style="padding:9px 7px">Chưa công bố</td><td style="padding:9px 7px">TP.HCM</td></tr></tbody></table></div>
+<p>Trước khi đăng ký, hãy hỏi ba điều: số giờ thực hành, số đôi kính được tự làm và loại chứng nhận nhận được sau khoá. Nếu muốn làm khúc xạ trong bệnh viện, phòng khám, bạn cần văn bằng phù hợp và giấy phép hành nghề; xem thêm <a href="/hoc-sinh-muon-lam-nganh-mat-kinh-nen-hoc-truong-nao.html">các trường có ngành khúc xạ nhãn khoa</a>.</p>
+H2_3: Hướng dẫn thực hành gia công mài lắp kính mắt: 7 bước
+NOI_DUNG_3: <ol><li><b>Đọc toa kính:</b> kiểm tra độ cầu, độ loạn, trục loạn, độ cộng và khoảng cách đồng tử (PD).</li><li><b>Kiểm tra gọng và tròng:</b> xem gọng có cong, nứt không; đo lại độ tròng trước khi mài.</li><li><b>Tính lệch tâm:</b> lấy (ngang tròng + cầu mũi − PD) chia 2. Ví dụ gọng 52-18, PD 64 mm: (52 + 18 − 64) ÷ 2 = 3 mm, tức dời tâm mỗi mắt vào phía mũi 3 mm.</li><li><b>Chấm tâm, gắn núm:</b> đánh dấu tâm quang học và trục loạn trên máy đo độ tròng, rồi gắn núm đúng tâm, đúng trục.</li><li><b>Quét gọng và mài:</b> chọn đúng vật liệu tròng và kiểu cạnh: vát cho gọng viền kín, xẻ rãnh cho gọng cước, mài phẳng rồi khoan cho gọng khoan. Nên mài dư một chút, thử vào gọng rồi mài tinh.</li><li><b>Lắp tròng:</b> tròng phải khít, không hở, không xoay; siết ốc vừa đủ để tránh nứt tròng.</li><li><b>Kiểm tra và chỉnh gọng:</b> đo lại độ, trục, khoảng cách tâm, sau đó chỉnh càng và đệm mũi cho vừa mặt khách.</li></ol>
+<p><b>An toàn khi thực hành:</b> đeo kính bảo hộ, buộc gọn tóc và tay áo, không chạm vào đá mài đang quay, tắt máy trước khi vệ sinh. Người mới nên tập trên tròng và gọng mẫu, có người hướng dẫn đứng cạnh.</p>
+H2_4: Bạn trẻ yêu thích ngành mắt kính nên bắt đầu thế nào?
+NOI_DUNG_4: <p>Hãy bắt đầu bằng đo khúc xạ để hiểu toa kính, rồi học mài lắp và kỹ thuật gọng. Bạn có thể đọc trước <a href="/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi.html">hướng dẫn thực hành khúc xạ cho người mới</a> và tìm hiểu <a href="/ky-thuat-vien-mat-kinh-la-gi-cong-viec-ky-nang.html">công việc hằng ngày của kỹ thuật viên mắt kính</a>. Khi đã chắc mình thích nghề, hãy đến EYEMEDI để được tư vấn lộ trình và bắt tay thực hành.</p>
+<p><i>Thông tin về các đơn vị được tham khảo trên website của từng nơi vào ngày 29/12/2026: <a href="https://ich.edu.vn/khai-giang-lop-ky-thuat-lap-kinh-mat-va-ky-thuat-khuc-xa-mat-2/" rel="nofollow noopener" target="_blank">ich.edu.vn</a>, <a href="https://ykhoavietnam.edu.vn/blogs/news/chung-chi-mai-lap-kinh-hoc-gi-de-thanh-thao-ky-thuat-lam-kinh" rel="nofollow noopener" target="_blank">ykhoavietnam.edu.vn</a>, <a href="https://socapnghe.edu.vn/ky-thuat-vien-kinh-thuoc/" rel="nofollow noopener" target="_blank">socapnghe.edu.vn</a>, <a href="https://optifa.vn/dao-tao-ky-thuat-vien-khuc-xa-mat-kinh.html" rel="nofollow noopener" target="_blank">optifa.vn</a>. Lịch học, chi phí và chứng chỉ có thể thay đổi, bạn nên hỏi trực tiếp trước khi đăng ký.</i></p>
+LOI_KEU_GOI: Yêu thích ngành mắt kính và muốn được thực hành trên máy thật? Gọi hotline đăng ký 0869 222 638 để EYEMEDI tư vấn khoá phù hợp, thời gian bắt đầu và chi phí hướng dẫn, thực hành.
+HOI_1: Học kỹ thuật viên khúc xạ mắt kính mất bao lâu?
+DAP_1: Tuỳ nơi học. Các khoá ngắn hạn trong bài được công bố từ khoảng 94–122 giờ mỗi khoá tại EYEMEDI, 2,5 tháng, 290 giờ đến 6 tháng ở các đơn vị khác. Hệ cao đẳng, đại học dài hơn, thường 3–4 năm.
+HOI_2: Người mới có tự học mài lắp kính tại nhà được không?
+DAP_2: Bạn có thể tự học phần đọc toa, tính lệch tâm và nhận biết loại gọng. Phần mài, khoan, lắp tròng nên thực hành trên máy có người hướng dẫn để bảo đảm an toàn và tránh làm hỏng tròng, gọng.
+HOI_3: Học xong có được mở tiệm kính hoặc đo mắt ngay không?
+DAP_3: Chứng nhận hoàn thành khoá học không thay cho giấy phép hành nghề. Nếu muốn mở tiệm có đo khúc xạ hoặc làm trong cơ sở khám chữa bệnh, bạn cần hỏi cơ quan y tế địa phương về văn bằng và giấy phép cần có.
+SAN_PHAM: tb-may-dinh-tam-trong-kinh, tb-may-mai-trong-kinh, tb-may-khoan-trong-kinh, tb-may-xe-ranh-trong-kinh, trong-trang-cung-156, da-trong-156-hsmc, pk-dem-mui-silicon, santino-one-0124
+LIEN_QUAN: ky-thuat-vien-mat-kinh-la-gi-cong-viec-ky-nang | Kỹ thuật viên mắt kính là gì?; co-so-thuc-hanh-mai-lap-kinh-mat-chuan-nghe-tphcm | Nơi thực hành mài lắp kính tại TP.HCM; thuc-hanh-khuc-xa-mat-kinh-soi-bong-dong-tu | Thực hành soi bóng đồng tử
+LINK_VAO_TU: hoc-khuc-xa-mat-kinh-o-dau-chuan-nghe, ky-thuat-vien-mat-kinh-la-gi-cong-viec-ky-nang, co-so-thuc-hanh-mai-lap-kinh-mat-chuan-nghe-tphcm
+NGUON_ANH: kho-anh EYEMEDI
+NGUON_THAM_KHAO: ich.edu.vn; ykhoavietnam.edu.vn (khoá mài lắp kính, khoá khúc xạ); socapnghe.edu.vn; optifa.vn; chương trình khoá học trên eyemedi.vn; tài liệu nghiên cứu mài lắp tròng kính của EYEMEDI.
+KIEM_TRA_TRUNG: không trùng slug, từ khóa chính chưa trang nào dùng; độ giống tiêu đề cao nhất 0,43 (huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi), tiêu đề do sếp đặt; trùng tối đa 4/8 sản phẩm; ảnh đại diện khác biệt tối thiểu 51 bit
