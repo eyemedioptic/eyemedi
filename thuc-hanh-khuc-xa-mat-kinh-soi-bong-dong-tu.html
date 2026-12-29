@@ -449,7 +449,7 @@ a.the:hover{box-shadow:0 8px 24px rgba(7,58,60,.12);transform:translateY(-2px)}
       <label class="f">Số điện thoại<input name="so_dien_thoai" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="18"></label>
       <p class="sb-loi" id="sbLoi" role="alert"></p>
       <button type="submit" class="btn pri">Vào thực hành</button>
-      <p class="small muted">Họ tên, số điện thoại và kết quả chỉ gửi về EYEMEDI khi bạn bấm “Gửi kết quả thực hành”, để cửa hàng theo dõi và tư vấn học tập.</p>
+      <p class="small muted">Khi bấm “Vào thực hành”, họ tên và số điện thoại được gửi về EYEMEDI để ghi nhận đăng ký học. Kết quả các ca chỉ gửi khi bạn bấm “Gửi kết quả thực hành”.</p>
     </form>
     <div id="sbHoc" hidden>
       <div class="sb-nguoi"><span>Người thực hành: <b id="sbTen"></b></span><button type="button" class="btn sm" id="sbDoi">Đổi người</button></div>
@@ -649,7 +649,12 @@ function vao(n){nguoi=n;ghi(K,n);cho=doc(K+'_'+n.phone,[]);f.hidden=true;hoc.hid
  tom()}
 f.addEventListener('submit',function(e){e.preventDefault();var n=f.ho_ten.value.replace(/\s+/g,' ').trim(),p=sdt(f.so_dien_thoai.value);
  var loi=n.length<2?'Vui lòng nhập họ và tên.':!p?'Số điện thoại gồm 10 số, bắt đầu bằng 0.':'';$('sbLoi').textContent=loi;
- if(loi){(n.length<2?f.ho_ten:f.so_dien_thoai).focus();return}vao({name:n,phone:p})});
+ if(loi){(n.length<2?f.ho_ten:f.so_dien_thoai).focus();return}dangKy(n,p);vao({name:n,phone:p})});
+function dangKy(n,p){var k='sb_dk_'+p;try{if(localStorage.getItem(k))return}catch(x){}
+ var d=new FormData(),t=new Date();d.append('Họ và Tên',n);d.append('Số điện thoại',p);d.append('Loại','Đăng ký thực hành soi bóng');d.append('Sản phẩm','Đăng ký thực hành soi bóng đồng tử');
+ d.append('Ngày hẹn',('0'+t.getDate()).slice(-2)+'/'+('0'+(t.getMonth()+1)).slice(-2)+'/'+t.getFullYear());d.append('Khung giờ',('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2));
+ d.append('Ghi chú','Học viên vào thực hành soi bóng đồng tử online');d.append('Trang',location.pathname);
+ fetch('https://script.google.com/macros/s/AKfycbzH09BIb6hqDNC4rrf_dAWyANwMfC21IVy41EA3w9cqNdV43aNQfWpQtPZ3RB4Uqp8/exec',{method:'POST',mode:'no-cors',body:d,keepalive:true}).then(function(){try{localStorage.setItem(k,'1')}catch(x){}}).catch(function(){});}
 f.addEventListener('input',function(){$('sbLoi').textContent=''});
 $('sbDoi').addEventListener('click',function(){if(gui)return;try{localStorage.removeItem(K)}catch(e){}f.reset();$('soi-bong').innerHTML='';hoc.hidden=true;f.hidden=false;f.ho_ten.focus()});
 $('soi-bong').addEventListener('soibong:nop',function(e){cho.push(e.detail);cho=cho.slice(-100);ghi(K+'_'+nguoi.phone,cho);$('sbBao').textContent='';tom()});
