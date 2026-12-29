@@ -1,0 +1,35 @@
+TIEU_DE: Lens cứng bị rơi xuống bồn rửa: tìm và làm sạch thế nào?
+TITLE: Lens cứng bị rơi xuống bồn rửa: xử lý thế nào? | EYEMEDI
+SLUG: lens-cung-bi-roi-xuong-bon-rua
+TU_KHOA_CHINH: lens cứng bị rơi xuống bồn rửa
+TU_KHOA_PHU: rơi kính áp tròng cứng xuống lavabo, lens Ortho-K rơi xuống sàn, lens cứng dính nước máy, tìm lens bị rơi, dụng cụ chặn bồn rửa khi đeo lens
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: có
+MO_TA_SEO: Lens cứng bị rơi xuống bồn rửa: khóa nước, bịt lỗ thoát, nhấc bằng ngón tay ướt dung dịch rồi rửa, khử khuẩn đủ giờ. Xem đồ nên có để tránh rơi lần nữa.
+NGAY_DANG: 2026-12-29
+DOAN_MO_DAU: Lens cứng bị rơi xuống bồn rửa thì khóa vòi, bịt lỗ thoát nước rồi mới tìm. Nhặt được cũng không đeo lại ngay: phải làm sạch, khử khuẩn đủ giờ bằng dung dịch dành cho lens cứng và soi cạnh lens dưới đèn.
+ANH_RIENG:
+anh-rieng/lens-cung-bi-roi-xuong-bon-rua-1.jpg | Vòi nước và lỗ thoát của bồn rửa, nơi lens cứng dễ bị cuốn trôi
+anh-rieng/lens-cung-bi-roi-xuong-bon-rua-2.jpg | Lưới lọc ở lỗ thoát bồn rửa nhìn gần
+anh-rieng/lens-cung-bi-roi-xuong-bon-rua-3.jpg | Khay ngâm lens chia bên trái, bên phải
+H2_1: Tìm lens mà không làm vỡ
+NOI_DUNG_1: <ol><li>Đứng yên, tắt nước, đậy nút hoặc nhét khăn sạch vào lỗ thoát.</li><li>Kiểm tra tay áo, cổ áo, thành bồn, mặt bàn, vì lens có thể nảy đi khá xa.</li><li>Tắt bớt đèn trần, chiếu đèn pin sát mặt phẳng để thấy ánh phản chiếu.</li><li>Làm ướt đầu ngón tay bằng dung dịch, chạm nhẹ cho lens dính lên. Không cạy bằng móng, không kéo lê.</li></ol><p>Lens đã trôi vào ống xi phông thì ngừng xả nước. Dù tháo ống lấy lại được, đừng tự đeo; hãy mang tới nơi cấp lens để họ quyết định.</p>
+H2_2: Làm sạch trước khi đeo lại
+NOI_DUNG_2: <ul><li>Rửa tay bằng xà phòng, lau khô.</li><li>Chà hai mặt lens bằng dung dịch rửa, rồi tráng bằng dung dịch hoặc nước muối vô trùng loại cho lens.</li><li>Ngâm khử khuẩn đủ giờ trong khay sạch, dung dịch mới. Loại oxy già phải trung hòa xong mới được đeo.</li><li>Soi vòng cạnh; có mẻ, nứt thì bỏ riêng, xem <a href="/lens-cung-bi-xuoc-co-deo-tiep-duoc-khong.html">lens cứng bị mẻ có dùng tiếp được không</a>.</li></ul><p>Không tráng nước máy cho nhanh: nước máy có thể mang vi khuẩn và amip gây viêm giác mạc nặng.</p>
+H2_3: Đồ nên có để lens không rơi lần nữa
+NOI_DUNG_3: <ul><li><b>Khăn không xơ, sáng màu:</b> trải kín chỗ thao tác, vừa đỡ vừa dễ thấy lens.</li><li><b>Nút hoặc lưới silicon</b> chặn lỗ thoát.</li><li><b>Gương để bàn:</b> ngồi tháo lens trên bàn, không cúi trên bồn.</li><li><b>Đèn pin nhỏ, khay dự phòng</b> và kính gọng.</li></ul><p>Gộp chúng với <a href="/bo-phu-kien-bao-quan-lens-cung.html">bộ phụ kiện lens cứng</a> trong một hộp để dùng mỗi tối. Đeo lại mà cộm, đỏ, đau hoặc nhìn mờ thì tháo ra và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Cần khay, khăn hoặc hỏi cách chăm lens cứng sau khi rơi? Gọi EYEMEDI 0967 190 005, mở cửa 08:30 – 21:30 hằng ngày.
+HOI_1: Lens cứng rơi xuống sàn có xử lý giống rơi vào bồn không?
+DAP_1: Giống: nhặt nhẹ, rửa, khử khuẩn đủ giờ, soi cạnh. Trước khi tìm hãy đứng yên và cởi giày dép để không giẫm vỡ.
+HOI_2: Làm mất một chiếc lens Ortho-K phải làm sao?
+DAP_2: Gọi nơi cấp lens để đặt lại theo thông số đã lưu và hỏi chính sách bảo hành. Trong lúc chờ, đeo kính gọng; không lấy lens mắt kia đeo thay.
+HOI_3: Lens rơi khi trễ giờ, không kịp ngâm thì sao?
+DAP_3: Cất lens vào khay với dung dịch mới và đeo kính gọng hôm đó. Tráng sơ rồi đeo làm tăng nguy cơ nhiễm trùng.
+SAN_PHAM: pk-khan-lau-a03, pk-combo-ve-sinh, tomy-9555, lens-can-loan, kinh-bao-ho-victor, p-sufiar-2804, p-sufiar-fc7721, vidic-night-view-p8602
+LIEN_QUAN: cach-dung-que-hut-lens-cung | Cách dùng que hút lens cứng; cach-ve-sinh-que-hut-lens-cung | Vệ sinh que hút lens cứng; cach-tay-protein-lens-cung | Tẩy protein lens cứng
+LINK_TRONG_BAI: lens cứng bị mẻ có dùng tiếp được không → lens-cung-bi-xuoc-co-deo-tiep-duoc-khong; bộ phụ kiện lens cứng → bo-phu-kien-bao-quan-lens-cung
+LINK_VAO_TU: bo-phu-kien-bao-quan-lens-cung, cach-dung-que-hut-lens-cung, nuoc-cat-trang-lens-cung-duoc-khong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/gray-stainless-steel-faucet-8jQC5RHWuSE; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/a-close-up-of-a-metal-sink-drain-DqC8-L5oNlo; ảnh 3 đã dùng ở bài lens-cung-bi-xuoc-co-deo-tiep-duoc-khong (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Association of Optometrists – Rigid lenses (https://aop.org.uk/advice-and-support/for-patients/contact-lens-advice/rigid-lenses); Moorfields Eye Hospital – Care of RGP lenses (https://moorfields.nhs.uk/for-patients/visual-aids/contact-lenses/care-of-your-rigid-gas-permeable-contact-lenses); DryEyeShop – Safe lens handling (https://dryeyeshop.com/pages/scleral-lens-tutorial-3-preparation-and-setup); 1-800 Contacts – Dropped lens (https://www.1800contacts.com/eyesociety/what-to-do-if-you-drop-your-contact-lens-on-the-floor)

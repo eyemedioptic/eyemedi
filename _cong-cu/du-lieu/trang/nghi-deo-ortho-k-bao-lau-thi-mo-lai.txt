@@ -1,0 +1,35 @@
+TIEU_DE: Nghỉ đeo Ortho-K bao lâu thì mắt mờ lại như cũ?
+TITLE: Nghỉ đeo Ortho-K bao lâu thì mắt mờ lại như cũ? | EYEMEDI
+SLUG: nghi-deo-ortho-k-bao-lau-thi-mo-lai
+TU_KHOA_CHINH: nghỉ đeo Ortho-K bao lâu thì mờ lại
+TU_KHOA_PHU: ngưng đeo Ortho-K, bỏ kính áp tròng cứng ban đêm, quên đeo Ortho-K một đêm, ngưng Ortho-K trước khi mổ cận, độ cận sau khi ngưng Ortho-K
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Nghỉ đeo Ortho-K bao lâu thì mờ lại? Thường sau 1 đến vài ngày, độ cận quay về dần trong khoảng một tuần hoặc hơn. Xem nghiên cứu và cách xử lý tạm thời.
+NGAY_DANG: 2026-12-29
+DOAN_MO_DAU: Nghỉ đeo Ortho-K bao lâu thì mờ lại? Nhiều người thấy nhìn xa kém dần chỉ sau một đến vài ngày. Phần lớn độ cận quay lại trong khoảng một tuần, nhưng để số đo ổn định hẳn có người cần vài tuần hoặc lâu hơn.
+ANH_RIENG:
+anh-rieng/nghi-deo-ortho-k-bao-lau-thi-mo-lai-1.jpg | Nghỉ đeo Ortho-K bao lâu thì mờ lại – minh họa do EYEMEDI thiết kế
+anh-rieng/nghi-deo-ortho-k-bao-lau-thi-mo-lai-2.jpg | Cận cảnh bề mặt giác mạc nhìn nghiêng
+anh-rieng/nghi-deo-ortho-k-bao-lau-thi-mo-lai-3.jpg | Đo khúc xạ bằng máy tự động tại EYEMEDI
+H2_1: Diễn biến sau khi ngưng đeo
+NOI_DUNG_1: <ul><li><b>1–2 ngày đầu:</b> giác mạc bắt đầu trở về dáng cũ, bảng xa, biển số nhòe hơn, buổi chiều rõ rệt.</li><li><b>Khoảng 1 tuần:</b> một nghiên cứu năm 2009 trên 17 người đeo 12 tháng ghi nhận độ khúc xạ đã về mức ban đầu.</li><li><b>Lâu hơn:</b> nghiên cứu khác trên 29 trẻ đeo hai năm cho thấy sau một tuần, ảnh hưởng của lens vẫn chưa hết hẳn.</li></ul><p>Tốc độ tùy độ cận, thời gian đã đeo và giác mạc mỗi người. Mờ lại là điều bình thường, vì Ortho-K chỉ chỉnh tạm thời, không chữa khỏi cận.</p>
+H2_2: Nhìn tạm bằng gì trong lúc nghỉ?
+NOI_DUNG_2: <ul><li>Độ thay đổi mỗi ngày nên một chiếc kính khó vừa suốt. Hỏi nơi theo dõi về kính cũ, kính tạm hoặc lens mềm dùng một ngày.</li><li>Không lái xe khi nhìn chưa rõ. Báo giáo viên cho trẻ ngồi gần bảng.</li><li>Chưa cắt kính mới, chưa chốt độ khi số đo còn đổi. Bác sĩ thường đo lại vài lần cho tới khi hai lần liên tiếp giống nhau.</li><li>Dự định mổ cận phải báo đã đeo Ortho-K để được hẹn thời gian ngưng phù hợp.</li></ul>
+H2_3: Muốn đeo lại thì làm gì?
+NOI_DUNG_3: <ol><li>Quên một hai đêm: kiểm tra lens còn nguyên, làm sạch, ngâm khử khuẩn mới rồi đeo theo lịch cũ, đừng đeo bù ban ngày.</li><li>Nghỉ nhiều ngày hoặc nhiều tuần: hỏi bác sĩ trước, có thể phải đo lại giác mạc.</li><li>Không đeo lại lens ngâm lâu trong dung dịch cũ; thay dung dịch và xem lại <a href="/bao-lau-thay-khay-ngam-lens-cung.html">hạn thay khay ngâm</a>.</li></ol><p>Nếu ngưng do mắt đỏ, đau, chói, chảy ghèn hoặc mờ bất thường, phải đi khám và chỉ đeo lại khi bác sĩ cho phép. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa. Người mới nên đọc trước <a href="/kinh-ap-trong-cung-ortho-k-la-gi.html">Ortho-K là gì, ai phù hợp</a>.</p>
+LOI_KEU_GOI: Cần khay, dung dịch hoặc muốn kiểm tra thị lực khi tạm nghỉ Ortho-K? Liên hệ EYEMEDI 0967 190 005, mở cửa 08:30 – 21:30.
+HOI_1: Ngưng Ortho-K độ cận có tăng vọt không?
+DAP_1: Độ tăng lên sau khi ngưng chủ yếu là độ cận vốn có hiện trở lại. Trẻ vẫn có thể tăng độ theo tuổi, nên cần đo trục nhãn cầu và theo dõi định kỳ.
+HOI_2: Đeo Ortho-K cách đêm có được không?
+DAP_2: Chỉ khi bác sĩ theo dõi đồng ý. Một số người giữ được thị lực hai ngày, nhưng nhiều người sẽ mờ vào hôm sau và khó sinh hoạt an toàn.
+HOI_3: Bị cảm, sốt có nên đeo Ortho-K tối đó không?
+DAP_3: Nên tạm nghỉ, nhất là khi mắt đỏ, ghèn hoặc phải nhỏ thuốc. Hỏi bác sĩ thời điểm đeo lại và chuẩn bị kính gọng dùng tạm.
+SAN_PHAM: pk-combo-ve-sinh, pk-hop-kinh-eyemedi, baby-2212, panda-tr90, lens-can-loan, trong-trang-cung-156, gala-21061, pk-boc-cang-silicon
+LIEN_QUAN: lens-cung-bi-xuoc-co-deo-tiep-duoc-khong | Lens cứng bị xước, mẻ cạnh; ortho-k-va-dia-chi-shop-lens-tphcm | Ortho-K ở đâu tại TP.HCM; di-du-lich-mang-lens-cung-the-nao | Mang lens cứng khi du lịch
+LINK_TRONG_BAI: hạn thay khay ngâm → bao-lau-thay-khay-ngam-lens-cung; Ortho-K là gì, ai phù hợp → kinh-ap-trong-cung-ortho-k-la-gi
+LINK_VAO_TU: kinh-ap-trong-cung-ortho-k-la-gi, di-du-lich-mang-lens-cung-the-nao
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài lens-cung-khac-lens-mem-the-nao (xem NGUON_ANH của bài đó); ảnh 3 ảnh cửa hàng EYEMEDI (kho-anh)
+NGUON_THAM_KHAO: Hiraoka và cộng sự, British Journal of Ophthalmology 2009 (https://bjo.bmj.com/content/93/2/203.long); Santodomingo-Rubido và cộng sự, Eye & Contact Lens 2014 (https://research.aston.ac.uk/en/publications/short-term-changes-in-ocular-biometry-and-refraction-after-discon/); Specsavers – Orthokeratology advice (https://www.specsavers.co.uk/contact-lenses/orthokeratology-lenses-advice); Contact Lens Spectrum 2023 (https://www.clspectrum.com/issues/2023/december/navigating-orthokeratology-patient-transitions/); Cleveland Clinic – Ortho-K (https://my.clevelandclinic.org/health/treatments/orthokeratology-ortho-k)

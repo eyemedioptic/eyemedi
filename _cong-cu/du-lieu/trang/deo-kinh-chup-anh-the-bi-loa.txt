@@ -1,0 +1,35 @@
+TIEU_DE: Đeo kính chụp ảnh thẻ bị lóa: khi nào phải tháo, cách tránh bóng đèn
+TITLE: Đeo kính chụp ảnh thẻ bị lóa: cách tránh bóng đèn | EYEMEDI
+SLUG: deo-kinh-chup-anh-the-bi-loa
+TU_KHOA_CHINH: đeo kính chụp ảnh thẻ
+TU_KHOA_PHU: chụp ảnh thẻ có được đeo kính không, chụp ảnh căn cước đeo kính cận, ảnh hộ chiếu đeo kính, kính bị lóa khi chụp hình, tránh phản chiếu tròng kính
+DANH_MUC: Kiến thức mắt
+SLUG_DANH_MUC: kien-thuc-mat
+Y_KHOA: không
+MO_TA_SEO: Đeo kính chụp ảnh thẻ dễ bị lóa vì tròng dội ánh đèn. Ảnh căn cước, hộ chiếu yêu cầu tháo kính; ảnh thẻ khác thì chỉnh đèn, cúi cằm, lau tròng trước.
+NGAY_DANG: 2026-12-29
+DOAN_MO_DAU: Đeo kính chụp ảnh thẻ cho căn cước và hộ chiếu Việt Nam là không được, bạn cần tháo kính, kể cả kính cận. Với ảnh thẻ học sinh, nhân viên hay hồ sơ xin việc, nơi nhận thường cho đeo nếu thấy rõ mắt và tròng không bị lóa.
+ANH_RIENG:
+anh-rieng/deo-kinh-chup-anh-the-bi-loa-1.jpg | Đeo kính chụp ảnh thẻ bị lóa – minh họa do EYEMEDI thiết kế
+anh-rieng/deo-kinh-chup-anh-the-bi-loa-2.jpg | Người phụ nữ đeo kính cận nhìn thẳng vào ống kính
+anh-rieng/deo-kinh-chup-anh-the-bi-loa-3.jpg | Người đeo kính gọng kim loại mảnh, thấy rõ mắt
+H2_1: Loại ảnh nào phải tháo kính?
+NOI_DUNG_1: <ul><li><b>Căn cước:</b> hướng dẫn chụp ảnh của ngành công an nêu rõ mặt nhìn thẳng, rõ hai tai, không đeo kính.</li><li><b>Hộ chiếu:</b> mẫu tờ khai và phần tải ảnh trực tuyến của Bộ Công an cũng ghi “không đeo kính”.</li><li><b>Visa:</b> mỗi nước một quy định, hãy đọc hướng dẫn của cơ quan lãnh sự.</li><li><b>Thẻ học sinh, thẻ nhân viên, CV:</b> hỏi nơi nhận ảnh trước khi chụp.</li></ul><p>Quy định có thể thay đổi, nên kiểm tra lại ngay trước ngày làm giấy tờ.</p>
+H2_2: Cách chụp để tròng không bị lóa
+NOI_DUNG_2: <ol><li><b>Lau sạch hai mặt tròng.</b> Vệt dầu làm đốm sáng loang rộng hơn.</li><li><b>Nâng đèn cao và lệch sang bên,</b> tránh đèn ngang tầm mắt.</li><li><b>Tắt đèn flash trên máy;</b> dùng ánh sáng cửa sổ hoặc đèn có tản sáng.</li><li><b>Cúi cằm rất nhẹ,</b> hoặc nhích đuôi càng lên một chút để tròng nghiêng xuống.</li><li><b>Chụp thử, phóng to vùng mắt</b> rồi chỉnh tiếp.</li></ol>
+H2_3: Chọn kính và chuẩn bị trước khi chụp
+NOI_DUNG_3: <ul><li>Tròng có lớp chống phản quang cho ít bóng đèn hơn tròng trơn, dù vẫn có thể ánh xanh, ánh tím nhẹ. Xem thêm <a href="/kinh-can-bi-phan-chieu-hinh-phia-sau.html">vì sao tròng kính phản chiếu</a>.</li><li>Tròng đổi màu có thể còn sậm nếu vừa đi nắng vào; hãy đợi tròng trong lại.</li><li>Gọng mảnh, không che mắt, <a href="/gong-kinh-bi-rong-tuot-mui.html">không tuột xuống mũi</a>.</li><li>Tháo kính vài phút trước khi chụp để vết hằn trên sống mũi mờ bớt.</li></ul><p>Nếu cận nặng, nhờ người chụp hướng dẫn điểm nhìn khi đã bỏ kính.</p>
+LOI_KEU_GOI: Tròng kính cũ hay bị lóa khi chụp hình, họp trực tuyến? Ghé EYEMEDI để xem và so sánh các loại tròng có lớp phủ chống phản quang.
+HOI_1: Có được đeo lens cận khi chụp ảnh căn cước không?
+DAP_1: Quy định về kính gọng không nhắc riêng lens, nhưng lens màu có thể làm sai màu mắt. Nên dùng lens trong suốt và tháo ra nếu cán bộ yêu cầu.
+HOI_2: Chỉnh sửa ảnh để xóa vệt lóa trên kính được không?
+DAP_2: Ảnh dán CV thì có thể. Ảnh giấy tờ tùy thân không nên chỉnh vì dễ sai khác khuôn mặt và bị trả hồ sơ; tháo kính chụp lại sẽ chắc hơn.
+HOI_3: Dùng gọng không tròng để chụp cho khỏi lóa có ổn không?
+DAP_3: Được với ảnh cá nhân, ảnh hồ sơ thông thường. Giấy tờ yêu cầu không đeo kính thì gọng không tròng cũng không hợp lệ.
+SAN_PHAM: trong-phu-vang-156, trong-167-blue-protect, mayblass-s11890, merriandy-29392, eyemedi-korea-metal-style, p-sufiar-fc9885, pk-khan-lau-a03, pk-nuoc-xit-ao
+LIEN_QUAN: kinh-can-bi-phan-chieu-hinh-phia-sau | Kính cận bị phản chiếu hình phía sau; cach-ve-sinh-kinh-mat-dung-cach | Vệ sinh kính mắt đúng cách; kinh-gia-can-thoi-trang-co-hai-mat-khong | Kính giả cận có hại mắt không?
+LINK_TRONG_BAI: vì sao tròng kính phản chiếu → kinh-can-bi-phan-chieu-hinh-phia-sau; không tuột xuống mũi → gong-kinh-bi-rong-tuot-mui
+LINK_VAO_TU: kinh-gia-can-thoi-trang-co-hai-mat-khong, cach-ve-sinh-kinh-mat-dung-cach
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài kinh-can-bi-phan-chieu-hinh-phia-sau (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài trong-kinh-phi-cau-la-gi (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Báo Thế giới & Việt Nam – Cách chụp ảnh làm hộ chiếu trực tuyến (https://baoquocte.vn/huong-dan-cach-chup-anh-de-lam-ho-chieu-pho-thong-online-231375.html); Thư viện Pháp luật – Người cận chụp ảnh căn cước (https://thuvienphapluat.vn/hoi-dap-phap-luat/khi-di-lam-can-cuoc-cong-dan-nguoi-bi-can-co-duoc-deo-kinh-khi-chup-anh-chan-dung-384638.html); Luật sư X – Quy định chụp ảnh căn cước (https://luatsux.vn/quy-dinh-chup-anh-can-cuoc-cong-dan-moi-nhat-nam-2022/); PictureCorrect – Reduce glare in glasses (https://www.picturecorrect.com/how-to-reduce-glare-in-glasses-for-photos/)

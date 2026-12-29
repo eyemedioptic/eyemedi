@@ -1,0 +1,35 @@
+TIEU_DE: Cách nắn gọng kính bị cong tại nhà: loại nào nên để thợ làm?
+TITLE: Cách nắn gọng kính bị cong tại nhà không làm gãy | EYEMEDI
+SLUG: cach-nan-gong-kinh-bi-cong
+TU_KHOA_CHINH: cách nắn gọng kính bị cong
+TU_KHOA_PHU: gọng kính bị vênh, chỉnh gọng kính bị lệch, nắn gọng kính nhựa, nắn gọng kính kim loại, kính đeo bị lệch một bên, chỉnh gọng kính ở đâu
+DANH_MUC: Gọng kính
+SLUG_DANH_MUC: gong-kinh-can-nam
+Y_KHOA: không
+MO_TA_SEO: Cách nắn gọng kính bị cong: đặt lên bàn xem bên nào vênh, gọng nhựa làm ấm càng rồi uốn từng chút, gọng titan, khoan nên đưa thợ. Xem từng bước chi tiết.
+NGAY_DANG: 2026-12-29
+DOAN_MO_DAU: Cách nắn gọng kính bị cong an toàn là xác định đúng chỗ vênh, uốn từng chút một rồi thử lại. Càng nhựa cần làm ấm trước, càng kim loại thường chỉnh nguội. Gọng titan, nhôm, kim loại nhớ hình và kính khoan nên để thợ xử lý.
+ANH_RIENG:
+anh-rieng/cach-nan-gong-kinh-bi-cong-1.jpg | Gọng kính kim loại vàng nhìn rõ bản lề và càng kính
+anh-rieng/cach-nan-gong-kinh-bi-cong-2.jpg | Những chiếc kính cũ, gọng dễ bị vênh khi xếp chồng
+anh-rieng/cach-nan-gong-kinh-bi-cong-3.jpg | Cận cảnh gọng nhựa đen và phần càng kính
+H2_1: Tìm đúng chỗ bị cong trước khi nắn
+NOI_DUNG_1: <ol><li>Mở hai càng, đặt kính lên mặt bàn phẳng. Càng nào hở khỏi bàn là bên đang vênh.</li><li>Nhìn từ trên xuống xem hai càng có mở đều không.</li><li>Đeo kính, soi gương: một bên tròng cao hơn, hoặc một bên má bị chạm.</li><li>Kiểm tra ốc bản lề. Đôi khi chỉ cần siết ốc là hết lệch.</li></ol>
+H2_2: Cách chỉnh gọng nhựa và gọng kim loại
+NOI_DUNG_2: <ul><li><b>Gọng nhựa:</b> ngâm phần đuôi càng trong nước ấm khoảng 30–60 giây, lau khô rồi uốn nhẹ. Không dùng nước sôi, không để nước nóng chảy lên tròng vì có thể hại lớp phủ.</li><li><b>Gọng kim loại:</b> chỉnh nguội bằng tay, lót khăn mềm ở chỗ cầm.</li><li><b>Hướng uốn:</b> tròng bên phải cao hơn thì bẻ nhẹ càng phải xuống ở đoạn cong sau tai; bên trái làm tương tự.</li></ul><p>Mỗi lần chỉ uốn một chút, đeo thử rồi mới làm tiếp. Uốn quá tay rồi bẻ ngược lại nhiều lần là lý do gọng gãy.</p>
+H2_3: Trường hợp không nên tự nắn
+NOI_DUNG_3: <ul><li>Gọng titan, nhôm, kim loại hoặc nhựa nhớ hình: cứng, đàn hồi, dễ nứt nếu sai lực. <a href="/gong-kinh-tr90-la-gi.html">Gọng nhựa TR90</a> cũng khó giữ dáng khi tự chỉnh.</li><li>Kính khoan, kính nửa viền: lực bẻ dồn thẳng vào tròng.</li><li>Cong ở cầu kính, gần mối hàn hoặc đã có vết nứt; xem <a href="/gong-kinh-bi-gay-co-sua-duoc-khong.html">chỗ gãy nào còn sửa được</a>.</li></ul><p>Gọng vênh làm tâm tròng lệch khỏi mắt, nên sau khi nắn mà vẫn nhức đầu, nhìn mờ thì hãy mang kính đi kiểm tra.</p>
+LOI_KEU_GOI: Gọng cong, đeo lệch mà ngại tự nắn? Mang đến EYEMEDI để được chỉnh lại càng, ve mũi và siết ốc. Hotline 0967 190 005.
+HOI_1: Dùng máy sấy tóc để nắn gọng nhựa được không?
+DAP_1: Chỉ nên hơ phần càng nhựa trong thời gian ngắn, giữ tròng tránh xa luồng nóng. Nhiệt cao làm lớp phủ rạn vĩnh viễn, nên nước ấm vẫn dễ kiểm soát hơn.
+HOI_2: Ngồi đè lên kính, tròng bật ra thì làm gì trước?
+DAP_2: Nhặt tròng, bọc khăn mềm và khoan nắn. Khung còn méo mà cố ép tròng vào dễ làm mẻ cạnh; hãy mang cả gọng lẫn tròng ra tiệm.
+HOI_3: Bao lâu nên chỉnh lại gọng kính một lần?
+DAP_3: Không có mốc cố định. Hãy chỉnh khi kính tuột, lệch, ép thái dương hoặc sau mỗi lần va đập mạnh.
+SAN_PHAM: tomy-9555, vidic-ems, p-ormegar-2207, p-sufiar-fc7721, king-braver-61006-9670, panda-tr90, pk-dem-mui-silicon, tommy-gold-titanium-ip
+LIEN_QUAN: gong-kinh-bi-rong-tuot-mui | Kính tuột mũi vì gọng rộng; kinh-khoan-khong-vien-co-ben-khong | Kính khoan có bền không?; gong-kinh-titan-co-tot-khong | Gọng kính titan có tốt không?
+LINK_TRONG_BAI: Gọng nhựa TR90 → gong-kinh-tr90-la-gi; chỗ gãy nào còn sửa được → gong-kinh-bi-gay-co-sua-duoc-khong
+LINK_VAO_TU: gong-kinh-titan-co-tot-khong, kinh-khoan-khong-vien-co-ben-khong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/close-up-of-gold-rimmed-eyeglasses-on-gray-background-xI0dlqQyoms; ảnh 2 đã dùng ở bài gong-kinh-bi-gay-co-sua-duoc-khong (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài gong-kinh-tr90-la-gi (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: All About Vision – How to adjust glasses at home (https://www.allaboutvision.com/eyewear/eyeglasses/fit/how-adjust-glasses-at-home/); Specialty Vision – Adjusting glasses with a hair dryer (https://specialty.vision/article/adjusting-your-own-glasses-with-a-hair-dryer-what-survives-it-and-what-doesnt/); Vooglam – How to fix your glasses (https://www.vooglam.com/blogDetail/how-to-fix-your-glasses-step-by-step)

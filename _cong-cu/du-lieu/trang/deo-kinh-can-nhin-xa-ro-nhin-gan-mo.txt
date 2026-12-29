@@ -1,0 +1,35 @@
+TIEU_DE: Đeo kính cận nhìn xa rõ nhưng nhìn gần mờ là do đâu?
+TITLE: Đeo kính cận nhìn xa rõ, nhìn gần mờ: do đâu? | EYEMEDI
+SLUG: deo-kinh-can-nhin-xa-ro-nhin-gan-mo
+TU_KHOA_CHINH: đeo kính cận nhìn xa rõ nhìn gần mờ
+TU_KHOA_PHU: kính cận đọc sách bị mờ, đeo kính cận nhìn điện thoại mờ, kính cận dư độ, vừa cận vừa lão, bỏ kính cận nhìn gần rõ hơn, kính cận mới nhìn gần mỏi mắt
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Đeo kính cận nhìn xa rõ nhưng nhìn gần mờ thường do lão thị sau 40 tuổi hoặc kính dư độ. Xem cách phân biệt theo tuổi, việc nên làm và lúc cần đi khám.
+NGAY_DANG: 2026-12-29
+DOAN_MO_DAU: Đeo kính cận nhìn xa rõ nhìn gần mờ thường có hai nguyên nhân: bạn đã qua 40 tuổi và bắt đầu lão thị, hoặc kính đang dư độ so với mắt. Người trẻ gặp tình trạng này nên đo lại độ, không nên cố đeo cho quen.
+ANH_RIENG:
+anh-rieng/deo-kinh-can-nhin-xa-ro-nhin-gan-mo-1.jpg | Người đàn ông đeo kính nhìn điện thoại ở khoảng cách gần
+anh-rieng/deo-kinh-can-nhin-xa-ro-nhin-gan-mo-2.jpg | Người phụ nữ lớn tuổi đeo kính
+anh-rieng/deo-kinh-can-nhin-xa-ro-nhin-gan-mo-3.jpg | Kính gọng mảnh đặt trên sách mở
+H2_1: Nguyên nhân khác nhau theo độ tuổi
+NOI_DUNG_1: <ul><li><b>Trên 40 tuổi:</b> thủy tinh thể kém đàn hồi dần, mắt khó tự lấy nét ở gần. Kính cận vẫn đúng cho nhìn xa, nhưng đọc tin nhắn lại nhòe.</li><li><b>Dưới 40 tuổi:</b> hay gặp nhất là kính cao hơn độ thật. Mắt phải gắng điều tiết khi nhìn gần nên mờ, mỏi, nhức đầu.</li><li><b>Mọi tuổi:</b> tâm tròng lệch, gọng trượt thấp, hoặc vừa đổi độ vài ngày chưa quen.</li></ul>
+H2_2: Tự kiểm tra trong một phút
+NOI_DUNG_2: <ol><li>Đeo kính, cầm trang chữ cách mắt khoảng 40 cm.</li><li>Đưa trang giấy ra xa dần. Càng xa càng rõ là dấu hiệu gợi ý lão thị.</li><li>Bỏ kính ra đọc lại. Người cận nhẹ và vừa thường đọc rõ hơn khi bỏ kính; điều này không có nghĩa kính bị hỏng.</li><li>Che từng mắt. Nếu chỉ một mắt mờ, hãy đi kiểm tra sớm.</li></ol><p>Kết quả chỉ để định hướng. Muốn biết kính có dư độ không, phải đo khúc xạ và so với <a href="/cach-doc-don-kinh-can-sph-cyl-axis.html">các thông số trên đơn kính</a>.</p>
+H2_3: Nên xử lý thế nào?
+NOI_DUNG_3: <ul><li><b>Kính dư độ, lệch tâm:</b> đo lại cả hai mắt, thử độ mới bằng gọng thử rồi mới cắt.</li><li><b>Vừa cận vừa lão:</b> tháo kính khi đọc nếu cận nhẹ; làm kính nhìn gần riêng; hoặc dùng <a href="/kinh-da-trong-la-gi-ai-nen-dung.html">kính đa tròng</a> để nhìn nhiều khoảng cách.</li><li><b>Ngồi máy tính lâu:</b> nghỉ mắt đều, nói rõ khoảng cách màn hình khi đo.</li></ul><p>Trẻ em kêu nhìn gần mờ cần được bác sĩ mắt khám. Mờ đột ngột, đau mắt, nhìn đôi hoặc méo hình thì đi khám ngay. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Mang kính đang đeo đến EYEMEDI để đo lại độ và thử ở cả khoảng cách xa, gần trước khi quyết định đổi tròng.
+HOI_1: Có nên cắt kính cận thấp hơn độ thật để nhìn gần dễ hơn?
+DAP_1: Không tự ý làm vậy. Giảm độ khiến nhìn xa kém, nguy hiểm khi lái xe. Mức độ dùng khi làm việc gần phải do người đo khúc xạ hoặc bác sĩ quyết định.
+HOI_2: Cận thị rồi có bị lão thị không?
+DAP_2: Có. Cận không ngăn được lão thị. Người cận nhẹ chỉ ít nhận ra hơn vì tháo kính ra vẫn đọc gần được.
+HOI_3: Đeo lens cận nhìn gần mờ có cùng nguyên nhân không?
+DAP_3: Có thể. Lens dư độ hoặc lão thị đều gây mờ gần. Ngoài ra lens khô, bẩn hay đeo lộn mặt cũng làm mờ, nên hãy tháo ra kiểm tra trước.
+SAN_PHAM: da-trong-156-hsmc, da-trong-156-hsmc-asx, da-trong-158-kts-can, trong-160-as-blue-control, trong-156-uv420-blue-cut, p-rrolexr, vidic-8840, santino-one-0124
+LIEN_QUAN: kinh-vien-va-kinh-lao-khac-nhau-the-nao | Kính viễn và kính lão khác nhau thế nào?; deo-kinh-can-nhin-vat-bi-cong | Đeo kính cận nhìn vật bị cong; bao-lau-nen-thay-kinh-can-mot-lan | Bao lâu nên thay kính cận?
+LINK_TRONG_BAI: các thông số trên đơn kính → cach-doc-don-kinh-can-sph-cyl-axis; kính đa tròng → kinh-da-trong-la-gi-ai-nen-dung
+LINK_VAO_TU: kinh-vien-va-kinh-lao-khac-nhau-the-nao, kinh-da-trong-la-gi-ai-nen-dung
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/man-wearing-glasses-looking-at-his-smartphone-o_f7G_Ad450; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/a-woman-with-glasses-is-looking-at-her-cell-phone-3VwALdNbvFQ; ảnh 3 đã dùng ở bài trong-kinh-phi-cau-la-gi (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Vinmec – Nhìn xa rõ hơn nhìn gần khi đeo kính cận (https://www.vinmec.com/vie/bai-viet/nhin-xa-ro-hon-nhin-gan-khi-deo-kinh-can-co-phai-deo-sai-kinh-khong-vi); Bệnh viện Tâm Anh – Mắt cận và mắt lão (https://tamanhhospital.vn/mat-can-va-mat-lao/)

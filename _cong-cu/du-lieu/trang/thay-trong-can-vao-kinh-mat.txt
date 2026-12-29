@@ -1,0 +1,35 @@
+TIEU_DE: Lắp tròng cận vào kính mát: loại gọng nào hợp, loại nào nên tránh?
+TITLE: Thay tròng cận vào kính mát: gọng nào lắp được? | EYEMEDI
+SLUG: thay-trong-can-vao-kinh-mat
+TU_KHOA_CHINH: thay tròng cận vào kính mát
+TU_KHOA_PHU: kính râm có độ, lắp tròng cận vào kính râm, làm kính mát cận, kính mát loạn thị, kính râm ôm mặt có lắp độ được không, tròng râm có độ
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: không
+MO_TA_SEO: Thay tròng cận vào kính mát được nếu gọng ít cong, còn chắc và có rãnh giữ tròng. Xem gọng nào khó lắp, chọn tròng râm có độ và điều cần hỏi trước khi cắt.
+NGAY_DANG: 2026-12-29
+DOAN_MO_DAU: Thay tròng cận vào kính mát được với phần lớn gọng dáng thường, còn chắc và có rãnh giữ tròng. Kính ôm cong sát mặt, gọng quá mỏng hoặc độ cao thì khó hơn. Nên mang gọng đến tiệm kiểm tra trước khi đặt tròng.
+ANH_RIENG:
+anh-rieng/thay-trong-can-vao-kinh-mat-1.jpg | Nhiều chiếc kính mát gọng nhựa dày xếp trên bàn gỗ
+anh-rieng/thay-trong-can-vao-kinh-mat-2.jpg | Tay cầm kính mát trước nền trời xanh
+anh-rieng/thay-trong-can-vao-kinh-mat-3.jpg | Kính mát tròng nâu đặt ngoài nắng
+H2_1: Gọng kính mát nào lắp được tròng có độ?
+NOI_DUNG_1: <ul><li><b>Dễ lắp:</b> gọng nhựa dày hoặc kim loại có ốc, mặt trước khá phẳng.</li><li><b>Cần xem kỹ:</b> gọng to, gọng mỏng. Tròng cận dày ở rìa nên có thể lộ mép hoặc nặng.</li><li><b>Khó lắp:</b> kính thể thao ôm mặt, tròng liền một mảnh, gọng nứt hoặc giòn.</li></ul><p>Mặt cong làm hình bị méo ở rìa, càng rõ khi độ càng cao. Một đơn vị làm kính bảo hộ tại Mỹ cho biết gọng ôm thường chỉ nhận khoảng −6.00 đến +3.00, độ loạn không quá 2.00; giới hạn thật tùy gọng và xưởng cắt.</p>
+H2_2: Chọn loại tròng râm có độ
+NOI_DUNG_2: <ul><li><b>Tròng nhuộm màu:</b> giảm chói chung, dễ đặt theo độ.</li><li><b>Tròng phân cực:</b> bớt lóa từ mặt đường, mặt nước; đọc thêm <a href="/trong-kinh-phan-cuc-la-gi.html">cách thử kính phân cực</a>.</li><li><b>Tròng đổi màu:</b> dùng cả trong nhà, nhưng thường sậm ít sau kính lái ô tô.</li></ul><p>Màu đậm không đồng nghĩa với chống tia UV. Hãy chọn tròng ghi rõ UV400 hoặc chặn 100% UVA, UVB. Tròng sậm không dùng để chạy xe ban đêm.</p>
+H2_3: Các bước làm để tránh hỏng gọng
+NOI_DUNG_3: <ol><li>Đo lại mắt nếu đơn kính đã cũ.</li><li>Mang gọng đến cho thợ xem độ cong, rãnh, ốc, bản lề.</li><li>Hỏi rõ rủi ro khi tháo tròng cũ, nhất là gọng nhựa lâu năm, và ai chịu nếu gọng nứt.</li><li>Giữ lại đôi tròng mát ban đầu.</li><li>Nhận kính, ra chỗ sáng đi thử vài phút xem có méo, chóng mặt không.</li></ol><p>Gọng không đạt thì chọn gọng khác, hoặc cân nhắc <a href="/kinh-can-kem-kinh-mat-kep-2-trong-1.html">kính cận kèm miếng mát</a>.</p>
+LOI_KEU_GOI: Mang chiếc kính mát bạn thích đến EYEMEDI để được xem gọng có lắp tròng theo độ được không trước khi đặt làm.
+HOI_1: Kính mát giá rẻ có đáng thay tròng cận không?
+DAP_1: Tùy gọng. Gọng giòn, bản lề lỏng dễ nứt khi tháo lắp, tiền tròng có khi cao hơn tiền kính. Gọng chắc, vừa mặt mới nên giữ lại.
+HOI_2: Thay tròng có độ rồi logo trên tròng cũ có còn không?
+DAP_2: Không. Logo in hoặc khắc nằm trên tròng nguyên bản nên mất khi thay. Muốn dùng lại, hãy cất đôi tròng cũ cẩn thận.
+HOI_3: Kính mát có độ đeo trong nhà được không?
+DAP_3: Không nên đeo thường xuyên vì tròng sậm làm thiếu sáng, khó nhìn. Bạn vẫn cần một kính tròng trong cho trong nhà và buổi tối.
+SAN_PHAM: ventor-g, kinh-mat-nu-350, kinh-mat-nam-rb-tam, kinh-mat-nam-oxfrd, vidic-luxury-sun-p28220, trong-160-x-drive, trong-156-uv420-blue-cut, trong-phu-vang-156
+LIEN_QUAN: thay-trong-kinh-giu-gong-cu | Thay tròng giữ gọng cũ; trong-kinh-trang-guong-la-gi | Tròng tráng gương là gì?; trong-kinh-doi-mau-co-tot-khong | Tròng đổi màu có tốt không?
+LINK_TRONG_BAI: cách thử kính phân cực → trong-kinh-phan-cuc-la-gi; kính cận kèm miếng mát → kinh-can-kem-kinh-mat-kep-2-trong-1
+LINK_VAO_TU: trong-kinh-phan-cuc-la-gi, kinh-can-kem-kinh-mat-kep-2-trong-1, thay-trong-kinh-giu-gong-cu
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/several-pairs-of-sunglasses-stacked-on-a-wooden-surface-4LIOtp6YdeI; ảnh 2 đã dùng ở bài trong-kinh-trang-guong-la-gi (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài trong-kinh-trang-guong-la-gi (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Designer Optics – Which sunglasses can be made into prescription (https://designeroptics.com/en-ca/blogs/news/which-types-of-sunglasses-can-be-made-into-prescription-sunglasses); RX Safety – Limits on prescription wrap glasses (https://www.rx-safety.com/what-are-the-limits-on-prescription-safety-glasses/); All About Vision – Kính râm theo đơn (https://www.allaboutvision.com/vi-vn/sunglasses/lenses/sunglass-prescription); Nhà thuốc Long Châu – Kính mát có độ (https://nhathuoclongchau.com.vn/bai-viet/kinh-mat-co-do-co-tot-khong-nhung-dieu-can-biet-khi-su-dung.html)

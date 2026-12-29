@@ -1,0 +1,35 @@
+TIEU_DE: Đi cắt kính cận cần mang theo gì để đo một lần là chuẩn?
+TITLE: Đi cắt kính cận cần mang theo gì? Danh sách đủ | EYEMEDI
+SLUG: di-cat-kinh-can-can-mang-theo-gi
+TU_KHOA_CHINH: đi cắt kính cận cần mang theo gì
+TU_KHOA_PHU: chuẩn bị gì trước khi đo mắt, đi đo mắt cần mang gì, lần đầu cắt kính cận, đo mắt có cần tháo lens, có nên lái xe sau khi khám mắt
+DANH_MUC: Dịch vụ & cửa hàng
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: có
+MO_TA_SEO: Đi cắt kính cận cần mang theo gì? Kính đang đeo, đơn kính cũ, hộp lens, tên thuốc đang dùng. Xem danh sách, giờ nên đi đo và câu cần hỏi tại cửa hàng.
+NGAY_DANG: 2026-12-29
+DOAN_MO_DAU: Đi cắt kính cận cần mang theo kính đang đeo, đơn kính gần nhất, hộp và khay lens nếu có đeo lens, cùng tên thuốc đang dùng. Có đủ những thứ này, người đo so được độ cũ với độ mới và tránh cắt sai.
+ANH_RIENG:
+anh-rieng/di-cat-kinh-can-can-mang-theo-gi-1.jpg | Danh sách cần mang khi đi cắt kính cận – minh họa do EYEMEDI thiết kế
+anh-rieng/di-cat-kinh-can-can-mang-theo-gi-2.jpg | Chuyên viên EYEMEDI tư vấn kính cho khách hàng
+anh-rieng/di-cat-kinh-can-can-mang-theo-gi-3.jpg | Kiểm tra thị lực bằng tròng kính thử tại EYEMEDI
+H2_1: Danh sách cần mang theo
+NOI_DUNG_1: <ul><li><b>Tất cả kính đang dùng:</b> kính đi đường, kính đọc sách, cả chiếc đã gãy.</li><li><b>Đơn kính hoặc phiếu đo cũ:</b> ảnh chụp trong điện thoại cũng được.</li><li><b>Nếu đeo lens:</b> vỏ hộp ghi độ, khay ngâm và dung dịch, vì bạn phải tháo lens khi đo.</li><li><b>Tên thuốc, bệnh đang điều trị:</b> đái tháo đường, dị ứng, thuốc nhỏ mắt.</li><li><b>Gọng muốn giữ lại</b> để xem có lắp được tròng mới không.</li></ul>
+H2_2: Chuẩn bị trước khi đến
+NOI_DUNG_2: <ul><li>Ngủ đủ, tránh dán mắt vào màn hình ngay trước khi đo.</li><li>Đi lúc mắt chưa mỏi, dành đủ thời gian để đeo thử độ.</li><li>Đo khoảng cách từ mắt tới màn hình ở chỗ làm.</li><li>Hỏi trước nơi đo xem cần ngưng lens bao lâu; lens cứng, Ortho-K cần hướng dẫn riêng của bác sĩ.</li><li>Nếu khám mắt có nhỏ giãn đồng tử, mang kính mát và nhờ người chở về.</li></ul><p>Đo ở tiệm khác với khám bệnh mắt. Mắt đỏ, đau, mờ đột ngột thì gặp bác sĩ trước. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+H2_3: Nên nói và hỏi gì tại cửa hàng?
+NOI_DUNG_3: <ol><li>Nói rõ việc hằng ngày: lái xe, máy tính, học bài hay thể thao.</li><li>Kể triệu chứng: nhức đầu, mỏi, chói đèn buổi tối.</li><li>Hỏi độ mới lệch độ cũ bao nhiêu và vì sao.</li><li>Đeo thử, đi lại vài phút; xem <a href="/quy-trinh-do-kham-mat-cat-kinh-chuan.html">các bước đo mắt chuẩn</a> để không bị bỏ sót.</li><li>Hỏi giá trọn bộ, <a href="/cat-kinh-can-mat-bao-lau.html">thời gian lấy kính</a>, bảo hành và xin lại phiếu đo.</li></ol>
+LOI_KEU_GOI: EYEMEDI mở cửa 08:30 – 21:30 hằng ngày. Đặt lịch trước để có thời gian đo và thử kính thoải mái, hotline 0967 190 005.
+HOI_1: Không còn đơn kính cũ thì có cắt kính mới được không?
+DAP_1: Được. Người đo có thể đọc độ từ chiếc kính đang đeo và đo lại từ đầu. Nên giữ phiếu đo mới cho lần sau.
+HOI_2: Đưa con đi cắt kính lần đầu cần chuẩn bị thêm gì?
+DAP_2: Nên cho trẻ khám bác sĩ mắt trước để loại trừ cận giả, tật khác. Mang theo kết quả khám và kể lại biểu hiện như nheo mắt, ngồi sát bảng.
+HOI_3: Đang bị đau mắt đỏ có nên đi cắt kính không?
+DAP_3: Nên đợi khỏi. Mắt viêm chảy nước mắt làm kết quả đo sai lệch và dễ lây cho người khác qua dụng cụ thử.
+SAN_PHAM: trong-156-uv420-blue-cut, trong-phu-vang-156, vidic-p9602, gold-optic-2231, p-sufiar-lv28018, pk-hop-kinh-eyemedi, baby-2212, lens-can-loan
+LIEN_QUAN: cach-chon-cua-hang-kinh-mat-uy-tin | Cách chọn cửa hàng kính mắt; mua-kinh-can-online-hay-ra-tiem | Mua kính online hay ra tiệm?; kiem-tra-kinh-moi-khi-nhan-tai-tiem | Kiểm tra kính mới khi nhận
+LINK_TRONG_BAI: các bước đo mắt chuẩn → quy-trinh-do-kham-mat-cat-kinh-chuan; thời gian lấy kính → cat-kinh-can-mat-bao-lau
+LINK_VAO_TU: cach-chon-cua-hang-kinh-mat-uy-tin, tiem-kinh-mat-gan-day-tai-tphcm, cat-kinh-can-mat-bao-lau
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2, 3 ảnh cửa hàng EYEMEDI (kho-anh)
+NGUON_THAM_KHAO: Canadian Association of Optometrists – What should I bring to my eye exam (https://opto.ca/health-library/what-should-i-bring-to-my-eye-exam); All About Vision – What to do before an eye exam (https://allaboutvision.com/eye-care/eye-exam/what-to-do-before-an-eye-exam); giờ mở cửa: dữ liệu EYEMEDI
