@@ -1,0 +1,38 @@
+TIEU_DE: Kỹ thuật viên mắt kính là gì? Công việc, kỹ năng và lộ trình học nghề
+TITLE: Kỹ thuật viên mắt kính: công việc, kỹ năng cần có | EYEMEDI
+SLUG: ky-thuat-vien-mat-kinh-la-gi-cong-viec-ky-nang
+TU_KHOA_CHINH: kỹ thuật viên mắt kính
+TU_KHOA_PHU: đào tạo kỹ thuật viên mắt kính, nghề khúc xạ mắt kính, công việc kỹ thuật viên khúc xạ, học nghề mắt kính, kỹ năng tư vấn kính mắt
+DANH_MUC: Kiến thức mắt
+SLUG_DANH_MUC: kien-thuc-mat
+Y_KHOA: không
+MO_TA_SEO: Kỹ thuật viên mắt kính làm công việc gì, cần những kỹ năng nào? Xem lộ trình học đo khúc xạ, mài lắp, chỉnh gọng, tư vấn kính và số giờ thực hành tại EYEMEDI.
+NGAY_DANG: 2026-12-29
+DOAN_MO_DAU: Kỹ thuật viên mắt kính là người biến một ca đo mắt thành cặp kính nhìn rõ, đeo êm: đo khúc xạ, chọn tròng và gọng, mài lắp rồi chỉnh kính cho vừa mặt khách. Nghề này cần tay nghề nhiều hơn lý thuyết, nên người học phải được thực hành trên máy và khách thật.
+ANH_RIENG:
+anh-rieng/ky-thuat-vien-mat-kinh-la-gi-cong-viec-ky-nang-card.jpg | Kỹ thuật viên mắt kính làm gì, cần học gì – EYEMEDI
+kho-anh/EYEMEDI-1.webp | Kỹ thuật viên mắt kính kiểm tra thị lực cho khách bằng gọng thử và tròng kính thử
+kho-anh/EYEMEDI-6.webp | Tư vấn kính cho khách tại quầy của cửa hàng EYEMEDI
+H2_1: Một ngày làm việc của kỹ thuật viên mắt kính
+NOI_DUNG_1: <p>Ở cửa hàng kính, công việc thường đi theo hành trình của khách:</p>
+<ul><li><b>Trước khi đo:</b> hỏi khách nhìn gì nhiều nhất, kính cũ có gây mỏi hay nhức đầu không.</li><li><b>Khi đo:</b> lấy số đo ban đầu bằng máy, sau đó thử từng tròng để tìm độ khách nhìn rõ và dễ chịu.</li><li><b>Khi làm kính:</b> đo khoảng cách đồng tử, định tâm, mài và lắp tròng.</li><li><b>Khi giao kính:</b> kiểm tra lại độ, nắn gọng, dặn khách cách làm quen kính mới.</li></ul>
+<p>Nhu cầu của nghề là có thật: khảo sát của Trung tâm Kiểm soát bệnh tật TP.HCM công bố tháng 8/2024 trên 1.230 học sinh ghi nhận 54% mắc tật khúc xạ.</p>
+H2_2: Bốn kỹ năng cần có để làm nghề vững
+NOI_DUNG_2: <ul><li><b>Đo khúc xạ:</b> hiểu cận, viễn, loạn, lão thị và nắm <a href="/huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi.html">các bước đo khúc xạ cơ bản</a>.</li><li><b>Tư vấn:</b> chọn chiết suất, lớp phủ, loại tròng và gọng theo độ kính, khuôn mặt, thói quen sinh hoạt.</li><li><b>Mài lắp, chỉnh sửa:</b> lắp được gọng nhựa, kim loại, cước, khoan; thay ốc, đệm mũi, chỉnh càng.</li><li><b>Biết giới hạn:</b> mắt đỏ đau, nhìn mờ đột ngột hay đeo kính vẫn không rõ thì hướng dẫn khách đi khám bác sĩ chuyên khoa mắt.</li></ul>
+H2_3: Lộ trình học và thực hành tại EYEMEDI
+NOI_DUNG_3: <p>Người mới nên học đo khúc xạ trước, rồi đến mài lắp và gọng kính. Tại EYEMEDI, <a href="/dao-tao-ky-thuat-khuc-xa-mat-kinh-mai-lap.html">chương trình hướng dẫn và thực hành cho kỹ thuật viên</a> được chia theo từng khoá:</p>
+<ul><li><b>Đo khúc xạ:</b> khoảng 122 giờ, trong đó 70 giờ thực hành; không yêu cầu kinh nghiệm.</li><li><b>Mài lắp tròng kính:</b> khoảng 94 giờ, trong đó 70 giờ thực hành có giám sát.</li><li><b>Kỹ thuật gọng kính:</b> 9 bài thực hành theo từng loại gọng, chấm bằng checklist.</li><li><b>Kính áp tròng:</b> khoá chuyên sâu cho người đã biết đo khúc xạ.</li></ul>
+<p>Nếu muốn hành nghề khúc xạ nhãn khoa trong cơ sở khám chữa bệnh, bạn cần văn bằng phù hợp và giấy phép hành nghề. Hãy xem thêm <a href="/hoc-sinh-muon-lam-nganh-mat-kinh-nen-hoc-truong-nao.html">các trường có ngành khúc xạ</a>.</p>
+LOI_KEU_GOI: Muốn bắt đầu nghề kỹ thuật viên mắt kính? Gọi hotline đăng ký 0869 222 638 để được tư vấn khoá phù hợp, thời gian bắt đầu và chi phí hướng dẫn, thực hành.
+HOI_1: Kỹ thuật viên mắt kính khác bác sĩ mắt thế nào?
+DAP_1: Kỹ thuật viên mắt kính đo độ, làm kính và chỉnh kính. Bác sĩ chuyên khoa mắt khám, chẩn đoán và điều trị bệnh. Khi thấy dấu hiệu bất thường, kỹ thuật viên cần hướng dẫn khách đi khám bác sĩ.
+HOI_2: Chưa biết gì về mắt kính có học nghề được không?
+DAP_2: Được. Khoá đo khúc xạ và khoá mài lắp tại EYEMEDI không yêu cầu kinh nghiệm. Riêng khoá kính áp tròng cần học đo khúc xạ trước hoặc có kinh nghiệm đo tương đương.
+HOI_3: Nên học đo khúc xạ hay mài lắp kính trước?
+DAP_3: Nên học đo khúc xạ trước để hiểu đơn kính, sau đó học mài lắp. Nếu bạn đang làm ở xưởng kính, có thể học mài lắp trước rồi bổ sung phần đo khúc xạ.
+SAN_PHAM: tb-may-do-khuc-xa-cam-tay, tb-may-mai-trong-kinh-mat-tu-dong, tb-da-mai-may-mai-trong-kinh, tb-may-dinh-tam-trong-kinh, tb-may-do-nhan-ap-cam-tay, trong-160-x-drive, da-trong-158-kts-vien, lens-can-loan
+LIEN_QUAN: huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi | Thực hành kỹ thuật khúc xạ cho người mới; co-so-thuc-hanh-mai-lap-kinh-mat-chuan-nghe-tphcm | Nơi thực hành mài lắp kính tại TP.HCM; hoc-khuc-xa-mat-kinh-o-dau-chuan-nghe | Học khúc xạ mắt kính ở đâu chuẩn nghề?
+LINK_VAO_TU: huong-dan-thuc-hanh-ky-thuat-khuc-xa-mat-kinh-cho-nguoi-moi, hoc-sinh-muon-lam-nganh-mat-kinh-nen-hoc-truong-nao, co-so-thuc-hanh-mai-lap-kinh-mat-chuan-nghe-tphcm
+KIEM_TRA_TRUNG: không trùng slug, từ khóa chính chưa trang nào dùng, độ giống tiêu đề dưới 0,4; trùng tối đa 3/8 sản phẩm; ảnh đại diện khác biệt tối thiểu 32 bit
+NGUON_ANH: kho-anh EYEMEDI
+NGUON_THAM_KHAO: chương trình khoá học trên eyemedi.vn; Nghị định 96/2023/NĐ-CP (văn bằng, phạm vi khúc xạ nhãn khoa); vnexpress.net (54% học sinh TP HCM mắc tật khúc xạ).
