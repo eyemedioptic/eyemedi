@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-27e';
+var POS_CODE_VERSION = '2026-12-30a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1080,6 +1080,23 @@ function posShipInfo_(o, src) {
   o.carrier = POS_CARRIERS.indexOf(String(src.carrier || '')) >= 0 ? String(src.carrier || '') : '';
   o.trackingCode = clean_(src.trackingCode, 60);
 }
+/* Đặt cọc: o.deps = [{id,t,by,amount,method,cid}] (cid = phiếu thu), o.dep = tổng đã cọc.
+   Mỗi lần nhận cọc ghi ngay 1 phiếu thu 'Đặt cọc'; khi thu đủ tiền, phiếu 'Bán hàng' chỉ ghi phần còn lại. */
+function posDepSum_(o) { return (o.deps || []).reduce(function (a, d) { return a + num_(d.amount); }, 0); }
+function posDepCheck_(o, d) {
+  if (!d) return null;
+  var amt = Math.round(num_(d.amount)), id = clean_(d.id, 40);
+  if (id && (o.deps || []).some(function (x) { return x.id === id; })) return null;   // gửi lại do rớt mạng
+  if (!(amt > 0)) throw new Error('Số tiền cọc phải lớn hơn 0');
+  if (amt > o.total - posDepSum_(o)) throw new Error('Tiền cọc nhiều hơn số tiền còn phải thu');
+  return { id: id || Utilities.getUuid().slice(0, 12), amount: amt, method: d.method === 'cash' ? 'cash' : 'bank' };
+}
+function posDepAdd_(nv, o, d) {
+  if (!d) return;
+  var c = posCashInsert_(nv, { type: 'thu', fund: posFundFor_(d.method), category: 'Đặt cọc', amount: d.amount, note: 'Khách đặt cọc đơn ' + o.code, ref: o.code, auto: true, branch: o.branchId });
+  o.deps = (o.deps || []).concat([{ id: d.id, t: Date.now(), by: nv.full_name, amount: d.amount, method: d.method, cid: c.id }]);
+  o.dep = posDepSum_(o);
+}
 function posCashed_(o) { return o.cashed === true || (o.cashed === undefined && o.status === 'done'); }
 
 // Lấy tab (tạo nếu chưa có) mà không đọc dữ liệu: dùng khi chỉ cần ghi thêm
@@ -1346,7 +1363,7 @@ function posNextCode_() {
 }
 
 /* ---------------- API ---------------- */
-API.posPing = function () { return { pos: true, boxUnit: true, dataTools: true, perms: POS_PERMS, roles: Object.keys(POS_ROLES), branches: posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return { id: b.id, name: b.name }; }) }; };
+API.posPing = function () { return { pos: true, boxUnit: true, dataTools: true, deposit: true, perms: POS_PERMS, roles: Object.keys(POS_ROLES), branches: posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return { id: b.id, name: b.name }; }) }; };
 
 API.posRegister = function (r) {
   var phone = normPhone_(r.phone);
@@ -1686,10 +1703,13 @@ API.posCreateOrder = function (r) {
     return { duplicate: true };
   var br = String(o.branchId || ''); posCheckBranch_(nv, br);
   var draftRow = null, isDraft = o.status === 'draft';
+  var depAdd = o.depAdd; delete o.depAdd; delete o.deps; delete o.dep; delete o.depBack;
   if (o.draftId) {
     draftRow = dt.find('id', String(o.draftId));
     if (!draftRow || draftRow.status !== 'draft') throw new Error('Đơn nháp không còn, có thể đã được chốt hoặc xóa');
     if (!posCan_(nv, 'don_tat_ca') && !posOrderMine_(nv, draftRow)) throw new Error('Đơn nháp này do nhân viên khác tạo');
+    var dj = JSON.parse(draftRow.json);
+    if (dj.deps && dj.deps.length) { o.deps = dj.deps; o.dep = posDepSum_(o); }   // tiền cọc đã nhận: chỉ tin dữ liệu máy chủ
   }
   var prods = {}; posData_('product').forEach(function (p) { prods[p.id] = p; });
   o.items = o.items.map(function (i) {
@@ -1703,6 +1723,7 @@ API.posCreateOrder = function (r) {
   o.discount = Math.max(0, Math.min(o.subtotal, Math.round(num_(o.discount))));
   o.shipFee = Math.max(0, Math.round(num_(o.shipFee)));
   o.total = o.subtotal - o.discount + o.shipFee;
+  depAdd = posDepCheck_(o, depAdd);
   o.channel = CHANNELS_OK_.indexOf(o.channel) >= 0 ? o.channel : 'pos';
   var want = String(o.status || '');
   o.status = ['draft', 'pending', 'pushed', 'shipping', 'done'].indexOf(want) >= 0 ? want : (o.channel === 'pos' ? 'done' : 'pending');
@@ -1719,10 +1740,13 @@ API.posCreateOrder = function (r) {
   o.history = [{ t: o.date, by: nv.full_name, status: o.status }];
   ['note', 'address'].forEach(function (k) { o[k] = clean_(o[k], 500); });
   posShipInfo_(o, o);
+  var paidIn = Math.round(num_(o.paid));
   if (o.status === 'draft') { o.paid = 0; o.cashed = false; }
-  else if (paidNow) { o.paid = Math.max(o.total, Math.round(num_(o.paid))); o.paidAt = o.date; o.cashed = true; if (o.status === 'done') o.doneAt = o.date; }
+  else if (paidNow) { o.paid = Math.max(o.total, paidIn); o.paidAt = o.date; o.cashed = true; if (o.status === 'done') o.doneAt = o.date; }
   else { o.paid = 0; o.cashed = false; }
   var updated = o.status === 'draft' ? [] : posStock_(nv, posStockLines_(o.items), -1, 'ban', o.code, br);
+  posDepAdd_(nv, o, depAdd);
+  if (!o.cashed) o.paid = posDepSum_(o);
   var rec = { code: o.code, id: o.id, staff_id: o.staffId, staff_name: o.staffName, channel: o.channel,
               status: o.status, customer_id: o.customerId || '', total: o.total, updated_at: now_(), json: JSON.stringify(o), branch: br };
   if (draftRow) dt.update(draftRow, rec); else { rec.created_at = now_(); dt.insert(rec); }
@@ -1755,6 +1779,20 @@ API.posOrderPay = function (r) {
   o.history = (o.history || []).concat([{ t: o.paidAt, by: nv.full_name, status: o.status, paid: true }]);
   t.update(row, { updated_at: now_(), json: JSON.stringify(o) });
   posCashForOrder_(nv, o, 'done');
+  return { order: o };
+};
+// Admin xóa một khoản cọc nhập nhầm: hủy phiếu thu của khoản đó, giữ dấu vết trong sổ quỹ
+API.posOrderDepDel = function (r) {
+  var nv = posAuth_(r, 'quan_tri');
+  var t = posTable_('PosDon'), row = t.find('id', String(r.id || ''));
+  if (!row) throw new Error('Không tìm thấy đơn');
+  var o = JSON.parse(row.json), d = (o.deps || []).filter(function (x) { return x.id === String(r.depId || ''); })[0];
+  if (!d) throw new Error('Không tìm thấy khoản cọc');
+  if (posCashed_(o) || o.status === 'cancelled') throw new Error('Đơn đã thanh toán hoặc đã hủy, không xóa khoản cọc được');
+  var q = posTable_('PosQuy'), c = q.find('id', d.cid);
+  if (c && c.status !== 'void') q.update(c, { status: 'void', note: (c.note ? c.note + ' · ' : '') + 'Hủy bởi ' + nv.full_name + ': xóa khoản cọc nhập nhầm' });
+  o.deps = o.deps.filter(function (x) { return x !== d; }); o.dep = posDepSum_(o); o.paid = o.dep;
+  t.update(row, { updated_at: now_(), json: JSON.stringify(o) });
   return { order: o };
 };
 // Cài đặt kết nối SPX: lưu ở Script Properties, không trả lại khóa đầy đủ
@@ -1808,6 +1846,7 @@ API.posOrderUpdate = function (r) {
   // Đơn đã thanh toán/hoàn thành: chỉ Admin đổi nhân viên tạo đơn, nhân viên chốt sale
   if (posCan_(nv, 'quan_tri') || !(posCashed_(o) || o.status === 'done')) posOrderStaff_(o, { sellerId: n.sellerId, careId: n.careId });
   posShipInfo_(o, { carrier: n.carrier !== undefined ? n.carrier : o.carrier, trackingCode: n.trackingCode !== undefined ? n.trackingCode : o.trackingCode });
+  var depAdd = null;
   if (!r.infoOnly) {
     var paidDone = posCashed_(o) || o.status === 'done', oldTotal = num_(o.total), oldMethod = o.method;
     if (paidDone && !posCan_(nv, 'quan_tri')) throw new Error('Đơn đã thanh toán, chỉ Admin sửa được sản phẩm và tiền');
@@ -1828,17 +1867,19 @@ API.posOrderUpdate = function (r) {
     o.discount = Math.max(0, Math.min(o.subtotal, Math.round(num_(n.discount))));
     o.shipFee = Math.max(0, Math.round(num_(n.shipFee)));
     o.total = o.subtotal - o.discount + o.shipFee;
+    if (n.depAdd && paidDone) throw new Error('Đơn đã thanh toán, không nhận cọc nữa');
+    depAdd = posDepCheck_(o, n.depAdd);
     if (['cash', 'bank', 'card', 'cod'].indexOf(n.method) >= 0 && !(paidDone && n.method === 'cod')) o.method = n.method;
     if (CHANNELS_OK_.indexOf(n.channel) >= 0) o.channel = n.channel;
     posOrderCom_(o);
     // Đơn đã thu tiền: ghi phần chênh lệch vào sổ quỹ
     // Đổi hình thức thanh toán (tiền mặt / chuyển khoản): chuyển tiền giữa hai quỹ
     if (posCashed_(o)) {
-      var oldF = posFundFor_(oldMethod), newF = posFundFor_(o.method), diff = o.total - oldTotal;
+      var oldF = posFundFor_(oldMethod), newF = posFundFor_(o.method), diff = o.total - oldTotal, moved = oldTotal - posDepSum_(o);   // tiền cọc nằm ở quỹ đã nhận cọc, không chuyển
       try {
-        if (oldF !== newF && oldTotal > 0) {
-          posCashInsert_(nv, { type: 'chi', fund: oldF, category: 'Chuyển quỹ', amount: oldTotal, note: 'Đổi hình thức thanh toán đơn ' + o.code, ref: 'sang ' + newF, auto: true, branch: o.branchId });
-          posCashInsert_(nv, { type: 'thu', fund: newF, category: 'Chuyển quỹ', amount: oldTotal, note: 'Đổi hình thức thanh toán đơn ' + o.code, ref: 'từ ' + oldF, auto: true, branch: o.branchId });
+        if (oldF !== newF && moved > 0) {
+          posCashInsert_(nv, { type: 'chi', fund: oldF, category: 'Chuyển quỹ', amount: moved, note: 'Đổi hình thức thanh toán đơn ' + o.code, ref: 'sang ' + newF, auto: true, branch: o.branchId });
+          posCashInsert_(nv, { type: 'thu', fund: newF, category: 'Chuyển quỹ', amount: moved, note: 'Đổi hình thức thanh toán đơn ' + o.code, ref: 'từ ' + oldF, auto: true, branch: o.branchId });
         }
         if (diff) posCashInsert_(nv, { type: diff > 0 ? 'thu' : 'chi', fund: newF, category: diff > 0 ? 'Bán hàng' : 'Hoàn tiền khách', amount: Math.abs(diff),
           note: (diff > 0 ? 'Thu thêm' : 'Trả lại khách') + ' do sửa đơn ' + o.code, ref: o.code, auto: true, branch: o.branchId });
@@ -1847,6 +1888,8 @@ API.posOrderUpdate = function (r) {
     }
     if (o.ctvId && o.commission) { var c = posData_('ctv').filter(function (x) { return x.id === o.ctvId; })[0]; if (c) o.commission = Math.round((o.subtotal - o.discount) * num_(c.rate) / 100); }
   }
+  posDepAdd_(nv, o, depAdd);
+  if (!posCashed_(o)) o.paid = posDepSum_(o);
   o.history = (o.history || []).concat([{ t: Date.now(), by: nv.full_name, status: o.status, edited: true }]);
   t.update(row, { total: o.total, channel: o.channel, customer_id: o.customerId || '', staff_id: o.staffId || row.staff_id, staff_name: o.staffName || row.staff_name, updated_at: now_(), json: JSON.stringify(o) });
   return { order: o, products: updated };
@@ -1910,6 +1953,7 @@ API.posOrderDelete = function (r) {
   if (!row) throw new Error('Không tìm thấy đơn');
   posOrderBrCheck_(nv, row);
   var o = JSON.parse(row.json), updated = [];
+  if (o.status === 'draft' && posDepSum_(o) > 0 && !posCan_(nv, 'quan_tri')) throw new Error('Đơn nháp đã nhận cọc, hãy dùng Hủy đơn để ghi hoàn cọc');
   if (o.status === 'draft') { if (!posCan_(nv, 'don_tat_ca') && !posOrderMine_(nv, row)) throw new Error('Đơn nháp này do nhân viên khác tạo'); }
   else if (!posCan_(nv, 'quan_tri')) throw new Error('Chỉ Admin được xóa đơn đã chốt. Nhân viên dùng Hủy đơn.');
   if (o.status !== 'draft' && o.status !== 'cancelled')
@@ -2009,10 +2053,12 @@ API.posOrderStatus = function (r) {
   var cashNow = false;
   if (r.status === 'done') { o.doneAt = Date.now(); if (!wasCashed) { o.paid = o.total; o.paidAt = o.doneAt; o.cashed = true; cashNow = true; } }
   if (r.status === 'done' && wasCashed) o.cashed = true;
+  var dep = posDepSum_(o);
+  if (r.status === 'cancelled' && dep > 0) o.depBack = !r.keepDep;   // false: khách bỏ cọc, cửa hàng giữ tiền
   o.history = (o.history || []).concat([{ t: Date.now(), by: nv.full_name, status: r.status }]);
   t.update(row, { status: o.status, updated_at: now_(), json: JSON.stringify(o) });
   if (cashNow) posCashForOrder_(nv, o, 'done');
-  if (r.status === 'cancelled' && wasCashed) posCashForOrder_(nv, o, 'refund');
+  if (r.status === 'cancelled' && (wasCashed || (dep > 0 && !r.keepDep))) posCashForOrder_(nv, o, 'refund', wasCashed);
   return { order: o, products: updated };
 };
 
@@ -2880,14 +2926,27 @@ function posCashOut_(x) {
            note: x.note, ref: x.ref, staff: x.staff_name, status: x.status, auto: x.auto === 'TRUE', branch: x.branch };
 }
 function posFundFor_(method) { return method === 'cash' ? 'tien_mat' : 'ngan_hang'; }
-// Ghi thu khi đơn hoàn thành; hoàn tiền khi hủy đơn đã thu
-function posCashForOrder_(nv, o, ev) {
+// Ghi thu khi đơn hoàn thành (trừ tiền đã cọc); hoàn tiền khi hủy đơn đã thu hoặc đã cọc: cọc nhận ở quỹ nào trả từ quỹ đó
+function posCashForOrder_(nv, o, ev, full) {
+  var dep = posDepSum_(o), rest = o.total - dep, ch = o.channel && o.channel !== 'pos' ? ' (' + o.channel + ')' : '';
+  var put = function (type, method, category, amount, note) {
+    if (amount > 0) posCashInsert_(nv, { type: type, fund: posFundFor_(method), category: category, amount: amount, note: note, ref: o.code, auto: true, branch: o.branchId });
+  };
   try {
-    if (ev === 'done') posCashInsert_(nv, { type: 'thu', fund: posFundFor_(o.method), category: 'Bán hàng', amount: o.total,
-      note: 'Thu tiền đơn ' + o.code + (o.channel && o.channel !== 'pos' ? ' (' + o.channel + ')' : ''), ref: o.code, auto: true, branch: o.branchId });
-    if (ev === 'refund') posCashInsert_(nv, { type: 'chi', fund: posFundFor_(o.method), category: 'Hoàn tiền khách', amount: o.total,
-      note: 'Hoàn tiền đơn hủy ' + o.code, ref: o.code, auto: true, branch: o.branchId });
+    if (ev === 'done') {
+      put('thu', o.method, 'Bán hàng', rest, (dep ? 'Thu nốt tiền đơn ' : 'Thu tiền đơn ') + o.code + ch);
+      put('chi', o.method, 'Hoàn tiền khách', -rest, 'Trả lại tiền cọc thừa đơn ' + o.code);
+    }
+    if (ev === 'refund') {
+      var by = {}; (o.deps || []).forEach(function (d) { by[d.method] = (by[d.method] || 0) + num_(d.amount); });
+      if (o.depBack !== false) Object.keys(by).forEach(function (m) { put('chi', m, 'Hoàn tiền khách', by[m], 'Hoàn cọc đơn hủy ' + o.code); });
+      if (full) { put('chi', o.method, 'Hoàn tiền khách', rest, 'Hoàn tiền đơn hủy ' + o.code); put('thu', o.method, 'Bán hàng', -rest, 'Bù phần cọc thừa đã trả, đơn hủy ' + o.code); }
+    }
   } catch (e) { Logger.log('Không ghi được sổ quỹ: ' + e); }
+}
+// Phiếu cọc gắn với đơn: không sửa tiền hay hủy ở sổ quỹ, để số cọc trong đơn luôn khớp quỹ
+function posCashDepLock_(row) {
+  if (row.auto === 'TRUE' && row.category === 'Đặt cọc') throw new Error('Phiếu cọc gắn với đơn ' + row.ref + ': Admin mở đơn đó, xóa khoản cọc rồi nhập lại');
 }
 
 API.posCashList = function (r) {
@@ -2922,6 +2981,7 @@ API.posCashVoid = function (r) {
   var t = posTable_('PosQuy'), row = t.find('id', String(r.id || ''));
   if (!row) throw new Error('Không tìm thấy phiếu');
   if (row.status === 'void') throw new Error('Phiếu đã hủy');
+  posCashDepLock_(row);
   t.update(row, { status: 'void', note: (row.note ? row.note + ' · ' : '') + 'Hủy bởi ' + nv.full_name + (r.reason ? ': ' + clean_(r.reason, 120) : '') });
   return posCashOut_(t.find('id', row.id));
 };
@@ -2939,6 +2999,7 @@ API.posCashEdit = function (r) {
   if (funds.indexOf(r.fund) < 0) throw new Error('Chưa chọn quỹ');
   var cat = clean_(r.category, 60);
   if (!cat) throw new Error('Chưa chọn khoản mục');
+  if (amt !== num_(row.amount) || r.fund !== row.fund || cat !== row.category) posCashDepLock_(row);
   var ch = { fund: r.fund, category: cat, amount: amt, note: clean_(r.note, 300), date: String(Number(r.date) || row.date) };
   var diff = [];
   if (num_(row.amount) !== amt) diff.push('số tiền ' + num_(row.amount));
