@@ -1,0 +1,35 @@
+TIEU_DE: Mua lens cứng cần khám những gì trước khi đặt?
+TITLE: Mua lens cứng cần khám những gì trước khi đặt? | EYEMEDI
+SLUG: mua-lens-cung-can-kham-nhung-gi
+TU_KHOA_CHINH: mua lens cứng cần khám những gì
+TU_KHOA_PHU: khám mắt trước khi đeo Ortho-K, đo bản đồ giác mạc, thử lens cứng, ai không nên đeo lens cứng, tái khám Ortho-K
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Mua lens cứng cần khám những gì? Khúc xạ, bản đồ giác mạc, nước mắt, bề mặt mắt và đeo thử. Xem cách chuẩn bị, trường hợp nên hoãn và lịch tái khám cần nhớ.
+NGAY_DANG: 2026-12-30
+DOAN_MO_DAU: Mua lens cứng cần khám khúc xạ, đo bản đồ giác mạc, kiểm tra nước mắt và bề mặt nhãn cầu, rồi thường đeo thử trước khi đặt. Lens cứng làm theo giác mạc từng người, nên không thể mua chỉ bằng số độ cận.
+ANH_RIENG:
+anh-rieng/mua-lens-cung-can-kham-nhung-gi-1.jpg | Khám mắt bằng đèn khe
+anh-rieng/mua-lens-cung-can-kham-nhung-gi-2.jpg | Đo khúc xạ bằng máy thử tròng trong phòng khám
+anh-rieng/mua-lens-cung-can-kham-nhung-gi-3.jpg | Đo khúc xạ bằng máy đo tự động tại EYEMEDI
+H2_1: Năm bước khám thường có
+NOI_DUNG_1: <ol><li><b>Hỏi bệnh:</b> dị ứng, khô mắt, phẫu thuật mắt, thuốc đang dùng, giờ ngủ và công việc.</li><li><b>Khúc xạ:</b> xác định độ cận, loạn và thị lực tối đa.</li><li><b>Bản đồ giác mạc:</b> đo độ cong ở nhiều điểm, không chạm vào mắt. Đây là số liệu chính để chọn thông số lens.</li><li><b>Nước mắt, bề mặt mắt:</b> soi đèn khe tìm viêm, trầy xước hoặc khô.</li><li><b>Đeo thử:</b> nhuộm màu để xem lens nằm giữa và di động ra sao, rồi chỉnh thông số.</li></ol><p>Có nơi thiết kế lens thẳng từ số đo, không qua bộ thử. Trẻ kiểm soát cận thị có thể được đo thêm chiều dài trục nhãn cầu.</p>
+H2_2: Chuẩn bị trước ngày khám
+NOI_DUNG_2: <ul><li><b>Ngưng lens đang đeo:</b> lens làm giác mạc đổi dạng tạm thời. Có bệnh viện yêu cầu ngưng lens mềm 1 tuần, lens cứng 2 tuần; hãy hỏi nơi bạn khám.</li><li>Mang kính gọng, đơn kính cũ, thông số lens cũ nếu có.</li><li>Rửa mặt sạch, không trang điểm mắt.</li><li>Chưa rõ mình hợp loại nào, đọc trước <a href="/lens-cung-khac-lens-mem-the-nao.html">lens cứng và lens mềm khác gì</a>.</li></ul>
+H2_3: Ai nên hoãn, và sau khi nhận lens thì sao?
+NOI_DUNG_3: <p>Bác sĩ có thể khuyên hoãn hoặc chọn cách khác khi bạn đang viêm mắt, khô mắt nặng, có bệnh giác mạc, ngủ quá ít (với Ortho-K), hoặc không thể giữ vệ sinh và tái khám.</p><p>Với Ortho-K, lịch thường gặp là sáng đầu tiên sau đêm đeo, rồi 1 tuần, 1 tháng, 3 tháng. Bạn cũng cần học đeo, tháo và dùng đúng <a href="/nuoc-ngam-kinh-ap-trong-cung.html">dung dịch cho lens cứng</a>, không thay bằng nước máy hay nước muối sinh lý. Mắt đỏ, đau, nhìn mờ thì tháo lens và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Muốn hỏi về lens cứng, dung dịch và phụ kiện đi kèm? Gọi EYEMEDI 0967 190 005 để được tư vấn trước khi đi khám.
+HOI_1: Có đơn kính cận rồi, đặt lens cứng qua mạng được không?
+DAP_1: Không nên. Đơn kính gọng thiếu độ cong và đường kính giác mạc. Lens sai thông số có thể lệch, cọ vào giác mạc và gây trầy.
+HOI_2: Đo bản đồ giác mạc có đau không?
+DAP_2: Không. Bạn tựa cằm, nhìn vào vòng sáng vài giây mỗi mắt. Máy chụp không chạm vào mắt và thường không cần thuốc tê.
+HOI_3: Đổi lens cứng mới có phải khám lại từ đầu không?
+DAP_3: Vẫn nên đo lại độ, bản đồ giác mạc và kiểm tra bề mặt mắt, vì các số này có thể thay đổi. Đừng chỉ đặt lại theo thông số cũ.
+SAN_PHAM: lens-can-loan, pk-hop-kinh-eyemedi, pk-khan-lau-a03, gold-optic-2231, vidic-p9602, tomy-9555, p-rrolexr, eye-coffret-natural-make
+LIEN_QUAN: kinh-ap-trong-cung-ortho-k-la-gi | Kính áp tròng cứng Ortho-K là gì?; nghi-deo-ortho-k-bao-lau-thi-mo-lai | Nghỉ đeo Ortho-K bao lâu thì mờ lại?; bo-phu-kien-bao-quan-lens-cung | Bộ phụ kiện bảo quản lens cứng
+LINK_TRONG_BAI: lens cứng và lens mềm khác gì → lens-cung-khac-lens-mem-the-nao; dung dịch cho lens cứng → nuoc-ngam-kinh-ap-trong-cung
+LINK_VAO_TU: kinh-ap-trong-cung-ortho-k-la-gi, lens-cung-khac-lens-mem-the-nao, nghi-deo-ortho-k-bao-lau-thi-mo-lai
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/optometrist-examining-a-patients-eye-with-equipment-3r0Mv2Muvyk; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/eye-exam-with-phoropter-machine-and-doctor-yhTtJm0E_hk; ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: Gleneagles Hospital Hong Kong – Orthokeratology (https://gleneagles.hk/images/Orthokeratology-Eng-Read-More.pdf); Optometry Times – Fitting ortho-k contact lenses (https://www.optometrytimes.com/view/fitting-ortho-k-contact-lenses); Moran CORE, University of Utah (https://morancore.utah.edu/?p=27902); Vinmec – Hiểu rõ về Ortho-K (https://www.vinmec.com/vie/bai-viet/ban-co-thuc-su-hieu-ro-ve-ortho-k-vi)

@@ -1,0 +1,35 @@
+TIEU_DE: Mua kính cho cha mẹ lớn tuổi: con cái nên chuẩn bị gì?
+TITLE: Mua kính cho cha mẹ lớn tuổi cần lưu ý điều gì? | EYEMEDI
+SLUG: mua-kinh-cho-cha-me-lon-tuoi
+TU_KHOA_CHINH: mua kính cho cha mẹ lớn tuổi
+TU_KHOA_PHU: cắt kính cho người già, kính cho người lớn tuổi, đưa ba mẹ đi đo mắt, kính đa tròng cho người già, tặng kính cho cha mẹ
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: có
+MO_TA_SEO: Mua kính cho cha mẹ lớn tuổi: nên khám mắt trước, chọn loại tròng theo việc hằng ngày, gọng nhẹ dễ đeo và theo dõi tuần đầu để tránh vấp ngã. Xem chi tiết.
+NGAY_DANG: 2026-12-30
+DOAN_MO_DAU: Mua kính cho cha mẹ lớn tuổi nên bắt đầu bằng khám mắt, vì mờ ở tuổi này có thể do đục thủy tinh thể hay bệnh đáy mắt, thay kính không giải quyết được. Sau đó mới chọn tròng theo việc cha mẹ làm hằng ngày.
+ANH_RIENG:
+anh-rieng/mua-kinh-cho-cha-me-lon-tuoi-1.jpg | Người phụ nữ lớn tuổi châu Á đeo kính gọng tròn
+anh-rieng/mua-kinh-cho-cha-me-lon-tuoi-2.jpg | Cụ bà tóc bạc đeo kính gọng trong, nhìn ra cửa sổ
+anh-rieng/mua-kinh-cho-cha-me-lon-tuoi-3.jpg | Chuyên viên EYEMEDI tư vấn kính cho khách hàng
+H2_1: Trước khi đi: hỏi và ghi lại những gì?
+NOI_DUNG_1: <ul><li>Cha mẹ mờ khi đọc, khi nhìn xa hay cả hai? Một mắt hay hai mắt?</li><li>Có chói đèn, nhìn đôi, từng vấp ngã không?</li><li>Bệnh nền như đái tháo đường, tăng huyết áp, từng mổ mắt, thuốc đang dùng.</li><li>Lần khám mắt gần nhất. Người trên 50 tuổi nên khám khoảng mỗi năm một lần.</li></ul><p>Mờ đột ngột, đau mắt, thấy màn đen hay chớp sáng thì đưa đi bệnh viện ngay, chưa cắt kính.</p>
+H2_2: Chọn tròng theo sinh hoạt của cha mẹ
+NOI_DUNG_2: <ul><li><b>Chủ yếu đọc, xem điện thoại:</b> kính đọc sách riêng; dặn cha mẹ tháo ra khi đi lại.</li><li><b>Hay đi bộ, lên xuống cầu thang:</b> một kính nhìn xa đơn tròng. Kính hai tròng, đa tròng làm nhòe phần nhìn xuống chân.</li><li><b>Nhìn xa gần liên tục, ngại đổi kính:</b> đa tròng, với điều kiện chịu tập quen; đọc trước <a href="/kinh-da-trong-la-gi-ai-nen-dung.html">ai hợp với kính đa tròng</a>.</li></ul><p>Một nghiên cứu ở Úc trên 606 người, tuổi trung bình khoảng 80, cho thấy người hay ra ngoài ít ngã hơn khi có thêm kính nhìn xa đơn tròng. Nhóm ít ra ngoài lại ngã ngoài trời nhiều hơn, nên đừng đổi kính quen của cha mẹ chỉ vì nghe khuyên.</p><p>Gọng nên nhẹ, bản lề dễ mở, màu nổi để dễ tìm.</p>
+H2_3: Tuần đầu đeo kính mới cần để ý gì?
+NOI_DUNG_3: <ol><li>Cho đeo thử, đi vài vòng ngay tại tiệm.</li><li>Mấy ngày đầu đeo ở nhà, có người đi cùng khi xuống cầu thang.</li><li>Cất kính cũ sai độ để khỏi lấy nhầm.</li><li>Choáng, nhức đầu kéo dài thì quay lại kiểm tra.</li></ol><p>Hỏi kỹ <a href="/che-do-bao-hanh.html">chính sách bảo hành</a> trước khi trả tiền. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đưa cha mẹ đến EYEMEDI đo mắt miễn phí, thử tròng và chọn gọng nhẹ. Nên gọi trước 0967 190 005 để được hẹn giờ vắng khách.
+HOI_1: Muốn tặng kính bất ngờ cho cha mẹ thì làm sao?
+DAP_1: Nên chỉ chọn gọng làm quà, còn tròng để cha mẹ tự đi đo. Lấy độ từ kính cũ có thể sai vì mắt người lớn tuổi thay đổi theo thời gian.
+HOI_2: Cha mẹ bị đục thủy tinh thể có nên cắt kính mới không?
+DAP_2: Hãy hỏi bác sĩ mắt trước. Nếu sắp mổ thì độ sẽ thay đổi sau mổ, cắt kính đắt tiền lúc này dễ lãng phí. Chưa mổ thì kính mới có thể chỉ giúp được phần nào.
+HOI_3: Cha mẹ ngại đi xa, con mang kính cũ ra tiệm làm thay được không?
+DAP_3: Tiệm có thể đọc độ kính cũ và chỉnh gọng, nhưng không biết được độ hiện tại. Để cắt tròng mới, cha mẹ nên có mặt để đo và thử.
+SAN_PHAM: da-trong-156-hsmc, tommy-gold-titanium-ip, p-sufiar-fc9885, gala-21061, trong-160-as-blue-control, santino-one-0124, kinh-mat-nam-rb-deo, kinh-mat-noi8
+LIEN_QUAN: kinh-lao-lam-san-co-nen-mua-khong | Kính lão làm sẵn có nên mua?; kinh-vien-va-kinh-lao-khac-nhau-the-nao | Kính viễn khác kính lão thế nào; benh-ly-mat-duc-thuy-tinh-the-va-nhuoc-thi | Đục thủy tinh thể và nhược thị
+LINK_TRONG_BAI: ai hợp với kính đa tròng → kinh-da-trong-la-gi-ai-nen-dung; chính sách bảo hành → che-do-bao-hanh
+LINK_VAO_TU: kinh-lao-lam-san-co-nen-mua-khong, kinh-da-trong-la-gi-ai-nen-dung
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/an-elderly-woman-sitting-on-a-bench-in-a-church-krEDFGB_ijY; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/man-in-red-shirt-wearing-eyeglasses-040yjykYT88; ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: BMJ 2010;340:c2265 – VISIBLE randomised controlled trial (https://www.bmj.com/content/340/bmj.c2265.full); AARP – Progressive lens problems (https://www.aarp.org/health/conditions-treatments/progressive-lens-problems/); Pharmacity – Bảo vệ đôi mắt người lớn tuổi (https://www.pharmacity.vn/8-cach-bao-ve-doi-mat-cho-nguoi-lon-tuoi.htm); Bệnh viện Tâm Anh – Lão thị đeo kính gì (https://tamanhhospital.vn/lao-thi-deo-kinh-gi/)

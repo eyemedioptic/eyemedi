@@ -1,0 +1,35 @@
+TIEU_DE: Đeo kính khi tập thể dục: chạy bộ, gym, bóng rổ chọn loại nào?
+TITLE: Đeo kính khi tập thể dục nên chọn loại nào? | EYEMEDI
+SLUG: deo-kinh-khi-tap-the-duc-chon-loai-nao
+TU_KHOA_CHINH: đeo kính khi tập thể dục
+TU_KHOA_PHU: kính cận chơi thể thao, kính cận chạy bộ, đeo kính cận chơi bóng rổ, kính cận tập gym, tròng polycarbonate thể thao, dây đeo kính thể thao
+DANH_MUC: Kiến thức mắt
+SLUG_DANH_MUC: kien-thuc-mat
+Y_KHOA: có
+MO_TA_SEO: Đeo kính khi tập thể dục: chạy bộ, gym dùng gọng nhẹ, ôm; bóng rổ, cầu lông cần kính thể thao tròng polycarbonate. Xem cách chọn theo môn và giữ kính khỏi rơi.
+NGAY_DANG: 2026-12-30
+DOAN_MO_DAU: Đeo kính khi tập thể dục nên chọn theo nguy cơ va chạm. Chạy bộ, gym, yoga dùng gọng nhẹ và ôm là đủ; bóng rổ, bóng đá, cầu lông cần kính thể thao chuyên dụng tròng polycarbonate, vì kính cận thường không phải đồ bảo hộ.
+ANH_RIENG:
+anh-rieng/deo-kinh-khi-tap-the-duc-chon-loai-nao-1.jpg | Hai người đeo kính thể thao đứng trên sân bóng rổ
+anh-rieng/deo-kinh-khi-tap-the-duc-chon-loai-nao-2.jpg | Người chạy bộ đeo kính râm trên đường
+anh-rieng/deo-kinh-khi-tap-the-duc-chon-loai-nao-3.jpg | Gọng nhựa mảnh, càng dài ôm đầu
+H2_1: Chọn kính theo môn bạn tập
+NOI_DUNG_1: <ul><li><b>Chạy bộ, đạp xe:</b> gọng ôm, nhẹ; ngoài nắng thêm tròng chống tia UV và cản gió, bụi.</li><li><b>Gym, yoga:</b> kính cận hằng ngày dùng được nếu không tuột khi cúi hoặc nằm.</li><li><b>Bóng rổ, bóng đá, cầu lông, pickleball:</b> bóng, vợt, khuỷu tay có thể đập vào mắt. Hãy dùng kính bảo vệ dành cho thể thao, có lắp độ hoặc loại trùm ngoài kính cận.</li><li><b>Võ đối kháng:</b> tháo kính, hỏi huấn luyện viên về đồ bảo hộ được phép.</li></ul>
+H2_2: Ba điểm cần xem trên chiếc kính
+NOI_DUNG_2: <ol><li><b>Tròng:</b> polycarbonate chịu va đập tốt nhất trong các loại tròng trong; CR-39 không hợp môn có bóng, vợt. Xem thêm <a href="/chat-lieu-trong-kinh-cr39-polycarbonate-trivex.html">so sánh ba chất liệu tròng</a>.</li><li><b>Gọng:</b> không chọn kính khoan, gọng có chi tiết nhọn. Kính thể thao đúng nghĩa thường ghi tiêu chuẩn như ASTM F803 hoặc F3164.</li><li><b>Độ vừa:</b> ôm chắc nhưng không ép đau, lắc đầu không xê dịch.</li></ol><p>Lens giúp nhìn rộng nhưng không che chắn mắt; môn có va chạm vẫn phải đeo kính bảo vệ bên ngoài.</p>
+H2_3: Mẹo giữ kính không tuột khi ra mồ hôi
+NOI_DUNG_3: <ul><li>Gắn dây đeo sau đầu hoặc bọc silicon đuôi càng (EYEMEDI bán 35.000đ).</li><li>Chỉnh lại càng, ve mũi trước khi tập; kính vẫn trượt thì xem <a href="/gong-kinh-bi-rong-tuot-mui.html">cách xử lý gọng rộng</a>.</li><li>Đeo băng trán thấm mồ hôi, tập xong rửa kính bằng nước mát.</li><li>Tập xong cất kính trong hộp cứng, không nhét chung ngăn với giày hay bình nước.</li></ul><p>Bị đập vào mắt mà đau, mờ, thấy chớp sáng hoặc nhiều đốm đen thì đi khám ngay. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Cần gọng nhẹ, chỉnh càng ôm để tập luyện? Ghé EYEMEDI đo mắt miễn phí và thử gọng, mở cửa 08:30 – 21:30. Hotline 0967 190 005.
+HOI_1: Kính cận thường có vỡ khi bị bóng đập trúng không?
+DAP_1: Có thể. Tròng hoặc gọng thông thường có thể nứt, bật ra và làm bị thương quanh mắt. Vì vậy môn có bóng tốc độ cao cần kính bảo vệ chuyên dụng.
+HOI_2: Không đeo kính cận khi tập có sao không?
+DAP_2: Cận nhẹ, tập tại chỗ thì thường không sao. Chạy ngoài đường, đạp xe hay nâng tạ nặng mà nhìn không rõ sẽ dễ vấp, va chạm nên cần đeo kính.
+HOI_3: Người chỉ còn một mắt nhìn tốt có nên chơi thể thao?
+DAP_3: Vẫn chơi được nhiều môn nhưng nên đeo kính bảo vệ ở mọi môn thể thao và tránh quyền anh, võ đối kháng. Hãy hỏi bác sĩ mắt trước khi tập.
+SAN_PHAM: razza-sports, kinh-bao-ho-victor, pk-boc-cang-silicon, vidic-ems, p-sufiar-fc9909, kingbraver-6413, santino-one-0124, eye-coffret-first-make
+LIEN_QUAN: chat-lieu-trong-kinh-cr39-polycarbonate-trivex | Chất liệu tròng CR-39, polycarbonate, Trivex; kinh-can-kem-kinh-mat-kep-2-trong-1 | Kính cận kèm kính mát 2 trong 1; gong-kinh-tr90-la-gi | Gọng nhựa TR90 là gì?
+LINK_TRONG_BAI: so sánh ba chất liệu tròng → chat-lieu-trong-kinh-cr39-polycarbonate-trivex; cách xử lý gọng rộng → gong-kinh-bi-rong-tuot-mui
+LINK_VAO_TU: chat-lieu-trong-kinh-cr39-polycarbonate-trivex, kinh-khoan-khong-vien-co-ben-khong, kinh-can-kem-kinh-mat-kep-2-trong-1
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/two-people-on-a-basketball-court-53xIUsYl6jU; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/man-jogging-while-listening-using-black-earphones-during-day-time-ky1w7eac5EM; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/black-framed-eyeglasses-on-white-surface-ZvvahuKRGNY
+NGUON_THAM_KHAO: American Academy of Ophthalmology – Protective eyewear for young athletes (https://aao.org/clinical-statement/protective-eyewear-young-athletes); Prevent Blindness – Recommended sports eye protectors (https://preventblindness.org/recommended-sports-eye-protectors/); All About Vision – Sports glasses (https://www.allaboutvision.com/eye-care/parents-kids/sports-glasses-for-kids/); giá bọc càng: dữ liệu EYEMEDI

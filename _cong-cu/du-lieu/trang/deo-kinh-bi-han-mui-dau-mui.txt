@@ -1,0 +1,35 @@
+TIEU_DE: Đeo kính bị hằn mũi, đau mũi: cấn ở đâu, chỉnh ra sao?
+TITLE: Đeo kính bị hằn mũi, đau mũi: chỉnh sao cho êm? | EYEMEDI
+SLUG: deo-kinh-bi-han-mui-dau-mui
+TU_KHOA_CHINH: đeo kính bị hằn mũi
+TU_KHOA_PHU: đeo kính bị đau mũi, vết hằn kính trên mũi, ve mũi kính bị cấn, kính nặng đau sống mũi, gọng kính nhẹ cho người đau mũi
+DANH_MUC: Gọng kính
+SLUG_DANH_MUC: gong-kinh-can-nam
+Y_KHOA: có
+MO_TA_SEO: Đeo kính bị hằn mũi, đau mũi thường do ve mũi ép lệch, càng quá chật hoặc kính nặng. Xem cách tìm đúng chỗ cấn, chỉnh ve, giảm trọng lượng và lúc cần khám.
+NGAY_DANG: 2026-12-30
+DOAN_MO_DAU: Đeo kính bị hằn mũi, đau mũi thường do ve mũi tì không đều, càng kính quá chật hoặc kính quá nặng. Vết hằn mờ dần sau khi tháo kính thường không đáng lo; đau, đỏ hay trầy da nghĩa là kính cần được chỉnh lại.
+ANH_RIENG:
+anh-rieng/deo-kinh-bi-han-mui-dau-mui-1.jpg | Chàng trai chạm tay vào sống mũi, chỗ ve kính hay để lại vết hằn
+anh-rieng/deo-kinh-bi-han-mui-dau-mui-2.jpg | Hai miếng ve mũi trong suốt của gọng kim loại nhìn gần
+anh-rieng/deo-kinh-bi-han-mui-dau-mui-3.jpg | Gọng kim loại hai cầu có ve mũi rời, dễ chỉnh theo sống mũi
+H2_1: Nhìn vết hằn để đoán chỗ kính bị cấn
+NOI_DUNG_1: <ul><li><b>Hằn đậm một bên:</b> gọng vênh hoặc hai ve không cân.</li><li><b>Vệt nhỏ, sâu:</b> chỉ mép ve chạm da, mặt ve chưa áp phẳng.</li><li><b>Bị kẹp hai bên sống mũi:</b> cầu kính hoặc khoảng cách ve quá hẹp.</li><li><b>Vừa hằn mũi vừa đau thái dương:</b> càng kính bó chặt, hoặc càng ngắn kéo kính ép vào mặt.</li><li><b>Càng về chiều càng đau:</b> nghĩ đến trọng lượng, nhất là tròng dày, gọng to.</li></ul>
+H2_2: Cách làm kính bớt đè lên mũi
+NOI_DUNG_2: <ol><li><b>Chỉnh ve và càng trước:</b> ve cần áp trọn bề mặt để chia đều lực. Việc này nên để thợ làm, vì bóp ve quá tay dễ gãy chân ve.</li><li><b>Đổi miếng ve:</b> loại silicon mềm, bản lớn hơn. Gọng nhựa không có ve rời thì dán thêm đệm.</li><li><b>Giảm cân nặng:</b> chọn mặt kính nhỏ lại, gọng nhẹ; độ cao thì cân nhắc <a href="/chiet-suat-trong-kinh-nen-chon-loai-nao.html">tròng chiết suất cao mỏng hơn</a>.</li><li><b>Giữ sạch:</b> lau mồ hôi, dầu và rửa ve mũi mỗi ngày.</li></ol><p>Đệm mũi silicon tại EYEMEDI có giá 25.000đ. Nếu ve đã ngả màu, cứng lại, xem <a href="/ve-mui-kinh-bi-vang-lam-sao.html">khi nào nên thay ve mũi</a>.</p>
+H2_3: Khi nào vết hằn là điều cần lưu ý?
+NOI_DUNG_3: <p>Da ngứa, đỏ, bong vảy đúng chỗ chạm kim loại có thể do dị ứng, thường gặp với niken. Hãy hỏi chất liệu gọng và cân nhắc titan hoặc nhựa.</p><p>Nên khám da liễu khi vết loét, sưng, sẫm màu hoặc nốt trên mũi không lành dù đã chỉnh kính. Trong lúc da trầy, tạm tháo kính khi không cần nhìn xa, không bôi mỹ phẩm lên chỗ hở. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Kính cấn mũi, đeo một lúc là đau? Mang đến EYEMEDI để được chỉnh ve, chỉnh càng và tư vấn gọng nhẹ. Hotline 0967 190 005.
+HOI_1: Vết hằn kính trên mũi bao lâu thì hết?
+DAP_1: Không có mốc chung. Vết lõm nhẹ thường mờ dần sau khi tháo kính. Vết thâm do cọ xát lâu ngày hết chậm hơn, và chỉ giảm khi chỗ cấn đã được chỉnh.
+HOI_2: Đeo kính lâu có làm mũi bị tẹt không?
+DAP_2: Chưa có bằng chứng cho thấy kính đúng cỡ làm thay đổi xương mũi ở người lớn. Chỗ lõm bạn thấy chủ yếu là da và mô mềm bị ép tạm thời.
+HOI_3: Người đau mũi nên chọn gọng nhựa hay kim loại?
+DAP_3: Gọng kim loại có ve rời dễ chỉnh theo sống mũi. Gọng nhựa chia lực trên diện rộng nhưng phải vừa ngay từ đầu, vì phần mũi khó sửa.
+SAN_PHAM: pk-dem-mui-silicon, mayblass-s11890, tommy-gold-titanium-ip, vidic-p9602, kingbraver-6413, santino-one-0124, vidic-sun-luxury-p29037, kinh-xuyen-dem-night-view
+LIEN_QUAN: gong-kinh-bi-rong-tuot-mui | Gọng rộng, kính tuột mũi; gong-kinh-titan-co-tot-khong | Gọng titan có tốt không?; cach-nan-gong-kinh-bi-cong | Nắn gọng kính bị cong
+LINK_TRONG_BAI: tròng chiết suất cao mỏng hơn → chiet-suat-trong-kinh-nen-chon-loai-nao; khi nào nên thay ve mũi → ve-mui-kinh-bi-vang-lam-sao
+LINK_VAO_TU: gong-kinh-tr90-la-gi, cach-doc-so-do-gong-kinh
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/a-man-with-glasses-holding-his-hand-to-his-face-AuLREH98tOE; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/a-person-holding-a-pair-of-glasses-in-their-hand-RCiNvhSVQfM; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/man-holding-eyeglasses-VJHb4QPBgV4
+NGUON_THAM_KHAO: American Academy of Ophthalmology – Glasses hurt nose (https://aao.org/eye-health/ask-ophthalmologist-q/glasses-hurt-nose); Specsavers – Glasses digging into nose (https://www.specsavers.co.uk/glasses/buyers-guide/glasses-digging-into-nose-comfort-tips); ZEISS – When eyeglasses are too tight (https://www.zeiss.com/vision-care/us/eye-health-and-care/health-prevention/when-eyeglasses-are-too-tight-the-best-tips-for-relaxed-vision-and-the-perfect-fit.html); giá đệm mũi: dữ liệu EYEMEDI

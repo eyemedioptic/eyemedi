@@ -1,0 +1,35 @@
+TIEU_DE: Kính bơi cận có nên dùng không? Cách tính độ khi mua
+TITLE: Kính bơi cận: khi nào nên dùng, chọn độ ra sao? | EYEMEDI
+SLUG: kinh-boi-can-co-nen-dung-khong
+TU_KHOA_CHINH: kính bơi cận
+TU_KHOA_PHU: kính bơi có độ, cách chọn độ kính bơi cận, kính bơi cận loạn, kính bơi cận cho trẻ em, kính bơi hai mắt lệch độ
+DANH_MUC: Tròng kính mắt
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Kính bơi cận nên dùng nếu bạn khó nhìn rõ dưới hồ khi bỏ kính gọng. Xem cách tính độ từ đơn kính, xử lý khi loạn hoặc lệch độ và cách thử kính cho kín nước.
+NGAY_DANG: 2026-12-30
+DOAN_MO_DAU: Kính bơi cận nên dùng khi bỏ kính gọng ra bạn khó thấy vạch hồ, người thân hay bảng báo độ sâu. Loại làm sẵn hợp với người cận đơn thuần, hai mắt gần bằng độ; loạn cao hoặc lệch độ nhiều nên hỏi loại đặt riêng.
+ANH_RIENG:
+anh-rieng/kinh-boi-can-co-nen-dung-khong-1.jpg | Kính bơi trong suốt đặt trên khăn tắm màu hồng
+anh-rieng/kinh-boi-can-co-nen-dung-khong-2.jpg | Vận động viên đeo kính bơi khi bơi bướm trong hồ
+anh-rieng/kinh-boi-can-co-nen-dung-khong-3.jpg | Mặt nạ lặn đặt bên thành hồ bơi
+H2_1: Loại làm sẵn khác loại đặt riêng ra sao?
+NOI_DUNG_1: <ul><li><b>Làm sẵn:</b> độ chia theo nấc, thường cách nhau 0.50; rẻ, mua dùng ngay. Phần lớn không có độ loạn, hai mắt cùng độ, một số mẫu cho chọn từng bên.</li><li><b>Đặt riêng:</b> làm theo đơn, hợp với loạn cao, hai mắt chênh nhiều hoặc độ quá cao; giá cao hơn và phải chờ.</li></ul>
+H2_2: Tính độ kính bơi từ đơn kính
+NOI_DUNG_2: <ol><li>Lấy độ cận (SPH) trên đơn mới nhất. Chưa quen ký hiệu, xem <a href="/cach-doc-don-kinh-can-sph-cyl-axis.html">cách đọc SPH, CYL, AXIS</a>.</li><li>Có loạn nhẹ: cộng thêm một nửa độ loạn. Ví dụ cận 3.00, loạn 1.00 thì tìm kính khoảng 3.50.</li><li>Rơi vào giữa hai nấc: thử nấc thấp trước, thấy rõ và dễ chịu là được.</li><li>Loạn trên 2.00 hoặc đơn có lăng kính: không nên dùng loại làm sẵn.</li></ol><p>Cách tính này chỉ để chọn kính bơi, không dùng để tự cắt kính gọng.</p>
+H2_3: Thử kính và dùng cho an toàn
+NOI_DUNG_3: <ul><li>Áp hai mắt kính vào mặt, chưa kéo dây: kính bám được vài giây là vừa hốc mắt.</li><li>Dây chỉ cần ôm, siết quá chặt gây đau và hằn quanh mắt.</li><li>Bơi xong tráng nước sạch, để khô trong bóng râm, không chà mặt trong vì dễ mất lớp chống mờ.</li><li>Không đeo kính bơi để đi xe hay thay kính hằng ngày.</li></ul><p>Đừng đeo lens thay cho kính bơi có độ; lý do nằm trong bài <a href="/deo-kinh-ap-trong-di-boi-di-tam.html">có nên đeo lens khi xuống nước</a>. Người bị glôcôm hoặc vừa mổ mắt cần hỏi bác sĩ trước khi bơi. Mắt đỏ, đau, nhìn mờ sau khi bơi thì đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Chưa biết độ hiện tại để chọn kính bơi? Đo mắt miễn phí tại EYEMEDI để có số đo mới. Web EYEMEDI hiện chưa niêm yết kính bơi. Hotline 0967 190 005.
+HOI_1: Cận 1 độ có cần kính bơi cận không?
+DAP_1: Không bắt buộc. Nếu vẫn thấy vạch hồ, bậc thang và người xung quanh thì kính bơi thường là đủ. Bơi biển hoặc trông trẻ nhỏ thì nên nhìn rõ hơn.
+HOI_2: Trẻ cận thị có dùng kính bơi có độ được không?
+DAP_2: Được, nhưng nên lấy số đo từ lần khám mắt gần nhất và chọn cỡ trẻ em. Khi trẻ tăng độ, cần kiểm tra lại kính; người lớn vẫn phải theo dõi trẻ dưới nước.
+HOI_3: Hai mắt lệch độ thì chọn kính bơi thế nào?
+DAP_3: Tìm mẫu cho lắp từng mắt một độ, hoặc đặt riêng. Dùng chung một độ có thể khiến một mắt mờ, bơi lâu dễ mỏi.
+SAN_PHAM: trong-trang-cung-156, panda-tr90, pk-nuoc-xit-ao, da-trong-158-kts-can, da-trong-dat-theo-yeu-cau, trong-167-blue-protect, shengdluo-62203, eye-coffret-natural-make
+LIEN_QUAN: deo-kinh-ap-trong-di-boi-di-tam | Đeo kính áp tròng đi bơi, đi tắm; deo-kinh-loan-thi-bi-chong-mat | Đeo kính loạn thị bị chóng mặt; can-thi-deo-kinh-loi-hay-lom | Cận thị đeo kính lồi hay lõm?
+LINK_TRONG_BAI: cách đọc SPH, CYL, AXIS → cach-doc-don-kinh-can-sph-cyl-axis; có nên đeo lens khi xuống nước → deo-kinh-ap-trong-di-boi-di-tam
+LINK_VAO_TU: deo-kinh-ap-trong-di-boi-di-tam, can-thi-deo-kinh-loi-hay-lom
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/swim-goggles-towel-and-a-swim-cap-are-displayed-ToYDNFoM8Xo; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/person-in-swimming-goggles-in-swimming-pool--BUPaAMSOdE; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/blue-framed-swimming-goggles-near-pool-at-daytime-VAdFzJJDzgg
+NGUON_THAM_KHAO: All About Vision – Prescription swim goggles (https://www.allaboutvision.com/eyewear/specialty/prescription-swim-goggles/); Eyes On Eyecare – Guide to prescription swim goggles (https://eyesoneyecare.com/resources/the-ultimate-guide-to-prescription-swim-goggles/); Prescription Swimming Goggles UK – Choosing the right prescription (https://www.prescription-swimming-goggles.co.uk/pages/choosing-the-right-prescription); Nhà thuốc Long Châu – Kính bơi cận (https://nhathuoclongchau.com.vn/bai-viet/kinh-boi-can-la-gi-co-nen-dung-kinh-boi-can-khi-boi.html)
