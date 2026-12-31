@@ -723,7 +723,7 @@ function stockPill(p){
 const validOrders=()=>ords().filter(o=>o.status==='done');
 
 /* ============ Router ============ */
-const ROUTES={'them':viewMore,'so-quy':viewCash,'nhan-vien':viewStaff,'tong-quan':viewDashboard,'ban-hang':viewPOS,'don-hang':viewOrders,'san-pham':viewProducts,'kho':viewStock,'khach-hang':viewCustomers,'dat-lich':viewBookings,'hop-thu':viewInbox,'bao-cao':viewReports,'hop-dong':viewContracts};
+const ROUTES={'them':viewMore,'so-quy':viewCash,'nhan-vien':viewStaff,'tong-quan':viewDashboard,'ban-hang':viewPOS,'don-hang':viewOrders,'san-pham':viewProducts,'kho':viewStock,'khach-hang':viewCustomers,'dat-lich':viewBookings,'hop-thu':viewInbox,'bao-cao':viewReports,'hop-dong':viewContracts,'so-thue':viewTax};
 function route(){
   if(SERVER&&!ME){showLogin();return}
   const r=(location.hash||'').slice(1);let key=ROUTES[r]?r:defaultRoute();
@@ -3428,16 +3428,16 @@ function wkAdmin(){const l=S.wkc.slice().sort((a,b)=>b.date-a.date);
       confirmBox(`Xóa hợp đồng ${c.so} của ${(c.f||{}).ten||''}? Nhân sự sẽ phải ký lại.`,'Xóa',async()=>{
         if(SERVER){try{await api('posWkDelete',{id:c.id})}catch(err){toast(err.message);return}}
         S.wkc=S.wkc.filter(x=>x.id!==c.id);if(!SERVER)save();toast('Đã xóa hợp đồng');wkAdmin()})})}})}
-function wkCfgForm(){const a=S.wkcfg||{};
+function wkCfgForm(back){const a=S.wkcfg||{};
   modal(`<h2>Thông tin Bên A (hộ kinh doanh)</h2>
-    <div class="small muted" style="margin-bottom:8px">Dùng cho mọi hợp đồng (khoán việc, hợp tác chuyên môn, thực tập) ký từ nay. Hợp đồng đã ký giữ nguyên thông tin lúc ký.</div>
+    <div class="small muted" style="margin-bottom:8px">Dùng cho sổ báo cáo thuế và mọi hợp đồng (khoán việc, hợp tác chuyên môn, thực tập) ký từ nay. Hợp đồng đã ký giữ nguyên thông tin lúc ký.</div>
     <div class="grid2" style="gap:8px">${WK_A.map(([k,l,d])=>`<label class="f">${l}<input data-wa="${k}" value="${esc(a[k]!=null&&a[k]!==''?a[k]:d||'')}"></label>`).join('')}</div>
     <div class="small" style="font-weight:600;margin:12px 0 4px">Chữ ký Bên A (không bắt buộc, có thể ký tay trên bản in)</div>${a.sigA?`<div class="small muted">Đang có chữ ký. Ký mới vào ô dưới để thay.</div>${sigSvg(a.sigA)}`:''}<div id="wa_sig"></div>
     <div class="acts"><button class="btn" id="wa_back" style="margin-right:auto">Quay lại</button><button class="btn pri" id="wa_save">Lưu</button></div>`,{wide:true,onMount:(m,close)=>{
-    const pad=sigPad($('#wa_sig',m));$('#wa_back',m).onclick=()=>{close();wkAdmin()};
+    const pad=sigPad($('#wa_sig',m));$('#wa_back',m).onclick=()=>{close();back?back():wkAdmin()};
     $('#wa_save',m).onclick=async()=>{const o={};$$('[data-wa]',m).forEach(i=>o[i.dataset.wa]=i.value.trim());o.sigA=pad.empty()?(a.sigA||''):pad.path();
       if(SERVER){try{S.wkcfg=await api('posWkCfgSave',{cfg:o})}catch(err){oldServerToast(err);return}}else{S.wkcfg=o;save()}
-      close();toast('Đã lưu thông tin Bên A');wkAdmin()}}})}
+      close();toast('Đã lưu thông tin Bên A');back?back():wkAdmin()}}})}
 let custBrF=null,custCare='';   // custCare: '' tất cả | 'due' cần tái đo kính | 'done' đã chăm sóc
 /* Tái đo kính: chọn 3 / 6 / 12 tháng khi lập toa (c.rcM) thì tính từ ngày đo; chưa chọn thì đơn gần nhất đã quá 6 tháng. Bấm gọi, Zalo hoặc "Đã chăm sóc" thì chuyển sang mục Đã chăm sóc, ẩn khỏi danh sách tới kỳ tiếp theo (c.careAt). */
 const CARE_MS=182*864e5;
@@ -3848,7 +3848,7 @@ function viewReports(el){
   const brMap={};allOs.forEach(o=>{const k=o.branchId||firstBr();const x=brMap[k]=brMap[k]||{id:k,n:0,rev:0,gp:0,com:0};x.n++;x.com+=sCom(o);x.rev+=o.total;x.gp+=o.total-oCost(o)});
   const brRows=Object.values(brMap).sort((a,b)=>b.rev-a.rev),brTotal=brRows.reduce((a,x)=>a+x.rev,0);
   const ctvMap={};os.filter(o=>o.ctvId).forEach(o=>{const x=ctvMap[o.ctvId]=ctvMap[o.ctvId]||{n:0,rev:0,com:0};x.n++;x.rev+=o.total;x.com+=o.commission||0});
-  el.innerHTML=`<div class="head"><h1>Báo cáo doanh thu${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><div class="chips" id="rr">${[['d0','Hôm nay'],['d1','Hôm qua'],[7,'7 ngày'],[30,'30 ngày'],[curM,'Tháng này'],[prevM,'Tháng trước'],[curY,'Năm nay'],['custom','Tùy chọn']].map(([v,l])=>`<button class="chip${v===repRange?' on':''}" data-v="${v}">${l}</button>`).join('')}<select id="rrSel" style="width:auto"><option value="">Chọn tháng, năm…</option><optgroup label="Theo tháng">${opts.map(([v,l])=>`<option value="${v}"${v===repRange?' selected':''}>${l}</option>`).join('')}</optgroup><optgroup label="Theo năm">${years.map(([v,l])=>`<option value="${v}"${v===repRange?' selected':''}>${l}</option>`).join('')}</optgroup></select></div>${isC?`<div style="flex-basis:100%;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap"><span class="small muted">Từ ngày</span><input type="date" id="rpD1" value="${repD1}" style="width:auto"><span class="small muted">đến ngày</span><input type="date" id="rpD2" value="${repD2}" style="width:auto"></div>`:''}</div>
+  el.innerHTML=`<div class="head"><h1>Báo cáo doanh thu${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span>${taxOk()?'<a class="btn" href="#so-thue">Sổ báo cáo thuế</a>':''}<div class="chips" id="rr">${[['d0','Hôm nay'],['d1','Hôm qua'],[7,'7 ngày'],[30,'30 ngày'],[curM,'Tháng này'],[prevM,'Tháng trước'],[curY,'Năm nay'],['custom','Tùy chọn']].map(([v,l])=>`<button class="chip${v===repRange?' on':''}" data-v="${v}">${l}</button>`).join('')}<select id="rrSel" style="width:auto"><option value="">Chọn tháng, năm…</option><optgroup label="Theo tháng">${opts.map(([v,l])=>`<option value="${v}"${v===repRange?' selected':''}>${l}</option>`).join('')}</optgroup><optgroup label="Theo năm">${years.map(([v,l])=>`<option value="${v}"${v===repRange?' selected':''}>${l}</option>`).join('')}</optgroup></select></div>${isC?`<div style="flex-basis:100%;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap"><span class="small muted">Từ ngày</span><input type="date" id="rpD1" value="${repD1}" style="width:auto"><span class="small muted">đến ngày</span><input type="date" id="rpD2" value="${repD2}" style="width:auto"></div>`:''}</div>
   <div class="stats s5">
     <div class="card stat"><div class="lb">Doanh thu thuần</div><div class="v num">${money(rev)}</div><div class="d muted">${os.length} đơn hoàn thành</div></div>
     <div class="card stat"><div class="lb">Lợi nhuận gộp</div><div class="v num" style="color:var(--good)">${money(rev-cost)}</div><div class="d muted">Biên ${rev?Math.round((rev-cost)/rev*100):0}%</div></div>
@@ -3875,6 +3875,69 @@ function viewReports(el){
   $$('#rr .chip',el).forEach(b=>b.onclick=()=>{repRange=/^[dmyc]/.test(b.dataset.v)?b.dataset.v:Number(b.dataset.v);viewReports(el)});
   $('#rrSel',el).onchange=e=>{if(e.target.value){repRange=e.target.value;viewReports(el)}};
   const r1=$('#rpD1',el),r2=$('#rpD2',el);r1&&(r1.onchange=()=>{if(r1.value){repD1=r1.value;viewReports(el)}});r2&&(r2.onchange=()=>{if(r2.value){repD2=r2.value;viewReports(el)}});
+}
+/* ============ Sổ báo cáo thuế hộ kinh doanh (CHỈ Admin) ============
+   Mẫu sổ và cách tính ở so-thue.js. Lấy đủ đơn, lịch sử kho, sổ quỹ qua posDataExport vì posLoad chỉ trả phần mới nhất. */
+const taxOk=()=>!SERVER||dataAdmin();
+let TAX_LIB=null,TAX=null,taxQ=null;
+function loadSoThue(){return TAX_LIB||(TAX_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='so-thue.js?v=1';s.onload=()=>{const c=document.createElement('style');c.textContent=window.SoThue.CSS;document.head.appendChild(c);ok(window.SoThue)};s.onerror=()=>{TAX_LIB=null;s.remove();no(new Error('Không tải được mục Sổ báo cáo thuế, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
+async function taxData(say){
+  if(!SERVER)return {orders:S.orders,log:S.stockLog,cash:S.cash||[],funds:fundsNow(),products:S.products,at:Date.now()};
+  const tab=async(t,lb)=>{const out=[];let from=2;do{const d=await api('posDataExport',{tab:t,from});d.rows.forEach(r=>{const o={};d.head.forEach((h,i)=>o[h]=r[i]);out.push(o)});from=d.next;say(`Đang lấy ${lb}: ${out.length.toLocaleString('vi-VN')} dòng…`)}while(from);return out};
+  const orders=(await tab('PosDon','đơn hàng')).map(r=>dtJson(r.json)).filter(Boolean);
+  const log=(await tab('PosKho','lịch sử kho')).map(x=>({id:x.id,date:Number(x.created_at),pid:x.product_id,qty:Number(x.qty)||0,type:x.type,note:x.note,branch:x.branch}));
+  const cash=(await tab('PosQuy','sổ quỹ')).map(x=>({code:x.code,date:Number(x.date),type:x.type,fund:x.fund,category:x.category,amount:Number(x.amount)||0,note:x.note,status:x.status,branch:x.branch}));
+  return {orders,log,cash,funds:(await api('posCashList')).funds,products:S.products,at:Date.now()};
+}
+async function viewTax(el){
+  if(!taxOk()){el.innerHTML='<div class="empty">Chỉ Admin xem được sổ báo cáo thuế.</div>';return}
+  el.innerHTML='<div class="head"><h1>Sổ báo cáo thuế</h1></div><div class="empty" id="txLoad">Đang tải dữ liệu…</div>';
+  let T;try{T=await loadSoThue();if(!TAX||!SERVER||Date.now()-TAX.at>300000)TAX=await taxData(s=>{const b=$('#txLoad',el);if(b)b.textContent=s})}
+  catch(e){const b=$('#txLoad',el);if(b)b.textContent=e.message;return}
+  if(el.isConnected)drawTax(el,T);
+}
+function drawTax(el,T){
+  const Y=new Date().getFullYear();
+  if(!taxQ){taxQ={year:Y,period:'y',scope:'all',basis:'all',method:'pct',force:0,book:''};try{Object.assign(taxQ,JSON.parse(localStorage.getItem('eyemedi_tax')||'{}'))}catch(e){}}
+  const q=taxQ,ek='eyemedi_tax_extra_'+q.year+'_'+(q.scope==='all'||q.basis!=='one'?'all':q.scope);let extra=0;try{extra=Number(localStorage.getItem(ek))||0}catch(e){}
+  if(q.scope!=='all'&&!BR().some(b=>b.id===q.scope))q.scope='all';
+  const R=T.calc(TAX,{...q,extra,firstBr:firstBr(),notExpense:NOT_EXPENSE});
+  const b=R.books.find(x=>x.id===q.book)||R.books[0];
+  const a=S.wkcfg||{},brO=BR().find(x=>x.id===q.scope),h={name:a.hkd,addr:a.diachi,mst:a.mst,rep:a.daidien||'',place:q.scope==='all'?'Tất cả chi nhánh':(brO.address||brO.name)};
+  const opt=(l,v)=>l.map(([k,t])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${esc(t)}</option>`).join('');
+  const years=[];for(let y=Y;y>=Y-4;y--)years.push([y,'Năm '+y]);
+  const periods=[['y','Cả năm'],...[1,2,3,4].map(i=>['q'+i,'Quý '+i]),...Array.from({length:12},(_,i)=>['m'+(i+1),'Tháng '+(i+1)])];
+  const st=(l,v,d)=>`<div class="card stat"><div class="lb">${l}</div><div class="v num">${v}</div>${d?`<div class="d muted">${d}</div>`:''}</div>`;
+  const pitSum=R.pit.hang+R.pit.dv,cut30=R.tier===2&&(q.year===2026||q.year===2027);
+  const notes=[];
+  if(!a.mst||!a.hkd)notes.push('Chưa có tên hộ kinh doanh hoặc mã số thuế. Bấm "Thông tin hộ kinh doanh" để điền.');
+  if(R.first>R.W.from+31*86400000)notes.push(`Đơn đầu tiên trong phần mềm là ngày ${fmtDate(R.first)}, nên doanh thu 12 tháng có thể thiếu. Nhập phần còn thiếu vào ô "Doanh thu ngoài phần mềm".`);
+  if(q.year<=2026&&R.tier===2&&!R.income&&R.rev12>3e9)notes.push('Năm 2026, hộ trên 3 tỷ phải tính thuế TNCN theo thu nhập. Mốc 10 tỷ áp dụng từ năm 2027. Với năm này nên chọn "Theo thu nhập".');
+  if(!R.canPit&&!R.income&&R.tier===2)notes.push('Thuế TNCN tính trên doanh thu chung của các chi nhánh. Chọn "Tất cả chi nhánh" để xem số thuế.');
+  if(R.income&&R.noCost)notes.push(`${R.noCost} dòng hàng đã bán chưa có giá vốn, nên chi phí đang thấp và thuế TNCN đang cao hơn thực tế.`);
+  if(R.income)notes.push('Sổ kho tính theo giá vốn hiện tại vì phiếu kho không lưu giá nhập. Chi phí lấy từ phiếu chi trong Sổ quỹ, kế toán cần loại khoản không có hóa đơn, chứng từ.');
+  if(R.gone)notes.push(`${R.gone} dòng kho của sản phẩm đã xóa không đưa vào sổ S2d.`);
+  el.innerHTML=`<div class="head"><h1>Sổ báo cáo thuế</h1><span class="grow"></span><button class="btn" id="txRe">Tải lại dữ liệu</button><button class="btn" id="txInfo">Thông tin hộ kinh doanh</button><button class="btn" id="txPr">In sổ này</button><button class="btn pri" id="txXl">Tải Excel</button></div>
+  <div class="card"><div class="txf">
+    <label class="f">Năm<select data-q="year">${opt(years,q.year)}</select></label>
+    <label class="f">Kỳ ghi sổ<select data-q="period">${opt(periods,q.period)}</select></label>
+    <label class="f">Chi nhánh<select data-q="scope">${opt([['all','Tất cả chi nhánh'],...BR().map(x=>[x.id,x.name])],q.scope)}</select></label>
+    ${q.scope==='all'?'':`<label class="f">Mốc doanh thu tính theo<select data-q="basis">${opt([['all','Tổng các chi nhánh (chung mã số thuế)'],['one','Riêng chi nhánh này']],q.basis)}</select></label>`}
+    <label class="f">Mẫu sổ<select data-q="force">${opt([[0,'Tự chọn theo doanh thu'],...[1,2,3].map(i=>[i,T.TIERS[i].name])],q.force)}</select></label>
+    ${R.tier===2?`<label class="f">Cách tính thuế TNCN<select data-q="method">${opt([['pct','Theo % doanh thu (S2a)'],['income','Theo thu nhập (S2b đến S2e)']],q.method)}</select></label>`:''}
+    <label class="f">Doanh thu ngoài phần mềm<input id="txEx" inputmode="numeric" value="${extra?extra.toLocaleString('vi-VN'):''}" placeholder="0"></label></div>
+    <div class="txt">${[1,2,3].map(i=>`<div class="${i===R.tier?'on':''}"><b>${T.TIERS[i].name}</b><div class="small muted">Sổ ${i===2&&R.tier===2&&R.income?T.TIERS[3].books:T.TIERS[i].books}</div>${i===R.auto?'<div class="small" style="color:var(--accent);font-weight:600">Đúng với doanh thu 12 tháng</div>':''}</div>`).join('')}</div></div>
+  <div class="stats" style="margin-top:16px">${st('Doanh thu 12 tháng',money(R.rev12),fmtDate(R.W.from)+' đến '+fmtDate(R.W.to-1))}${st('Doanh thu trong kỳ',money(R.rev),R.n+' đơn hoàn thành')}${R.tier===1?st('Thuế GTGT','0₫','Chưa phải nộp')+st('Thuế TNCN','0₫','Chưa phải nộp'):st('Thuế GTGT tạm tính',money(R.vat.hang+R.vat.dv),'Hàng hóa 1%, dịch vụ 5%')+st('Thuế TNCN tạm tính',R.income?money(R.pitIncome):R.canPit?money(pitSum):'Xem sổ chung',R.income?T.pct(R.rate)+' trên chênh lệch thu chi'+(cut30?`, giảm 30% còn ${money(R.pitIncome*.7)}`:''):R.canPit&&cut30?`Giảm 30% còn ${money(pitSum*.7)}`:'')}</div>
+  ${notes.length?`<div class="banner" style="display:block"><ul style="margin:0;padding-left:18px">${notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  <div class="card">${R.books.length>1?`<div class="chips" id="txB" style="margin-bottom:14px">${R.books.map(x=>`<button class="chip${x===b?' on':''}" data-b="${x.id}">${x.id}</button>`).join('')}</div>`:''}${T.bookHtml(b,h,R.P.label,200)}</div>
+  <div class="small muted" style="margin-top:10px">Mẫu theo Thông tư 152/2025/TT-BTC. Số thuế chỉ là tạm tính, đối chiếu với kế toán hoặc cơ quan thuế trước khi nộp.</div>`;
+  const re=()=>{try{const {year,period,...keep}=q;localStorage.setItem('eyemedi_tax',JSON.stringify(keep))}catch(e){}drawTax(el,T)};
+  $$('[data-q]',el).forEach(s=>s.onchange=()=>{const k=s.dataset.q;q[k]=k==='year'||k==='force'?Number(s.value):s.value;re()});
+  $$('#txB .chip',el).forEach(x=>x.onclick=()=>{q.book=x.dataset.b;re()});
+  $('#txEx',el).onchange=e=>{try{localStorage.setItem(ek,String(parseNum(e.target.value)))}catch(er){}re()};
+  $('#txRe',el).onclick=()=>{TAX=null;viewTax(el)};$('#txInfo',el).onclick=()=>wkCfgForm(()=>drawTax(el,T));
+  $('#txPr',el).onclick=()=>{const d=document.createElement('div');d.innerHTML=T.bookHtml(b,h,R.P.label);printNode(d.firstElementChild)};
+  $('#txXl',el).onclick=async e=>{const bt=e.currentTarget;bt.disabled=true;try{const X=await loadXlsx();X.writeFile(T.workbook(X,R,h),`so-thue-${q.year}${q.period==='y'?'':'-'+q.period}-${q.scope==='all'?'tat-ca':q.scope}.xlsx`,{compression:true});toast('Đã tải sổ báo cáo thuế')}catch(er){toast(er.message)}bt.disabled=false};
 }
 function barList(rows,total,attr){
   if(!rows.length)return '<div class="empty">Chưa có dữ liệu.</div>';
@@ -5904,6 +5967,7 @@ function viewMore(el){
     ['Tài chính và báo cáo',[
       ['chart','Báo cáo doanh thu',()=>goTo('bao-cao'),can('bao_cao')],
       ['cash','Sổ quỹ',()=>goTo('so-quy'),can('so_quy')],
+      ['doc','Sổ báo cáo thuế',()=>goTo('so-thue'),taxOk()],
       ['cash',can('quan_tri')?'Bảng lương nhân viên':'Lương của tôi',()=>payroll(),SERVER&&ME],
       ['doc','Quy chế lương thưởng',()=>payDoc(),SERVER&&ME],
       ['chart','KPI doanh thu mục tiêu',()=>kpiTargets(),SERVER&&ME&&(can('quan_tri')||ME.role==='quan_ly')],
