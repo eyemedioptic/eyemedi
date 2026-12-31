@@ -799,7 +799,7 @@ function dtCols(kind,brs){
   const id=[DT_ID,o=>o.id||'',null];
   if(kind==='product')return [t('Tên sản phẩm','name',/^ten( san pham| hang( hoa)?)?$|^san pham$/),t('Mã SKU','sku',/sku|^ma( san pham| hang| sp)?$/),t('Mã vạch','barcode',/ma vach|barcode/),t('Nhóm hàng','cat',/^nhom|danh muc|loai hang/),t('Thương hiệu','brand',/thuong hieu|nhan hieu|^hang$/),n('Giá bán','price',/^gia( ban.*| le)?$|don gia/),n('Giá 1 hộp','boxPrice',/gia.*hop/),n('Số cái 1 hộp','boxQty',/so cai|quy cach/),n('Giá vốn','cost',/gia von|gia nhap/),
     ...brs.map((b,i)=>['Tồn: '+b.name,o=>o.stocks&&b.id in o.stocks?Number(o.stocks[b.id])||0:'',(o,v)=>{o.stocks=Object.assign({},o.stocks,{[b.id]:dtNum(v)})},i?null:/^(ton|ton kho|so luong|so luong ton)$/]),id];
-  if(kind==='customer')return [t('Họ tên','name'),t('Số điện thoại','phone'),t('Ghi chú','note'),...RX_KEYS.map(([e,k],i)=>[CUST_COLS[3+i],o=>String(((o.rx||{})[e]||{})[k]||''),(o,v)=>{o.rx=Object.assign({od:{},os:{}},o.rx);o.rx[e]=Object.assign({},o.rx[e],{[k]:String(v).trim()})}]),['PD',o=>String((o.rx||{}).pd||''),(o,v)=>{o.rx=Object.assign({od:{},os:{}},o.rx,{pd:String(v).trim()})}],...TL_KEYS.map(([e,h])=>[h,o=>String(((o.rx||{})[e]||{}).tl||''),(o,v)=>{o.rx=Object.assign({od:{},os:{}},o.rx);v=String(v).trim();const x=Object.assign({},o.rx[e]);if(v)x.tl=v;else delete x.tl;o.rx[e]=x}]),br,['Ngày tạo',o=>dtDate(o.createdAt),null],id];
+  if(kind==='customer')return [t('Họ tên','name'),t('Số điện thoại','phone'),t('Ghi chú','note'),...RX_KEYS.map(([e,k],i)=>[CUST_COLS[3+i],o=>String(((o.rx||{})[e]||{})[k]||''),(o,v)=>{o.rx=Object.assign({od:{},os:{}},o.rx);o.rx[e]=Object.assign({},o.rx[e],{[k]:String(v).trim()})}]),['PD',o=>String((o.rx||{}).pd||''),(o,v)=>{o.rx=Object.assign({od:{},os:{}},o.rx,{pd:String(v).trim()})}],...TL_KEYS.map(([e,h])=>[h,o=>String(((o.rx||{})[e]||{}).tl||''),(o,v)=>{o.rx=Object.assign({od:{},os:{}},o.rx);v=String(v).trim();const x=Object.assign({},o.rx[e]);if(v)x.tl=v;else delete x.tl;o.rx[e]=x}]),['PD nhìn gần',o=>pdXl(o.rx),(o,v)=>{v=String(v).trim();o.rx=Object.assign({od:{},os:{}},o.rx);if(v){o.rx.pdv='gan';o.rx.pdn=v}else{delete o.rx.pdv;delete o.rx.pdn}}],br,['Ngày tạo',o=>dtDate(o.createdAt),null],id];
   if(kind==='lead')return [t('Họ tên','name'),t('Số điện thoại','phone'),t('Email','email'),t('Địa chỉ','addr'),t('Nguồn','source'),t('Quan tâm','interest'),t('Sản phẩm quan tâm','product'),t('Độ MP','odPow'),t('Độ MT','osPow'),t('Ghi chú','note'),t('Ngày sinh','birth'),['Trạng thái',o=>(LD_ST[o.status]||LD_ST.moi)[0],(o,v)=>{const k=Object.keys(LD_ST).find(x=>norm(LD_ST[x][0])===norm(v).trim());if(k)o.status=k}],br,['Ngày thêm',o=>dtDate(o.createdAt),null],id];
   if(kind==='ctv')return [t('Họ tên','name'),t('Số điện thoại','phone'),['Hoa hồng %',o=>Number(o.rate)||0,(o,v)=>{o.rate=Math.max(0,Math.min(100,Number(String(v).replace(',','.'))||0))}],t('Mã giới thiệu','ref'),t('Link bán hàng','link'),id];
 }
@@ -1479,6 +1479,28 @@ const half=v=>Math.round(v*2)/2;
 const pdNearCalc=(pd,dcm)=>pd*dcm*10/(dcm*10+27);
 const fxD=v=>(v>0?'+':'')+v.toFixed(2);
 const pdN=(v,dcm)=>{const a=String(v||'').split('/').map(x=>parseFloat(x.replace(',','.')));return a.every(x=>x>0)?a.map(x=>String(half(pdNearCalc(x,dcm||40))).replace('.',',')).join('/'):'—'};
+/* PD theo đơn kính: rx.pd luôn là PD nhìn xa. rx.pdv='gan' = đơn dùng nhìn gần. rx.pdn = PD nhìn gần đo / nhập tay (không có thì tính từ PD xa) */
+const pdNear=(rx,dcm)=>rx&&rx.pdn?String(rx.pdn):pdN((rx||{}).pd,dcm);
+const pdShort=rx=>!rx?'':rx.pdv==='gan'?pdNear(rx)+' (gần)':String(rx.pd||'');
+/* pv: 'xa' | 'gan' chỉ hiện PD đó. Bỏ trống: đơn nhìn gần chỉ hiện PD gần, đơn khác hiện cả hai */
+const pdLine=(rx,pv,dcm)=>{pv=pv||(rx.pdv==='gan'?'gan':'');const xa=`PD (nhìn xa): ${esc(rx.pd||'—')}`;
+  return pv==='xa'?xa:pv==='gan'?`PD (nhìn gần${rx.pdn?'':` ${dcm||40} cm`}): ${esc(pdNear(rx,dcm))}`:`${xa} · PD (nhìn gần): ${esc(pdNear(rx))}`};
+/* Ô PD ở form đơn kính: 2 ô riêng cho nhìn xa / nhìn gần, chỉ hiện ô đang chọn nên số không bị lẫn */
+const pdField=(id,rx)=>`<div class="pdf" style="max-width:320px"><div class="small" style="color:var(--muted);margin-bottom:4px">Khoảng cách đồng tử PD (mm)</div>
+  <div class="seg" data-pdseg><button type="button" data-pdm="xa">Nhìn xa</button><button type="button" data-pdm="gan">Nhìn gần</button></div>
+  <input id="${id}" inputmode="decimal" aria-label="PD nhìn xa" placeholder="PD nhìn xa" style="margin-top:6px;width:100%" value="${esc((rx||{}).pd||'')}"><input id="${id}n" inputmode="decimal" aria-label="PD nhìn gần" placeholder="PD nhìn gần" style="margin-top:6px;width:100%" hidden>
+  <div class="small muted" data-pdhint style="margin-top:4px"></div></div>`;
+function pdBind(m,id,rx){
+  const far=$('#'+id,m),near=$('#'+id+'n',m),box=far.closest('.pdf');let mode='xa',typed=false;
+  const sync=()=>{const c=pdN(far.value);if(!typed)near.value=c==='—'?'':c;
+    far.hidden=mode!=='xa';near.hidden=mode!=='gan';$$('[data-pdm]',box).forEach(b=>b.classList.toggle('on',b.dataset.pdm===mode));
+    $('[data-pdhint]',box).textContent=mode==='xa'?'':!typed&&near.value?`Tính từ PD xa ${far.value.trim()} mm, nhìn ở 40 cm. Đã đo PD gần thì nhập đè lên.`:'Số này là PD nhìn gần, in đúng như đã nhập.'};
+  const set=x=>{x=x||{};far.value=x.pd||'';typed=!!x.pdn;near.value=x.pdn||'';mode=x.pdv==='gan'?'gan':'xa';sync()};
+  far.addEventListener('input',sync);near.addEventListener('input',()=>{typed=!!near.value.trim();if(typed)sync()});near.addEventListener('blur',sync);
+  $$('[data-pdm]',box).forEach(b=>b.onclick=()=>{mode=b.dataset.pdm;sync();(mode==='gan'?near:far).focus()});
+  set(rx);
+  return {set,sync,put:x=>{x.pd=far.value.trim();const n=near.value.trim();if(mode==='gan'&&(n||x.pd))x.pdv='gan';if(typed&&n)x.pdn=n;return x}};
+}
 /* ADD gợi ý theo tuổi và khoảng cách đọc (cm). null: chưa có tuổi; {none:true}: dưới 40 */
 function addAgeCalc(age,d){if(!(age>0))return null;if(age<40)return {none:true};
   const r=ADD_AGE.find(x=>age>=x[0]&&age<=x[1]);let lo=r[2],hi=r[3],note='Đọc ở 40 cm.';
@@ -1637,9 +1659,9 @@ function rxTable(rx,swap,pv,dcm){
   if(swap){const t=e=>({...(e||{}),...rxTranspose(e||{})});const tr={...rx,od:t(rx.od),os:t(rx.os),note:''};
     const tb=x=>`<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th title="Thị lực">TL</th></tr></thead><tbody>${[['MP (OD)',x.od],['MT (OS)',x.os]].map(([lb,e])=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td><td>${esc(e.tl)}</td></tr>`}).join('')}</tbody></table>`;
     return `<div class="rxsw" data-rxj="${esc(JSON.stringify({od:rx.od||{},os:rx.os||{},pd:rx.pd||''}))}"><div data-rxv="0">${tb(rx)}</div><div data-rxv="1" hidden><div class="small" style="font-weight:600;color:var(--accent);margin-bottom:4px">Toa tương đương sau khi đổi (không bắt buộc)</div>${tb(tr)}</div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="small" style="flex:1">PD (nhìn xa): ${esc(rx.pd||'—')} · PD (nhìn gần): ${pdN(rx.pd)}</div><button type="button" class="btn sm" data-rxtog>Đổi toa kính</button></div><div class="rxnr" hidden></div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}</div>`}
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="small" style="flex:1">${pdLine(rx)}</div><button type="button" class="btn sm" data-rxtog>Đổi toa kính</button></div><div class="rxnr" hidden></div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}</div>`}
   const row=(lb,e)=>{e=e||{};return `<tr><th>${lb}</th><td>${esc(fmtDio(e.sph))}</td><td>${esc(fmtDio(e.cyl))}</td><td>${esc(e.ax)}</td><td>${esc(fmtDio(e.add))}</td><td>${esc(e.tl)}</td></tr>`};
-  return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th title="Thị lực">TL</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">${pv==='xa'?`PD (nhìn xa): ${esc(rx.pd||'—')}`:pv==='gan'?`PD (nhìn gần ${dcm||40} cm): ${pdN(rx.pd,dcm)}`:`PD (nhìn xa): ${esc(rx.pd||'—')} · PD (nhìn gần): ${pdN(rx.pd)}`}</div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}`;
+  return `<table class="rx num"><thead><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th title="Thị lực">TL</th></tr></thead><tbody>${row('MP (OD)',rx.od)}${row('MT (OS)',rx.os)}</tbody></table><div class="small" style="margin-top:4px">${pdLine(rx,pv,dcm)}</div>${rx.note?`<div class="small" style="margin-top:4px;white-space:pre-line">Ghi chú đơn kính: ${esc(rx.note)}</div>`:''}`;
 }
 /* Hoa hồng nhân viên của 1 đơn: theo % chi nhánh / danh mục, trên tiền hàng sau giảm giá (không gồm phí giao) */
 function orderCom(o){if(!o||o.status==='cancelled'||o.status==='draft')return 0;if(o.staffCommission!=null)return Number(o.staffCommission)||0;
@@ -2636,15 +2658,17 @@ function stockForm(type){
 
 /* ============ Khách hàng ============ */
 /* File khách hàng (Excel / Google Sheet): cột cố định, khớp theo số điện thoại */
-const CUST_COLS=['Họ tên','Số điện thoại','Ghi chú','MP SPH','MP CYL','MP AXIS','MP ADD','MT SPH','MT CYL','MT AXIS','MT ADD','PD','MP TL','MT TL'];
+const CUST_COLS=['Họ tên','Số điện thoại','Ghi chú','MP SPH','MP CYL','MP AXIS','MP ADD','MT SPH','MT CYL','MT AXIS','MT ADD','PD','MP TL','MT TL','PD nhìn gần'];
 const RX_KEYS=[['od','sph'],['od','cyl'],['od','ax'],['od','add'],['os','sph'],['os','cyl'],['os','ax'],['os','add']];
 /* Cột thị lực nằm sau PD để file cũ, dữ liệu dán không có tiêu đề vẫn đúng cột */
 const TL_KEYS=[['od','MP TL'],['os','MT TL']];
 function loadXlsx(){return window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const s=document.createElement('script');s.src='xlsx.mini.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>no(new Error('Không tải được bộ đọc Excel, kiểm tra mạng'));document.head.appendChild(s)})}
-const custRow=c=>{const rx=c.rx||{};return [c.name||'',c.phone||'',c.note||'',...RX_KEYS.map(([e,k])=>(rx[e]||{})[k]||''),rx.pd||'',...TL_KEYS.map(([e])=>(rx[e]||{}).tl||'')]};
+/* Cột PD nhìn gần chỉ có số khi đơn kính dùng nhìn gần */
+const pdXl=rx=>rx&&rx.pdv==='gan'?pdNear(rx).replace('—',''):'';
+const custRow=c=>{const rx=c.rx||{};return [c.name||'',c.phone||'',c.note||'',...RX_KEYS.map(([e,k])=>(rx[e]||{})[k]||''),rx.pd||'',...TL_KEYS.map(([e])=>(rx[e]||{}).tl||''),pdXl(rx)]};
 async function custFile(tpl){
   if(!tpl&&!can('kh_tai')){toast('Bạn chưa được cấp quyền tải danh sách khách hàng');return}
-  const rows=[CUST_COLS,...(tpl?[['Nguyễn Văn A','0901234567','Khách quen','-2.00','-0.50','180','','-1.75','-0.75','170','','62','10/10','9/10']]:S.customers.map(custRow))];
+  const rows=[CUST_COLS,...(tpl?[['Nguyễn Văn A','0901234567','Khách quen','-2.00','-0.50','180','','-1.75','-0.75','170','','62','10/10','9/10','']]:S.customers.map(custRow))];
   const name=tpl?'mau-khach-hang-eyemedi':'khach-hang-eyemedi-'+new Date().toISOString().slice(0,10);
   try{const X=await loadXlsx();const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=CUST_COLS.map((c,i)=>({wch:i===0?24:i===1?14:i===2?28:9}));
     rows.forEach((r,i)=>{if(i){const a=X.utils.encode_cell({r:i,c:1});if(ws[a]){ws[a].t='s';ws[a].z='@'}}});
@@ -2670,10 +2694,10 @@ function rowsToCustomers(rows){
   const idx={};
   if(hasHead){
     const find=re=>h.findIndex(v=>re.test(v));
-    idx.name=find(/ho ten|^ten|ten khach|name/);idx.phone=find(/dien thoai|sdt|phone/);idx.note=find(/ghi chu|note/);idx.pd=find(/^pd|dong tu/);
+    idx.name=find(/ho ten|^ten|ten khach|name/);idx.phone=find(/dien thoai|sdt|phone/);idx.note=find(/ghi chu|note/);idx.pd=h.findIndex(v=>/^pd|dong tu/.test(v)&&!/gan/.test(v));idx.pdn=h.findIndex(v=>/^pd|dong tu/.test(v)&&/gan/.test(v));
     RX_KEYS.forEach(([e,k])=>{const eye=e==='od'?'(mp|od|phai)':'(mt|os|trai)',kk={sph:'sph|cau',cyl:'cyl|tru',ax:'ax|truc',add:'add'}[k];idx[e+k]=h.findIndex(v=>new RegExp(eye).test(v)&&new RegExp(kk).test(v))});
     idx.odtl=h.findIndex(v=>/^(tl|thi luc)\b.*(mp|od|phai)|(mp|od|phai).*\b(tl|thi luc)\b/.test(v));idx.ostl=h.findIndex(v=>/^(tl|thi luc)\b.*(mt|os|trai)|(mt|os|trai).*\b(tl|thi luc)\b/.test(v));
-  }else{['name','phone','note'].forEach((k,i)=>idx[k]=i);RX_KEYS.forEach(([e,k],i)=>idx[e+k]=3+i);idx.pd=11;idx.odtl=12;idx.ostl=13}
+  }else{['name','phone','note'].forEach((k,i)=>idx[k]=i);RX_KEYS.forEach(([e,k],i)=>idx[e+k]=3+i);idx.pd=11;idx.odtl=12;idx.ostl=13;idx.pdn=14}
   const get=(r,k)=>idx[k]>=0&&r[idx[k]]!=null?String(r[idx[k]]).trim():'';
   let bad=0;const seen=new Set(),items=[];
   (hasHead?rows.slice(1):rows).forEach(r=>{
@@ -2681,7 +2705,8 @@ function rowsToCustomers(rows){
     if(!/^0\d{8,10}$/.test(phone)){bad++;return}
     if(seen.has(phone))return;seen.add(phone);
     const rx={od:{},os:{},pd:get(r,'pd')};RX_KEYS.forEach(([e,k])=>rx[e][k]=get(r,e+k));TL_KEYS.forEach(([e])=>{const v=get(r,e+'tl');if(v)rx[e].tl=v});
-    const has=[...Object.values(rx.od),...Object.values(rx.os),rx.pd].some(Boolean);
+    const pn=get(r,'pdn');if(pn){rx.pdv='gan';rx.pdn=pn}
+    const has=[...Object.values(rx.od),...Object.values(rx.os),rx.pd,rx.pdn].some(Boolean);
     const nt=get(r,'note');items.push({name:name||'Khách '+phone,phone,note:nt,rx:has?rx:(nt&&rxFromNote(nt))||null});
   });
   return {items,bad};
@@ -3587,7 +3612,8 @@ function printRx(size){
 /* Phiếu in thông tin khách hàng kèm đơn kính */
 function printCustomer(c,hi){
   const H=rxHist(c);hi=Math.min(Math.max(0,hi|0),Math.max(0,H.length-1));
-  let pv='xa',pvD=40; // PD in trên phiếu: nhìn xa hoặc nhìn gần
+  const pvOf=k=>((H[k]||{}).rx||{}).pdv==='gan'?'gan':'xa';
+  let pv=pvOf(hi),pvD=40; // PD in trên phiếu: theo lựa chọn đã lưu trong đơn kính, đổi được trước khi in
   const rxBlk=(k,sw)=>{const h=H[k];if(!h)return '<div class="small muted">Chưa có đơn kính.</div>';let rx=h.rx;
     if(sw){const t=e=>{e=e||{};const x=rxTranspose(e);return {...e,sph:x.sph,cyl:x.cyl,ax:x.ax}};rx={...rx,od:t(rx.od),os:t(rx.os)}}
     return `${sw?'<div class="small" style="font-weight:600;margin-bottom:4px">Toa tương đương sau khi đổi (không bắt buộc)</div>':''}${H.length>1?`<div class="small" style="margin-bottom:4px">Ngày đo: ${h.date?fmtDate(h.date):'Không rõ'}</div>`:''}${rxTable(rx,false,pv,pvD)}`};
@@ -3616,7 +3642,7 @@ function printCustomer(c,hi){
         <div class="small muted" id="pr_hint" style="margin-top:6px"></div>
       </div>
     </div>
-    ${H.length?'<div class="small" style="margin:12px 0 4px;color:var(--muted)">PD in trên toa</div><div class="seg" id="pr_pv"><button type="button" data-pv="xa" class="on">Nhìn xa</button><button type="button" data-pv="gan">Nhìn gần</button></div>':''}
+    ${H.length?'<div class="small" style="margin:12px 0 4px;color:var(--muted)">PD in trên toa</div><div class="seg" id="pr_pv"><button type="button" data-pv="xa">Nhìn xa</button><button type="button" data-pv="gan">Nhìn gần</button></div>':''}
     <label class="f" style="margin-top:12px">Khổ giấy in<select id="pr_size">${RX_SIZES.map(([v,l])=>`<option value="${v}"${v===rxSize()?' selected':''}>${l}</option>`).join('')}</select></label>
     <div class="acts" style="flex-wrap:wrap"><button class="btn" id="backC" style="margin-right:auto">Quay lại</button>${H.length?'<button class="btn" id="pr_swb">Đổi toa</button><button class="btn" id="pr_nrb">Kính đọc sách</button>':''}<button class="btn pri" id="printC">In phiếu</button></div>`,
   {onMount:(m,close)=>{
@@ -3624,7 +3650,8 @@ function printCustomer(c,hi){
     $('#pr_size',m).onchange=e=>{try{localStorage.setItem('eyemedi_rx_size',e.target.value)}catch(er){}};
     let dcm=40,cur=hi,sw=false,nrOn=false;
     const reRx=()=>{pvD=nrOn?dcm:40;$('#pr_rxblk',m).innerHTML=rxBlk(cur,sw)};
-    $$('#pr_pv [data-pv]',m).forEach(b=>b.onclick=()=>{pv=b.dataset.pv;$$('#pr_pv [data-pv]',m).forEach(x=>x.classList.toggle('on',x===b));reRx()});
+    const pvOn=()=>$$('#pr_pv [data-pv]',m).forEach(x=>x.classList.toggle('on',x.dataset.pv===pv));pvOn();
+    $$('#pr_pv [data-pv]',m).forEach(b=>b.onclick=()=>{pv=b.dataset.pv;pvOn();reRx()});
     const swb=$('#pr_swb',m),nrb=$('#pr_nrb',m);
     const btns=()=>{if(swb){swb.textContent=sw?'Đóng (về toa gốc)':'Đổi toa';swb.classList.toggle('on',sw);nrb.textContent=nrOn?'Đóng kính đọc sách':'Kính đọc sách'}};
     swb&&(swb.onclick=()=>{sw=!sw;reRx();btns()});
@@ -3643,7 +3670,7 @@ function printCustomer(c,hi){
     fillFrom(cur);extra();
     $('#pr_tools',m).addEventListener('input',extra);$('#pr_tools',m).addEventListener('change',extra);
     $$('[data-prd]',m).forEach(b=>b.onclick=()=>{dcm=+b.dataset.prd;reRx();extra()});
-    const sel=$('#pr_rx',m);sel&&(sel.onchange=()=>{cur=+sel.value;reRx();fillFrom(cur);extra()});
+    const sel=$('#pr_rx',m);sel&&(sel.onchange=()=>{cur=+sel.value;pv=pvOf(cur);pvOn();reRx();fillFrom(cur);extra()});
     $('#backC',m).onclick=()=>{close();customerDetail(c)};
   }});
 }
@@ -3691,7 +3718,7 @@ function rxFromNote(txt){
 }
 /* Ô ghi nguyên chữ, không đổi kiểu 200 → 2.00: trục và thị lực (tl, VD 10/10; chỉ lưu khi có nhập) */
 const RX_TXT=k=>k==='ax'||k==='tl';
-const rxBlank=rx=>!rx||![...Object.values(rx.od||{}),...Object.values(rx.os||{}),rx.pd,rx.note].some(v=>String(v??'').trim());
+const rxBlank=rx=>!rx||![...Object.values(rx.od||{}),...Object.values(rx.os||{}),rx.pd,rx.pdn,rx.note].some(v=>String(v??'').trim());
 /* Khách chưa có toa mà ghi chú có độ (MP/MT) thì tự chép vào toa gần nhất; đánh dấu _rxAuto (không lưu thành trường riêng) để nhắc kiểm tra lại */
 function noteRxOne(c){if(!c||!c.note||!rxBlank(c.rx)||(c.rxHistory||[]).length)return c;const r=rxFromNote(c.note);if(!r)return c;
   c.rx=r;try{Object.defineProperty(c,'_rxAuto',{value:true,enumerable:false,configurable:true,writable:true})}catch(e){}return c}
@@ -3700,13 +3727,13 @@ function noteRxAll(){(S&&S.customers||[]).forEach(noteRxOne)}
 function rxCompare(h,acts){
   const d=(e,k)=>{const v=((e||{})[k])||'';return esc(RX_TXT(k)?v:fmtDio(v))};
   const cells=e=>['sph','cyl','ax','add','tl'].map(k=>`<td>${d(e,k)}</td>`).join('');
-  return `<div class="tbl-wrap"><table class="rx num rxcmp"><thead><tr><th rowspan="2">Ngày đo</th><th colspan="5">MP (OD)</th><th colspan="5">MT (OS)</th><th rowspan="2">PD</th><th rowspan="2" style="text-align:left">Ghi chú</th></tr><tr><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th title="Thị lực">TL</th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th title="Thị lực">TL</th></tr></thead><tbody>${h.map((x,k)=>{const r=x.rx||{};return `<tr${k===0?' style="font-weight:700"':''}><th style="white-space:nowrap">${x.date?fmtDate(x.date):'Không rõ ngày'}${k===0?'<div class="small">Mới nhất</div>':''}${x.by?`<div class="small muted" style="font-weight:400">${esc(x.by)}</div>`:''}${acts?`<div class="rxact" style="display:flex;gap:4px;margin-top:4px;font-weight:400"><button type="button" class="btn sm" data-rxh="v" data-i="${k}">Xem</button><button type="button" class="btn sm" data-rxh="e" data-i="${k}">Sửa</button><button type="button" class="btn sm" data-rxh="t" data-i="${k}">Đổi</button></div>`:''}</th>${cells(r.od)}${cells(r.os)}<td>${esc(r.pd||'')}</td><td style="text-align:left;white-space:pre-line;min-width:140px;font-weight:400">${esc(r.note||'')}</td></tr>`}).join('')}</tbody></table></div>`;
+  return `<div class="tbl-wrap"><table class="rx num rxcmp"><thead><tr><th rowspan="2">Ngày đo</th><th colspan="5">MP (OD)</th><th colspan="5">MT (OS)</th><th rowspan="2">PD</th><th rowspan="2" style="text-align:left">Ghi chú</th></tr><tr><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th title="Thị lực">TL</th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th><th title="Thị lực">TL</th></tr></thead><tbody>${h.map((x,k)=>{const r=x.rx||{};return `<tr${k===0?' style="font-weight:700"':''}><th style="white-space:nowrap">${x.date?fmtDate(x.date):'Không rõ ngày'}${k===0?'<div class="small">Mới nhất</div>':''}${x.by?`<div class="small muted" style="font-weight:400">${esc(x.by)}</div>`:''}${acts?`<div class="rxact" style="display:flex;gap:4px;margin-top:4px;font-weight:400"><button type="button" class="btn sm" data-rxh="v" data-i="${k}">Xem</button><button type="button" class="btn sm" data-rxh="e" data-i="${k}">Sửa</button><button type="button" class="btn sm" data-rxh="t" data-i="${k}">Đổi</button></div>`:''}</th>${cells(r.od)}${cells(r.os)}<td>${esc(pdShort(r))}</td><td style="text-align:left;white-space:pre-line;min-width:140px;font-weight:400">${esc(r.note||'')}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 function rxPush(c,rx,date,by){const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:uid(),date:c.createdAt||0,by:'',rx:c.rx});
   const j=JSON.stringify(rx);if(!h.some(x=>JSON.stringify(x.rx)===j))h.push({id:uid(),date:date||Date.now(),by:by||'',rx});
   h.sort((a,b)=>(b.date||0)-(a.date||0));c.rxHistory=h.slice(0,30);c.rx=c.rxHistory[0].rx}
 const rxSum=e=>{e=e||{};return (fmtDio(e.sph)||'—')+(e.cyl?' '+fmtDio(e.cyl)+(e.ax?' x'+e.ax:''):'')};
-function rxOptLabel(h,k){const r=h.rx||{},ad=(r.od||{}).add||(r.os||{}).add;return `${h.date?fmtDate(h.date):'Không rõ ngày'}${k===0?' (mới nhất)':''} · MP ${rxSum(r.od)} / MT ${rxSum(r.os)}${ad?' · ADD '+fmtDio(ad):''}${r.pd?' · PD '+r.pd:''}${r.note?' · '+String(r.note).slice(0,30):''}`}
+function rxOptLabel(h,k){const r=h.rx||{},ad=(r.od||{}).add||(r.os||{}).add;return `${h.date?fmtDate(h.date):'Không rõ ngày'}${k===0?' (mới nhất)':''} · MP ${rxSum(r.od)} / MT ${rxSum(r.os)}${ad?' · ADD '+fmtDio(ad):''}${r.pd||r.pdn?' · PD '+pdShort(r):''}${r.note?' · '+String(r.note).slice(0,30):''}`}
 function rxPickIdx(H,rx){if(!rx)return -1;const j=JSON.stringify(rx);return H.findIndex(h=>JSON.stringify(h.rx)===j)}
 function rxHist(c){noteRxOne(c);const h=(c.rxHistory||[]).slice();if(!h.length&&c.rx)h.push({id:'cur',date:0,by:'',rx:c.rx});return h}
 function newRxForm(c,after,ed){
@@ -3723,7 +3750,7 @@ function newRxForm(c,after,ed){
         <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}${cell('os','add')}${cell('os','tl')}</tr>
       </tbody></table></div>
       <button type="button" class="btn sm" data-rxswap style="align-self:flex-start">Đổi toa (CYL ±)</button>
-      <label class="f" style="max-width:200px">Khoảng cách đồng tử PD (mm)<input id="rx_pd" inputmode="decimal" value="${esc(er.pd||'')}"></label>
+      ${pdField('rx_pd',er)}
       <label class="f">Ghi chú<textarea id="rx_note" rows="3" placeholder="VD: kính nhìn xa, đổi màu, người đo, bệnh viện...">${esc(er.note||'')}</textarea></label>
       ${rcField(rcM0)}
       ${c.rx&&!ed?'<button type="button" class="btn sm" id="rx_copy" style="align-self:flex-start">Chép từ đơn kính gần nhất để sửa</button>':''}
@@ -3732,16 +3759,17 @@ function newRxForm(c,after,ed){
       const rxDay=()=>{const d=$('#rx_date',m).value;return d?new Date(d+'T12:00').getTime():ed?(ed.date||0):Date.now()};
       const rxNew=t=>t>=top||dayKey(t)===dayKey(top);   // toa mới nhất (hoặc cùng ngày) mới đổi lịch nhắc
       const rc=rcBind(m,rcM0,()=>{const t=rxDay();return rxNew(t)?t||c.rcAt||c.createdAt||0:-1});$('#rx_date',m).oninput=rc.hint;
-      const cp=$('#rx_copy',m);cp&&(cp.onclick=()=>{$$('[data-e]',m).forEach(i=>{const v=((c.rx||{})[i.dataset.e]||{})[i.dataset.k]||'';i.value=RX_TXT(i.dataset.k)?v:fmtDio(v)});$('#rx_pd',m).value=c.rx.pd||''});
+      const pdf=pdBind(m,'rx_pd',er);
+      const cp=$('#rx_copy',m);cp&&(cp.onclick=()=>{$$('[data-e]',m).forEach(i=>{const v=((c.rx||{})[i.dataset.e]||{})[i.dataset.k]||'';i.value=RX_TXT(i.dataset.k)?v:fmtDio(v)});pdf.set(c.rx)});
       $$('[data-e]',m).forEach(i=>i.onblur=()=>{if(!RX_TXT(i.dataset.k))i.value=fmtDio(i.value)});
       $('#rxf',m).onsubmit=e=>{e.preventDefault();
-        const rx={od:{},os:{},pd:$('#rx_pd',m).value.trim(),note:$('#rx_note',m).value.trim()};
+        const rx=pdf.put({od:{},os:{},pd:'',note:$('#rx_note',m).value.trim()});
         $$('[data-e]',m).forEach(i=>{const k=i.dataset.k,v=RX_TXT(k)?i.value.trim():fmtDio(i.value);if(k!=='tl'||v)rx[i.dataset.e][k]=v});
-        if(![...Object.values(rx.od),...Object.values(rx.os),rx.pd,rx.note].some(Boolean)){toast('Nhập độ kính hoặc ghi chú');return}
+        if(![...Object.values(rx.od),...Object.values(rx.os),rx.pd,rx.pdn,rx.note].some(Boolean)){toast('Nhập độ kính hoặc ghi chú');return}
         const date=rxDay();
         const hist=(c.rxHistory||[]).slice();if(!hist.length&&c.rx)hist.push({id:ed&&ed.id==='cur'?'cur':uid(),date:c.createdAt||0,by:'',rx:c.rx});
         if(ed){const k=hist.findIndex(x=>x.id===ed.id);if(k<0){toast('Không tìm thấy toa này, tải lại trang rồi thử lại');return}hist[k]={...hist[k],id:hist[k].id==='cur'?uid():hist[k].id,date,rx}}
-        else hist.push({id:uid(),date,by:(ME&&ME.full_name)||'',rx});hist.sort((a,b)=>(b.date||0)-(a.date||0));
+        else hist.unshift({id:uid(),date,by:(ME&&ME.full_name)||'',rx});hist.sort((a,b)=>(b.date||0)-(a.date||0));
         const item={...c,rx:hist[0].rx,rxHistory:hist.slice(0,30)};
         if(rxNew(date)){item.rcM=rc.get();item.rcAt=item.rcM?date||c.rcAt||c.createdAt||0:0}
         if(SERVER){bgSave(S.customers,item,'customer',{},JSON.parse(JSON.stringify(c)))}else{Object.assign(c,item);save()}
@@ -3811,7 +3839,7 @@ function editCustomer(c,after){
         <tr><th>MT (OS)</th>${cell('os','sph')}${cell('os','cyl')}${cell('os','ax')}${cell('os','add')}${cell('os','tl')}</tr>
       </tbody></table></div>
       <button type="button" class="btn sm" data-rxswap style="margin-top:6px">Đổi toa (CYL ±)</button>
-      <label class="f" style="margin-top:8px;max-width:160px">Khoảng cách đồng tử PD (mm)<input id="c_pd" value="${esc(rx.pd)}" inputmode="decimal"></label>
+      <div style="margin-top:8px">${pdField('c_pd',rx)}</div>
       ${c.rx?'<div class="small muted" style="margin-top:6px">Sửa ở đây là sửa toa gần nhất. Khách đo lại thì dùng nút <b>+ Đơn kính mới</b> để giữ toa cũ trong lịch sử.</div>':''}
       <label class="f" style="margin-top:8px">Ghi chú đơn kính<textarea id="c_rxnote" rows="2" placeholder="VD: kính nhìn xa, đổi màu, người đo...">${esc(rx.note)}</textarea></label>
       <div style="margin-top:8px">${rcField(rcM0)}</div></div>
@@ -3820,17 +3848,17 @@ function editCustomer(c,after){
       <div class="acts"><button type="button" class="btn" data-close>Thôi</button><button class="btn pri">Lưu</button></div>
     </form>`,{wide:true,onMount:(m,close)=>{
       const rc=rcBind(m,rcM0,()=>rcFrom);
-      const cells=[...$$('[data-e]',m),$('#c_pd',m)];if(c._rxAuto)cells.forEach(i=>{if(i.value)i.dataset.auto='1'});
+      const pdf=pdBind(m,'c_pd',rx),cells=[...$$('[data-e]',m),$('#c_pd',m)];if(c._rxAuto)cells.forEach(i=>{if(i.value)i.dataset.auto='1'});
       cells.forEach(i=>i.addEventListener('input',()=>{i.dataset.auto=''}));
       const cn=$('#c_note',m);cn.addEventListener('input',()=>{const r=rxFromNote(cn.value);
-        cells.forEach(i=>{if(i.value&&i.dataset.auto!=='1')return;const v=i.id==='c_pd'?(r&&r.pd)||'':r?((r[i.dataset.e]||{})[i.dataset.k]||''):'';i.value=v;i.dataset.auto=v?'1':''});
+        cells.forEach(i=>{if(i.value&&i.dataset.auto!=='1')return;const v=i.id==='c_pd'?(r&&r.pd)||'':r?((r[i.dataset.e]||{})[i.dataset.k]||''):'';i.value=v;i.dataset.auto=v?'1':''});pdf.sync();
         $('#c_rxauto',m).hidden=!cells.some(i=>i.dataset.auto==='1')});
       $('#cf',m).onsubmit=async e=>{e.preventDefault();
         const phone=$('#c_phone',m).value.trim();
         if(S.customers.some(x=>x.id!==c.id&&x.phone===phone)){toast('Số điện thoại này đã có khách hàng');return}
-        const nrx={od:{},os:{},pd:$('#c_pd',m).value.trim(),note:$('#c_rxnote',m).value.trim()};
+        const nrx=pdf.put({od:{},os:{},pd:'',note:$('#c_rxnote',m).value.trim()});
         $$('[data-e]',m).forEach(i=>{const k=i.dataset.k,v=i.value.trim();if(k!=='tl'||v)nrx[i.dataset.e][k]=v});
-        const has=[...Object.values(nrx.od),...Object.values(nrx.os),nrx.pd,nrx.note].some(Boolean);
+        const has=[...Object.values(nrx.od),...Object.values(nrx.os),nrx.pd,nrx.pdn,nrx.note].some(Boolean);
         const item={...c,name:$('#c_name',m).value.trim(),phone,note:$('#c_note',m).value.trim(),rx:has?nrx:null};
         item.rcM=has?rc.get():0;item.rcAt=item.rcM?rcFrom:0;
         const cbs=$('#c_br',m);if(cbs&&cbs.value)item.branchId=cbs.value;
