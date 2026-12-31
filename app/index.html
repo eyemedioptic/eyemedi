@@ -3881,7 +3881,14 @@ function viewReports(el){
    Mẫu sổ và cách tính ở so-thue.js. Lấy đủ đơn, lịch sử kho, sổ quỹ qua posDataExport vì posLoad chỉ trả phần mới nhất. */
 const taxOk=()=>!SERVER||dataAdmin();
 let TAX_LIB=null,TAX=null,taxQ=null;
-function loadSoThue(){return TAX_LIB||(TAX_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='so-thue.js?v=2';s.onload=()=>{const c=document.createElement('style');c.textContent=window.SoThue.CSS;document.head.appendChild(c);ok(window.SoThue)};s.onerror=()=>{TAX_LIB=null;s.remove();no(new Error('Không tải được mục Sổ báo cáo thuế, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
+function loadSoThue(){return TAX_LIB||(TAX_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='so-thue.js?v=3';s.onload=()=>{const c=document.createElement('style');c.textContent=window.SoThue.CSS;document.head.appendChild(c);ok(window.SoThue)};s.onerror=()=>{TAX_LIB=null;s.remove();no(new Error('Không tải được mục Sổ báo cáo thuế, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
+/* Thư viện và font tạo PDF (jsPDF 4.2.1 + autoTable 5, Be Vietnam Pro), chỉ tải khi bấm Tải PDF */
+let PDF_LIB=null;
+function loadPdf(){return PDF_LIB||(PDF_LIB=(async()=>{
+  const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('Không tải được phần tạo PDF, kiểm tra mạng rồi thử lại'));document.head.appendChild(s)});
+  const b64=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('Không tải được font chữ cho PDF');const a=new Uint8Array(await r.arrayBuffer());let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
+  await js('jspdf.umd.min.js');await js('jspdf.plugin.autotable.min.js');
+  const [n,b]=await Promise.all(['Regular','Bold'].map(w=>b64('font/BeVietnamPro-'+w+'.ttf')));return {J:window.jspdf.jsPDF,font:{n,b}}})().catch(e=>{PDF_LIB=null;throw e}))}
 async function taxData(say){
   if(!SERVER)return {orders:S.orders,log:S.stockLog,cash:S.cash||[],funds:fundsNow(),products:S.products,at:Date.now()};
   const tab=async(t,lb)=>{const out=[];let from=2;do{const d=await api('posDataExport',{tab:t,from});d.rows.forEach(r=>{const o={};d.head.forEach((h,i)=>o[h]=r[i]);out.push(o)});from=d.next;say(`Đang lấy ${lb}: ${out.length.toLocaleString('vi-VN')} dòng…`)}while(from);return out};
@@ -3940,7 +3947,7 @@ function drawTax(el,T){
   if(R.income&&R.noCost)notes.push(`${R.noCost} dòng hàng đã bán chưa có giá vốn, nên chi phí đang thấp và thuế TNCN đang cao hơn thực tế.`);
   if(R.income)notes.push('Sổ kho tính theo giá vốn hiện tại vì phiếu kho không lưu giá nhập. Chi phí lấy từ phiếu chi trong Sổ quỹ, kế toán cần loại khoản không có hóa đơn, chứng từ.');
   if(R.gone)notes.push(`${R.gone} dòng kho của sản phẩm đã xóa không đưa vào sổ S2d.`);
-  el.innerHTML=`<div class="head"><h1>Sổ báo cáo thuế</h1><span class="grow"></span><button class="btn" id="txRe">Tải lại dữ liệu</button><button class="btn" id="txInfo">Thông tin hộ kinh doanh</button><button class="btn" id="txPr">In sổ này</button><button class="btn pri" id="txXl">Tải Excel</button></div>
+  el.innerHTML=`<div class="head"><h1>Sổ báo cáo thuế</h1><span class="grow"></span><button class="btn" id="txRe">Tải lại dữ liệu</button><button class="btn" id="txInfo">Thông tin hộ kinh doanh</button><button class="btn" id="txPr">In sổ này</button><button class="btn" id="txXl">Tải Excel</button><button class="btn pri" id="txPdf">Tải PDF</button></div>
   <div class="card"><div class="txf">
     <label class="f">Năm<select data-q="year">${opt(years,q.year)}</select></label>
     <label class="f">Kỳ ghi sổ<select data-q="period">${opt(periods,q.period)}</select></label>
@@ -3960,7 +3967,10 @@ function drawTax(el,T){
   $('#txEx',el).onchange=e=>{try{localStorage.setItem(ek,String(parseNum(e.target.value)))}catch(er){}re()};
   $('#txRe',el).onclick=()=>{TAX=null;viewTax(el)};$('#txInfo',el).onclick=()=>wkCfgForm(()=>drawTax(el,T));
   $('#txPr',el).onclick=()=>{const d=document.createElement('div');d.innerHTML=T.bookHtml(b,h,R.P.label);printNode(d.firstElementChild)};
-  $('#txXl',el).onclick=async e=>{const bt=e.currentTarget;bt.disabled=true;try{const X=await loadXlsx();X.writeFile(T.workbook(X,R,h),`so-thue-${q.year}${q.period==='y'?'':'-'+q.period}-${q.scope==='all'?'tat-ca':q.scope}.xlsx`,{compression:true});toast('Đã tải sổ báo cáo thuế')}catch(er){toast(er.message)}bt.disabled=false};
+  const fname=`so-thue-${q.year}${q.period==='y'?'':'-'+q.period}-${q.scope==='all'?'tat-ca':q.scope}`;
+  const al=$('#txAll',el);al&&(al.onclick=()=>{const d=al.closest('.taxdoc');d.outerHTML=T.bookHtml(b,h,R.P.label)});
+  $('#txPdf',el).onclick=async e=>{const bt=e.currentTarget,tx=bt.textContent;bt.disabled=true;try{bt.textContent='Đang tạo PDF…';const P=await loadPdf(),doc=await T.pdf(P.J,R,h,P.font,s=>bt.textContent=s);doc.save(fname+'.pdf');toast('Đã tải PDF sổ báo cáo thuế')}catch(er){toast(er.message)}bt.disabled=false;bt.textContent=tx};
+  $('#txXl',el).onclick=async e=>{const bt=e.currentTarget;bt.disabled=true;try{const X=await loadXlsx();X.writeFile(T.workbook(X,R,h),fname+'.xlsx',{compression:true});toast('Đã tải sổ báo cáo thuế')}catch(er){toast(er.message)}bt.disabled=false};
 }
 function barList(rows,total,attr){
   if(!rows.length)return '<div class="empty">Chưa có dữ liệu.</div>';
