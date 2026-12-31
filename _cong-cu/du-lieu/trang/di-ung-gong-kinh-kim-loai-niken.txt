@@ -1,0 +1,35 @@
+TIEU_DE: Dị ứng gọng kính kim loại do niken: nhận biết và chọn gọng thay thế
+TITLE: Dị ứng gọng kính kim loại: dấu hiệu, chọn gọng | EYEMEDI
+SLUG: di-ung-gong-kinh-kim-loai-niken
+TU_KHOA_CHINH: dị ứng gọng kính kim loại
+TU_KHOA_PHU: dị ứng niken gọng kính, đeo kính bị ngứa sau tai, nổi mẩn chỗ đeo kính, gọng kính cho da nhạy cảm, gọng kính không niken
+DANH_MUC: Gọng kính
+SLUG_DANH_MUC: gong-kinh-can-nam
+Y_KHOA: có
+MO_TA_SEO: Dị ứng gọng kính kim loại thường do niken, gây ngứa và nổi mẩn đúng chỗ gọng chạm da. Xem cách phân biệt với hằn da, xử lý tạm và chọn gọng thay thế.
+NGAY_DANG: 2026-12-31
+DOAN_MO_DAU: Dị ứng gọng kính kim loại thường do niken trong hợp kim, gây ngứa, đỏ, nổi mẩn đúng chỗ gọng chạm da như sống mũi, thái dương, quanh tai. Cách hiệu quả nhất là ngưng để da tiếp xúc với kim loại đó và đổi sang gọng phù hợp.
+ANH_RIENG:
+anh-rieng/di-ung-gong-kinh-kim-loai-niken-1.jpg | Gọng kính kim loại mảnh màu bạc, đuôi càng bọc nhựa trong
+anh-rieng/di-ung-gong-kinh-kim-loai-niken-2.jpg | Hai miếng ve mũi trong suốt của gọng kim loại nhìn gần
+anh-rieng/di-ung-gong-kinh-kim-loai-niken-3.jpg | Gọng kim loại hai cầu có ve mũi rời
+H2_1: Dị ứng hay chỉ là hằn, cọ xát?
+NOI_DUNG_1: <ul><li><b>Nghiêng về dị ứng:</b> ngứa nhiều, da đỏ, có mụn nước li ti hoặc khô dày, tróc vảy; vị trí trùng với phần kim loại. Mẩn thường nổi sau vài ngày tiếp xúc.</li><li><b>Nghiêng về cọ xát:</b> đau, lõm hoặc trầy một điểm, ít ngứa. Khi đó xem <a href="/deo-kinh-bi-han-mui-dau-mui.html">cách tìm chỗ kính cấn vào mũi</a>.</li><li><b>Gợi ý thêm:</b> bạn từng ngứa vì bông tai, khóa thắt lưng, dây đồng hồ.</li></ul><p>Muốn biết chắc, bác sĩ da liễu có thể làm xét nghiệm áp da: dán miếng thử trong khoảng 48 giờ rồi đọc kết quả.</p>
+H2_2: Vì sao gọng đeo lâu năm mới gây ngứa?
+NOI_DUNG_2: <p>Lớp mạ mới giúp ngăn niken chạm da. Khi lớp này trầy hoặc mòn, mồ hôi có thể hòa tan niken và đưa ra bề mặt. Một nghiên cứu nhỏ tại Hàn Quốc trên 42 người bị viêm da do gọng kính cho thấy 33 gọng dương tính khi thử niken.</p><p>Nhãn “không gây dị ứng” chủ yếu là cách gọi khi bán hàng, không bảo đảm gọng hoàn toàn không có niken. Vài hợp kim titan nhớ hình cũng chứa nhiều niken, nên hãy hỏi rõ thành phần.</p>
+H2_3: Xử lý tạm và chọn gọng thay thế
+NOI_DUNG_3: <ol><li>Tạm đổi sang kính khác, không gãi, rửa nhẹ vùng da bằng nước sạch.</li><li>Nếu buộc phải đeo, bọc silicon đuôi càng và thay ve mũi để bớt chạm kim loại. Đừng trông vào sơn móng tay vì lớp này dễ bong.</li><li>Chọn gọng nhựa acetate, <a href="/gong-kinh-tr90-la-gi.html">nhựa dẻo TR90</a> hoặc <a href="/gong-kinh-titan-co-tot-khong.html">titan nguyên chất</a>.</li><li>Kiểm tra cả ốc, bản lề, chân ve, vì gọng nhựa vẫn có chi tiết kim loại.</li></ol><p>Da rỉ dịch, sưng nóng, đau hoặc không đỡ thì đi khám da liễu; không tự bôi thuốc chứa corticoid lên mặt. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Da nhạy cảm với kim loại? Ghé EYEMEDI thử gọng nhựa, titan hoặc bọc càng silicon, hay gọi 0967 190 005 để hỏi chất liệu trước.
+HOI_1: Dị ứng niken có tự hết theo thời gian không?
+DAP_1: Thường không. Khi đã mẫn cảm, tình trạng này hay kéo dài nhiều năm, có người suốt đời. Mẩn sẽ lắng xuống khi da thôi tiếp xúc với niken.
+HOI_2: Gọng thép không gỉ có dùng được cho người dị ứng niken không?
+DAP_2: Tùy loại. Thép không gỉ tốt vẫn có niken nhưng được giữ chặt nên ít thôi ra. Người dị ứng nặng nên ưu tiên nhựa hoặc titan nguyên chất.
+HOI_3: Đeo gọng nhựa mà vẫn ngứa sau tai là do đâu?
+DAP_3: Có thể do mồ hôi đọng, cọ xát, phẩm màu, phụ gia trong nhựa hoặc lõi, ốc kim loại lộ ra. Hãy vệ sinh gọng, chỉnh càng; còn ngứa thì khám da liễu.
+SAN_PHAM: pk-boc-cang-silicon, miusen-tr88095, tommy-gold-titanium-ip, razza-sports, kinh-mat-nam-oxfrd, vidic-night-view-p8602, pk-hop-kinh-eyemedi, ventor-g
+LIEN_QUAN: ve-mui-kinh-bi-vang-lam-sao | Ve mũi kính bị vàng: khi nào thay; gong-kinh-bi-o-trang-bac-mau | Gọng kính ố trắng, bạc màu; cach-doc-so-do-gong-kinh | Cách đọc số đo gọng kính
+LINK_TRONG_BAI: cách tìm chỗ kính cấn vào mũi → deo-kinh-bi-han-mui-dau-mui; nhựa dẻo TR90 → gong-kinh-tr90-la-gi; titan nguyên chất → gong-kinh-titan-co-tot-khong
+LINK_VAO_TU: gong-kinh-titan-co-tot-khong, gong-kinh-bi-o-trang-bac-mau
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/a-pair-of-minimalist-silver-rimmed-eyeglasses-rdJ6a1nO1pQ; ảnh 2, 3 đã dùng ở bài deo-kinh-bi-han-mui-dau-mui (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: DermNet – Nickel allergy (https://dermnetnz.org/topics/nickel-allergy); Mayo Clinic (https://mayoclinic.org/health/nickel-allergy/DS00826); Kim 2013, Ann Dermatol (https://pmc.ncbi.nlm.nih.gov/articles/PMC3662906); HealthHub Singapore (https://www.healthhub.sg/a-z/diseases-and-conditions/nickel_allergy_nsc); Warby Parker (https://www.warbyparker.com/learn/hypoallergenic-eyeglasses-frames-for-sensitive-skin)

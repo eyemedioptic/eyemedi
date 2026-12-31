@@ -1,0 +1,35 @@
+TIEU_DE: Lấy lens cứng khỏi khay ngâm: đeo thẳng hay phải tráng lại?
+TITLE: Lens cứng ngâm xong đeo thẳng hay phải tráng? | EYEMEDI
+SLUG: lens-cung-ngam-xong-deo-thang-hay-trang-lai
+TU_KHOA_CHINH: lens cứng ngâm xong có cần tráng lại không
+TU_KHOA_PHU: nước ngâm lens cứng có tráng được không, đeo lens cứng bị xót, dung dịch ngâm lens cứng vào mắt, tráng Ortho-K trước khi đeo
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: có
+MO_TA_SEO: Lens cứng ngâm xong có cần tráng lại không? Tùy dung dịch: loại đa năng thường đeo thẳng được, oxy già phải trung hòa đủ giờ. Xem cách làm để không bị xót.
+NGAY_DANG: 2026-12-31
+DOAN_MO_DAU: Lens cứng ngâm xong có cần tráng lại không là tùy dung dịch. Loại ngâm và làm ướt dành cho lens cứng thường cho phép đeo thẳng, hoặc tráng trước bằng nước muối vô trùng. Loại oxy già thì bắt buộc trung hòa đủ giờ rồi mới được đeo.
+ANH_RIENG:
+anh-rieng/lens-cung-ngam-xong-deo-thang-hay-trang-lai-1.jpg | Lens cứng ngâm xong: đeo thẳng hay tráng lại tùy dung dịch – minh họa do EYEMEDI thiết kế
+anh-rieng/lens-cung-ngam-xong-deo-thang-hay-trang-lai-2.jpg | Rửa tay bằng xà phòng trước khi lấy lens khỏi khay
+anh-rieng/lens-cung-ngam-xong-deo-thang-hay-trang-lai-3.jpg | Cận cảnh mắt và giác mạc trước khi đeo lens
+H2_1: Nhìn nhãn chai để biết cách làm
+NOI_DUNG_1: <ul><li><b>Dung dịch đa năng, hoặc loại ngâm và làm ướt:</b> đeo thẳng được nếu nhãn cho phép. Chất làm ướt còn giúp lens êm hơn lúc chạm mắt.</li><li><b>Nước rửa chuyên dụng:</b> chỉ để chà. Phải tráng sạch rồi mới ngâm, không để dính vào mắt.</li><li><b>Oxy già:</b> chưa trung hòa xong mà đeo sẽ gây bỏng rát. Xem <a href="/ortho-k-dung-oxy-gia-hay-dung-dich-da-nang.html">so sánh oxy già và đa năng cho Ortho-K</a>.</li><li><b>Viên hoặc dung dịch tẩy protein:</b> luôn chà, tráng kỹ theo hướng dẫn hãng.</li></ul><p>Không lấy dung dịch lens mềm dùng cho lens cứng, trừ khi nhãn ghi rõ dùng được cho cả hai.</p>
+H2_2: Các bước buổi đeo lens
+NOI_DUNG_2: <ol><li>Rửa tay bằng xà phòng, lau khô bằng khăn không xơ.</li><li>Kiểm tra đã ngâm đủ giờ. Nhiều loại cần tối thiểu khoảng 6 giờ, hãy theo nhãn của bạn.</li><li>Lấy lens, soi cạnh dưới đèn.</li><li>Thấy bụi, xơ khăn: tráng bằng nước muối vô trùng loại dùng cho lens hoặc chính dung dịch đó.</li><li>Nhỏ một giọt dung dịch mới vào lòng lens rồi đeo.</li><li>Đổ hết dung dịch cũ, tráng khay bằng dung dịch, úp cho khô; không châm thêm để dùng lại.</li></ol>
+H2_3: Đeo vào bị xót hoặc cộm thì sao?
+NOI_DUNG_3: <p>Tháo lens, tráng lại, soi cạnh rồi thử đeo thêm một lần. Nhói đột ngột thường do hạt bụi dưới lens. Vẫn đau thì ngừng dùng chiếc đó, vì lens có thể đã hỏng.</p><p>Lần nào cũng xót với cùng một chai, hãy hỏi người theo dõi lens về việc đổi loại. Không tráng bằng nước máy, nước bọt hay nước đun sôi để nguội; nước muối sinh lý chỉ tráng, không thay bước ngâm khử khuẩn. Xem thêm <a href="/nuoc-cat-trang-lens-cung-duoc-khong.html">vì sao không dùng nước cất</a>.</p><p>Mắt đỏ, đau, chói, nhìn mờ thì tháo lens và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Chưa chắc chai dung dịch của bạn thuộc loại nào? Gửi ảnh nhãn qua Zalo 0967 190 005 để EYEMEDI đọc giúp.
+HOI_1: Lens cứng để trong khay vài ngày không đeo thì có đeo luôn được không?
+DAP_1: Không nên đeo ngay. Hãy chà, tráng, ngâm lại bằng dung dịch mới đủ giờ. Thời gian tối đa được để trong khay khác nhau theo từng hãng, xem trên nhãn.
+HOI_2: Dung dịch ngâm lens cứng hơi nhớt, có phải bị hỏng không?
+DAP_2: Chưa chắc. Loại có chất làm ướt vốn sánh hơn nước. Nếu dung dịch đục, đổi màu, có cặn, có mùi lạ hoặc quá hạn sau mở nắp thì bỏ.
+HOI_3: Có cần nhỏ nước mắt nhân tạo vào lòng lens Ortho-K trước khi đeo không?
+DAP_3: Tùy chỉ định. Nhiều nơi dặn nhỏ một giọt loại không chất bảo quản để lens đỡ có bọt khí. Hãy dùng đúng loại nơi theo dõi đã chọn.
+SAN_PHAM: lens-can-loan, pk-hop-kinh-eyemedi, pk-combo-ve-sinh, vision-one, p-ormegar-2207, santino-one-0124, pk-boc-cang-silicon, kingbraver-6413
+LIEN_QUAN: nuoc-ngam-kinh-ap-trong-cung | Nước ngâm kính áp tròng cứng; bao-lau-thay-khay-ngam-lens-cung | Bao lâu thay khay ngâm lens cứng; cach-tay-protein-lens-cung | Cách tẩy protein lens cứng
+LINK_TRONG_BAI: so sánh oxy già và đa năng cho Ortho-K → ortho-k-dung-oxy-gia-hay-dung-dich-da-nang; vì sao không dùng nước cất → nuoc-cat-trang-lens-cung-duoc-khong
+LINK_VAO_TU: nuoc-ngam-kinh-ap-trong-cung, ortho-k-dung-oxy-gia-hay-dung-dich-da-nang
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài bao-lau-thay-khay-ngam-lens-cung, ảnh 3 ở bài cach-tay-protein-lens-cung (xem NGUON_ANH của các bài đó)
+NGUON_THAM_KHAO: Oxford University Hospitals NHS (https://www.ouh.nhs.uk/media/5endzedl/112306lenses.pdf); Moorfields Eye Hospital (https://www.moorfields.nhs.uk/for-patients/visual-aids/contact-lenses/care-of-your-rigid-gas-permeable-contact-lenses); Gloucestershire Hospitals NHS (https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/handling-and-care-rgp-contact-lenses-ghpi0588/); Bausch + Lomb (https://www.bausch.com/our-products/gas-permeable-contact-lens-solutions)

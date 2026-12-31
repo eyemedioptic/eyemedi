@@ -1,0 +1,35 @@
+TIEU_DE: Mổ đục thủy tinh thể xong bao lâu thì cắt kính mới?
+TITLE: Mổ đục thủy tinh thể bao lâu thì cắt kính? | EYEMEDI
+SLUG: mo-duc-thuy-tinh-the-bao-lau-thi-cat-kinh
+TU_KHOA_CHINH: mổ đục thủy tinh thể xong bao lâu thì cắt kính
+TU_KHOA_PHU: mổ cườm mắt bao lâu đo kính, sau mổ đục thủy tinh thể có phải đeo kính không, kính đọc sách sau mổ cườm, đo kính sau thay thủy tinh thể
+DANH_MUC: Tròng kính
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Mổ đục thủy tinh thể xong bao lâu thì cắt kính? Thường từ 2 đến 6 tuần, khi bác sĩ xác nhận độ đã ổn định. Xem cách dùng kính tạm và dấu hiệu cần khám.
+NGAY_DANG: 2026-12-31
+DOAN_MO_DAU: Mổ đục thủy tinh thể xong bao lâu thì cắt kính? Thường là 2 – 6 tuần, sau khi bác sĩ tái khám và xác nhận độ đã ổn định. Mắt còn sưng hoặc sắp mổ mắt thứ hai thì nên chờ thêm rồi mới làm kính chính thức.
+ANH_RIENG:
+anh-rieng/mo-duc-thuy-tinh-the-bao-lau-thi-cat-kinh-1.jpg | Người đàn ông lớn tuổi đeo kính gọng kim loại nhìn nghiêng
+anh-rieng/mo-duc-thuy-tinh-the-bao-lau-thi-cat-kinh-2.jpg | Cụ ông tóc bạc đeo kính cúi nhìn gần
+anh-rieng/mo-duc-thuy-tinh-the-bao-lau-thi-cat-kinh-3.jpg | Người lớn tuổi ngồi đọc sách tại nhà
+H2_1: Vì sao có nơi hẹn 2 tuần, có nơi hẹn 6 tuần?
+NOI_DUNG_1: <p>Sau mổ, mắt còn sưng nhẹ nên độ có thể dao động. Các nghiên cứu cho thấy độ ổn định khá sớm:</p><ul><li><b>Theo dõi 86 người</b> mổ một mắt, không biến chứng: số đo ổn định từ tuần thứ 2.</li><li><b>Gộp số liệu 301 người:</b> độ ở tuần 1 và tuần 4 không khác nhau đáng kể, nhưng có một nhóm nhỏ độ loạn còn thay đổi nhiều.</li></ul><p>Vì vậy nhiều nơi vẫn hẹn 4 – 6 tuần cho chắc. Hãy theo lịch của bác sĩ đã mổ cho bạn.</p>
+H2_2: Trong lúc chờ thì nhìn bằng gì?
+NOI_DUNG_2: <ul><li><b>Nhìn xa đã rõ, chỉ mờ khi đọc:</b> hỏi bác sĩ về kính đọc sách làm sẵn để dùng tạm; xem <a href="/kinh-lao-lam-san-co-nen-mua-khong.html">ai dùng được kính lão làm sẵn</a>.</li><li><b>Kính cũ:</b> đeo không làm hại mắt, nhưng thường không còn đúng độ với mắt đã mổ.</li><li><b>Mới mổ một mắt:</b> hai mắt có thể lệch độ nhiều, gây khó chịu. Nếu sắp mổ mắt kia, nên chờ xong cả hai rồi cắt kính.</li></ul><p>Chưa nhìn rõ thì đừng lái xe; hỏi bác sĩ khi nào được chạy lại.</p>
+H2_3: Loại thủy tinh thể quyết định kính cần cắt
+NOI_DUNG_3: <ul><li><b>Đơn tiêu:</b> thường chỉnh cho nhìn xa, nên vẫn cần kính khi đọc.</li><li><b>Đa tiêu, kéo dài tiêu cự:</b> ít phụ thuộc kính hơn, đôi lúc vẫn cần khi chữ nhỏ, đèn yếu.</li><li><b>Còn độ xa lẫn gần:</b> có thể làm hai kính riêng hoặc <a href="/kinh-da-trong-la-gi-ai-nen-dung.html">kính đa tròng</a>.</li></ul><p>Khi đi đo, mang theo giấy ra viện, thẻ thủy tinh thể và đơn thuốc. Nếu mắt đau nhiều, đỏ tăng, nhìn mờ đi, thấy chớp sáng hay đốm đen mới thì liên hệ bác sĩ ngay, chưa cắt kính. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đã được bác sĩ cho phép làm kính sau mổ? Mang giấy tái khám đến EYEMEDI để đo mắt miễn phí và chọn tròng. Hotline 0967 190 005.
+HOI_1: Mổ đục thủy tinh thể rồi có bỏ kính hẳn được không?
+DAP_1: Có người bỏ được, có người không. Điều này tùy loại thủy tinh thể nhân tạo, độ loạn còn lại và sức khỏe đáy mắt. Đặt loại đơn tiêu thì thường vẫn cần kính đọc sách.
+HOI_2: Kính cũ trước khi mổ có thay tròng để dùng tiếp được không?
+DAP_2: Được nếu gọng còn chắc và vừa mặt. Chờ độ ổn định, đo lại rồi thay tròng mới; không cần mua gọng khác.
+HOI_3: Sau mổ ra nắng bị chói thì nên đeo kính gì?
+DAP_3: Bạn có thể đeo kính mát ghi rõ chống tia UV khi ra ngoài. Nếu chói kèm đau, đỏ hoặc nhìn kém đi thì cần tái khám, không chỉ đổi kính.
+SAN_PHAM: da-trong-dat-theo-yeu-cau, da-trong-156-hsmc, trong-perfect-uv-u6, mayblass-s11890, kinh-mat-nam-rb-tam, shengdluo-62203, da-trong-158-kts-can, p-sufiar-fc7721
+LIEN_QUAN: kinh-vien-va-kinh-lao-khac-nhau-the-nao | Kính viễn và kính lão khác nhau thế nào; mua-kinh-cho-cha-me-lon-tuoi | Mua kính cho cha mẹ lớn tuổi; benh-ly-mat-duc-thuy-tinh-the-va-nhuoc-thi | Đục thủy tinh thể và nhược thị
+LINK_TRONG_BAI: ai dùng được kính lão làm sẵn → kinh-lao-lam-san-co-nen-mua-khong; kính đa tròng → kinh-da-trong-la-gi-ai-nen-dung
+LINK_VAO_TU: benh-ly-mat-duc-thuy-tinh-the-va-nhuoc-thi, mua-kinh-cho-cha-me-lon-tuoi, kinh-lao-lam-san-co-nen-mua-khong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/an-old-man-with-glasses-is-looking-at-something-jIF5Vm9voLY; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/elderly-man-with-glasses-looking-down-9Mt3kBUqKac; ảnh 3 đã dùng ở bài kinh-lao-lam-san-co-nen-mua-khong (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: American Academy of Ophthalmology (https://aao.org/eye-health/ask-ophthalmologist-q/when-do-i-get-glasses-after-cataract-surgery); Review of Optometry (https://www.reviewofoptometry.com/news/article/dont-wait-to-prescribe-glasses-postcataract-surgery); Charlesworth 2020 (https://pure.hud.ac.uk/en/publications/when-is-refraction-stable-following-routine-cataract-surgery-a-sy/); Guy's and St Thomas' NHS (https://guysandstthomas.nhs.uk/health-information/cataract-surgery/after-cataract-surgery); All About Vision (https://www.allaboutvision.com/treatments-and-surgery/vision-surgery/cataract/glasses-after-cataract-surgery)

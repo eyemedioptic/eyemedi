@@ -54,7 +54,7 @@ cách đọc đơn kính cận,"tròng kính cận, viễn, loạn",thông tin �
 "mua kính áp tròng buổi tối, Chủ nhật TP.HCM",địa chỉ bán mắt kính và kính áp tròng,địa phương – mua hàng ngoài giờ,mua-mat-kinh-kinh-ap-trong-buoi-toi-chu-nhat,da-dang,2026-12-25
 đeo kính mới bị choáng phải làm sao,mắt kính nói chung,xử lý vấn đề,,cho,
 đeo kính cận có bị lồi mắt không,"tròng kính cận, viễn, loạn",hỏi,deo-kinh-can-co-bi-loi-mat-khong,da-dang,2026-12-26
-kính cận bị mờ một vùng do đâu,các loại tròng mắt kính,xử lý vấn đề,,cho,
+kính cận bị mờ một vùng do đâu,các loại tròng mắt kính,xử lý vấn đề,kinh-can-bi-mo-mot-vung-do-dau,da-dang,2026-12-31
 kính khoan không viền có bền không,gọng kính,hỏi – mua hàng,kinh-khoan-khong-vien-co-ben-khong,da-dang,2026-12-27
 mua lens cứng cần khám những gì,kính áp tròng,hỏi – chuẩn bị mua,mua-lens-cung-can-kham-nhung-gi,da-dang,2026-12-30
 nước muối sinh lý có tráng lens được không,nước ngâm lens,hỏi – an toàn,nuoc-muoi-sinh-ly-trang-lens-duoc-khong,da-dang,2026-12-26
@@ -102,10 +102,16 @@ thay tròng kính bao lâu một lần,địa chỉ thay tròng kính,hỏi,,cho
 chụp ảnh thẻ có được đeo lens không,kính áp tròng,hỏi,,cho,
 "mua mắt kính gần Tân Phú, Aeon Mall",địa chỉ bán mắt kính và kính áp tròng,địa phương – mua hàng,,cho,
 chuyển từ Ortho-K sang lens mềm cần chờ bao lâu,kính áp tròng,hỏi,,cho,
-nước ngâm lens cứng có dùng để tráng trước khi đeo không,nước ngâm lens cứng,hỏi – an toàn,,cho,
+nước ngâm lens cứng có dùng để tráng trước khi đeo không,nước ngâm lens cứng,hỏi – an toàn,lens-cung-ngam-xong-deo-thang-hay-trang-lai,da-dang,2026-12-31
 mất một chiếc lens cứng phải làm sao,bộ phụ kiện lens cứng,xử lý vấn đề,,cho,
 khăn lau kính chống mờ dùng thế nào,mắt kính nói chung,hướng dẫn – mua hàng,,cho,
-cận thị ngưng lens bao lâu trước khi đo mắt,kính áp tròng,hỏi – chuẩn bị khám,,cho,
-dị ứng gọng kính kim loại niken,gọng kính,xử lý vấn đề,,cho,
+cận thị ngưng lens bao lâu trước khi đo mắt,kính áp tròng,hỏi – chuẩn bị khám,ngung-deo-lens-bao-lau-truoc-khi-do-mat,da-dang,2026-12-31
+dị ứng gọng kính kim loại niken,gọng kính,xử lý vấn đề,di-ung-gong-kinh-kim-loai-niken,da-dang,2026-12-31
 kính bơi bị mờ hơi nước làm sao,mắt kính nói chung,xử lý vấn đề,,cho,
-mổ đục thủy tinh thể xong bao lâu thì cắt kính,"tròng kính cận, viễn, loạn",hỏi,,cho,
+mổ đục thủy tinh thể xong bao lâu thì cắt kính,"tròng kính cận, viễn, loạn",hỏi,mo-duc-thuy-tinh-the-bao-lau-thi-cat-kinh,da-dang,2026-12-31
+mới mổ một mắt đeo kính cũ được không,"tròng kính cận, viễn, loạn",hỏi,,cho,
+đeo kính áp tròng mổ cận cần ngưng bao lâu,kính áp tròng,hỏi – chuẩn bị khám,,bo-qua,
+gọng nhựa acetate là gì,gọng kính,thông tin – so sánh,,cho,
+ngứa sau tai khi đeo gọng nhựa,gọng kính,xử lý vấn đề,,cho,
+lens cứng để lâu không đeo có dùng lại được không,nước ngâm lens cứng,hỏi – an toàn,,cho,
+thay tròng kính sau mổ mắt giữ gọng cũ,địa chỉ thay tròng kính,hỏi – chuẩn bị mua dịch vụ,,cho,

@@ -1,0 +1,35 @@
+TIEU_DE: Kính cận bị mờ một vùng: lỗi ở mặt tròng, tâm kính hay mắt?
+TITLE: Kính cận bị mờ một vùng do đâu? Cách tự thử | EYEMEDI
+SLUG: kinh-can-bi-mo-mot-vung-do-dau
+TU_KHOA_CHINH: kính cận bị mờ một vùng
+TU_KHOA_PHU: tròng kính mờ một góc, kính cận mờ ở rìa, đeo kính thấy một chỗ mờ, kính lau không hết mờ, tròng kính mờ một bên
+DANH_MUC: Tròng kính
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Kính cận bị mờ một vùng có thể do vết bẩn, trầy lớp phủ, lệch tâm hoặc do chính mắt. Làm 3 phép thử đơn giản để biết nên lau, thay tròng hay đi khám.
+NGAY_DANG: 2026-12-31
+DOAN_MO_DAU: Kính cận bị mờ một vùng thường do vết bẩn, lớp phủ trầy hoặc tròng lắp lệch tâm. Nếu tháo kính ra mà vùng mờ vẫn nằm yên một chỗ thì có thể là vấn đề ở mắt, cần đi khám chứ không phải đổi kính.
+ANH_RIENG:
+anh-rieng/kinh-can-bi-mo-mot-vung-do-dau-1.jpg | Kính cận dính giọt nước làm mờ từng vùng trên mặt tròng
+anh-rieng/kinh-can-bi-mo-mot-vung-do-dau-2.jpg | Nhìn bảng thị lực qua tròng kính để so vùng rõ, vùng mờ
+anh-rieng/kinh-can-bi-mo-mot-vung-do-dau-3.jpg | Đo khúc xạ bằng máy tự động tại EYEMEDI
+H2_1: Ba phép thử tìm ra chỗ mờ
+NOI_DUNG_1: <ol><li><b>Nhích kính:</b> đẩy kính lên, xuống vài mi-li-mét. Vùng mờ chạy theo kính thì lỗi nằm ở tròng.</li><li><b>Rửa rồi soi:</b> rửa kính bằng nước mát và chút xà phòng dịu, lau khô, nghiêng dưới đèn. Vết còn nguyên là trầy, bong hoặc rạn lớp phủ.</li><li><b>Tháo kính, che từng mắt:</b> nhìn một bức tường sáng màu. Vẫn thấy khoảng tối hoặc mờ ở đúng vị trí cũ thì nghĩ đến mắt.</li></ol>
+H2_2: Đọc kết quả theo vị trí mờ
+NOI_DUNG_2: <ul><li><b>Mờ sát rìa, giữa vẫn rõ:</b> hay gặp ở độ cao, gọng to; mắt càng nhìn lệch tâm càng nhòe.</li><li><b>Mờ ngay giữa:</b> vết trầy, hoặc độ không còn đúng.</li><li><b>Một bên phải nghiêng đầu mới rõ:</b> nghi tròng xoay trục loạn hay sai tâm; so với <a href="/dau-hieu-kinh-bi-lech-tam.html">các dấu hiệu lệch tâm</a>.</li><li><b>Mờ hai góc dưới ở kính đa tròng:</b> phần lớn là đặc điểm thiết kế, nhưng quá hẹp thì cần chỉnh.</li><li><b>Mảng như mạng nhện:</b> xem cách nhận biết <a href="/trong-kinh-bi-ran-lop-phu.html">lớp phủ bị rạn</a>.</li></ul>
+H2_3: Khi nào lau, khi nào thay, khi nào đi viện?
+NOI_DUNG_3: <p><b>Lau:</b> vết dầu, giọt nước khô, bụi. Không chà bằng kem đánh răng vì sẽ trầy thêm.</p><p><b>Mang kính ra tiệm:</b> kính mới mà mờ một phía, gọng vừa bị va đập, hoặc vết trầy nằm trước con ngươi. Thợ sẽ đo lại tâm, trục, độ rồi báo nên chỉnh gọng hay thay tròng.</p><p><b>Đi khám ngay:</b> mờ đột ngột, có màn tối che một phần, chớp sáng, nhiều đốm đen mới, đau mắt dữ dội, hoặc kèm yếu tay chân, nói khó. Các dấu hiệu này có thể liên quan võng mạc, tăng nhãn áp cấp hay đột quỵ. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Không rõ mờ do tròng hay do độ? Mang kính đến EYEMEDI để kiểm tra tâm, trục và đo mắt miễn phí. Hotline 0967 190 005.
+HOI_1: Kính mới cắt mà mờ một góc thì có phải chờ quen không?
+DAP_1: Nhòe nhẹ ở rìa có thể quen sau vài ngày. Mờ rõ một bên, phải nghiêng đầu hoặc nhìn đôi thì nên quay lại tiệm kiểm tra, đừng ráng đeo.
+HOI_2: Tròng trầy một vết nhỏ ở mép có cần thay không?
+DAP_2: Chưa cần nếu bạn không nhìn qua chỗ đó và không bị lóa. Vết nằm trước con ngươi hoặc gây lóa khi chạy xe tối thì nên thay.
+HOI_3: Vì sao lau xong kính lại càng mờ hơn?
+DAP_3: Khăn dính dầu hoặc lau khô khi còn bụi sẽ kéo vệt bẩn ra khắp mặt tròng. Hãy rửa kính trước, giặt khăn thường xuyên và không dùng vạt áo.
+SAN_PHAM: trong-160-as-blue-control, pk-khan-lau-a03, trong-trang-cung-156, p-sufiar-fc9885, tommy-gold-33029, swallow-m2027, da-trong-dat-theo-yeu-cau, trong-167-blue-protect
+LIEN_QUAN: cach-ve-sinh-kinh-mat-dung-cach | Cách vệ sinh kính mắt đúng cách; deo-kinh-can-nhin-vat-bi-cong | Đeo kính cận nhìn vật bị cong; kiem-tra-kinh-moi-khi-nhan-tai-tiem | Nhận kính mới cần kiểm tra gì
+LINK_TRONG_BAI: các dấu hiệu lệch tâm → dau-hieu-kinh-bi-lech-tam; lớp phủ bị rạn → trong-kinh-bi-ran-lop-phu
+LINK_VAO_TU: cach-ve-sinh-kinh-mat-dung-cach, trong-kinh-phi-cau-la-gi
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/person-holding-eyeglasses-with-water-droplets-jgPcjw2tBVc; ảnh 2 đã dùng ở bài deo-kinh-can-nhin-vat-bi-cong, ảnh 3 ở bài cat-kinh-can-mat-bao-lau (xem NGUON_ANH của các bài đó)
+NGUON_THAM_KHAO: ZEISS – Causes for blurred vision (https://www.zeiss.com/vision-care/int/about-us/newsroom/articles/causes-for-blurred-vision.html); Harvard Health (https://www.health.harvard.edu/diseases-and-conditions/what-could-be-causing-your-blurry-vision); MSD Manuals (https://www.msdmanuals.com/home/quick-facts-eye-disorders/symptoms-of-eye-disorders/blurry-vision); VnExpress (https://vnexpress.net/deo-kinh-van-nhin-mo-do-dau-5136328.html)

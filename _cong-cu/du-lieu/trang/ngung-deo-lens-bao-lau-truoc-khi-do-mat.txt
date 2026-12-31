@@ -1,0 +1,35 @@
+TIEU_DE: Đo mắt cắt kính khi đang dùng lens: ngưng đeo trước bao lâu?
+TITLE: Ngưng đeo lens bao lâu trước khi đo mắt cắt kính? | EYEMEDI
+SLUG: ngung-deo-lens-bao-lau-truoc-khi-do-mat
+TU_KHOA_CHINH: ngưng đeo lens bao lâu trước khi đo mắt
+TU_KHOA_PHU: đo mắt có cần tháo lens không, tháo kính áp tròng trước khi đo độ, đeo lens đo mắt có chính xác không, ngưng lens trước khi khám mổ cận
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Ngưng đeo lens bao lâu trước khi đo mắt? Lens mềm thường tháo trước khoảng 2 giờ, lens cứng cần lâu hơn, còn khám mổ cận phải ngưng nhiều ngày đến vài tuần.
+NGAY_DANG: 2026-12-31
+DOAN_MO_DAU: Ngưng đeo lens bao lâu trước khi đo mắt tùy loại lens và mục đích đo. Đo để cắt kính gọng: lens mềm thường tháo trước khoảng 2 giờ. Lens cứng cần ngưng lâu hơn, và khám mổ cận hay mổ đục thủy tinh thể phải ngưng từ nhiều ngày đến vài tuần.
+ANH_RIENG:
+anh-rieng/ngung-deo-lens-bao-lau-truoc-khi-do-mat-1.jpg | Ngưng đeo lens trước khi đo mắt: mốc theo từng loại – minh họa do EYEMEDI thiết kế
+anh-rieng/ngung-deo-lens-bao-lau-truoc-khi-do-mat-2.jpg | Khay đựng lens có nắp chia bên trái, bên phải
+anh-rieng/ngung-deo-lens-bao-lau-truoc-khi-do-mat-3.jpg | Đo khúc xạ bằng máy tự động tại cửa hàng EYEMEDI
+H2_1: Vì sao phải tháo lens trước khi đo?
+NOI_DUNG_1: <p>Lens nằm trên giác mạc và có thể làm bề mặt này đổi dạng tạm thời. Đo ngay sau khi tháo, độ cận hoặc loạn có thể lệch so với lúc mắt đã nghỉ. Lens cứng ảnh hưởng nhiều hơn lens mềm; Ortho-K thì được thiết kế để đổi dạng giác mạc, nên số đo lúc đang dùng không phải độ gốc.</p>
+H2_2: Mốc tham khảo theo từng trường hợp
+NOI_DUNG_2: <ul><li><b>Lens mềm, đo cắt kính gọng:</b> tháo trước khoảng 2 giờ. Đeo dài ngày hoặc mắt đang khô, đỏ thì nên nghỉ lâu hơn.</li><li><b>Lens cứng, Ortho-K:</b> hỏi nơi theo dõi lens trước, có thể cần vài ngày đến vài tuần. Đừng tự ngưng rồi cắt kính theo số đo đầu tiên.</li><li><b>Khám mổ cận:</b> một bệnh viện tại Việt Nam hướng dẫn ngưng lens mềm 2 tuần, lens loạn hoặc Ortho-K ít nhất 3 tuần, lens cứng ít nhất 4 tuần.</li><li><b>Đo trước mổ đục thủy tinh thể:</b> lens cứng có thể phải ngưng từ 4 tuần, người đeo nhiều năm còn lâu hơn.</li></ul><p>Mỗi nơi có quy định riêng, nên gọi hỏi khi đặt lịch.</p>
+H2_3: Chuẩn bị để đo một lần là đúng
+NOI_DUNG_3: <ol><li>Đeo kính gọng đến tiệm. Không có kính thì mang khay và dung dịch mới để tháo lens tại chỗ, nhờ người chở.</li><li>Mang vỏ hộp lens: có độ, độ cong, đường kính.</li><li>Báo giờ tháo lens gần nhất, loại lens và số giờ đeo mỗi ngày.</li><li>Kết quả lệch nhiều so với kính cũ thì hẹn đo lại, chưa vội cắt.</li></ol><p>Đi kiểm tra lens đang đeo thì ngược lại: thường cứ đeo lens đến để người khám xem độ khít. Xem thêm <a href="/di-cat-kinh-can-can-mang-theo-gi.html">những thứ nên mang khi đi cắt kính</a> và <a href="/quy-trinh-do-kham-mat-cat-kinh-chuan.html">quy trình đo khám mắt</a>. Mắt đỏ, đau, nhìn mờ thì tháo lens, đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Đang đeo lens và muốn cắt thêm kính gọng? Gọi EYEMEDI 0967 190 005 để hỏi giờ tháo lens và đặt lịch đo mắt miễn phí.
+HOI_1: Quên tháo lens từ trước, đến tiệm mới tháo thì có đo được không?
+DAP_1: Với lens mềm, bạn có thể tháo ra, ngồi nghỉ rồi đo. Nếu số đo dao động hoặc mắt còn khô, cộm thì nên hẹn lại ngày khác.
+HOI_2: Đo xong đeo lại lens ngay có được không?
+DAP_2: Được nếu mắt bình thường và lens được giữ trong dung dịch mới. Nếu đã nhỏ thuốc giãn đồng tử hoặc thuốc nhuộm, hãy hỏi người khám khi nào được đeo lại.
+HOI_3: Dùng độ ghi trên hộp lens để cắt kính gọng được không?
+DAP_3: Không nên. Lens nằm sát mắt nên độ có thể khác kính gọng, rõ nhất khi cận từ khoảng 4 độ. Lens cận thường cũng không bù hết độ loạn.
+SAN_PHAM: lens-can-loan, eye-coffret-sheer-make, pk-hop-kinh-eyemedi, p-rrolexr, p-ormegar-2207, trong-160-x-drive, da-trong-158-kts-can, da-trong-156-hsmc
+LIEN_QUAN: cach-doc-don-kinh-can-sph-cyl-axis | Đọc đơn kính cận SPH, CYL, AXIS; deo-lens-can-co-bi-tang-do-khong | Đeo lens cận có bị tăng độ không; nghi-deo-ortho-k-bao-lau-thi-mo-lai | Nghỉ đeo Ortho-K bao lâu thì mờ lại
+LINK_TRONG_BAI: những thứ nên mang khi đi cắt kính → di-cat-kinh-can-can-mang-theo-gi; quy trình đo khám mắt → quy-trinh-do-kham-mat-cat-kinh-chuan
+LINK_VAO_TU: di-cat-kinh-can-can-mang-theo-gi, deo-lens-can-co-bi-tang-do-khong, quy-trinh-do-kham-mat-cat-kinh-chuan
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài cach-ve-sinh-que-hut-lens-cung (xem NGUON_ANH của bài đó); ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: Specsavers UK (https://www.specsavers.co.uk/contact-lenses/your-contact-lenses-appointment); Bệnh viện Tâm Anh (https://tamanhhospital.vn/deo-lens-can-co-mo-mat-duoc-khong/); EyeWiki – AAO (https://eyewiki.aao.org/Cataract_Surgery_Preparation_In_RGP_Contact_Lens_User); AAO (https://www.aao.org/eye-health/ask-ophthalmologist-q/cataract-surgery-measurements-contact-lenses-2); CRSToday (https://crstoday.com/topics/refractive-surgery/contact-lens-cessation-policy-for-refractive-surgery/44999/)
