@@ -755,6 +755,7 @@ function viewDashboard(el){
   const recent=[...ords()].sort((a,b)=>b.date-a.date).slice(0,8);
   el.innerHTML=`
   <div class="head"><h1>Tổng quan hôm nay${CUR_BR&&CUR_BR!=='all'?' · '+esc(brName(CUR_BR)):''}</h1><span class="grow"></span><button class="btn" data-scango title="Quét mã vạch sản phẩm để bán">${SCAN_IC} Quét mã</button><a class="btn pri" href="#ban-hang">+ Tạo đơn bán</a></div>
+  <div id="taxRm"></div>
   <div class="stats">
     <div class="card stat"><div class="lb">Doanh thu hôm nay</div><div class="v num">${money(tRev)}</div><div class="d ${delta==null?'muted':delta>=0?'':'muted'}" style="color:${delta==null?'':delta>=0?'var(--good)':'var(--bad)'}">${delta==null?'Hôm qua chưa có đơn':(delta>=0?'▲ ':'▼ ')+Math.abs(delta)+'% so với hôm qua'}</div></div>
     <div class="card stat"><div class="lb">Số đơn hôm nay</div><div class="v num">${tOrders.length}</div><div class="d muted">Hôm qua: ${yOrders.length} đơn</div></div>
@@ -765,7 +766,7 @@ function viewDashboard(el){
     <div class="card"><h2>Đơn gần đây</h2><div class="tbl-wrap">${ordersTable(recent)}</div></div>
     <div class="card"><h2>Cần nhập thêm</h2>${low.length?`<div class="tbl-wrap"><table><tbody>${low.map(p=>`<tr><td>${esc(p.name)}<div class="small muted">${esc(p.sku)}</div></td><td class="r">${stockPill(p)}</td></tr>`).join('')}</tbody></table></div><div style="margin-top:12px"><a class="btn sm" href="#kho">Nhập hàng</a></div>`:'<div class="empty">Tồn kho đều ổn.</div>'}</div>
   </div>${dataCard()}`;
-  bindOrderRows(el);bindDataCard(el);
+  bindOrderRows(el);bindDataCard(el);taxRemind($('#taxRm',el));
   $('#goPend',el).onclick=()=>{ordFilter={q:'',range:'all',status:'pending',ch:'all'}};
 }
 
@@ -3880,7 +3881,7 @@ function viewReports(el){
    Mẫu sổ và cách tính ở so-thue.js. Lấy đủ đơn, lịch sử kho, sổ quỹ qua posDataExport vì posLoad chỉ trả phần mới nhất. */
 const taxOk=()=>!SERVER||dataAdmin();
 let TAX_LIB=null,TAX=null,taxQ=null;
-function loadSoThue(){return TAX_LIB||(TAX_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='so-thue.js?v=1';s.onload=()=>{const c=document.createElement('style');c.textContent=window.SoThue.CSS;document.head.appendChild(c);ok(window.SoThue)};s.onerror=()=>{TAX_LIB=null;s.remove();no(new Error('Không tải được mục Sổ báo cáo thuế, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
+function loadSoThue(){return TAX_LIB||(TAX_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='so-thue.js?v=2';s.onload=()=>{const c=document.createElement('style');c.textContent=window.SoThue.CSS;document.head.appendChild(c);ok(window.SoThue)};s.onerror=()=>{TAX_LIB=null;s.remove();no(new Error('Không tải được mục Sổ báo cáo thuế, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
 async function taxData(say){
   if(!SERVER)return {orders:S.orders,log:S.stockLog,cash:S.cash||[],funds:fundsNow(),products:S.products,at:Date.now()};
   const tab=async(t,lb)=>{const out=[];let from=2;do{const d=await api('posDataExport',{tab:t,from});d.rows.forEach(r=>{const o={};d.head.forEach((h,i)=>o[h]=r[i]);out.push(o)});from=d.next;say(`Đang lấy ${lb}: ${out.length.toLocaleString('vi-VN')} dòng…`)}while(from);return out};
@@ -3889,6 +3890,27 @@ async function taxData(say){
   const cash=(await tab('PosQuy','sổ quỹ')).map(x=>({code:x.code,date:Number(x.date),type:x.type,fund:x.fund,category:x.category,amount:Number(x.amount)||0,note:x.note,status:x.status,branch:x.branch}));
   return {orders,log,cash,funds:(await api('posCashList')).funds,products:S.products,at:Date.now()};
 }
+/* Nhắc hạn khai báo thuế trên Tổng quan. posLoad chỉ trả 3.000 đơn mới nhất, nên khi chạm mức đó thì lấy đủ đơn mỗi ngày 1 lần. "Đã khai báo" lưu trên máy này. */
+let TAX_REM=null;
+async function taxRemind(box){
+  if(!box||!taxOk()||(S.sample&&!SERVER))return;
+  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
+  let T,rev;const now=Date.now(),day=dayKey(now),Y=new Date().getFullYear();
+  try{T=await loadSoThue();
+    if(TAX_REM&&TAX_REM.day===day)rev=TAX_REM.rev;
+    else{let D={orders:S.orders,log:[],cash:[],funds:[],products:S.products};if(SERVER&&S.orders.length>=3000)D=TAX=await taxData(()=>{});
+      rev=T.calc(D,{year:Y,period:'y',scope:'all',basis:'all',method:'pct',force:0,extra:0,firstBr:firstBr()}).rev12;if(SERVER&&S.orders.length>=3000)TAX_REM={day,rev}}
+  }catch(e){return}
+  if(!box.isConnected)return;
+  rev+=Number(ls('eyemedi_tax_extra_'+Y+'_all')||ls('eyemedi_tax_extra_'+(Y-1)+'_all'))||0;
+  const r=T.remind(rev,now),c=r.cur&&ls('eyemedi_tax_done')!==r.cur.key?r.cur:null;
+  const info=`Doanh thu 12 tháng: ${money(rev)} (${T.TIERS[r.tier].name.toLowerCase()})`;
+  if(!c){box.innerHTML=`<div class="small muted" style="margin-bottom:12px">🧾 Nhắc khai báo thuế lần tới: <b>${T.dstr(r.next.at)}</b> cho ${r.next.what}. ${info}.</div>`;return}
+  box.innerHTML=`<div class="banner" id="taxBn"><span class="grow">🧾 <b>Đến hạn khai báo thuế ${c.what}</b><br><span class="small">${info}. Hạn theo quy định${c.legalFor?' cho '+c.legalFor:''}: ${T.dstr(c.legal)}.</span></span><button class="btn sm" id="txOpen">Mở sổ thuế</button><button class="btn sm pri" id="txDone">Đã khai báo</button></div>`;
+  $('#txOpen',box).onclick=()=>{TAX_GO={year:c.year,period:c.period};goTo('so-thue')};
+  $('#txDone',box).onclick=()=>confirmBox('Đánh dấu đã khai báo thuế '+c.what+'?','Đã khai báo',()=>{ls('eyemedi_tax_done',c.key);taxRemind(box)});
+}
+let TAX_GO=null;
 async function viewTax(el){
   if(!taxOk()){el.innerHTML='<div class="empty">Chỉ Admin xem được sổ báo cáo thuế.</div>';return}
   el.innerHTML='<div class="head"><h1>Sổ báo cáo thuế</h1></div><div class="empty" id="txLoad">Đang tải dữ liệu…</div>';
@@ -3899,6 +3921,7 @@ async function viewTax(el){
 function drawTax(el,T){
   const Y=new Date().getFullYear();
   if(!taxQ){taxQ={year:Y,period:'y',scope:'all',basis:'all',method:'pct',force:0,book:''};try{Object.assign(taxQ,JSON.parse(localStorage.getItem('eyemedi_tax')||'{}'))}catch(e){}}
+  if(TAX_GO){Object.assign(taxQ,TAX_GO);TAX_GO=null}
   const q=taxQ,ek='eyemedi_tax_extra_'+q.year+'_'+(q.scope==='all'||q.basis!=='one'?'all':q.scope);let extra=0;try{extra=Number(localStorage.getItem(ek))||0}catch(e){}
   if(q.scope!=='all'&&!BR().some(b=>b.id===q.scope))q.scope='all';
   const R=T.calc(TAX,{...q,extra,firstBr:firstBr(),notExpense:NOT_EXPENSE});

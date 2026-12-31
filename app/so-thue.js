@@ -120,6 +120,18 @@ function calc(D,q){
   return R;
 }
 
+/* ---------- Nhắc hạn khai báo thuế (Tổng quan) ----------
+   Ngày nhắc theo yêu cầu của anh Trọng 31/12/2026: đến 1 tỷ = 1/1 và 1/7; trên 1 đến 10 tỷ = ngày 1 hằng tháng cho tháng trước; trên 10 tỷ = ngày 30 hằng tháng (tháng 2: ngày cuối tháng).
+   legal = hạn theo quy định, để hiện kèm: đến 1 tỷ là 31/1 và 31/7, đến 50 tỷ khai theo quý, trên 50 tỷ khai theo tháng (ngày 20). Hạn trùng thứ Bảy, Chủ nhật lùi sang thứ Hai; chưa tính ngày lễ. */
+const workday=d=>{while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return d};
+function remind(rev,now){
+  const tier=tierOf(rev),n=new Date(now),Y=n.getFullYear(),M=n.getMonth(),L=[];
+  if(tier===1)for(let y=Y-1;y<=Y+1;y++)[0,6].forEach(m=>L.push({at:new Date(y,m,1),legal:workday(new Date(y,m+1,0)),what:m?'6 tháng đầu năm '+y:'năm '+(y-1),year:m?y:y-1,period:'y'}));
+  else for(let i=-2;i<=2;i++){const last=new Date(Y,M+i+1,0).getDate(),at=tier===2?new Date(Y,M+i,1):new Date(Y,M+i,Math.min(30,last)),r=tier===2?new Date(Y,M+i-1,1):new Date(Y,M+i,1),ry=r.getFullYear(),rm=r.getMonth(),q=Math.floor(rm/3)+1;
+    L.push({at,legal:workday(rev>5e10?new Date(ry,rm+1,20):new Date(ry,q*3+1,0)),legalFor:rev>5e10?'':'quý '+q+'/'+ry,what:'tháng '+(rm+1)+'/'+ry,year:ry,period:'m'+(rm+1)})}
+  const i=L.reduce((a,x,j)=>+x.at<=now?j:a,-1),cur=L[i],end=cur&&(tier===1?new Date(cur.legal.getFullYear(),cur.legal.getMonth(),cur.legal.getDate()+1):L[i+1].at);
+  return {tier,cur:cur&&now<+end?{...cur,key:tier+'-'+dstr(cur.at)}:null,next:L[i+1]}}
+
 /* ---------- Trình bày: cùng một nội dung cho màn hình, bản in và Excel ---------- */
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const N=v=>typeof v==='number'?v.toLocaleString('vi-VN'):E(v);
@@ -150,5 +162,5 @@ const CSS=`.taxdoc{font-size:13px}.taxdoc .txh{display:flex;justify-content:spac
 .txf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.txt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.txt>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.txt>div.on{border-color:var(--accent);background:var(--accent-soft)}
 @media (max-width:700px){.txt{grid-template-columns:1fr}.taxdoc .txh{flex-direction:column;gap:6px}.taxdoc .txh .c{text-align:left}}
 @media print{body.printing #prOut .taxdoc{padding:6mm;font-size:11.5px}body.printing #prOut .taxdoc.wide{font-size:9px}body.printing #prOut .taxdoc .txh{flex-direction:row}body.printing #prOut .taxdoc .tbl-wrap{overflow:visible}body.printing #prOut .taxdoc th,body.printing #prOut .taxdoc td{border:1px solid #000!important;background:none!important}body.printing #prOut .taxdoc .txs{break-inside:avoid}}`;
-window.SoThue={calc,bookHtml,workbook,TIERS,RATE,CSS,pct,tierOf};
+window.SoThue={calc,remind,dstr,bookHtml,workbook,TIERS,RATE,CSS,pct,tierOf};
 })();
