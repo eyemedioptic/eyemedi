@@ -21,6 +21,49 @@ function costKey(cat){const c=plain(cat);
   if(/lai vay|tra lai|tien lai/.test(c))return 'đ';
   if(/mat bang|thue nha|dien|nuoc|internet|quang cao|marketing|van chuyen|sua chua/.test(c))return 'd';
   return 'e'}
+/* Kênh bán ngoài phần mềm. Affiliate là hoa hồng tiếp thị nên tính theo nhóm dịch vụ, các kênh khác là bán hàng hóa */
+const CH={shopee:{name:'Shopee',k:'hang',re:/shopee/},tiktok:{name:'TikTok',k:'hang',re:/tik ?tok/},amazon:{name:'Amazon',k:'hang',re:/amazon/},affiliate:{name:'Affiliate',k:'dv',re:/affil|tiep thi lien ket/},khac:{name:'Kênh khác',k:'hang',re:/^(kenh )?khac$/}};
+const chOf=s=>{const n=plain(s);return Object.keys(CH).find(k=>CH[k].re.test(n))||''};
+/* m = {'2026-12':{shopee:…}} -> đơn giả ghi vào ngày cuối tháng (tháng đang chạy: hôm nay) */
+const extOrders=(m,now)=>Object.keys(m||{}).sort().flatMap(k=>{const [y,mo]=k.split('-').map(Number),t=Math.min(+new Date(y,mo,0,12),now);if(+new Date(y,mo-1,1)>now)return [];
+  return Object.keys(CH).filter(c=>Number(m[k][c])>0).map(c=>({ext:c,code:'',status:'done',date:t,total:Number(m[k][c]),items:[],label:`Doanh thu ${CH[c].name} tháng ${mo}/${y}`}))});
+/* Đọc 1 bảng (Excel, CSV, Google Sheet) thành doanh thu theo tháng và kênh. Nhận 2 kiểu:
+   - bảng ngang: cột Tháng (hoặc Ngày) + mỗi kênh 1 cột;
+   - bảng dọc / file đơn hàng tải từ sàn: cột ngày + cột doanh thu, có hoặc không có cột kênh (không có thì dùng opt.ch).
+   opt={year: năm dùng khi ô chỉ ghi "Tháng 5", ch: kênh mặc định} */
+function parseRev(rows,opt){
+  const cell=v=>String(v==null?'':v).trim(),H=/^(thang|ky|month)$|^thang\b|ngay|thoi gian|\bdate\b|created time|\btime\b/;
+  const money=v=>{if(typeof v==='number')return Math.round(v);let s=cell(v);if(!s)return 0;if(/\$|usd|€|eur/i.test(s))return NaN;const neg=/^\(.*\)$|^-/.test(s);s=s.replace(/[^\d.,]/g,'').replace(/[.,]\d{1,2}$/,'').replace(/[.,]/g,'');return s?(neg?-1:1)*Number(s):NaN};
+  const month=(v,isM)=>{const mk=(y,m)=>y>=2000&&y<2100&&m>=1&&m<=12?y+'-'+z(m):'';
+    if(typeof v==='number'||/^\d{5}(\.\d+)?$/.test(cell(v))){const n=Number(v);if(n>=36526&&n<73050){const d=new Date(Math.round((n-25569)*864e5));return mk(d.getUTCFullYear(),d.getUTCMonth()+1)}return isM?mk(opt.year,n):''}
+    const s=plain(cell(v));let a;
+    if(a=s.match(/^(20\d\d)[-\/.](\d{1,2})(?!\d)/))return mk(+a[1],+a[2]);
+    if(a=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d\d|\d\d)(?!\d)/)){const y=+a[3]<100?2000+ +a[3]:+a[3];return +a[2]>12?mk(y,+a[1]):mk(y,+a[2])}
+    if(a=s.match(/^(?:thang|t|month)?\s*(\d{1,2})\s*(?:[-\/.]|nam|\s)\s*(20\d\d)$/))return mk(+a[2],+a[1]);
+    if(a=s.match(/^(?:thang|t|month)\s*(\d{1,2})$/))return mk(opt.year,+a[1]);
+    if(isM&&(a=s.match(/^(\d{1,2})$/)))return mk(opt.year,+a[1]);
+    if(/^[a-z]{3}/.test(s)&&/20\d\d/.test(s)&&/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/.test(s)){const d=new Date(cell(v).replace(/ (PST|PDT|UTC|GMT).*$/i,''));if(!isNaN(d))return mk(d.getFullYear(),d.getMonth()+1)}
+    return ''};
+  for(let hi=0;hi<Math.min(rows.length,20);hi++){
+    const h=(rows[hi]||[]).map(v=>plain(cell(v))),find=(...rs)=>{for(const re of rs){const i=h.findIndex(x=>x&&re.test(x));if(i>=0)return i}return -1};
+    const di=find(/^thang\b|^month$|^ky$/,/ngay dat|order creat|created time|ngay tao/,H);if(di<0)continue;const isM=/^(thang|month|ky)\b/.test(h[di]);
+    const cols=h.map((x,i)=>i!==di&&x.length<40&&!/phi|thue|fee|tax|ma don|so don/.test(x)?[i,chOf(x)]:[i,'']).filter(x=>x[1]);
+    const ci=find(/^kenh|^san$|^san tmdt|^san thuong mai|^nguon|channel|platform|nen tang/),wide=cols.length>0&&ci<0;
+    const ai=find(/^doanh thu/,/doanh thu|revenue/,/tong gia tri don hang|order amount|tong thanh toan|tong tien|thanh tien/,/so tien|^tong( cong)?$|amount|total/);
+    if(!wide&&ai<0)continue;
+    const si=find(/trang thai don|order status/,/trang thai|status/),oi=find(/ma don|order id|order.?(number|no)/),once=!wide&&oi>=0&&/tong|order amount|total/.test(h[ai])&&!/san pham|sku|product/.test(h[ai]);
+    if(!wide&&ci<0&&!opt.ch)return {need:'ch'};
+    const m={},seen=new Set();let ok=0,bad=0,cancel=0,noCh=0;
+    const add=(k,c,v)=>{const o=m[k]=m[k]||{};o[c]=(o[c]||0)+v};
+    rows.slice(hi+1).forEach(r=>{if(!r||!r.some(v=>cell(v)))return;const k=month(r[di],isM);if(!k){if(!/^(tong|total)/.test(plain(cell(r[di])||cell(r[0]))))bad++;return}
+      if(si>=0&&/huy|cancel|hoan tien|tra hang|refund/.test(plain(cell(r[si])))){cancel++;return}
+      if(wide){let any=false,err=false;cols.forEach(([i,c])=>{const v=money(r[i]);if(isNaN(v))err=true;else if(v){add(k,c,v);any=true}});if(err)bad++;else if(any)ok++;return}
+      if(once){const id=cell(r[oi]);if(id&&seen.has(id))return;seen.add(id)}
+      const c=ci>=0?chOf(r[ci])||(cell(r[ci])?'':opt.ch||''):opt.ch;if(!c){noCh++;return}
+      const v=money(r[ai]);if(isNaN(v)){bad++;return}add(k,c,v);ok++});
+    Object.keys(m).forEach(k=>Object.keys(m[k]).forEach(c=>{if(m[k][c]<0)m[k][c]=0}));
+    return {m,ok,bad,cancel,noCh,used:wide?cols.map(([i])=>cell(rows[hi][i])).join(', '):cell(rows[hi][ai]),date:cell(rows[hi][di])}}
+  return {need:'head'}}
 const z=x=>('0'+x).slice(-2),dstr=t=>{const d=new Date(t);return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()};
 const soldAt=o=>Number(o.doneAt||o.date)||0;
 
@@ -41,14 +84,15 @@ function calc(D,q){
   const inScope=b=>q.scope==='all'||b===q.scope;
   const done=D.orders.filter(o=>o&&o.status==='done'&&soldAt(o)).sort((a,b)=>soldAt(a)-soldAt(b));
   const isSvc=i=>{const p=prods.get(i.pid);return p?!!p.service||p.cat==='Dịch vụ':i.cat==='Dịch vụ'};
-  const split=o=>{let s=0,all=0;(o.items||[]).forEach(i=>{const v=(Number(i.price)||0)*(Number(i.qty)||0);all+=v;if(isSvc(i))s+=v});const t=Number(o.total)||0,dv=all>0?Math.round(t*s/all):0;return {hang:t-dv,dv}};
+  const split=o=>{if(o.ext){const t=o.total;return CH[o.ext].k==='dv'?{hang:0,dv:t}:{hang:t,dv:0}}let s=0,all=0;(o.items||[]).forEach(i=>{const v=(Number(i.price)||0)*(Number(i.qty)||0);all+=v;if(isSvc(i))s+=v});const t=Number(o.total)||0,dv=all>0?Math.round(t*s/all):0;return {hang:t-dv,dv}};
+  const ext=extOrders(q.ext,now),withExt=l=>[...l,...ext].sort((a,b)=>soldAt(a)-soldAt(b));   // kênh ngoài là của cả hộ, không thuộc chi nhánh nào
   const sum=(os)=>os.reduce((a,o)=>a+(Number(o.total)||0),0);
   const whole=q.scope==='all'||q.basis!=='one';
-  const base=whole?done:done.filter(o=>inScope(br(o)));
+  const base=whole?withExt(done):done.filter(o=>inScope(br(o)));
   const rev12=sum(base.filter(o=>soldAt(o)>=W.from&&soldAt(o)<W.to))+extra;
   const auto=tierOf(rev12),tier=q.force||auto;
   const income=tier===3||(tier===2&&q.method==='income');
-  const mine=done.filter(o=>inScope(br(o))),inP=mine.filter(o=>soldAt(o)>=P.from&&soldAt(o)<P.to);
+  const mine=q.scope==='all'?base:done.filter(o=>inScope(br(o))),inP=mine.filter(o=>soldAt(o)>=P.from&&soldAt(o)<P.to);
   const g={hang:[],dv:[]},tot={hang:0,dv:0};
   inP.forEach(o=>{const s=split(o);['hang','dv'].forEach(k=>{if(s[k]){g[k].push([o,s[k]]);tot[k]+=s[k]}})});
   const rev=tot.hang+tot.dv,vat={hang:Math.round(tot.hang*RATE.hang.vat),dv:Math.round(tot.dv*RATE.dv.vat)};
@@ -57,15 +101,15 @@ function calc(D,q){
   if(canPit){const cum=t=>{const c={hang:extra,dv:0};base.forEach(o=>{const d=soldAt(o);if(d>=+new Date(q.year,0,1)&&d<t){const s=split(o);c.hang+=s.hang;c.dv+=s.dv}});return pitCum(c)};
     const a=cum(P.from),b=cum(P.to);pit={hang:Math.round(b.hang-a.hang),dv:Math.round(b.dv-a.dv)}}
   const first=done.length?soldAt(done[0]):0;
-  const R={P,W,rev12,auto,tier,income,rev,tot,vat,pit,canPit,rate:incomeRate(rev12),n:inP.length,first,books:[],notes:[]};
-  const names=o=>{const s=(o.items||[]).map(i=>i.name).filter(Boolean).join(', ');return 'Bán hàng'+(s?': '+(s.length>90?s.slice(0,88)+'…':s):'')};
+  const R={P,W,rev12,auto,tier,income,rev,tot,vat,pit,canPit,rate:incomeRate(rev12),n:inP.filter(o=>!o.ext).length,extP:sum(inP.filter(o=>o.ext)),ext12:sum(base.filter(o=>o.ext&&soldAt(o)>=W.from&&soldAt(o)<W.to)),first,books:[],notes:[]};
+  const names=o=>{if(o.ext)return o.label;const s=(o.items||[]).map(i=>i.name).filter(Boolean).join(', ');return 'Bán hàng'+(s?': '+(s.length>90?s.slice(0,88)+'…':s):'')};
   const CT=[{h:'Chứng từ',span:2}],DG={h:'Diễn giải'},TIEN={h:'Số tiền'};
   const row=(...c)=>({t:'row',c}),head=(...c)=>({t:'grp',c}),line=(...c)=>({t:'sum',c});
   const book=(id,top,sub,letters,w,num,rows)=>R.books.push({id,title:TITLES[id],top,sub,letters,w,num,rows});
 
   if(tier===1){
-    const days=new Map();inP.forEach(o=>{const k=dstr(soldAt(o)),x=days.get(k)||{n:0,v:0};x.n++;x.v+=Number(o.total)||0;days.set(k,x)});
-    book('S1a',[{h:'Ngày tháng'},DG,TIEN],null,['A','B','1'],[14,60,18],[2],[...[...days].map(([k,x])=>row(k,`Doanh thu bán hàng trong ngày (${x.n} đơn)`,x.v)),line('','Tổng cộng',rev)]);
+    const days=new Map();inP.filter(o=>!o.ext).forEach(o=>{const k=dstr(soldAt(o)),x=days.get(k)||{n:0,v:0};x.n++;x.v+=Number(o.total)||0;days.set(k,x)});
+    book('S1a',[{h:'Ngày tháng'},DG,TIEN],null,['A','B','1'],[14,60,18],[2],[...[...days].map(([k,x])=>row(k,`Doanh thu bán hàng trong ngày (${x.n} đơn)`,x.v)),...inP.filter(o=>o.ext).map(o=>row(dstr(soldAt(o)),o.label,o.total)),line('','Tổng cộng',rev)]);
     return R}
 
   const revBook=(id,withPit)=>{const rows=[];let n=0;
@@ -175,11 +219,11 @@ async function pdf(J,R,h,font,say){
     const p1=doc.getNumberOfPages();f('normal',8);for(let i=p0;i<=p1;i++){doc.setPage(i);T(`${b.id}-HKD · Trang ${i-p0+1}/${p1-p0+1}`,W/2,H-6,{align:'center'})}}
   return doc}
 
-const CSS=`.taxdoc{font-size:13px}.taxdoc .txh{display:flex;justify-content:space-between;gap:16px;line-height:1.6}.taxdoc .c{text-align:center}.taxdoc .r{text-align:right}.taxdoc h3{text-align:center;margin:16px 0 2px;font-size:16px}
+const CSS=`.trt th,.trt td{padding:5px 6px}.trt th:first-child,.trt td:first-child{position:sticky;left:0;z-index:1;background:var(--surface)}.trt th:first-child{background:var(--surface-2)}.taxdoc{font-size:13px}.taxdoc .txh{display:flex;justify-content:space-between;gap:16px;line-height:1.6}.taxdoc .c{text-align:center}.taxdoc .r{text-align:right}.taxdoc h3{text-align:center;margin:16px 0 2px;font-size:16px}
 .taxdoc table{width:100%;border-collapse:collapse;margin-top:6px}.taxdoc th,.taxdoc td{border:1px solid var(--line);padding:5px 7px;vertical-align:top}.taxdoc th{text-align:center;white-space:normal}.taxdoc .lt th{font-weight:400;font-style:italic}.taxdoc td.num{white-space:nowrap}
 .taxdoc tr.grp td,.taxdoc tr.sum td{font-weight:600}.taxdoc tr.grp td{background:var(--surface-2)}.taxdoc .txs{margin:18px 0 0 auto;width:300px;max-width:100%;text-align:center;line-height:1.6}.taxdoc .gap{height:60px}
 .txf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.txt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.txt>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.txt>div.on{border-color:var(--accent);background:var(--accent-soft)}
 @media (max-width:700px){.txt{grid-template-columns:1fr}.taxdoc .txh{flex-direction:column;gap:6px}.taxdoc .txh .c{text-align:left}}
 @media print{body.printing #prOut .taxdoc{padding:6mm;font-size:11.5px}body.printing #prOut .taxdoc.wide{font-size:9px}body.printing #prOut .taxdoc .txh{flex-direction:row}body.printing #prOut .taxdoc .tbl-wrap{overflow:visible}body.printing #prOut .taxdoc th,body.printing #prOut .taxdoc td{border:1px solid #000!important;background:none!important}body.printing #prOut .taxdoc .txs{break-inside:avoid}}`;
-window.SoThue={calc,pdf,remind,dstr,bookHtml,workbook,TIERS,RATE,CSS,pct,tierOf};
+window.SoThue={calc,CH,parseRev,chOf,pdf,remind,dstr,bookHtml,workbook,TIERS,RATE,CSS,pct,tierOf};
 })();

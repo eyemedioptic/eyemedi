@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-30a';
+var POS_CODE_VERSION = '2026-12-31a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1363,7 +1363,7 @@ function posNextCode_() {
 }
 
 /* ---------------- API ---------------- */
-API.posPing = function () { return { pos: true, boxUnit: true, dataTools: true, deposit: true, perms: POS_PERMS, roles: Object.keys(POS_ROLES), branches: posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return { id: b.id, name: b.name }; }) }; };
+API.posPing = function () { return { pos: true, boxUnit: true, dataTools: true, deposit: true, taxRev: true, perms: POS_PERMS, roles: Object.keys(POS_ROLES), branches: posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return { id: b.id, name: b.name }; }) }; };
 
 API.posRegister = function (r) {
   var phone = normPhone_(r.phone);
@@ -3022,6 +3022,31 @@ API.posWkCfgSave = function (r) {
   posPut_('wkcfg', o, nv);
   return o;
 };
+/* Doanh thu ngoài phần mềm cho Sổ báo cáo thuế (CHỈ Admin), dùng chung mọi máy. 1 dòng PosData kind taxrev:
+   { id, m: { 'yyyy-MM': { shopee, tiktok, amazon, affiliate, khac } }, y: { 'yyyy': số tiền cả năm nhập gộp } }.
+   Set chỉ gửi ô đã đổi, số 0 là xóa ô. */
+var POS_TAX_CH = ['shopee', 'tiktok', 'amazon', 'affiliate', 'khac'];
+function posTaxRev_() { var d = posData_('taxrev')[0] || {}; return { id: 'taxrev', m: d.m || {}, y: d.y || {} }; }
+API.posTaxRevGet = function (r) { posDataAdmin_(r); return posTaxRev_(); };
+API.posTaxRevSet = function (r) {
+  var nv = posDataAdmin_(r), d = posTaxRev_(), m = r.m || {}, y = r.y || {};
+  function amt(v) { v = Math.round(Number(v)); if (!isFinite(v) || v < 0 || v > 1e13) throw new Error('Số tiền không hợp lệ'); return v; }
+  Object.keys(m).forEach(function (k) {
+    if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(k)) throw new Error('Tháng không hợp lệ: ' + k);
+    var o = d.m[k] || {};
+    Object.keys(m[k] || {}).forEach(function (c) {
+      if (POS_TAX_CH.indexOf(c) < 0) throw new Error('Kênh không hợp lệ: ' + c);
+      var v = amt(m[k][c]); if (v) o[c] = v; else delete o[c];
+    });
+    if (Object.keys(o).length) d.m[k] = o; else delete d.m[k];
+  });
+  Object.keys(y).forEach(function (k) {
+    if (!/^20\d\d$/.test(k)) throw new Error('Năm không hợp lệ: ' + k);
+    var v = amt(y[k]); if (v) d.y[k] = v; else delete d.y[k];
+  });
+  posPut_('taxrev', d, nv);
+  return d;
+};
 API.posWkSign = function (r) {
   var nv = posAuth_(r, null), f0 = r.f || {}, f = {}, sid = nv.id, sname = nv.full_name;
   if (r.forStaff != null && posCan_(nv, 'quan_tri')) {
@@ -4034,7 +4059,7 @@ function posIbxThRefresh_(c) {
 var POS_DATA_TABS = ['PosData', 'PosDon', 'PosKho', 'PosQuy', 'ChamCong', 'LuongNV', 'LuongThang'];
 var POS_DATA_WIPE = ['PosData', 'PosDon', 'PosKho', 'PosQuy', 'ChamCong', 'LuongThang'];   // LuongNV (mức lương) đi theo tài khoản nhân viên nên giữ
 // Loại dữ liệu trong PosData được phép tải lên
-var POS_DATA_KINDS = ['product', 'customer', 'lead', 'ctv', 'contract', 'wkc', 'shift', 'fund', 'branch', 'shiftca', 'paydoc', 'wkcfg', 'webkenh', 'booking', 'inbox'];
+var POS_DATA_KINDS = ['product', 'customer', 'lead', 'ctv', 'contract', 'wkc', 'shift', 'fund', 'branch', 'shiftca', 'paydoc', 'wkcfg', 'webkenh', 'booking', 'inbox', 'taxrev'];
 // Giữ lại khi xóa toàn bộ: chi nhánh, cài đặt, dấu "đã xử lý" của đơn web / lịch hẹn / tin nhắn (nguồn nằm ở Sheet khác, xóa dấu thì mọi tin cũ hiện lại)
 var POS_DATA_KEEP = ['branch', 'shiftca', 'paydoc', 'wkcfg', 'webkenh', 'booking', 'inbox'];
 
