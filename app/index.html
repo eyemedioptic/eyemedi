@@ -168,6 +168,12 @@ main a:not(.btn){color:var(--accent)}
   body.printing #prOut{display:block!important}body.printing #prOut,body.printing #prOut *{color:#000!important}
   body.printing #prOut .receipt{position:static;width:100%;max-width:80mm;border:0!important;background:#fff!important;padding:0;font-size:12px;margin:0}
   body.printing #prOut .wkdoc{max-width:none;font-size:12.5px;line-height:1.5;padding:6mm 10mm}body.printing #prOut table{break-inside:auto}body.printing #prOut tr{break-inside:avoid}@page{margin:4mm}}
+/* Toa kính khổ A5 ngang = nửa tờ A4 (210 × 148 mm) */
+body #prOut.a5m{display:block;position:absolute;left:-9999px;top:0;width:210mm}
+body #prOut .receipt.a5pr{box-sizing:border-box;width:100%;max-width:210mm;height:147mm;margin:0;padding:8mm 12mm!important;overflow:hidden;border:0;border-radius:0;font-size:15px;line-height:1.45}
+#prOut .a5pr .small{font-size:14px}#prOut .a5pr .c b{font-size:22px!important}#prOut .a5pr .rx th{font-size:13px;padding:6px}#prOut .a5pr .rx td{font-size:17px;font-weight:600;padding:6px}
+#prOut .a5pr .rx th,#prOut .a5pr .rx td{border-color:#777}
+#prOut .a5cut{border-top:1px dashed #999;height:0}
 .empty{padding:28px 10px;text-align:center;color:var(--muted)}
 .sugg{border:1px solid var(--line);border-radius:6px;margin-top:4px;max-height:180px;overflow:auto;background:var(--surface)}
 .sugg div{padding:8px 10px;cursor:pointer}
@@ -3555,6 +3561,24 @@ function viewCustomers(el){
   const ic=$('#impC',el);ic&&(ic.onclick=importCustomers);
   draw();
 }
+/* Khổ giấy in toa kính, nhớ riêng trên từng máy. Mặc định A5 ngang (nửa tờ A4) */
+const RX_SIZES=[['a5','A5 (1/2 khổ A4)'],['a4','Giấy A4, toa nằm ở nửa tờ trên'],['k80','Giấy cuộn 80 mm']];
+const rxSize=()=>{let v='';try{v=localStorage.getItem('eyemedi_rx_size')||''}catch(e){}return RX_SIZES.some(x=>x[0]===v)?v:'a5'};
+function printRx(size){
+  const src=document.getElementById('rcpt');if(!src)return;
+  if(size==='k80'){printReceipt();return}
+  document.getElementById('rxPage')?.remove();
+  const pg=document.createElement('style');pg.id='rxPage';pg.textContent=`@page{size:${size==='a4'?'210mm 297mm':'210mm 148mm'};margin:0}`;document.head.appendChild(pg);
+  window.addEventListener('afterprint',()=>pg.remove(),{once:true});
+  printNode(src,out=>{
+    const sh=out.firstElementChild,box=document.createElement('div');sh.classList.add('a5pr');box.append(...sh.childNodes);sh.appendChild(box);
+    // Toa dài (đổi toa, kính đọc sách, nhiều sản phẩm) thì thu nhỏ dần cho vừa nửa tờ
+    out.classList.add('a5m');const cs=getComputedStyle(sh),max=sh.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    for(let z=1;z>.4&&box.getBoundingClientRect().height>max;){z-=.03;box.style.zoom=z}
+    out.classList.remove('a5m');
+    if(size==='a4'){const cut=document.createElement('div');cut.className='a5cut';out.appendChild(cut)}
+  });
+}
 /* Phiếu in thông tin khách hàng kèm đơn kính */
 function printCustomer(c,hi){
   const H=rxHist(c);hi=Math.min(Math.max(0,hi|0),Math.max(0,H.length-1));
@@ -3586,9 +3610,11 @@ function printCustomer(c,hi){
         <div class="small muted" id="pr_hint" style="margin-top:6px"></div>
       </div>
     </div>
+    <label class="f" style="margin-top:12px">Khổ giấy in<select id="pr_size">${RX_SIZES.map(([v,l])=>`<option value="${v}"${v===rxSize()?' selected':''}>${l}</option>`).join('')}</select></label>
     <div class="acts" style="flex-wrap:wrap"><button class="btn" id="backC" style="margin-right:auto">Quay lại</button>${H.length?'<button class="btn" id="pr_swb">Đổi toa</button><button class="btn" id="pr_nrb">Kính đọc sách</button>':''}<button class="btn pri" id="printC">In phiếu</button></div>`,
   {onMount:(m,close)=>{
-    $('#printC',m).onclick=printReceipt;
+    $('#printC',m).onclick=()=>printRx($('#pr_size',m).value);
+    $('#pr_size',m).onchange=e=>{try{localStorage.setItem('eyemedi_rx_size',e.target.value)}catch(er){}};
     let dcm=40,cur=hi,sw=false,nrOn=false;
     const swb=$('#pr_swb',m),nrb=$('#pr_nrb',m);
     const btns=()=>{if(swb){swb.textContent=sw?'Đóng (về toa gốc)':'Đổi toa';swb.classList.toggle('on',sw);nrb.textContent=nrOn?'Đóng kính đọc sách':'Kính đọc sách'}};
@@ -4868,8 +4894,9 @@ function paySlip(x,d,month){
   }});
 }
 /* In 1 khối bất kỳ, dùng chung cơ chế #prOut của hóa đơn */
-function printNode(src){let out=document.getElementById('prOut');if(!out){out=document.createElement('div');out.id='prOut';document.body.appendChild(out)}
+function printNode(src,prep){let out=document.getElementById('prOut');if(!out){out=document.createElement('div');out.id='prOut';document.body.appendChild(out)}
   const cl=src.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));out.innerHTML='';out.appendChild(cl);
+  prep&&prep(out);
   document.body.classList.add('printing');
   const off=()=>{document.body.classList.remove('printing');out.innerHTML='';window.removeEventListener('afterprint',off)};window.addEventListener('afterprint',off);window.print();setTimeout(off,60000)}
 async function payroll(month){
