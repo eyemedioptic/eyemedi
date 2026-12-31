@@ -789,7 +789,7 @@ var tm=0;new MutationObserver(function(){if(tm)return;tm=setTimeout(function(){t
 #htM .g{width:100%;margin-top:6px;padding:14px;border:0;border-radius:999px;background:#2f6f73;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}#htM .g:disabled{opacity:.6}
 #htM .l{margin:6px 0 0;color:#d9534f;font-size:13.5px;min-height:1em}#htM .ok{padding:18px 4px;text-align:center;line-height:1.6}#htM .ok b{display:block;font-size:19px;color:#1d5b4a;margin-bottom:6px}</style>
 <div id="htM" role="dialog" aria-modal="true" aria-labelledby="htT"><div class="h"><button type="button" class="x" aria-label="Đóng">×</button>
-<h3 id="htT">🤝 Đăng ký hợp tác</h3><p class="p">Hệ thống cửa hàng & nhượng quyền EYEMEDI · Zalo <a href="https://zalo.me/0869222638" target="_blank" rel="nofollow noopener" style="color:#0068ff;font-weight:700">0869 222 638</a></p>
+<h3 id="htT">🤝 Đăng ký hợp tác</h3><p class="p">Bạn đang có ý định kinh doanh kính mắt hoặc muốn hợp tác bán sản phẩm kính mắt &amp; kính áp tròng · Liên hệ trực tiếp Zalo <a href="https://zalo.me/0931877833" target="_blank" rel="nofollow noopener" style="color:#0068ff;font-weight:700">0931 877 833</a></p>
 <form id="htF" novalidate>
 <label>Tên *<input name="Tên" autocomplete="name" maxlength="80" placeholder="Nguyễn Văn A"></label>
 <label>Số điện thoại *<input name="Số điện thoại" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="09xx xxx xxx"></label>
@@ -805,6 +805,6 @@ if(location.hash==='#dang-ky-hop-tac')mo();window.addEventListener('hashchange',
 f.addEventListener('submit',function(e){e.preventDefault();var v=function(n){return(f.elements[n].value||'').trim()},sdt=v('Số điện thoại').replace(/[^\d]/g,''),loi='';
 [['Tên',!!v('Tên')],['Số điện thoại',/^0\d{9}$/.test(sdt)],['Khu vực',!!v('Khu vực')],['Vốn dự kiến',!!v('Vốn dự kiến')]].forEach(function(x){f.elements[x[0]].style.borderColor=x[1]?'':'#d9534f';if(!x[1]&&!loi)loi=x[0]==='Số điện thoại'?'Số điện thoại gồm 10 số, bắt đầu bằng 0.':'Vui lòng nhập '+x[0].toLowerCase()+'.'});
 L.textContent=loi;if(loi)return;b.disabled=true;b.textContent='Đang gửi...';var d=new FormData();['Tên','Khu vực','Địa chỉ','Vốn dự kiến','Ghi chú'].forEach(function(k){d.append(k,v(k))});d.append('Số điện thoại',sdt);d.append('Trang',location.pathname);
-fetch(U,{method:'POST',mode:'no-cors',body:d}).then(function(){if(window.fbq)try{fbq('track','Lead')}catch(x){}var ten=v('Tên');h.innerHTML='<button type="button" class="x" aria-label="Đóng">×</button><div class="ok"><b>✅ Đã nhận đăng ký hợp tác</b>Cảm ơn '+ten.replace(/[<>&"]/g,'')+'. EYEMEDI sẽ liên hệ trong thời gian sớm nhất.<br>Zalo hợp tác: 0869 222 638</div>'}).catch(function(){b.disabled=false;b.textContent='THỬ LẠI';L.textContent='Gửi chưa được, vui lòng thử lại hoặc nhắn Zalo 0869 222 638.'})});})();</script>
+fetch(U,{method:'POST',mode:'no-cors',body:d}).then(function(){if(window.fbq)try{fbq('track','Lead')}catch(x){}var ten=v('Tên');h.innerHTML='<button type="button" class="x" aria-label="Đóng">×</button><div class="ok"><b>✅ Đã nhận đăng ký hợp tác</b>Cảm ơn '+ten.replace(/[<>&"]/g,'')+'. EYEMEDI sẽ liên hệ trong thời gian sớm nhất.<br>Zalo hợp tác: 0931 877 833</div>'}).catch(function(){b.disabled=false;b.textContent='THỬ LẠI';L.textContent='Gửi chưa được, vui lòng thử lại hoặc nhắn Zalo 0931 877 833.'})});})();</script>
 </body>
 </html>
