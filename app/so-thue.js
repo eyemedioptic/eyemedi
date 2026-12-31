@@ -30,7 +30,7 @@ const extOrders=(m,now)=>Object.keys(m||{}).sort().flatMap(k=>{const [y,mo]=k.sp
 /* Đọc 1 bảng (Excel, CSV, Google Sheet) thành doanh thu theo tháng và kênh. Nhận 2 kiểu:
    - bảng ngang: cột Tháng (hoặc Ngày) + mỗi kênh 1 cột;
    - bảng dọc / file đơn hàng tải từ sàn: cột ngày + cột doanh thu, có hoặc không có cột kênh (không có thì dùng opt.ch).
-   opt={year: năm dùng khi ô chỉ ghi "Tháng 5", ch: kênh mặc định} */
+   opt={year: năm dùng khi ô chỉ ghi "Tháng 5", ch: kênh mặc định, seen: mã đơn đã đọc ở file khác trong cùng lần nhập} */
 function parseRev(rows,opt){
   const cell=v=>String(v==null?'':v).trim(),H=/^(thang|ky|month)$|^thang\b|ngay|thoi gian|\bdate\b|created time|\btime\b/;
   const money=v=>{if(typeof v==='number')return Math.round(v);let s=cell(v);if(!s)return 0;if(/\$|usd|€|eur/i.test(s))return NaN;const neg=/^\(.*\)$|^-/.test(s);s=s.replace(/[^\d.,]/g,'').replace(/[.,]\d{1,2}$/,'').replace(/[.,]/g,'');return s?(neg?-1:1)*Number(s):NaN};
@@ -53,12 +53,12 @@ function parseRev(rows,opt){
     if(!wide&&ai<0)continue;
     const si=find(/trang thai don|order status/,/trang thai|status/),oi=find(/ma don|order id|order.?(number|no)/),once=!wide&&oi>=0&&/tong|order amount|total/.test(h[ai])&&!/san pham|sku|product/.test(h[ai]);
     if(!wide&&ci<0&&!opt.ch)return {need:'ch'};
-    const m={},seen=new Set();let ok=0,bad=0,cancel=0,noCh=0;
+    const m={},seen=opt.seen||new Set();let ok=0,bad=0,cancel=0,noCh=0;
     const add=(k,c,v)=>{const o=m[k]=m[k]||{};o[c]=(o[c]||0)+v};
     rows.slice(hi+1).forEach(r=>{if(!r||!r.some(v=>cell(v)))return;const k=month(r[di],isM);if(!k){if(!/^(tong|total)/.test(plain(cell(r[di])||cell(r[0]))))bad++;return}
       if(si>=0&&/huy|cancel|hoan tien|tra hang|refund/.test(plain(cell(r[si])))){cancel++;return}
       if(wide){let any=false,err=false;cols.forEach(([i,c])=>{const v=money(r[i]);if(isNaN(v))err=true;else if(v){add(k,c,v);any=true}});if(err)bad++;else if(any)ok++;return}
-      if(once){const id=cell(r[oi]);if(id&&seen.has(id))return;seen.add(id)}
+      if(once){const id=(ci>=0?cell(r[ci]):opt.ch)+'|'+cell(r[oi]);if(cell(r[oi])&&seen.has(id))return;seen.add(id)}
       const c=ci>=0?chOf(r[ci])||(cell(r[ci])?'':opt.ch||''):opt.ch;if(!c){noCh++;return}
       const v=money(r[ai]);if(isNaN(v)){bad++;return}add(k,c,v);ok++});
     Object.keys(m).forEach(k=>Object.keys(m[k]).forEach(c=>{if(m[k][c]<0)m[k][c]=0}));

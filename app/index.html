@@ -3918,6 +3918,18 @@ async function taxRevSave(ch){
   const d=await taxRevLoad();Object.keys(ch.m||{}).forEach(k=>{const o=Object.assign({},d.m[k],ch.m[k]);Object.keys(o).forEach(c=>{if(!o[c])delete o[c]});if(Object.keys(o).length)d.m[k]=o;else delete d.m[k]});
   Object.keys(ch.y||{}).forEach(y=>{if(ch.y[y])d.y[y]=ch.y[y];else delete d.y[y]});
   taxLocalClear();try{localStorage.setItem('eyemedi_tax_rev',JSON.stringify(d))}catch(e){throw new Error('Trình duyệt không cho lưu dữ liệu')}return TAXR=d}
+/* Excel, CSV, hoặc file zip chứa nhiều file như vậy (báo cáo tải từ sàn). file = tên trong zip, dùng để nhận kênh */
+async function taxReadFile(f){
+  if(!/\.zip$/i.test(f.name))return dtReadFile(f);
+  if(f.size>60e6)throw new Error('File zip lớn hơn 60 MB, chia nhỏ rồi thử lại');
+  const X=await loadXlsx();let z;try{z=X.CFB.read(new Uint8Array(await f.arrayBuffer()),{type:'array'})}catch(e){throw new Error('Không mở được file zip. File có thể bị hỏng hoặc có mật khẩu, giải nén rồi chọn từng file.')}
+  const out=[],bad=[];let n=0;
+  for(let i=0;i<z.FileIndex.length;i++){const p=String(z.FullPaths[i]||'').replace(/^Root Entry\//,''),nm=p.split('/').pop(),c=z.FileIndex[i].content;
+    if(!c||!c.length||/__MACOSX|(^|\/)[.~]/.test(p)||!/\.(xlsx|xlsm|xls|csv|tsv|txt)$/i.test(nm))continue;
+    try{(await dtReadFile(new File([new Uint8Array(c)],nm))).forEach(s=>out.push({...s,file:p}));n++}catch(e){bad.push(nm)}}
+  if(bad.length)throw new Error('Không đọc được file trong zip: '+bad.join(', '));
+  if(!n)throw new Error('File zip không có file Excel hoặc CSV nào. Nếu bên trong còn file zip khác, giải nén trước.');
+  return out}
 /* Bảng nhập theo tháng và kênh. File hoặc Sheet chỉ điền vào bảng, bấm Lưu mới ghi */
 function taxRevForm(T,year,done){
   const chs=Object.keys(T.CH),Y=new Date().getFullYear(),mk=(y,i)=>y+'-'+('0'+i).slice(-2),ch={},cur=(k,c)=>ch[k]&&c in ch[k]?ch[k][c]:((TAXR.m[k]||{})[c]||0),set=(k,c,v)=>{(ch[k]=ch[k]||{})[c]=Math.max(0,Math.round(v))};
@@ -3926,7 +3938,7 @@ function taxRevForm(T,year,done){
     <div class="small muted">Chỉ nhập doanh thu <b>chưa lên đơn trong phần mềm</b>, tính bằng đồng, là tiền khách trả trước khi sàn trừ phí. Đơn đã có trong phần mềm thì không nhập lại.${taxShared()?'':' <b>Máy chủ chưa cập nhật nên số liệu tạm lưu trên máy này.</b>'}</div>
     <div class="grid2" style="gap:8px;margin-top:10px"><label class="f">Năm<select id="tr_y">${[...Array(5)].map((_,i)=>`<option${Y-i===year?' selected':''}>${Y-i}</option>`).join('')}</select></label>
       <label class="f">Nhập từ file: kênh (khi file không ghi kênh)<select id="tr_ch"><option value="">Tự nhận theo file</option>${chs.map(c=>`<option value="${c}">${T.CH[c].name}</option>`).join('')}</select></label></div>
-    <label class="f">Chọn file Excel hoặc CSV<input type="file" id="tr_f" accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt"></label>
+    <label class="f">Chọn file Excel, CSV hoặc zip<input type="file" id="tr_f" accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt,.zip"></label>
     ${SERVER?'<label class="f">Hoặc dán link Google Sheet<span style="display:flex;gap:8px"><input id="tr_u" placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1;min-width:0"><button type="button" class="btn" id="tr_r">Đọc Sheet</button></span></label>':''}
     <div style="display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center" class="small"><label><input type="radio" name="tr_m" value="set" checked style="width:auto"> Thay số đang có</label><label><input type="radio" name="tr_m" value="add" style="width:auto"> Cộng thêm vào số đang có</label><button type="button" class="btn sm" id="tr_t">Tải file mẫu</button></div>
     <div id="tr_msg" class="small"></div><div id="tr_tb"></div>
@@ -3937,16 +3949,16 @@ function taxRevForm(T,year,done){
       <tfoot><tr><td><b>Cộng</b></td>${chs.map(c=>`<td class="r num"><b data-t="${c}"></b></td>`).join('')}</tr></tfoot></table></div><div style="margin-top:8px">Tổng năm ${y}: <b class="num" id="tr_sum"></b></div>`;
       $$('[data-k]',m).forEach(x=>x.onchange=()=>{set(x.dataset.k,x.dataset.c,parseNum(x.value));x.value=cur(x.dataset.k,x.dataset.c)?nf(cur(x.dataset.k,x.dataset.c)):'';tot()});tot()};
     const msg=(t,bad)=>{$('#tr_msg',m).innerHTML=t?`<div style="padding:8px 0;color:var(--${bad?'bad':'good'})">${esc(t)}</div>`:''};
-    const take=async(read,fn)=>{msg('Đang đọc dữ liệu…');$('#tr_ok',m).disabled=true;try{const sheets=await read(),sel=$('#tr_ch',m).value,all={};let ok=0,bad=0,cancel=0,noCh=0,need='',used=new Set();
-        sheets.forEach(s=>{const r=T.parseRev(s.raw||s.rows,{year:y,ch:sel||T.chOf(s.name)||T.chOf(fn)});if(r.need){if(r.need==='ch')need='ch';return}
+    const take=async(read,fn)=>{msg('Đang đọc dữ liệu…');$('#tr_ok',m).disabled=true;try{const sheets=await read(),sel=$('#tr_ch',m).value,all={};let ok=0,bad=0,cancel=0,noCh=0,need='',used=new Set(),seen=new Set();
+        sheets.forEach(s=>{const r=T.parseRev(s.raw||s.rows,{year:y,seen,ch:sel||T.chOf(s.name)||T.chOf(s.file)||T.chOf(fn)});if(r.need){if(r.need==='ch')need='ch';return}
           ok+=r.ok;bad+=r.bad;cancel+=r.cancel;noCh+=r.noCh;if(r.ok)used.add(r.used);Object.keys(r.m).forEach(k=>Object.keys(r.m[k]).forEach(c=>{(all[k]=all[k]||{})[c]=(all[k][c]||0)+r.m[k][c]}))});
         if(!ok)throw new Error(need==='ch'?'File không ghi doanh thu của kênh nào. Chọn kênh ở ô phía trên rồi chọn lại file.':'Không đọc được doanh thu. File cần cột Tháng hoặc Ngày và cột doanh thu bằng đồng. Bấm "Tải file mẫu" để xem dạng bảng.');
         const add=$('input[name=tr_m]:checked',m).value==='add',ks=Object.keys(all).sort();let n=0;ks.forEach(k=>Object.keys(all[k]).forEach(c=>{set(k,c,(add?cur(k,c):0)+all[k][c]);n++}));
         const ys=[...new Set(ks.map(k=>+k.slice(0,4)))];if(!ys.includes(y)&&ys.at(-1)<=Y&&ys.at(-1)>Y-5){y=ys.at(-1);$('#tr_y',m).value=y}draw();
-        msg(`Đã điền ${n} ô từ cột "${[...used].join('", "')}"${ys.length>1?' cho các năm '+ys.join(', '):''}.${cancel?` Bỏ ${cancel} dòng đơn hủy hoặc hoàn tiền.`:''}${bad?` Bỏ ${bad} dòng không đọc được ngày hoặc số tiền.`:''}${noCh?` Bỏ ${noCh} dòng của kênh khác.`:''}${need==='ch'?' Có trang chưa ghi kênh nên chưa đọc.':''} Kiểm tra các ô tô màu rồi bấm Lưu.`)}
+        msg(`Đã điền ${n} ô từ cột "${[...used].join('", "')}"${ys.length>1?' cho các năm '+ys.join(', '):''}.${cancel?` Bỏ ${cancel} dòng đơn hủy hoặc hoàn tiền.`:''}${bad?` Bỏ ${bad} dòng không đọc được ngày hoặc số tiền.`:''}${noCh?` Bỏ ${noCh} dòng của kênh khác.`:''}${need==='ch'?' Có file hoặc trang chưa ghi kênh nên chưa đọc.':''} Kiểm tra các ô tô màu rồi bấm Lưu.`)}
       catch(e){msg(ldOld(e).message,true)}$('#tr_ok',m).disabled=false};
     $('#tr_y',m).onchange=e=>{y=Number(e.target.value);draw()};
-    $('#tr_f',m).onchange=e=>{const f=e.target.files[0];e.target.blur();if(f)take(()=>dtReadFile(f),f.name).then(()=>{e.target.value=''})};
+    $('#tr_f',m).onchange=e=>{const f=e.target.files[0];e.target.blur();if(f)take(()=>taxReadFile(f),f.name).then(()=>{e.target.value=''})};
     const rb=$('#tr_r',m);rb&&(rb.onclick=()=>{const u=$('#tr_u',m).value.trim();if(!u){toast('Dán link Google Sheet');return}take(()=>dtReadSheet(u,s=>msg(s)),'')});
     $('#tr_t',m).onclick=async()=>{try{const X=await loadXlsx(),ws=X.utils.aoa_to_sheet([['Tháng',...chs.map(c=>T.CH[c].name)],...[...Array(12)].map((_,i)=>[`${('0'+(i+1)).slice(-2)}/${y}`,'','','','',''])]);ws['!cols']=[10,16,16,16,16,16].map(w=>({wch:w}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'DoanhThu');X.writeFile(wb,'mau-doanh-thu-kenh-ngoai.xlsx')}catch(e){toast(e.message)}};
     $('#tr_ok',m).onclick=async e=>{const b=e.currentTarget;if(!Object.keys(ch).length){close();return}b.disabled=true;try{await taxRevSave({m:ch});close();toast('Đã lưu doanh thu kênh ngoài phần mềm');done()}catch(er){toast(er.message);b.disabled=false}};
