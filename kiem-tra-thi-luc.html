@@ -136,6 +136,7 @@ footer .slogan{color:#fff;font-weight:600;letter-spacing:.02em}
 /* Form đặt lịch / đăng ký (tùy trang) */
 .form-box{margin:24px 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#f7fcfe}
 .form-box h2{margin-top:0}
+.form-box .ey-noi{display:flex;gap:8px;margin:0 0 10px}.form-box .ey-noi label{flex:1;display:flex;align-items:center;gap:6px;padding:11px 10px;border:1px solid #c7e0e7;border-radius:10px;background:#fff;font-size:14px;font-weight:600;cursor:pointer}.form-box .ey-noi label:has(input:checked){border-color:#2f6f73;background:#e6f1f3}.form-box .ey-noi input{width:auto;margin:0;accent-color:#2f6f73}
 .form-box .ey-hang{display:flex;gap:10px}.form-box .ey-hang>*{flex:1;min-width:0}.form-box select{width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid #c7e0e7;border-radius:10px;font:inherit;background:#fff;color:inherit}
 .form-box input{width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid #c7e0e7;border-radius:10px;font:inherit}
 .form-box button{width:100%;padding:13px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
@@ -324,8 +325,10 @@ a.the:hover{box-shadow:0 8px 24px rgba(7,58,60,.12);transform:translateY(-2px)}
 <section class="form-box" id="dat-lich">
   <h2>Đặt lịch kiểm tra thị lực</h2>
   <form id="eyForm" novalidate>
+  <div class="ey-noi" role="radiogroup" aria-label="Nơi kiểm tra"><label><input type="radio" name="Nơi" value="Tại cửa hàng" checked> 🏪 Kiểm tra tại cửa hàng</label><label><input type="radio" name="Nơi" value="Tại nhà"> 🏠 Kiểm tra tại nhà</label></div>
   <input type="text" name="Họ và Tên" placeholder="Họ và tên *" autocomplete="name">
   <input type="tel" name="Số điện thoại" placeholder="Số điện thoại *" inputmode="tel" autocomplete="tel">
+  <input type="text" name="Địa chỉ" placeholder="Địa chỉ kiểm tra tại nhà *" autocomplete="street-address" maxlength="200" hidden>
   <div class="ey-hang"><input type="date" name="Ngày" aria-label="Ngày hẹn"><select name="Giờ" aria-label="Khung giờ"><option value="">Chọn giờ *</option></select></div>
   <select name="Ưu đãi" aria-label="Chọn ưu đãi"><option value="">Chọn ưu đãi (không bắt buộc)</option><option value="Ưu đãi: Đo mắt miễn phí">1. Đo mắt miễn phí</option><option value="Ưu đãi: Mua gọng nhận tròng 0₫">2. Mua gọng nhận tròng 0₫</option><option value="Ưu đãi: Mua tròng nhận gọng 0₫">3. Mua tròng nhận gọng 0₫</option><option value="Ưu đãi: Mang gọng đến thay tròng">4. Mang gọng đến thay tròng</option><option value="Ưu đãi: Đổi gọng cũ lấy gọng mới">5. Đổi gọng cũ lấy gọng mới</option></select>
   <p class="ghi-chu">Miễn phí · 08:30 – 21:30 hằng ngày · Hotline 0967 190 005</p>
@@ -337,14 +340,14 @@ a.the:hover{box-shadow:0 8px 24px rgba(7,58,60,.12);transform:translateY(-2px)}
 (function(){var f=document.getElementById('eyForm'),b=document.getElementById('eyBtn'),ok=document.getElementById('eyOk'),N=f.elements['Ngày'],G=f.elements['Giờ'];
 function td(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
 function gio(){var now=new Date(),h='<option value="">Chọn giờ *</option>',c=0;for(var t=510;t<=1260;t+=30){if(N.value===td()&&t<now.getHours()*60+now.getMinutes()+30)continue;var x=('0'+Math.floor(t/60)).slice(-2)+':'+('0'+t%60).slice(-2);h+='<option>'+x+'</option>';c++}if(!c)h='<option value="">Hôm nay đã hết giờ – chọn ngày khác</option>';G.innerHTML=h}
-N.min=td();N.value=td();gio();N.addEventListener('change',gio);
+N.min=td();N.value=td();gio();N.addEventListener('change',gio);var DC=f.elements['Địa chỉ'];f.querySelectorAll('input[name="Nơi"]').forEach(function(r){r.addEventListener('change',function(){var nha=f.querySelector('input[name="Nơi"]:checked').value==='Tại nhà';DC.hidden=!nha;if(nha)DC.focus();else DC.style.borderColor='';b.textContent=nha?'ĐẶT LỊCH KIỂM TRA TẠI NHÀ':'ĐẶT LỊCH NGAY'})});
 f.addEventListener('submit',function(e){e.preventDefault();
  var v=function(n){return (f.elements[n].value||'').trim()},sdt=v('Số điện thoại').replace(/[\s.]/g,''),bad=0;
- [['Họ và Tên',!!v('Họ và Tên')],['Số điện thoại',/^0\d{9}$/.test(sdt)],['Ngày',!!v('Ngày')],['Giờ',!!v('Giờ')]].forEach(function(x){f.elements[x[0]].style.borderColor=x[1]?'':'#d9534f';if(!x[1])bad++});
+ var nha=f.querySelector('input[name="Nơi"]:checked').value==='Tại nhà';[['Họ và Tên',!!v('Họ và Tên')],['Số điện thoại',/^0\d{9}$/.test(sdt)],['Địa chỉ',!nha||v('Địa chỉ').length>=5],['Ngày',!!v('Ngày')],['Giờ',!!v('Giờ')]].forEach(function(x){f.elements[x[0]].style.borderColor=x[1]?'':'#d9534f';if(!x[1])bad++});
  if(bad)return;b.disabled=true;b.textContent='Đang gửi...';
  var ngay=v('Ngày').split('-').reverse().join('/'),d=new FormData();
- d.append('Họ và Tên',v('Họ và Tên'));d.append('Số điện thoại',sdt);d.append('Loại','Đặt lịch đo mắt');
- d.append('Sản phẩm','Đặt lịch đo mắt | '+ngay+' | '+v('Giờ'));d.append('Ngày hẹn',ngay);d.append('Khung giờ',v('Giờ'));d.append('Ghi chú','Kiểm tra thị lực toàn phần'+(v('Ưu đãi')?' | '+v('Ưu đãi'):''));d.append('Trang',location.pathname);
+ d.append('Họ và Tên',v('Họ và Tên'));d.append('Số điện thoại',sdt);d.append('Loại',nha?'Đặt lịch đo mắt tại nhà':'Đặt lịch đo mắt');
+ d.append('Sản phẩm',(nha?'Kiểm tra thị lực tại nhà':'Kiểm tra thị lực tại cửa hàng')+' | '+ngay+' | '+v('Giờ'));if(nha)d.append('Địa chỉ',v('Địa chỉ'));d.append('Ngày hẹn',ngay);d.append('Khung giờ',v('Giờ'));d.append('Ghi chú','Kiểm tra thị lực toàn phần – '+(nha?'TẠI NHÀ: '+v('Địa chỉ'):'Tại cửa hàng')+(v('Ưu đãi')?' | '+v('Ưu đãi'):''));d.append('Trang',location.pathname);
  fetch('https://script.google.com/macros/s/AKfycbzH09BIb6hqDNC4rrf_dAWyANwMfC21IVy41EA3w9cqNdV43aNQfWpQtPZ3RB4Uqp8/exec',{method:'POST',mode:'no-cors',body:d})
  .then(function(){if(window.fbq)fbq('track','Lead');ok.textContent='✅ Đặt lịch thành công: '+ngay+', '+v('Giờ')+'. EYEMEDI sẽ gọi xác nhận lịch hẹn sớm nhất.';ok.style.display='block';f.style.display='none';})
  .catch(function(){b.disabled=false;b.textContent='THỬ LẠI';});});})();
