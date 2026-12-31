@@ -143,7 +143,7 @@ function bookHtml(b,h,label,max){
     <h3>${b.title}</h3><div class="c">Kỳ kê khai: ${E(label)}</div><div class="r"><i>Đơn vị tính: đồng</i></div>
     <div class="tbl-wrap"><table><thead><tr>${top}</tr>${b.sub?`<tr>${b.sub.map(x=>`<th>${x}</th>`).join('')}</tr>`:''}<tr class="lt">${b.letters.map(x=>`<th>${x}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(r=>`<tr class="${r.t}">${r.c.map((v,i)=>`<td${num.has(i)?' class="r num"':''}>${N(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    ${cut?`<div class="small muted" style="margin-top:8px">Đang xem ${max} trên ${b.rows.length.toLocaleString('vi-VN')} dòng. Bản in và file Excel có đủ.</div>`:`<div class="txs"><div>Ngày … tháng … năm ……</div><b>NGƯỜI ĐẠI DIỆN HỘ KINH DOANH/<br>CÁ NHÂN KINH DOANH</b><div><i>(Ký, ghi rõ họ tên, đóng dấu nếu có)</i></div><div class="gap"></div><b>${E(h.rep)}</b></div>`}</div>`}
+    ${cut?`<div class="small muted" style="margin-top:8px">Đang xem ${max} trên ${b.rows.length.toLocaleString('vi-VN')} dòng. Bản in, PDF và Excel có đủ. <button type="button" class="btn sm" id="txAll">Xem tất cả</button></div>`:`<div class="txs"><div>Ngày … tháng … năm ……</div><b>NGƯỜI ĐẠI DIỆN HỘ KINH DOANH/<br>CÁ NHÂN KINH DOANH</b><div><i>(Ký, ghi rõ họ tên, đóng dấu nếu có)</i></div><div class="gap"></div><b>${E(h.rep)}</b></div>`}</div>`}
 function bookSheet(X,b,h,label){
   const n=b.letters.length,pad=(a,l)=>{const r=a.slice();while(r.length<l)r.push('');return r},aoa=[],mg=[];
   const mid=Math.max(1,n-(n>5?4:n>3?1:1));headLines(h,b,label).forEach(x=>{const r=pad([x[0]],n);r[mid]=x[1];aoa.push(r);if(mid>1)mg.push({s:{r:aoa.length-1,c:0},e:{r:aoa.length-1,c:mid-1}})});
@@ -156,11 +156,30 @@ function bookSheet(X,b,h,label){
   Object.keys(ws).forEach(a=>{if(a[0]!=='!'&&ws[a].t==='n')ws[a].z='#,##0'});return ws}
 function workbook(X,R,h){const wb=X.utils.book_new();R.books.forEach(b=>X.utils.book_append_sheet(wb,bookSheet(X,b,h,R.P.label),b.id+'-HKD'));return wb}
 
+/* PDF: mọi sổ của kỳ trong 1 file, mỗi sổ sang trang mới, S2d nằm ngang. J = window.jspdf.jsPDF đã gắn autoTable, font = {n,b} base64 */
+async function pdf(J,R,h,font,say){
+  const doc=new J({unit:'mm',format:'a4',orientation:R.books[0].id==='S2d'?'l':'p',compress:true}),F='BVP',M=12;
+  [['n','normal'],['b','bold']].forEach(([k,s])=>{doc.addFileToVFS(F+k+'.ttf',font[k]);doc.addFont(F+k+'.ttf',F,s)});
+  const T=(s,x,y,o)=>doc.text(String(s).normalize('NFC'),x,y,o),f=(s,z)=>{doc.setFont(F,s);doc.setFontSize(z)};
+  for(let k=0;k<R.books.length;k++){const b=R.books[k],wide=b.id==='S2d';say&&say(`Đang tạo ${b.id}…`);await new Promise(r=>setTimeout(r,20));
+    if(k)doc.addPage('a4',wide?'l':'p');const p0=doc.getNumberOfPages(),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),usable=W-2*M;let y=M+3;
+    f('normal',9);const L=headLines(h,b,R.P.label);let yl=y,yr=y;L.forEach(x=>{const t=doc.splitTextToSize(x[0].normalize('NFC'),usable*.6);doc.text(t,M,yl);yl+=t.length*4.6;if(x[1]){T(x[1],W-M-36,yr,{align:'center'});yr+=4.6}});
+    y=Math.max(yl,yr)+5;f('bold',13);T(b.title,W/2,y,{align:'center'});f('normal',9);T('Kỳ kê khai: '+R.P.label,W/2,y+5.5,{align:'center'});T('Đơn vị tính: đồng',W-M,y+10,{align:'right'});
+    let c=0;const top=b.top.map(x=>x.span?{content:x.h,colSpan:x.span}:{content:x.h,rowSpan:b.sub?2:1}),sw=b.w.reduce((a,x)=>a+x,0),cs={};b.w.forEach((w,i)=>{cs[i]={cellWidth:usable*w/sw,halign:b.num.includes(i)?'right':'left'}});
+    const cell=v=>typeof v==='number'?v.toLocaleString('vi-VN'):String(v==null?'':v).normalize('NFC');
+    doc.autoTable({startY:y+12,margin:{left:M,right:M,top:M,bottom:M+4},theme:'grid',rowPageBreak:'avoid',head:[top,...(b.sub?[b.sub]:[]),b.letters],body:b.rows.map(r=>r.c.map(cell)),columnStyles:cs,
+      styles:{font:F,fontStyle:'normal',fontSize:wide?7:8.5,cellPadding:wide?1:1.4,lineColor:40,lineWidth:.15,textColor:0,overflow:'linebreak',valign:'top'},headStyles:{fillColor:[238,242,243],textColor:0,fontStyle:'bold',halign:'center',valign:'middle'},
+      didParseCell:d=>{if(d.section==='body'){const t=b.rows[d.row.index].t;if(t!=='row')d.cell.styles.fontStyle='bold';if(t==='grp')d.cell.styles.fillColor=[246,248,248]}else if(d.row.index===(b.sub?2:1))d.cell.styles.fontStyle='normal'}});
+    let e=doc.lastAutoTable.finalY+9;if(e+38>H-M){doc.addPage('a4',wide?'l':'p');e=M+6}
+    const X=W-M-38;f('normal',9);T('Ngày … tháng … năm ……',X,e,{align:'center'});f('bold',9);T('NGƯỜI ĐẠI DIỆN HỘ KINH DOANH/',X,e+5,{align:'center'});T('CÁ NHÂN KINH DOANH',X,e+9.5,{align:'center'});f('normal',8);T('(Ký, ghi rõ họ tên, đóng dấu nếu có)',X,e+14,{align:'center'});f('bold',9);if(h.rep)T(h.rep,X,e+36,{align:'center'});
+    const p1=doc.getNumberOfPages();f('normal',8);for(let i=p0;i<=p1;i++){doc.setPage(i);T(`${b.id}-HKD · Trang ${i-p0+1}/${p1-p0+1}`,W/2,H-6,{align:'center'})}}
+  return doc}
+
 const CSS=`.taxdoc{font-size:13px}.taxdoc .txh{display:flex;justify-content:space-between;gap:16px;line-height:1.6}.taxdoc .c{text-align:center}.taxdoc .r{text-align:right}.taxdoc h3{text-align:center;margin:16px 0 2px;font-size:16px}
 .taxdoc table{width:100%;border-collapse:collapse;margin-top:6px}.taxdoc th,.taxdoc td{border:1px solid var(--line);padding:5px 7px;vertical-align:top}.taxdoc th{text-align:center;white-space:normal}.taxdoc .lt th{font-weight:400;font-style:italic}.taxdoc td.num{white-space:nowrap}
 .taxdoc tr.grp td,.taxdoc tr.sum td{font-weight:600}.taxdoc tr.grp td{background:var(--surface-2)}.taxdoc .txs{margin:18px 0 0 auto;width:300px;max-width:100%;text-align:center;line-height:1.6}.taxdoc .gap{height:60px}
 .txf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.txt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.txt>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.txt>div.on{border-color:var(--accent);background:var(--accent-soft)}
 @media (max-width:700px){.txt{grid-template-columns:1fr}.taxdoc .txh{flex-direction:column;gap:6px}.taxdoc .txh .c{text-align:left}}
 @media print{body.printing #prOut .taxdoc{padding:6mm;font-size:11.5px}body.printing #prOut .taxdoc.wide{font-size:9px}body.printing #prOut .taxdoc .txh{flex-direction:row}body.printing #prOut .taxdoc .tbl-wrap{overflow:visible}body.printing #prOut .taxdoc th,body.printing #prOut .taxdoc td{border:1px solid #000!important;background:none!important}body.printing #prOut .taxdoc .txs{break-inside:avoid}}`;
-window.SoThue={calc,remind,dstr,bookHtml,workbook,TIERS,RATE,CSS,pct,tierOf};
+window.SoThue={calc,pdf,remind,dstr,bookHtml,workbook,TIERS,RATE,CSS,pct,tierOf};
 })();
