@@ -3933,9 +3933,9 @@ async function taxReadFile(f){
 /* Bảng nhập theo tháng và kênh. File hoặc Sheet chỉ điền vào bảng, bấm Lưu mới ghi */
 function taxRevForm(T,year,done){
   const chs=Object.keys(T.CH),Y=new Date().getFullYear(),mk=(y,i)=>y+'-'+('0'+i).slice(-2),ch={},cur=(k,c)=>ch[k]&&c in ch[k]?ch[k][c]:((TAXR.m[k]||{})[c]||0),set=(k,c,v)=>{(ch[k]=ch[k]||{})[c]=Math.max(0,Math.round(v))};
-  const pos=(k,c)=>S.orders.filter(o=>o.status==='done'&&o.channel===c&&dayKey(o.doneAt||o.date).slice(0,7)===k).reduce((a,o)=>a+o.total,0);
+  const pos=(k,c)=>S.orders.filter(o=>o.status==='done'&&o.channel===(T.CH[c].pos||c)&&dayKey(o.doneAt||o.date).slice(0,7)===k).reduce((a,o)=>a+o.total,0);
   modal(`<h2>Doanh thu Shopee, TikTok, Amazon, Affiliate</h2>
-    <div class="small muted">Chỉ nhập doanh thu <b>chưa lên đơn trong phần mềm</b>, tính bằng đồng, là tiền khách trả trước khi sàn trừ phí. Đơn đã có trong phần mềm thì không nhập lại.${taxShared()?'':' <b>Máy chủ chưa cập nhật nên số liệu tạm lưu trên máy này.</b>'}</div>
+    <div class="small muted">Chỉ nhập doanh thu <b>chưa lên đơn trong phần mềm</b>, tính bằng đồng, là tiền khách trả trước khi sàn trừ phí. Đơn đã có trong phần mềm thì không nhập lại, kể cả đơn chọn kênh ${esc(CHANNELS.ctv)}: tháng nào đã có, số hiện ngay dưới ô.${taxShared()?'':' <b>Máy chủ chưa cập nhật nên số liệu tạm lưu trên máy này.</b>'}</div>
     <div class="grid2" style="gap:8px;margin-top:10px"><label class="f">Năm<select id="tr_y">${[...Array(5)].map((_,i)=>`<option${Y-i===year?' selected':''}>${Y-i}</option>`).join('')}</select></label>
       <label class="f">Nhập từ file: kênh (khi file không ghi kênh)<select id="tr_ch"><option value="">Tự nhận theo file</option>${chs.map(c=>`<option value="${c}">${T.CH[c].name}</option>`).join('')}</select></label></div>
     <label class="f">Chọn file Excel, CSV hoặc zip<input type="file" id="tr_f" accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt,.zip"></label>

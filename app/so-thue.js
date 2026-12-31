@@ -21,8 +21,8 @@ function costKey(cat){const c=plain(cat);
   if(/lai vay|tra lai|tien lai/.test(c))return 'đ';
   if(/mat bang|thue nha|dien|nuoc|internet|quang cao|marketing|van chuyen|sua chua/.test(c))return 'd';
   return 'e'}
-/* Kênh bán ngoài phần mềm. Affiliate là hoa hồng tiếp thị nên tính theo nhóm dịch vụ, các kênh khác là bán hàng hóa */
-const CH={shopee:{name:'Shopee',k:'hang',re:/shopee/},tiktok:{name:'TikTok',k:'hang',re:/tik ?tok/},amazon:{name:'Amazon',k:'hang',re:/amazon/},affiliate:{name:'Affiliate',k:'dv',re:/affil|tiep thi lien ket/},khac:{name:'Kênh khác',k:'hang',re:/^(kenh )?khac$/}};
+/* Kênh bán ngoài phần mềm, đều là bán hàng hóa. Affiliate = tiền bán qua cộng tác viên (chủ hộ xác nhận 31/12/2026), cùng kênh "ctv" của đơn trong phần mềm (pos) */
+const CH={shopee:{name:'Shopee',k:'hang',re:/shopee/},tiktok:{name:'TikTok',k:'hang',re:/tik ?tok/},amazon:{name:'Amazon',k:'hang',re:/amazon/},affiliate:{name:'Affiliate (CTV)',k:'hang',pos:'ctv',re:/affil|tiep thi lien ket|(^|[^a-z])ctv([^a-z]|$)|cong tac vien/},khac:{name:'Kênh khác',k:'hang',re:/^(kenh )?khac$/}};
 const chOf=s=>{const n=plain(s);return Object.keys(CH).find(k=>CH[k].re.test(n))||''};
 /* m = {'2026-12':{shopee:…}} -> đơn giả ghi vào ngày cuối tháng (tháng đang chạy: hôm nay) */
 const extOrders=(m,now)=>Object.keys(m||{}).sort().flatMap(k=>{const [y,mo]=k.split('-').map(Number),t=Math.min(+new Date(y,mo,0,12),now);if(+new Date(y,mo-1,1)>now)return [];
@@ -47,7 +47,7 @@ function parseRev(rows,opt){
   for(let hi=0;hi<Math.min(rows.length,20);hi++){
     const h=(rows[hi]||[]).map(v=>plain(cell(v))),find=(...rs)=>{for(const re of rs){const i=h.findIndex(x=>x&&re.test(x));if(i>=0)return i}return -1};
     const di=find(/^thang\b|^month$|^ky$/,/ngay dat|order creat|created time|ngay tao/,H);if(di<0)continue;const isM=/^(thang|month|ky)\b/.test(h[di]);
-    const cols=h.map((x,i)=>i!==di&&x.length<40&&!/phi|thue|fee|tax|ma don|so don/.test(x)?[i,chOf(x)]:[i,'']).filter(x=>x[1]);
+    const cols=h.map((x,i)=>i!==di&&x.length<40&&!/phi|thue|fee|tax|ma don|so don|hoa hong|commission|^(ten|ma|sdt|so dien thoai|link|email) /.test(x)&&(isM||!/^(ctv|cong tac vien|affiliate)$/.test(x))?[i,chOf(x)]:[i,'']).filter(x=>x[1]);
     const ci=find(/^kenh|^san$|^san tmdt|^san thuong mai|^nguon|channel|platform|nen tang/),wide=cols.length>0&&ci<0;
     const ai=find(/^doanh thu/,/doanh thu|revenue/,/tong gia tri don hang|order amount|tong thanh toan|tong tien|thanh tien/,/so tien|^tong( cong)?$|amount|total/);
     if(!wide&&ai<0)continue;
