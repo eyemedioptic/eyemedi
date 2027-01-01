@@ -3942,9 +3942,10 @@ function viewReports(el){
   $('#rrSel',el).onchange=e=>{if(e.target.value){repRange=e.target.value;viewReports(el)}};
   const r1=$('#rpD1',el),r2=$('#rpD2',el);r1&&(r1.onchange=()=>{if(r1.value){repD1=r1.value;viewReports(el)}});r2&&(r2.onchange=()=>{if(r2.value){repD2=r2.value;viewReports(el)}});
 }
-/* ============ Sổ báo cáo thuế hộ kinh doanh (CHỈ Admin) ============
-   Mẫu sổ và cách tính ở so-thue.js. Lấy đủ đơn, lịch sử kho, sổ quỹ qua posDataExport vì posLoad chỉ trả phần mới nhất. */
-const taxOk=()=>!SERVER||dataAdmin();
+/* ============ Sổ báo cáo thuế hộ kinh doanh (Admin, hoặc nhân viên được cấp quyền so_thue) ============
+   Mẫu sổ và cách tính ở so-thue.js. Lấy đủ đơn, lịch sử kho, sổ quỹ qua posTaxData (máy chủ cũ: posDataExport) vì posLoad chỉ trả phần mới nhất. */
+let TAXP_SRV=false;
+const taxOk=()=>!SERVER||dataAdmin()||(TAXP_SRV&&can('so_thue'));
 let TAX_LIB=null,TAX=null,taxQ=null;
 function loadSoThue(){return TAX_LIB||(TAX_LIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='so-thue.js?v=4';s.onload=()=>{const c=document.createElement('style');c.textContent=window.SoThue.CSS;document.head.appendChild(c);ok(window.SoThue)};s.onerror=()=>{TAX_LIB=null;s.remove();no(new Error('Không tải được mục Sổ báo cáo thuế, kiểm tra mạng rồi thử lại'))};document.head.appendChild(s)}))}
 /* Thư viện và font tạo PDF (jsPDF 4.2.1 + autoTable 5, Be Vietnam Pro), chỉ tải khi bấm Tải PDF */
@@ -3956,13 +3957,15 @@ function loadPdf(){return PDF_LIB||(PDF_LIB=(async()=>{
   const [n,b]=await Promise.all(['Regular','Bold'].map(w=>b64('font/BeVietnamPro-'+w+'.ttf')));return {J:window.jspdf.jsPDF,font:{n,b}}})().catch(e=>{PDF_LIB=null;throw e}))}
 async function taxData(say){
   if(!SERVER)return {orders:S.orders,log:S.stockLog,cash:S.cash||[],funds:fundsNow(),products:S.products,at:Date.now()};
+  if(TAXP_SRV){const get=async(t,lb)=>{const out=[];let from=2;do{const d=await api('posTaxData',{tab:t,from});d.rows.forEach(r=>out.push(r));from=d.next;say(`Đang lấy ${lb}: ${out.length.toLocaleString('vi-VN')} dòng…`)}while(from);return out};
+    return {orders:await get('PosDon','đơn hàng'),log:await get('PosKho','lịch sử kho'),cash:await get('PosQuy','sổ quỹ'),funds:await get('fund','quỹ'),products:S.products,at:Date.now()}}
   const tab=async(t,lb)=>{const out=[];let from=2;do{const d=await api('posDataExport',{tab:t,from});d.rows.forEach(r=>{const o={};d.head.forEach((h,i)=>o[h]=r[i]);out.push(o)});from=d.next;say(`Đang lấy ${lb}: ${out.length.toLocaleString('vi-VN')} dòng…`)}while(from);return out};
   const orders=(await tab('PosDon','đơn hàng')).map(r=>dtJson(r.json)).filter(Boolean);
   const log=(await tab('PosKho','lịch sử kho')).map(x=>({id:x.id,date:Number(x.created_at),pid:x.product_id,qty:Number(x.qty)||0,type:x.type,note:x.note,branch:x.branch}));
   const cash=(await tab('PosQuy','sổ quỹ')).map(x=>({code:x.code,date:Number(x.date),type:x.type,fund:x.fund,category:x.category,amount:Number(x.amount)||0,note:x.note,status:x.status,branch:x.branch}));
   return {orders,log,cash,funds:(await api('posCashList')).funds,products:S.products,at:Date.now()};
 }
-/* Nhắc hạn khai báo thuế trên Tổng quan. posLoad chỉ trả 3.000 đơn mới nhất, nên khi chạm mức đó thì lấy đủ đơn mỗi ngày 1 lần. "Đã khai báo" lưu trên máy này. */
+/* Nhắc hạn khai báo thuế trên Tổng quan. posLoad chỉ trả 3.000 đơn mới nhất, nên khi chạm mức đó, hoặc nhân viên chỉ thấy đơn chi nhánh mình, thì lấy đủ đơn mỗi ngày 1 lần. "Đã khai báo" lưu trên máy này. */
 let TAX_REM=null;
 /* Doanh thu ngoài phần mềm (Shopee, TikTok, Amazon, Affiliate…): {m:{'2026-12':{shopee:…}},y:{'2026':…}}.
    Máy chủ có posTaxRev* (Code.gs 2026-12-31a) thì dùng chung mọi máy; chưa có thì tạm lưu trên máy này và tự đưa lên khi máy chủ cập nhật. */
@@ -3998,13 +4001,13 @@ async function taxReadFile(f){
 /* Bảng nhập theo tháng và kênh. File hoặc Sheet chỉ điền vào bảng, bấm Lưu mới ghi */
 function taxRevForm(T,year,done){
   const chs=Object.keys(T.CH),Y=new Date().getFullYear(),mk=(y,i)=>y+'-'+('0'+i).slice(-2),ch={},cur=(k,c)=>ch[k]&&c in ch[k]?ch[k][c]:((TAXR.m[k]||{})[c]||0),set=(k,c,v)=>{(ch[k]=ch[k]||{})[c]=Math.max(0,Math.round(v))};
-  const pos=(k,c)=>S.orders.filter(o=>o.status==='done'&&o.channel===(T.CH[c].pos||c)&&dayKey(o.doneAt||o.date).slice(0,7)===k).reduce((a,o)=>a+o.total,0);
+  const pos=(k,c)=>(TAX?TAX.orders:S.orders).filter(o=>o.status==='done'&&o.channel===(T.CH[c].pos||c)&&dayKey(o.doneAt||o.date).slice(0,7)===k).reduce((a,o)=>a+o.total,0);
   modal(`<h2>Doanh thu Shopee, TikTok, Amazon, Affiliate</h2>
     <div class="small muted">Chỉ nhập doanh thu <b>chưa lên đơn trong phần mềm</b>, tính bằng đồng, là tiền khách trả trước khi sàn trừ phí. Đơn đã có trong phần mềm thì không nhập lại, kể cả đơn chọn kênh ${esc(CHANNELS.ctv)}: tháng nào đã có, số hiện ngay dưới ô.${taxShared()?'':' <b>Máy chủ chưa cập nhật nên số liệu tạm lưu trên máy này.</b>'}</div>
     <div class="grid2" style="gap:8px;margin-top:10px"><label class="f">Năm<select id="tr_y">${[...Array(5)].map((_,i)=>`<option${Y-i===year?' selected':''}>${Y-i}</option>`).join('')}</select></label>
       <label class="f">Nhập từ file: kênh (khi file không ghi kênh)<select id="tr_ch"><option value="">Tự nhận theo file</option>${chs.map(c=>`<option value="${c}">${T.CH[c].name}</option>`).join('')}</select></label></div>
     <label class="f">Chọn file Excel, CSV hoặc zip<input type="file" id="tr_f" accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt,.zip"></label>
-    ${SERVER?'<label class="f">Hoặc dán link Google Sheet<span style="display:flex;gap:8px"><input id="tr_u" placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1;min-width:0"><button type="button" class="btn" id="tr_r">Đọc Sheet</button></span></label>':''}
+    ${SERVER&&can('tiem_nang')&&can('kh_sua')?'<label class="f">Hoặc dán link Google Sheet<span style="display:flex;gap:8px"><input id="tr_u" placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1;min-width:0"><button type="button" class="btn" id="tr_r">Đọc Sheet</button></span></label>':''}
     <div style="display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center" class="small"><label><input type="radio" name="tr_m" value="set" checked style="width:auto"> Thay số đang có</label><label><input type="radio" name="tr_m" value="add" style="width:auto"> Cộng thêm vào số đang có</label><button type="button" class="btn sm" id="tr_t">Tải file mẫu</button></div>
     <div id="tr_msg" class="small"></div><div id="tr_tb"></div>
     <div class="acts"><button class="btn" data-close>Thôi</button><button class="btn pri" id="tr_ok">Lưu</button></div>`,{wide:true,onMount:(m,close)=>{
@@ -4031,11 +4034,11 @@ function taxRevForm(T,year,done){
 async function taxRemind(box){
   if(!box||!taxOk()||(S.sample&&!SERVER))return;
   const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
-  let T,rev;const now=Date.now(),day=dayKey(now),Y=new Date().getFullYear();
+  let T,rev;const now=Date.now(),day=dayKey(now),Y=new Date().getFullYear(),full=SERVER&&(!dataAdmin()||S.orders.length>=3000);
   try{T=await loadSoThue();await taxRevLoad();
     if(TAX_REM&&TAX_REM.day===day)rev=TAX_REM.rev;
-    else{let D={orders:S.orders,log:[],cash:[],funds:[],products:S.products};if(SERVER&&S.orders.length>=3000)D=TAX=await taxData(()=>{});
-      rev=T.calc(D,{year:Y,period:'y',scope:'all',basis:'all',method:'pct',force:0,extra:0,firstBr:firstBr()}).rev12;if(SERVER&&S.orders.length>=3000)TAX_REM={day,rev}}
+    else{let D={orders:S.orders,log:[],cash:[],funds:[],products:S.products};if(full)D=TAX=await taxData(()=>{});
+      rev=T.calc(D,{year:Y,period:'y',scope:'all',basis:'all',method:'pct',force:0,extra:0,firstBr:firstBr()}).rev12;if(full)TAX_REM={day,rev}}
   }catch(e){return}
   if(!box.isConnected)return;
   rev+=T.calc({orders:[],log:[],cash:[],funds:[],products:[]},{year:Y,period:'y',scope:'all',basis:'all',force:0,ext:TAXR.m,firstBr:firstBr()}).rev12+(Number(TAXR.y[Y]||TAXR.y[Y-1])||0);
@@ -4048,7 +4051,7 @@ async function taxRemind(box){
 }
 let TAX_GO=null;
 async function viewTax(el){
-  if(!taxOk()){el.innerHTML='<div class="empty">Chỉ Admin xem được sổ báo cáo thuế.</div>';return}
+  if(!taxOk()){el.innerHTML='<div class="empty">Bạn chưa được cấp quyền xem Sổ báo cáo thuế. Nhờ Admin cấp ở mục Nhân viên.</div>';return}
   el.innerHTML='<div class="head"><h1>Sổ báo cáo thuế</h1></div><div class="empty" id="txLoad">Đang tải dữ liệu…</div>';
   let T;try{T=await loadSoThue();if(!TAX||!SERVER||Date.now()-TAX.at>300000)TAX=await taxData(s=>{const b=$('#txLoad',el);if(b)b.textContent=s});await taxRevLoad(true)}
   catch(e){const b=$('#txLoad',el);if(b)b.textContent=e.message;return}
@@ -4069,7 +4072,7 @@ function drawTax(el,T){
   const st=(l,v,d)=>`<div class="card stat"><div class="lb">${l}</div><div class="v num">${v}</div>${d?`<div class="d muted">${d}</div>`:''}</div>`;
   const pitSum=R.pit.hang+R.pit.dv,cut30=R.tier===2&&(q.year===2026||q.year===2027);
   const notes=[];
-  if(!a.mst||!a.hkd)notes.push('Chưa có tên hộ kinh doanh hoặc mã số thuế. Bấm "Thông tin hộ kinh doanh" để điền.');
+  if(!a.mst||!a.hkd)notes.push('Chưa có tên hộ kinh doanh hoặc mã số thuế. '+(can('quan_tri')?'Bấm "Thông tin hộ kinh doanh" để điền.':'Nhờ Admin điền trong mục này.'));
   if(R.first>R.W.from+31*86400000)notes.push(`Đơn đầu tiên trong phần mềm là ngày ${fmtDate(R.first)}, nên doanh thu 12 tháng có thể thiếu. Nhập phần còn thiếu vào ô "Doanh thu trước khi dùng phần mềm".`);
   if(q.year<=2026&&R.tier===2&&!R.income&&R.rev12>3e9)notes.push('Năm 2026, hộ trên 3 tỷ phải tính thuế TNCN theo thu nhập. Mốc 10 tỷ áp dụng từ năm 2027. Với năm này nên chọn "Theo thu nhập".');
   if(!R.canPit&&!R.income&&R.tier===2)notes.push('Thuế TNCN tính trên doanh thu chung của các chi nhánh. Chọn "Tất cả chi nhánh" để xem số thuế.');
@@ -4078,7 +4081,7 @@ function drawTax(el,T){
   if(R.ext12)notes.push('Phải cộng doanh thu mọi kênh để xét mốc. Shopee, TikTok thường đã khấu trừ và nộp thay thuế; số thuế ở đây chưa trừ khoản đó, kế toán đối chiếu khi khai.');
   if(R.income&&R.extP)notes.push('Doanh thu kênh ngoài chỉ vào sổ doanh thu. Giá vốn, tồn kho và tiền của các đơn này chưa có trong S2c, S2d, S2e.');
   if(R.gone)notes.push(`${R.gone} dòng kho của sản phẩm đã xóa không đưa vào sổ S2d.`);
-  el.innerHTML=`<div class="head"><h1>Sổ báo cáo thuế</h1><span class="grow"></span><button class="btn" id="txRe">Tải lại dữ liệu</button><button class="btn" id="txInfo">Thông tin hộ kinh doanh</button><button class="btn" id="txPr">In sổ này</button><button class="btn" id="txXl">Tải Excel</button><button class="btn pri" id="txPdf">Tải PDF</button></div>
+  el.innerHTML=`<div class="head"><h1>Sổ báo cáo thuế</h1><span class="grow"></span><button class="btn" id="txRe">Tải lại dữ liệu</button>${can('quan_tri')?'<button class="btn" id="txInfo">Thông tin hộ kinh doanh</button>':''}<button class="btn" id="txPr">In sổ này</button><button class="btn" id="txXl">Tải Excel</button><button class="btn pri" id="txPdf">Tải PDF</button></div>
   <div class="card"><div class="txf">
     <label class="f">Năm<select data-q="year">${opt(years,q.year)}</select></label>
     <label class="f">Kỳ ghi sổ<select data-q="period">${opt(periods,q.period)}</select></label>
@@ -4098,7 +4101,7 @@ function drawTax(el,T){
   $$('#txB .chip',el).forEach(x=>x.onclick=()=>{q.book=x.dataset.b;re()});
   $('#txEx',el).onchange=async e=>{const v=Math.max(0,parseNum(e.target.value));try{if(whole)await taxRevSave({y:{[q.year]:v}});else localStorage.setItem(ek,String(v))}catch(er){toast(er.message)}re()};
   $('#txCh',el).onclick=()=>taxRevForm(T,q.year,re);
-  $('#txRe',el).onclick=()=>{TAX=null;viewTax(el)};$('#txInfo',el).onclick=()=>wkCfgForm(()=>drawTax(el,T));
+  $('#txRe',el).onclick=()=>{TAX=null;viewTax(el)};const ti=$('#txInfo',el);ti&&(ti.onclick=()=>wkCfgForm(()=>drawTax(el,T)));
   $('#txPr',el).onclick=()=>{const d=document.createElement('div');d.innerHTML=T.bookHtml(b,h,R.P.label);printNode(d.firstElementChild)};
   const fname=`so-thue-${q.year}${q.period==='y'?'':'-'+q.period}-${q.scope==='all'?'tat-ca':q.scope}`;
   const al=$('#txAll',el);al&&(al.onclick=()=>{const d=al.closest('.taxdoc');d.outerHTML=T.bookHtml(b,h,R.P.label)});
@@ -4407,7 +4410,7 @@ const TKEY='eyemedi_pos_token';
 /* Quay về từ trang đăng nhập Facebook / Threads (nút trong Hộp thư › Nối kênh): giữ code + state, làm sạch địa chỉ */
 (()=>{try{const q=new URLSearchParams(location.search);if(q.get('state')&&(q.get('code')||q.get('error'))){sessionStorage.setItem('ibx_oa',JSON.stringify({code:q.get('code')||'',state:q.get('state'),error:q.get('error_description')||q.get('error')||''}));history.replaceState(null,'',location.pathname+'#hop-thu')}}catch(_){}})();
 const permSort=a=>{const k=Object.keys(PERM_LABEL);return a.slice().sort((x,y)=>(k.indexOf(x)+1||99)-(k.indexOf(y)+1||99))};
-const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',soi_bong:'Luyện soi bóng đồng tử',tiem_nang:'Xem, chăm sóc Khách tiềm năng',cong_tac_vien:'Cộng tác viên (xem, thêm, sửa, hoa hồng)',hop_thu:'Chát đa kênh: form web, chatbot, tin nhắn Facebook, Instagram, Threads',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
+const PERM_LABEL={ban_hang:'Bán hàng, tạo đơn',don_tat_ca:'Xem đơn của mọi nhân viên',xu_ly_don:'Xác nhận, giao, hủy đơn',san_pham:'Thêm, sửa, xóa sản phẩm',kho:'Nhập hàng, chỉnh kho',khach_hang:'Khách hàng (xem, thêm mới)',kh_sua:'Sửa thông tin khách hàng, nhập khách từ file',kh_xoa:'Xóa khách hàng',kh_tai:'Tải danh sách khách hàng',kien_thuc:'Xem Kiến thức khúc xạ',soi_bong:'Luyện soi bóng đồng tử',tiem_nang:'Xem, chăm sóc Khách tiềm năng',cong_tac_vien:'Cộng tác viên (xem, thêm, sửa, hoa hồng)',hop_thu:'Chát đa kênh: form web, chatbot, tin nhắn Facebook, Instagram, Threads',lich_lam:'Lịch làm việc (đăng ký giờ trực)',bao_cao:'Xem báo cáo doanh thu',so_thue:'Sổ báo cáo thuế (xem, nhập doanh thu, tải; số liệu mọi chi nhánh)',moi_chi_nhanh:'Làm việc ở mọi chi nhánh',so_quy:'Sổ quỹ: phiếu thu, phiếu chi, số dư',quan_tri:'Tạo chi nhánh, tạo, duyệt và cấp quyền nhân viên (chỉ Admin)'};
 const ROLE_LABEL={admin:'Admin',quan_ly:'Quản lý',ban_hang:'Nhân viên bán hàng',kho:'Nhân viên kho'};
 const NV_STATUS={pending:['Chờ duyệt','warn'],active:['Đang hoạt động','good'],locked:['Đã khóa','bad']};
 const tok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
@@ -4462,7 +4465,7 @@ async function autoImportWeb(){
 async function boot(){
   const API_URL=window.POS_API||window.CTV_API,hasApi=API_URL&&/^https?:/.test(API_URL);
   if(hasApi){
-    try{const pg=await api('posPing');PING_BR=pg.branches||[];PERMS_ALL=pg.perms||[];BOX_SRV=!!pg.boxUnit;DATA_SRV=!!pg.dataTools;DEP_SRV=!!pg.deposit;TAXR_SRV=!!pg.taxRev;SERVER=true}
+    try{const pg=await api('posPing');PING_BR=pg.branches||[];PERMS_ALL=pg.perms||[];BOX_SRV=!!pg.boxUnit;DATA_SRV=!!pg.dataTools;DEP_SRV=!!pg.deposit;TAXR_SRV=!!pg.taxRev;TAXP_SRV=!!pg.taxPerm;SERVER=true}
     catch(e){SERVER_NOTE=/không hợp lệ/i.test(e.message)?'Máy chủ chưa được cập nhật mã mới cho phần mềm bán hàng, nên phần mềm đang chạy chế độ một máy: dữ liệu chỉ lưu trên trình duyệt này.':'Chưa kết nối được máy chủ. Phần mềm đang chạy chế độ một máy: dữ liệu chỉ lưu trên trình duyệt này.'}
   }
   if(!SERVER){load();pickBranch();applyStockView();route();return}

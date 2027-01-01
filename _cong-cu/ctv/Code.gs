@@ -86,7 +86,7 @@ function folder_() {
 }
 
 /* ====================== CỔNG API ====================== */
-var POS_CODE_VERSION = '2026-12-31a';
+var POS_CODE_VERSION = '2027-01-01a';
 function doGet(e) {
   if (e && e.parameter && e.parameter.kiemtra !== undefined) return json_(posDiag_(e.parameter.ten));
   return json_({ ok: true, service: 'eyemedi-ctv', version: CONTRACT_VERSION, pos: POS_CODE_VERSION });
@@ -1363,7 +1363,7 @@ function posNextCode_() {
 }
 
 /* ---------------- API ---------------- */
-API.posPing = function () { return { pos: true, boxUnit: true, dataTools: true, deposit: true, taxRev: true, perms: POS_PERMS, roles: Object.keys(POS_ROLES), branches: posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return { id: b.id, name: b.name }; }) }; };
+API.posPing = function () { return { pos: true, boxUnit: true, dataTools: true, deposit: true, taxRev: true, taxPerm: true, perms: POS_PERMS, roles: Object.keys(POS_ROLES), branches: posBranches_().filter(function (b) { return b.active !== false; }).map(function (b) { return { id: b.id, name: b.name }; }) }; };
 
 API.posRegister = function (r) {
   var phone = normPhone_(r.phone);
@@ -2877,6 +2877,7 @@ POS_PERMS.push('cong_tac_vien');   // xem, thêm, sửa, xóa Cộng tác viên:
 POS_ROLES.quan_ly.push('cong_tac_vien'); POS_ROLES.ban_hang.push('cong_tac_vien');
 /* Chuyển đổi 1 lần: trước đây quyền Khách hàng gồm cả Cộng tác viên. Nhân viên đang có khach_hang được thêm cong_tac_vien
    để không mất quyền; sau đó Admin bỏ tích riêng nếu muốn. */
+POS_PERMS.push('so_thue');   // Sổ báo cáo thuế: số liệu chung mọi chi nhánh, mặc định tắt, Admin cấp riêng
 POS_PERMS.push('soi_bong');   // Luyện soi bóng đồng tử: Admin chọn hoặc bỏ cho từng nhân viên
 /* Chuyển đổi 1 lần: trước đây quyền Kiến thức khúc xạ gồm cả Luyện soi bóng. Nhân viên đang có kien_thuc được thêm soi_bong. */
 function posMigSoiBong_() {
@@ -3027,9 +3028,9 @@ API.posWkCfgSave = function (r) {
    Set chỉ gửi ô đã đổi, số 0 là xóa ô. */
 var POS_TAX_CH = ['shopee', 'tiktok', 'amazon', 'affiliate', 'khac'];
 function posTaxRev_() { var d = posData_('taxrev')[0] || {}; return { id: 'taxrev', m: d.m || {}, y: d.y || {} }; }
-API.posTaxRevGet = function (r) { posDataAdmin_(r); return posTaxRev_(); };
+API.posTaxRevGet = function (r) { posAuth_(r, 'so_thue'); return posTaxRev_(); };
 API.posTaxRevSet = function (r) {
-  var nv = posDataAdmin_(r), d = posTaxRev_(), m = r.m || {}, y = r.y || {};
+  var nv = posAuth_(r, 'so_thue'), d = posTaxRev_(), m = r.m || {}, y = r.y || {};
   function amt(v) { v = Math.round(Number(v)); if (!isFinite(v) || v < 0 || v > 1e13) throw new Error('Số tiền không hợp lệ'); return v; }
   Object.keys(m).forEach(function (k) {
     if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(k)) throw new Error('Tháng không hợp lệ: ' + k);
@@ -3046,6 +3047,24 @@ API.posTaxRevSet = function (r) {
   });
   posPut_('taxrev', d, nv);
   return d;
+};
+/* Số liệu cho Sổ báo cáo thuế, mọi chi nhánh. Chỉ trả các trường sổ cần, không có thông tin khách hàng; posDataExport vẫn chỉ Admin */
+API.posTaxData = function (r) {
+  posAuth_(r, 'so_thue');
+  var tab = String(r.tab || ''); if (tab === 'fund') return { rows: posFunds_().map(function (f) { return { id: f.id, name: f.name, branch: f.branch || '', opening: Number(f.opening) || 0 }; }), next: 0 };
+  if (['PosDon', 'PosKho', 'PosQuy'].indexOf(tab) < 0) throw new Error('Không có dữ liệu này');
+  var sh = posSheet_(tab), head = SHEETS[tab], lr = sh.getLastRow(), from = Math.max(2, Number(r.from) || 2), n = Math.max(0, Math.min(2000, lr - from + 1)), rows = [];
+  (n ? sh.getRange(from, 1, n, head.length).getValues() : []).forEach(function (v) {
+    var x = {}; head.forEach(function (h, j) { x[h] = v[j] === null ? '' : v[j]; });
+    if (tab === 'PosDon') {
+      var o; try { o = JSON.parse(x.json); } catch (e) { return; }
+      if (!o || o.status !== 'done') return;
+      rows.push({ id: o.id, code: o.code, date: o.date, doneAt: o.doneAt, status: o.status, channel: o.channel, branchId: o.branchId, total: o.total,
+        items: (o.items || []).map(function (i) { return { pid: i.pid, name: i.name, cat: i.cat, price: i.price, cost: i.cost, qty: i.qty }; }) });
+    } else if (tab === 'PosKho') rows.push({ id: String(x.id), date: Number(x.created_at), pid: String(x.product_id), qty: Number(x.qty) || 0, type: String(x.type), note: String(x.note), branch: String(x.branch) });
+    else rows.push({ code: String(x.code), date: Number(x.date), type: String(x.type), fund: String(x.fund), category: String(x.category), amount: Number(x.amount) || 0, note: String(x.note), status: String(x.status), branch: String(x.branch) });
+  });
+  return { rows: rows, next: from + n <= lr ? from + n : 0 };
 };
 API.posWkSign = function (r) {
   var nv = posAuth_(r, null), f0 = r.f || {}, f = {}, sid = nv.id, sname = nv.full_name;
