@@ -1,0 +1,35 @@
+TIEU_DE: Khăn lau kính chống mờ: dùng đúng cách, tác dụng được bao lâu?
+TITLE: Khăn lau kính chống mờ dùng thế nào cho đúng? | EYEMEDI
+SLUG: khan-lau-kinh-chong-mo-dung-the-nao
+TU_KHOA_CHINH: khăn lau kính chống mờ
+TU_KHOA_PHU: khăn nano chống mờ kính, khăn chống bám hơi nước, khăn lau kính chống mờ dùng được bao lâu, khăn ướt lau kính chống mờ, khăn chống mờ có hại tròng kính không
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: không
+MO_TA_SEO: Khăn lau kính chống mờ có loại ướt dùng một lần và loại khô dùng nhiều lần. Xem 5 bước lau đúng, tác dụng mấy giờ và cách tránh làm hỏng lớp phủ tròng.
+NGAY_DANG: 2027-01-01
+DOAN_MO_DAU: Khăn lau kính chống mờ để lại một màng mỏng giúp hơi nước trải đều, không đọng thành giọt. Muốn có tác dụng, kính phải sạch và khô trước khi lau. Hiệu quả chỉ tạm thời, từ vài giờ đến khoảng ba ngày tùy loại và môi trường.
+ANH_RIENG:
+anh-rieng/khan-lau-kinh-chong-mo-dung-the-nao-1.jpg | Khăn vải sợi mịn màu xanh dùng lau kính
+anh-rieng/khan-lau-kinh-chong-mo-dung-the-nao-2.jpg | Giọt nước đọng trên tròng kính làm nhìn mờ
+anh-rieng/khan-lau-kinh-chong-mo-dung-the-nao-3.jpg | Kính gọng nhựa sạch, khô đặt trên cuốn sổ
+H2_1: Hai loại khăn, hai cách dùng
+NOI_DUNG_1: <ul><li><b>Khăn ướt gói lẻ:</b> đã thấm sẵn dung dịch, chỉ dùng một lần khi còn ẩm. Một hãng tròng kính lớn công bố tác dụng tối đa 72 giờ, nhưng có nơi bán chỉ ghi 24 giờ.</li><li><b>Khăn khô tẩm chất chống mờ:</b> dùng lại nhiều lần. Số lần khác nhau theo hãng, nên xem trên bao bì.</li></ul><p>Khăn sợi mịn tặng kèm kính thường chỉ để lau bụi, dầu. Muốn chống mờ, hãy tìm dòng chữ “chống mờ” hoặc “anti-fog” trên bao bì.</p>
+H2_2: Năm bước lau cho hiệu quả
+NOI_DUNG_2: <ol><li>Rửa kính bằng nước mát với chút xà phòng dịu để trôi bụi và dầu.</li><li>Để kính khô hẳn.</li><li>Lau xoay tròn nhẹ tay cả hai mặt tròng đến khi bề mặt khô.</li><li>Thấy vệt loang thì lau thêm vài vòng bằng chính khăn đó, không hà hơi rồi chùi bằng áo.</li><li>Khăn dùng lại: cất ngay vào túi kín, không giặt trừ khi hãng cho phép.</li></ol><p>Sau đó hạn chế rửa hoặc chạm vào tròng, vì màng chống mờ sẽ trôi. Cách làm sạch hằng ngày có trong bài <a href="/cach-ve-sinh-kinh-mat-dung-cach.html">vệ sinh kính không làm trầy tròng</a>.</p>
+H2_3: Có làm hỏng lớp phủ tròng không?
+NOI_DUNG_3: <p>Loại ghi rõ dùng cho tròng chống phản quang thường an toàn. Rủi ro đến từ cách dùng: lau khi còn cát bụi, chà mạnh, hoặc lấy khăn lau xe, lau gương phòng tắm để lau kính.</p><ul><li>Thử trước ở một góc nhỏ nếu dùng nhãn lạ.</li><li>Không lau tròng đã <a href="/trong-kinh-bi-ran-lop-phu.html">rạn hoặc bong lớp phủ</a>.</li><li>Không dùng cho kính áp tròng; lau xong rửa tay trước khi chạm mắt.</li></ul><p>Kính mờ liên tục vì nghề nghiệp, bạn có thể cân nhắc <a href="/trong-kinh-chong-mo-hoi-nuoc.html">tròng có sẵn lớp chống mờ</a>. Kính mờ giữa đường thì tấp vào lề rồi lau, đừng vừa chạy xe vừa lau.</p>
+LOI_KEU_GOI: Không rõ tròng của bạn có lớp phủ gì? Mang kính đến EYEMEDI để được xem và vệ sinh đúng cách. Hotline 0967 190 005.
+HOI_1: Vì sao lau khăn chống mờ xong kính lại bị loang?
+DAP_1: Thường do kính còn dầu, còn ẩm hoặc lượng chất chống mờ quá nhiều. Hãy rửa lại, để khô rồi lau mỏng. Nếu rửa sạch vẫn loang, có thể lớp phủ tròng đã hỏng.
+HOI_2: Dùng nước rửa chén thay khăn chống mờ được không?
+DAP_2: Một màng xà phòng mỏng có thể giảm mờ trong chốc lát, nhưng dễ để lại vệt và làm cay mắt nếu chảy xuống. Nên dùng xà phòng để rửa sạch kính, còn chống mờ thì dùng sản phẩm chuyên dụng.
+HOI_3: Khăn chống mờ có dùng cho kính bơi, kính bảo hộ không?
+DAP_3: Chỉ dùng khi nhãn cho phép. Mặt trong nhiều kính bơi, kính bảo hộ đã có lớp chống mờ riêng và dễ trầy khi chà. Với kính bơi, chất còn sót lại có thể làm rát mắt khi gặp nước.
+SAN_PHAM: pk-khan-lau-a03, pk-nuoc-xit-ao, trong-phu-vang-156, kinh-bao-ho-victor, razza-sports, swallow-s12019, trong-160-x-drive, tomy-9555
+LIEN_QUAN: kinh-bi-mo-khi-deo-khau-trang | Kính bị mờ khi đeo khẩu trang; trong-kinh-chong-mo-hoi-nuoc | Tròng kính chống mờ hơi nước; cach-ve-sinh-kinh-mat-dung-cach | Cách vệ sinh kính mắt đúng cách
+LINK_TRONG_BAI: vệ sinh kính không làm trầy tròng → cach-ve-sinh-kinh-mat-dung-cach; rạn hoặc bong lớp phủ → trong-kinh-bi-ran-lop-phu; tròng có sẵn lớp chống mờ → trong-kinh-chong-mo-hoi-nuoc
+LINK_VAO_TU: kinh-bi-mo-khi-deo-khau-trang, trong-kinh-chong-mo-hoi-nuoc, deo-kinh-khi-tap-the-duc-chon-loai-nao
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/blue-denim-textile-on-black-table-rtDTC6b2-RY; ảnh 2 đã dùng ở bài kinh-can-bi-mo-mot-vung-do-dau (xem NGUON_ANH của bài đó); ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/clear-eyeglasses-with-black-frames-gw6uK7hRMsQ
+NGUON_THAM_KHAO: ZEISS – AntiFOG Wipes (https://www.zeiss.com/vision-care/int/about-us/newsroom/news-overview/2021/zeiss-antifog-wipes.html); ZEISS – Lens cleaning (https://www.zeiss.com/vision-care/int/spectacle-lenses-from-zeiss/lens-cleaning-solution-for-glasses/antifog-spray.html); Boots (https://boots.com/zeiss/zeiss-antifog-kit-and-wipes); H-E-B (https://www.heb.com/product-detail/zeiss-antifog-wipes-30-ct/4869009)

@@ -1,0 +1,35 @@
+TIEU_DE: Cặp lens cứng bỏ quên nhiều tháng: còn dùng lại được không?
+TITLE: Lens cứng để lâu không đeo: xử lý trước khi dùng | EYEMEDI
+SLUG: lens-cung-de-lau-khong-deo-co-dung-lai-duoc-khong
+TU_KHOA_CHINH: lens cứng để lâu không đeo
+TU_KHOA_PHU: lens cứng ngâm lâu ngày, cất lens cứng khô hay ướt, lens Ortho-K để lâu không đeo, bảo quản lens cứng khi nghỉ đeo, dung dịch ngâm lens cứng để lâu
+DANH_MUC: Phụ kiện mắt kính
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: có
+MO_TA_SEO: Lens cứng để lâu không đeo có dùng lại được không? Cách xử lý theo thời gian bỏ quên, nên cất khô hay cất ướt và khi nào phải đo lại mắt trước khi đeo.
+NGAY_DANG: 2027-01-01
+DOAN_MO_DAU: Lens cứng để lâu không đeo vẫn có thể dùng lại nếu không xước, mẻ, cong vênh và vẫn hợp với mắt hiện tại. Nhưng đừng lấy từ khay ra đeo ngay: phải làm sạch, ngâm lại bằng dung dịch mới và nhờ nơi theo dõi kiểm tra.
+ANH_RIENG:
+anh-rieng/lens-cung-de-lau-khong-deo-co-dung-lai-duoc-khong-1.jpg | Lens cứng để lâu không đeo: xử lý theo thời gian – minh họa do EYEMEDI thiết kế
+anh-rieng/lens-cung-de-lau-khong-deo-co-dung-lai-duoc-khong-2.jpg | Chuẩn bị khay và dung dịch mới trước khi ngâm lại lens cứng
+anh-rieng/lens-cung-de-lau-khong-deo-co-dung-lai-duoc-khong-3.jpg | Khám mắt bằng thiết bị chuyên dụng trước khi đeo lại lens cứng
+H2_1: Xử lý theo thời gian bỏ quên
+NOI_DUNG_1: <ul><li><b>Vài ngày:</b> đổ dung dịch cũ, chà, tráng, ngâm lại đủ giờ theo nhãn. Có loại yêu cầu ít nhất 4 giờ.</li><li><b>Hơn một tuần:</b> một bệnh viện tại Anh dặn phải thay dung dịch nếu quá một tuần không đeo. Nên thay luôn khay.</li><li><b>Vài tháng trở lên:</b> bỏ khay và dung dịch cũ. Mang lens cùng hồ sơ đến nơi đã đặt để soi bề mặt và kiểm tra độ khít.</li></ul><p>Dung dịch đục, có cặn, có mùi hoặc khay đã cạn khô thì chưa đeo lại, kể cả khi lens nhìn vẫn trong.</p>
+H2_2: Nghỉ đeo dài ngày: cất khô hay ướt?
+NOI_DUNG_2: <p>Với lens cứng thấm khí, Viện Nhãn khoa Hoa Kỳ khuyên cất trong hộp khô nếu nghỉ lâu, vì dung dịch để lâu có thể nhiễm bẩn. Lens mềm thì khác, để khô là hỏng. Một số lens cứng có xử lý bề mặt cần giữ ướt, nên hãy hỏi nơi bán trước.</p><ol><li>Rửa tay, chà và tráng lens bằng dung dịch dành cho lens cứng.</li><li>Thấm khô bằng khăn giấy không xơ, không chà mạnh.</li><li>Đặt vào khay mới, khô, đúng bên trái – phải.</li><li>Ghi ngày cất; để nơi mát, tránh nắng.</li></ol><p>Chai dung dịch đã mở cũng có hạn, nhiều loại là 90 ngày. Xem thêm <a href="/nuoc-ngam-kinh-ap-trong-cung.html">cách chọn nước ngâm lens cứng</a>.</p>
+H2_3: Trước khi đeo lại, kiểm tra gì?
+NOI_DUNG_3: <ul><li><b>Lens:</b> soi dưới đèn xem có <a href="/lens-cung-bi-xuoc-co-deo-tiep-duoc-khong.html">vết xước hoặc mẻ cạnh</a>, cặn bám hay không.</li><li><b>Mắt:</b> độ và giác mạc có thể đã đổi. Lens cũ không còn khít có thể làm tổn thương giác mạc.</li><li><b>Ortho-K:</b> nghỉ lâu thì độ cận trở lại, nên cần lịch đeo và tái khám mới.</li></ul><p>Không tráng bằng nước máy hay nước bọt; nước muối sinh lý không thay được bước ngâm khử khuẩn; không tự dùng dung dịch lens mềm. Dung dịch oxy già phải trung hòa đủ giờ. Mắt đỏ, đau, nhìn mờ thì tháo lens, đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Có cặp lens cứng cất đã lâu? Mang cả lens và khay đến EYEMEDI để được xem trước khi đeo lại. Hotline 0967 190 005.
+HOI_1: Lens cứng bị khô cong trong khay có hỏng không?
+DAP_1: Chưa chắc hỏng, vì chất liệu lens cứng không ngậm nhiều nước như lens mềm. Nhưng cặn dung dịch khô lại có thể bám chặt. Đừng cạy bằng móng tay; ngâm bằng dung dịch đúng loại rồi mang đi kiểm tra.
+HOI_2: Mỗi bao lâu nên thay dung dịch nếu cất ướt mà chưa đeo?
+DAP_2: Theo nhãn của loại bạn dùng. Nếu nhãn không ghi, đừng để quá một tuần và luôn đổ bỏ toàn bộ, không châm thêm. Nghỉ lâu hơn thì hỏi nơi theo dõi về việc cất khô.
+HOI_3: Có nên giữ cặp lens cứng cũ làm dự phòng không?
+DAP_3: Có thể giữ nếu cặp cũ còn cùng thông số với cặp đang đeo và người theo dõi đồng ý. Nếu độ cong hoặc đường kính đã đổi, cặp cũ không nên dùng thay.
+SAN_PHAM: lens-can-loan, pk-hop-kinh-eyemedi, pk-khan-lau-a03, merriandy-29392, gala-21061, trong-perfect-uv-u6, vidic-ems, kinh-xuyen-dem-night-view
+LIEN_QUAN: bo-phu-kien-bao-quan-lens-cung | Bộ phụ kiện bảo quản lens cứng; nghi-deo-ortho-k-bao-lau-thi-mo-lai | Nghỉ đeo Ortho-K bao lâu thì mờ lại; di-du-lich-mang-lens-cung-the-nao | Đi du lịch mang lens cứng
+LINK_TRONG_BAI: cách chọn nước ngâm lens cứng → nuoc-ngam-kinh-ap-trong-cung; vết xước hoặc mẻ cạnh → lens-cung-bi-xuoc-co-deo-tiep-duoc-khong
+LINK_VAO_TU: nghi-deo-ortho-k-bao-lau-thi-mo-lai, bao-lau-thay-khay-ngam-lens-cung, lens-cung-khac-lens-mem-the-nao
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài bao-lau-thay-khay-ngam-lens-cung (xem NGUON_ANH của bài đó); ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/patient-looking-through-an-eye-examination-machine-Y0D5L-qKUcw
+NGUON_THAM_KHAO: American Academy of Ophthalmology (https://www.aao.org/eye-health/ask-ophthalmologist-q/what-is-best-way-to-store-old-pair-of-rigid-gas-pe); Royal Berkshire NHS (https://royalberkshire.nhs.uk/media/1o2df2fk/rigid-gas-permeable-contact-lens-care_jan25.pdf); Moorfields Eye Hospital (https://www.moorfields.nhs.uk/for-patients/visual-aids/contact-lenses/care-of-your-rigid-gas-permeable-contact-lenses); Bausch + Lomb Boston Advance (https://www.bausch.ca/wp-content/uploads/2019/12/boston-advanced-package-insert.pdf)

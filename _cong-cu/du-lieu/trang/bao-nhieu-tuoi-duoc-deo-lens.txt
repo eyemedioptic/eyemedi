@@ -1,0 +1,35 @@
+TIEU_DE: Bao nhiêu tuổi được đeo lens? 5 điều kiện trước khi cho con dùng
+TITLE: Bao nhiêu tuổi được đeo lens? Lưu ý cho học sinh | EYEMEDI
+SLUG: bao-nhieu-tuoi-duoc-deo-lens
+TU_KHOA_CHINH: bao nhiêu tuổi được đeo lens
+TU_KHOA_PHU: trẻ em có đeo lens được không, học sinh cấp 2 đeo lens, mấy tuổi đeo được kính áp tròng, tuổi đeo lens cận, cho con đeo lens cận
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Bao nhiêu tuổi được đeo lens? Không có mốc cứng: có trẻ 8 tuổi dùng an toàn, có em 15 tuổi vẫn chưa nên. Xem 5 điều kiện và việc cha mẹ cần làm trước.
+NGAY_DANG: 2027-01-01
+DOAN_MO_DAU: Bao nhiêu tuổi được đeo lens? Không có mốc tuổi bắt buộc chung. Viện Nhi khoa Hoa Kỳ cho rằng trẻ từ khoảng 8 tuổi có thể dùng an toàn nếu được hướng dẫn kỹ. Điều quyết định là con có tự giữ vệ sinh, tự đeo tháo được không và mắt có phù hợp khi khám không.
+ANH_RIENG:
+anh-rieng/bao-nhieu-tuoi-duoc-deo-lens-1.jpg | Bao nhiêu tuổi được đeo lens: năm điều kiện cần có – minh họa do EYEMEDI thiết kế
+anh-rieng/bao-nhieu-tuoi-duoc-deo-lens-2.jpg | Cận cảnh mắt nâu trước khi khám để đeo lens
+anh-rieng/bao-nhieu-tuoi-duoc-deo-lens-3.jpg | Rửa tay bằng xà phòng trước khi chạm vào lens
+H2_1: Tuổi nào thường bắt đầu?
+NOI_DUNG_1: <ul><li><b>Khoảng 8 – 11 tuổi:</b> đã có nghiên cứu cho trẻ cận dùng lens một ngày. Trong một nghiên cứu, 90% các em tự đeo và tháo mà không cần cha mẹ.</li><li><b>Khoảng 10 – 13 tuổi:</b> một nhà thuốc lớn ở Việt Nam xem đây là lúc hợp để làm quen, vì trẻ tự chăm sóc mình tốt hơn.</li><li><b>Nhỏ hơn:</b> chỉ khi bác sĩ chỉ định vì lý do điều trị.</li></ul><p>Những mốc này để tham khảo. Một em 15 tuổi hay quên rửa tay vẫn chưa nên đeo.</p>
+H2_2: Năm điều kiện con cần có
+NOI_DUNG_2: <ol><li><b>Tự muốn đeo,</b> không phải vì cha mẹ hay huấn luyện viên thích.</li><li><b>Giữ vệ sinh không cần nhắc:</b> đánh răng, rửa tay, dọn góc học tập.</li><li><b>Chịu được việc chạm gần mắt.</b> Có thể hỏi bác sĩ cho tập nhỏ nước mắt nhân tạo trước.</li><li><b>Tự tháo được lens</b> ngay tại nơi hướng dẫn, rồi mới mang về nhà.</li><li><b>Đã khám mắt:</b> đo độ, độ cong giác mạc, kiểm tra khô mắt và viêm bờ mi.</li></ol><p>Với trẻ mới dùng, lens một ngày đỡ khâu ngâm rửa; xem <a href="/nen-chon-lens-1-ngay-hay-lens-1-thang.html">so sánh lens ngày và lens tháng</a>.</p>
+H2_3: Cha mẹ cần theo sát điều gì?
+NOI_DUNG_3: <ul><li>Dặn con rửa tay, lau khô trước mỗi lần chạm lens.</li><li>Không ngủ, không bơi, không tắm khi đeo; không rửa lens bằng nước máy hay nước bọt.</li><li>Không đeo chung với bạn, không mua lens màu trôi nổi trên mạng.</li><li>Loại dùng nhiều lần: thay dung dịch mới mỗi lần, thay khay định kỳ.</li><li>Luôn có kính gọng đúng độ để thay khi mắt mệt.</li></ul><p>Nếu mục tiêu là hãm cận, lens thường không làm được việc đó. Hãy hỏi bác sĩ về <a href="/can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat.html">các cách kiểm soát cận thị ở trẻ</a>. Mắt đỏ, đau, chói hoặc nhìn mờ thì tháo lens và đi khám ngay. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Chưa chắc con đã hợp đeo lens? Đưa bé đến EYEMEDI đo mắt và nghe tư vấn trước khi mua. Hotline 0967 190 005.
+HOI_1: Học sinh đeo lens màu đi học mỗi ngày có được không?
+DAP_1: Không nên xem lens màu như món trang điểm. Dù không có độ, lens vẫn cần khám mắt và dùng đúng hạn. Nếu chỉ thỉnh thoảng dùng, hãy chọn loại một ngày có nguồn gốc rõ và bỏ ngay sau khi tháo.
+HOI_2: Trẻ chơi bóng, võ thuật có nên chuyển sang lens?
+DAP_2: Lens không rơi và không che góc nhìn nên tiện khi vận động, nhưng không bảo vệ mắt khi va chạm. Môn có bóng nhanh hoặc đối kháng vẫn cần kính bảo hộ, và không dùng lens khi bơi.
+HOI_3: Con không tự tháo được lens, cha mẹ tháo giúp mỗi ngày được không?
+DAP_3: Với lens mềm thông thường, tốt nhất chờ đến khi con tự tháo được, vì mắt có thể cộm lúc ở trường. Riêng Ortho-K đeo ban đêm tại nhà, cha mẹ có thể hỗ trợ theo hướng dẫn của nơi theo dõi.
+SAN_PHAM: lens-can-loan, panda-tr90, baby-2212, eye-coffret-natural-make, kinh-bao-ho-victor, trong-trang-cung-156, pk-nuoc-xit-ao, p-sufiar-fc9909
+LIEN_QUAN: cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau | Cách đeo kính áp tròng cho người mới; deo-lens-can-co-bi-tang-do-khong | Đeo lens cận có bị tăng độ không; kinh-ap-trong-cung-ortho-k-la-gi | Kính áp tròng cứng Ortho-K là gì
+LINK_TRONG_BAI: so sánh lens ngày và lens tháng → nen-chon-lens-1-ngay-hay-lens-1-thang; các cách kiểm soát cận thị ở trẻ → can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat
+LINK_VAO_TU: can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat, hop-dung-kinh-cho-hoc-sinh, cach-deo-kinh-ap-trong-cho-nguoi-moi-bat-dau
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/brown-human-eye-with-dark-eyelashes-2IK78QZhkfo; ảnh 3 đã dùng ở bài bao-lau-thay-khay-ngam-lens-cung (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: HealthyChildren.org – Viện Nhi khoa Hoa Kỳ (https://www.healthychildren.org/English/health-issues/conditions/eyes/Pages/Children-Contact-Lenses.aspx); Ohio State University Wexner (https://health.osu.edu/health/eye-health/when-can-kids-start-wearing-contacts); All About Vision (https://www.allaboutvision.com/eye-care/parents-kids/contacts-for-children/); Nhà thuốc Long Châu (https://nhathuoclongchau.com.vn/bai-viet/bao-nhieu-tuoi-duoc-deo-lens-ban-da-biet-chua.html)

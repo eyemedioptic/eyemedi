@@ -1,0 +1,35 @@
+TIEU_DE: Cắt kính cận non độ để hãm cận: nghiên cứu nói gì, khi nào nên?
+TITLE: Đeo kính cận non độ: lợi hay hại, khi nào nên? | EYEMEDI
+SLUG: deo-kinh-can-non-do-co-sao-khong
+TU_KHOA_CHINH: đeo kính cận non độ
+TU_KHOA_PHU: đeo kính thấp hơn độ cận, cắt kính thấp hơn độ thật, đeo kính thiếu độ có tăng độ không, đeo kính cận nhẹ hơn độ, giảm độ khi cắt kính
+DANH_MUC: Tròng kính
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Đeo kính cận non độ có sao không, có giúp cận chậm lại? Nghiên cứu chưa thấy lợi ích, trẻ em còn có thể tăng nhanh hơn. Xem khi nào được cắt thấp độ.
+NGAY_DANG: 2027-01-01
+DOAN_MO_DAU: Đeo kính cận non độ nghĩa là dùng kính thấp hơn độ đo được. Cách này không được chứng minh là giúp cận chậm tăng; ở trẻ em, độ thậm chí có thể tăng nhanh hơn một chút. Chỉ nên cắt thấp độ khi người đo mắt có lý do rõ ràng.
+ANH_RIENG:
+anh-rieng/deo-kinh-can-non-do-co-sao-khong-1.jpg | Đeo kính cận non độ và đủ độ: so độ rõ khi nhìn xa – minh họa do EYEMEDI thiết kế
+anh-rieng/deo-kinh-can-non-do-co-sao-khong-2.jpg | Nhìn bảng thị lực qua cặp kính để so độ rõ
+anh-rieng/deo-kinh-can-non-do-co-sao-khong-3.jpg | Thử tròng kính để tìm đúng độ tại EYEMEDI
+H2_1: Nghiên cứu nói gì về đeo thiếu độ?
+NOI_DUNG_1: <ul><li><b>Gộp 6 nghiên cứu, 695 người từ 6 đến 33 tuổi:</b> nhóm đeo thiếu độ và nhóm đeo đủ độ không khác nhau rõ rệt về mức tăng cận.</li><li><b>Tổng quan Cochrane ở trẻ em:</b> sau một năm, nhóm thiếu độ tăng nhiều hơn khoảng 0,15 độ. Dữ liệu còn ít nên độ chắc chắn thấp.</li></ul><p>Nói cách khác, chưa có cơ sở để cố ý cắt thấp độ nhằm “giữ mắt”. Lo ngại kính đủ độ làm mắt lười hay lệ thuộc cũng không phải lý do để giảm độ.</p>
+H2_2: Đeo thiếu độ gây bất tiện ra sao?
+NOI_DUNG_2: <ul><li>Nhìn bảng, biển báo, phụ đề không rõ, hay nheo mắt.</li><li>Mỏi mắt, nhức đầu cuối ngày ở một số người.</li><li>Lái xe kém an toàn, nhất là trời tối hoặc mưa.</li><li>Trẻ ngồi sát bảng, cúi gần vở, giảm tập trung.</li></ul><p>Thiếu 0,25 độ có người không nhận ra; thiếu từ khoảng 0,5 độ thường dễ thấy mờ khi nhìn xa. Nếu kính cũ tự nhiên thành non độ vì mắt đã tăng, hãy xem <a href="/bao-lau-nen-thay-kinh-can-mot-lan.html">các dấu hiệu nên thay kính</a>.</p>
+H2_3: Khi nào người đo có thể giảm độ?
+NOI_DUNG_3: <ol><li><b>Độ tăng nhiều hoặc lần đầu đeo độ cao:</b> có thể giảm nhẹ để dễ làm quen, rồi hẹn đo lại.</li><li><b>Ngoài 40 tuổi:</b> làm kính riêng cho máy tính hoặc đọc sách.</li><li><b>Số đo cao do mắt đang điều tiết:</b> đo lại sau khi nghỉ; trẻ em có thể cần nhỏ thuốc giãn theo chỉ định bác sĩ.</li></ol><p>Bạn nên hỏi thẳng: “Kính này đủ độ chưa, nếu giảm thì vì sao?”. Biết <a href="/cach-doc-don-kinh-can-sph-cyl-axis.html">cách đọc đơn kính</a> sẽ giúp bạn so số đo với số cắt.</p><p>Muốn hãm cận cho con, hãy hỏi bác sĩ về <a href="/can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat.html">những cách kiểm soát đã có nghiên cứu</a>. Nhìn mờ đột ngột hoặc đeo đủ độ vẫn mờ thì cần khám mắt. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Nghi kính đang đeo bị thiếu độ? Mang kính đến EYEMEDI để đo lại mắt và kiểm tra độ tròng miễn phí. Hotline 0967 190 005.
+HOI_1: Làm sao biết kính đang đeo bị non độ?
+DAP_1: Che từng mắt và nhìn một biển chữ ở xa. Nếu phải nheo mắt mới rõ, hoặc đẩy kính sát mắt thấy rõ hơn, kính có thể thiếu độ. Cách này chỉ gợi ý; muốn chắc cần đo mắt và đo lại tròng.
+HOI_2: Đeo kính cận quá độ thì có hại hơn đeo non độ không?
+DAP_2: Cả hai đều không nên. Kính quá độ buộc mắt điều tiết thêm khi nhìn gần, dễ gây nhức mắt, đau đầu. Mục tiêu là độ thấp nhất mà vẫn nhìn xa rõ nhất, theo kết quả người đo thử cho bạn.
+HOI_3: Cận 0,5 đến 0,75 độ không đeo kính có được không?
+DAP_3: Người lớn có thể chỉ đeo khi lái xe, xem phim hoặc ngồi xa bảng nếu thấy thoải mái. Trẻ em thì nên làm theo hướng dẫn của bác sĩ và tái khám đúng hẹn vì độ còn thay đổi.
+SAN_PHAM: trong-156-uv420-blue-cut, trong-174-blue-protect, da-trong-156-photo-gray, shengdluo-62203, p-sufiar-fc7721, mayblass-s11890, pk-boc-cang-silicon, miusen-tr88095
+LIEN_QUAN: deo-kinh-can-co-bi-loi-mat-khong | Đeo kính cận có bị lồi mắt không; quy-trinh-do-kham-mat-cat-kinh-chuan | Quy trình đo khám mắt cắt kính; can-thi-deo-kinh-loi-hay-lom | Cận thị đeo kính lồi hay lõm
+LINK_TRONG_BAI: các dấu hiệu nên thay kính → bao-lau-nen-thay-kinh-can-mot-lan; cách đọc đơn kính → cach-doc-don-kinh-can-sph-cyl-axis; những cách kiểm soát đã có nghiên cứu → can-thi-o-tre-em-dau-hieu-va-cach-kiem-soat
+LINK_VAO_TU: cach-doc-don-kinh-can-sph-cyl-axis, deo-kinh-can-co-bi-loi-mat-khong, quy-trinh-do-kham-mat-cat-kinh-chuan
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/person-holding-eyeglasses-aVvZJC0ynBQ; ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: Yazdani và cộng sự, Journal of Optometry (https://pmc.ncbi.nlm.nih.gov/articles/PMC7752985); Cochrane (https://dx.doi.org/10.1002/14651858.cd004916.pub4); Nhà thuốc Long Châu (https://nhathuoclongchau.com.vn/bai-viet/deo-kinh-thap-hon-do-can-co-sao-khong-bien-phap-phong-tranh-tinh-trang-deo-kinh-sai-do.html)

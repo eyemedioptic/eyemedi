@@ -1,0 +1,35 @@
+TIEU_DE: Gọng nhựa acetate: làm từ đâu, khác nhựa ép khuôn ở điểm nào?
+TITLE: Gọng nhựa acetate: chất liệu, ưu điểm, hạn chế | EYEMEDI
+SLUG: gong-nhua-acetate-la-gi
+TU_KHOA_CHINH: gọng nhựa acetate là gì
+TU_KHOA_PHU: gọng kính acetate có tốt không, gọng acetate và nhựa thường, gọng acetate có bền không, gọng acetate có nặng không, cách bảo quản gọng acetate
+DANH_MUC: Gọng kính
+SLUG_DANH_MUC: san-pham
+Y_KHOA: không
+MO_TA_SEO: Gọng nhựa acetate là gì, khác nhựa ép khuôn ra sao, có nặng, có bền không? Xem cách nhận biết khi cầm trên tay, ai nên chọn và cách giữ gọng khỏi khô giòn.
+NGAY_DANG: 2027-01-01
+DOAN_MO_DAU: Gọng nhựa acetate là gọng làm từ cellulose acetate, loại nhựa có gốc sợi bông hoặc bột gỗ. Gọng được cắt từ tấm nhựa nhiều lớp rồi đánh bóng, nên màu nằm trong thân nhựa và thợ kính hơ nóng nắn dáng được. Đổi lại, gọng thường nặng hơn nhựa dẻo.
+ANH_RIENG:
+anh-rieng/gong-nhua-acetate-la-gi-1.jpg | Gọng nhựa acetate vân đồi mồi dáng tròn đặt trên bàn
+anh-rieng/gong-nhua-acetate-la-gi-2.jpg | Gọng nhựa vân đồi mồi và gọng nhựa trong màu champagne
+anh-rieng/gong-nhua-acetate-la-gi-3.jpg | Kệ gọng kính nhựa nhiều màu, nhiều hoa văn
+H2_1: Khác gọng nhựa ép khuôn ở đâu?
+NOI_DUNG_1: <ul><li><b>Cách làm:</b> acetate cắt ra từ tấm đặc rồi đánh bóng nhiều lượt. Nhựa ép khuôn được bơm nóng chảy vào khuôn có sẵn.</li><li><b>Màu sắc:</b> vân đồi mồi, vân đá của acetate đi xuyên qua các lớp nhựa. Gọng ép khuôn thường sơn hoặc in ngoài mặt, dùng lâu có thể tróc.</li><li><b>Chỉnh dáng:</b> acetate mềm ra khi gặp nhiệt vừa đủ, nên ôm tai và sống mũi tốt hơn sau khi chỉnh.</li></ul><p>Khi xem hàng, hãy nhìn cạnh gọng và mặt trong càng. Nếu vân màu chạy liền từ ngoài vào trong, nhiều khả năng đó là acetate. Chắc nhất vẫn là hỏi người bán chất liệu từng phần.</p>
+H2_2: Điểm mạnh và điểm yếu
+NOI_DUNG_2: <ul><li><b>Mạnh:</b> nhiều màu, bề mặt bóng, chạm vào không lạnh như kim loại; vành dày che bớt mép tròng cận.</li><li><b>Yếu:</b> bản dày thì nặng; để lâu gọng có thể lỏng dáng, cần chỉnh lại; nhựa già đi sẽ khô và giòn.</li><li><b>Dễ hiểu lầm:</b> gọng acetate không hẳn “không kim loại”. Bản lề, ốc và lõi càng vẫn thường bằng kim loại. Da nhạy cảm nên đọc thêm <a href="/di-ung-gong-kinh-kim-loai-niken.html">cách chọn gọng khi dị ứng niken</a>.</li></ul><p>Cần gọng thật nhẹ để chạy nhảy, bạn có thể so với <a href="/gong-kinh-tr90-la-gi.html">nhựa dẻo TR90</a>.</p>
+H2_3: Ai nên chọn và giữ gọng ra sao?
+NOI_DUNG_3: <p>Acetate hợp với người thích gọng có màu, có bản, người cận vừa muốn giấu mép tròng và người cần nắn dáng kỹ. Tại EYEMEDI, mẫu P-Sufiar LV-28018 dáng tròn bằng acetate có giá 850.000đ.</p><ol><li>Không để kính trên táp-lô, cạnh bếp hay trong cốp xe nóng.</li><li>Không lau bằng axeton, nước tẩy sơn móng hoặc cồn.</li><li>Tháo kính bằng hai tay để càng không bị banh.</li><li>Gọng lỏng thì mang ra tiệm; tự hơ lửa dễ làm nhựa phồng rộp, cháy.</li></ol><p>Gọng đã mờ trắng, hãy xem <a href="/gong-kinh-bi-o-trang-bac-mau.html">cách phân biệt vết bám với nhựa bị khô</a>.</p>
+LOI_KEU_GOI: Muốn so acetate với TR90 và titan trên chính khuôn mặt mình? Ghé EYEMEDI thử gọng và chỉnh dáng. Hotline 0967 190 005.
+HOI_1: Gọng acetate đeo lâu có bị giãn rộng không?
+DAP_1: Có thể. Nhựa mềm dần theo thời gian và theo cách đeo, nhất là khi hay tháo bằng một tay hoặc gác lên đầu. Thợ kính hơ nóng, nắn lại là gọng ôm trở lại, miễn nhựa chưa khô giòn.
+HOI_2: Gọng acetate gãy ngang cầu mũi có dán lại được không?
+DAP_2: Không nên dùng keo dán sắt tự dán, vì keo dễ lem vào tròng và mối dán yếu. Một số thợ có thể hàn nhựa bằng dung môi, nhưng chỗ gãy khó bền như cũ. Với tròng độ cao, đổi gọng thường an toàn hơn.
+HOI_3: Sống mũi thấp đeo gọng acetate có bị tuột không?
+DAP_3: Dễ tuột nếu cầu mũi đúc liền và quá rộng. Hãy chọn bản có đệm mũi cao hoặc có ve mũi rời, thử cúi đầu vài lần trước khi mua và nhờ chỉnh độ cong đuôi càng.
+SAN_PHAM: p-sufiar-lv28018, mayblass-24030, king-braver-61006-9670, tommy-gold-33029, pk-dem-mui-silicon, vidic-p9602, trong-160-as-blue-control, kinh-mat-noi8
+LIEN_QUAN: gong-kinh-tr90-la-gi | Gọng kính TR90 là gì; gong-kinh-titan-co-tot-khong | Gọng kính titan có tốt không; cach-chon-gong-kinh-hop-khuon-mat | Chọn gọng kính hợp khuôn mặt
+LINK_TRONG_BAI: cách chọn gọng khi dị ứng niken → di-ung-gong-kinh-kim-loai-niken; nhựa dẻo TR90 → gong-kinh-tr90-la-gi; cách phân biệt vết bám với nhựa bị khô → gong-kinh-bi-o-trang-bac-mau
+LINK_VAO_TU: gong-kinh-tr90-la-gi, gong-kinh-bi-gay-co-sua-duoc-khong, cach-chon-gong-kinh-hop-khuon-mat
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 Unsplash (Unsplash License) https://unsplash.com/photos/shallow-focus-photography-of-eyeglasses-GMjmjBi579I; ảnh 2 Unsplash (Unsplash License) https://unsplash.com/photos/two-pairs-of-glasses-and-a-camera-ltu3nLrvQHQ; ảnh 3 Unsplash (Unsplash License) https://unsplash.com/photos/arranged-assorted-color-eyeglasses-on-rack-UsALNdok2m4
+NGUON_THAM_KHAO: Review of Optometry – Understanding Frame Materials (https://www.reviewofoptometry.com/article/understanding-frame-materials); Warby Parker (https://www.warbyparker.com/learn/acetate-eyeglasses-style-comfort-and-color); SpecsCart (https://specscart.co.uk/blog/acetate-glasses-frames-better-then-plastic-frames)
