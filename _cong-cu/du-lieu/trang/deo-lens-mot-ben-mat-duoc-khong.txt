@@ -1,0 +1,35 @@
+TIEU_DE: Rách hoặc mất một chiếc kính áp tròng, chỉ đeo một bên có sao không?
+TITLE: Đeo lens một bên mắt được không khi mất 1 chiếc? | EYEMEDI
+SLUG: deo-lens-mot-ben-mat-duoc-khong
+TU_KHOA_CHINH: đeo lens một bên mắt được không
+TU_KHOA_PHU: chỉ đeo lens một bên, mất một chiếc lens, rách một bên lens, hai mắt lệch độ đeo lens một bên, monovision là gì
+DANH_MUC: Kính áp tròng
+SLUG_DANH_MUC: kinh-ap-trong
+Y_KHOA: có
+MO_TA_SEO: Đeo lens một bên mắt được không? Được khi chỉ một mắt cần độ hoặc có chỉ định. Lỡ mất một chiếc thì chỉ nên tạm thời, không lái xe; xem cách xử lý an toàn.
+NGAY_DANG: 2027-01-02
+DOAN_MO_DAU: Đeo lens một bên mắt được không tùy lý do. Nếu chỉ một mắt cần chỉnh độ hoặc người khám chỉ định thì được. Còn khi hai mắt đều cận mà lỡ mất một chiếc, đeo một bên chỉ là cách chữa cháy ngắn; chuyển sang kính gọng sẽ dễ chịu và an toàn hơn.
+ANH_RIENG:
+anh-rieng/deo-lens-mot-ben-mat-duoc-khong-1.jpg | Đeo lens một bên mắt được không: khi nào nên, khi nào không – minh họa do EYEMEDI thiết kế
+anh-rieng/deo-lens-mot-ben-mat-duoc-khong-2.jpg | Khay đựng lens có ký hiệu trái, phải để không nhầm bên
+anh-rieng/deo-lens-mot-ben-mat-duoc-khong-3.jpg | Chuẩn bị lens mới thay cho chiếc bị rách
+H2_1: Khi nào một chiếc là đủ?
+NOI_DUNG_1: <ul><li><b>Một mắt cận, mắt kia không độ:</b> chỉ cần lens cho mắt cận.</li><li><b>Hai mắt lệch độ nhiều:</b> lens giúp hai hình bớt chênh kích thước so với kính gọng; một số người chỉ cần một bên.</li><li><b>Nhìn gần khi có tuổi:</b> một mắt dùng để nhìn gần, mắt kia nhìn xa, gọi là monovision.</li></ul><p>Cả ba trường hợp đều cần được đo và đeo thử. Không phải ai cũng quen: theo Viện Nhãn khoa Hoa Kỳ, não chỉ chấp nhận mức chênh có giới hạn giữa hai mắt.</p>
+H2_2: Lỡ mất một chiếc thì sao?
+NOI_DUNG_2: <p>Khi một mắt rõ, một mắt mờ, bạn có thể ước lượng khoảng cách kém, nhức đầu, mỏi mắt. Một nhà bán lens ở Thụy Sĩ khuyên chỉ dùng cách này lúc khẩn cấp, không quá một đến hai ngày.</p><ol><li>Tìm xem lens có lệch trong mắt không; nếu nghi còn kẹt, đọc <a href="/lens-bi-ket-trong-mat-phai-lam-sao.html">cách xử lý lens kẹt trong mắt</a>.</li><li>Rửa tay, tháo chiếc còn lại, đeo kính gọng.</li><li>Lens rách thì bỏ, không cố đeo.</li><li>Mở chiếc mới đúng độ của bên bị mất.</li></ol><p>Tránh chạy xe, leo thang, dùng máy móc trong lúc chỉ có một bên.</p>
+H2_3: Ba điều đừng làm
+NOI_DUNG_3: <ul><li>Lấy lens mắt này đeo cho mắt kia khi hai độ khác nhau.</li><li>Mượn lens của người khác.</li><li>Nhặt lens rơi, tráng nước máy rồi đeo lại.</li></ul><p>Với lens tháng, thay một chiếc mới nghĩa là hai bên lệch ngày; hãy ghi ngày mở từng bên hoặc thay cả cặp cho dễ nhớ. Luôn có kính gọng dự phòng và xem trước <a href="/han-su-dung-kinh-ap-trong-xem-o-dau.html">hạn dùng in trên vỏ lens</a>. Mắt đỏ, đau, chảy nước hoặc nhìn mờ thì tháo lens và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Thiếu một chiếc lens hoặc hai mắt lệch độ? Gọi 0967 190 005, EYEMEDI hỗ trợ đo mắt miễn phí và tìm lens đúng độ.
+HOI_1: Mua lẻ một chiếc lens được không?
+DAP_1: Tùy loại. Lens một ngày thường bán theo hộp, mỗi hộp một độ; một số lens dùng dài ngày đóng lọ từng chiếc. Bạn nên gọi hỏi, báo rõ độ và bên mắt cần.
+HOI_2: Hai mắt lệch độ, đeo lens một bên và kính gọng cùng lúc được không?
+DAP_2: Có thể, nhưng kính gọng phải được tính lại độ vì một mắt đã có lens. Đừng đeo kính cận cũ chồng lên lens cận, mắt đó sẽ thành thừa độ.
+HOI_3: Mất bao lâu để quen với kiểu một mắt nhìn gần, một mắt nhìn xa?
+DAP_3: Nhiều người dễ chịu sau một đến hai tuần, có người cần khoảng một tháng, và có người không quen được. Trong lúc làm quen nên tránh lái xe ban đêm.
+SAN_PHAM: lens-can-loan, eye-coffret-sheer-make, eye-coffret-base-make, gala-21061, vidic-ems, trong-trang-cung-156, pk-combo-ve-sinh, tommy-gold-33029
+LIEN_QUAN: nen-chon-lens-1-ngay-hay-lens-1-thang | Nên chọn lens 1 ngày hay 1 tháng; kinh-ap-trong-loan-thi-toric-la-gi | Kính áp tròng loạn thị toric; deo-kinh-ap-trong-bi-kho-mat-phai-lam-sao | Đeo lens bị khô mắt phải làm sao
+LINK_TRONG_BAI: cách xử lý lens kẹt trong mắt → lens-bi-ket-trong-mat-phai-lam-sao; hạn dùng in trên vỏ lens → han-su-dung-kinh-ap-trong-xem-o-dau
+LINK_VAO_TU: lens-bi-ket-trong-mat-phai-lam-sao, nen-chon-lens-1-ngay-hay-lens-1-thang, kinh-ap-trong-loan-thi-toric-la-gi
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài ngung-deo-lens-bao-lau-truoc-khi-do-mat (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài deo-lens-can-co-bi-tang-do-khong (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Viện Nhãn khoa Hoa Kỳ – AAO (https://aao.org/eye-health/ask-ophthalmologist-q/how-long-does-it-take-to-get-used-to-monovision); AAO (https://www.aao.org/eye-health/ask-ophthalmologist-q/can-i-wear-only-one-contact-lens-reading); Linsenmax (https://www.linsenmax.ch/en/page/can-i-wear-contact-lens-in-only-one-eye); Specialty Vision (https://specialty.vision/article/contact-lenses-for-one-eye/)

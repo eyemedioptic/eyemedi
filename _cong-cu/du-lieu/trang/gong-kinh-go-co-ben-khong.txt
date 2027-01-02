@@ -1,0 +1,35 @@
+TIEU_DE: Gọng kính gỗ: sợ nước, khó nắn, vậy ai hợp đeo và giữ sao cho bền?
+TITLE: Gọng kính gỗ có bền không? Cách giữ để lâu hỏng | EYEMEDI
+SLUG: gong-kinh-go-co-ben-khong
+TU_KHOA_CHINH: gọng kính gỗ có bền không
+TU_KHOA_PHU: mắt kính gỗ, bảo quản gọng kính gỗ, gọng kính gỗ dính nước, nắn gọng kính gỗ, gọng gỗ lắp tròng cận
+DANH_MUC: Gọng kính
+SLUG_DANH_MUC: gong-kinh-can-nam
+Y_KHOA: không
+MO_TA_SEO: Gọng kính gỗ có bền không? Bền khi giữ khô và đeo vừa ngay từ đầu, vì gỗ sợ nước, sợ nhiệt và gần như không nắn được. Xem cách chọn và bảo quản đúng.
+NGAY_DANG: 2027-01-02
+DOAN_MO_DAU: Gọng kính gỗ có bền không còn tùy cách giữ: loại ghép nhiều lớp khá chắc khi đeo khô ráo, nhưng dễ cong, nứt nếu ngâm nước hoặc gặp nóng. Điểm khó nhất là gỗ gần như không nắn được, nên gọng phải vừa mặt ngay từ lúc mua.
+ANH_RIENG:
+anh-rieng/gong-kinh-go-co-ben-khong-1.jpg | Gọng kính gỗ có bền không: bốn điều cần biết – minh họa do EYEMEDI thiết kế
+anh-rieng/gong-kinh-go-co-ben-khong-2.jpg | Kính gọng dày đặt trên mặt bàn gỗ, nhìn rõ bản lề và càng
+anh-rieng/gong-kinh-go-co-ben-khong-3.jpg | Khu trưng bày gọng kính và bàn tư vấn tại EYEMEDI
+H2_1: Điểm mạnh và điểm yếu của gỗ
+NOI_DUNG_1: <ul><li><b>Vân riêng:</b> mỗi chiếc có đường vân khác nhau, khó trùng.</li><li><b>Độ chắc:</b> nhiều lớp gỗ mỏng dán ép giúp gọng khó gãy, khó vênh hơn.</li><li><b>Sợ nước:</b> chịu được mồ hôi, vài giọt mưa; không chịu được ngâm rửa.</li><li><b>Sợ nóng, nắng gắt:</b> gỗ có thể đổi màu, nứt.</li><li><b>Cân nặng:</b> tùy độ dày; có mẫu nhẹ, có mẫu nặng hơn gọng thường. Nên cầm thử.</li></ul>
+H2_2: Chọn sao khi gọng khó nắn?
+NOI_DUNG_2: <p>Gọng nhựa hay kim loại có thể hơ ấm hoặc uốn cho ôm mặt. Với gỗ, hơ nóng và bẻ sai cách dễ làm nứt. Vì vậy, khi thử hãy kiểm tra:</p><ol><li>Hai bên thái dương không bị ép.</li><li>Cúi đầu, gọng không trượt; thử thêm vài phút vì gỗ không tự ôm dần.</li><li>Ưu tiên loại có bản lề kim loại đàn hồi, càng lõi kim loại hoặc đuôi càng nhựa để còn chỗ chỉnh.</li><li>Hỏi trước thợ xem vành có lắp được tròng theo độ của bạn không.</li></ol><p>Biết <a href="/cach-doc-so-do-gong-kinh.html">ba con số ghi trên càng kính</a> giúp bạn loại nhanh mẫu quá rộng hoặc quá chật.</p>
+H2_3: Giữ gọng gỗ thế nào cho lâu hỏng?
+NOI_DUNG_3: <ul><li>Xịt dung dịch lên khăn rồi lau tròng, tránh để nước đọng ở vành.</li><li>Lau gọng bằng khăn mềm khô hoặc hơi ẩm; không rửa dưới vòi.</li><li>Khoảng 4 – 6 tháng, xoa một lớp mỏng sáp ong hay dầu dưỡng gỗ lên càng, lau sạch phần dư, đừng để dính tròng.</li><li>Cất trong hộp cứng, không cài lên tóc, không <a href="/de-kinh-trong-cop-xe-co-hong-khong.html">để trong cốp xe nóng</a>.</li></ul><p>Hay đổ mồ hôi, đi mưa nhiều hoặc cần chỉnh gọng thường xuyên, bạn sẽ thoải mái hơn với <a href="/gong-kinh-titan-co-tot-khong.html">gọng titan nhẹ</a> hoặc gọng nhựa. EYEMEDI hiện chưa niêm yết mẫu gọng gỗ trên website.</p>
+LOI_KEU_GOI: Đang phân vân chất liệu gọng? Ghé EYEMEDI thử gọng nhựa, titan, TR90 và đo mắt miễn phí. Hotline 0967 190 005.
+HOI_1: Gọng kính gỗ lỡ dính mưa thì làm gì?
+DAP_1: Thấm khô ngay bằng khăn mềm, nhất là quanh bản lề và rãnh tròng, rồi để nơi thoáng. Không sấy nóng hay phơi nắng, vì khô quá nhanh có thể làm gỗ nứt.
+HOI_2: Cận nặng có lắp được vào gọng gỗ không?
+DAP_2: Tùy rãnh vành và cỡ tròng. Gọng dày che bớt mép tròng, nhưng vành gỗ ít co giãn nên việc lắp cần thợ cẩn thận. Hãy chọn cỡ nhỏ và hỏi trước khi mua.
+HOI_3: Gọng vân gỗ và gọng gỗ thật khác nhau thế nào?
+DAP_3: Gọng vân gỗ thường là nhựa in hoặc pha màu nên chịu nước tốt hơn và dễ chỉnh hơn. Gỗ thật có vân không lặp lại, sờ thấy thớ gỗ và cần dưỡng định kỳ.
+SAN_PHAM: mayblass-s11890, tommy-gold-titanium-ip, vidic-p9602, p-sufiar-fc9885, king-braver-61006-9670, pk-hop-kinh-eyemedi, pk-khan-lau-a03, miusen-tr88095
+LIEN_QUAN: gong-kinh-tr90-la-gi | Gọng kính TR90 là gì; gong-nhua-acetate-la-gi | Gọng nhựa acetate là gì; gong-kinh-titan-co-tot-khong | Gọng kính titan có tốt không
+LINK_TRONG_BAI: ba con số ghi trên càng kính → cach-doc-so-do-gong-kinh; để trong cốp xe nóng → de-kinh-trong-cop-xe-co-hong-khong; gọng titan nhẹ → gong-kinh-titan-co-tot-khong
+LINK_VAO_TU: gong-kinh-titan-co-tot-khong, gong-kinh-hang-hieu-han-quoc-nhua-hay-kim-loai, cach-nan-gong-kinh-bi-cong
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài thay-trong-can-vao-kinh-mat (xem NGUON_ANH của bài đó); ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: Lens.com – Wood eyeglass frames (https://www.lens.com/what-is/wood-eyeglass-frames/); Specscart (https://specscart.co.uk/blog/how-to-take-care-of-wooden-glasses); Leightons (https://www.leightons.co.uk/blogs/on-trend/the-pros-and-cons-of-different-materials-used-for-glasses-frames)

@@ -1,0 +1,35 @@
+TIEU_DE: Có nên cất nước ngâm lens trong tủ lạnh vào mùa nóng?
+TITLE: Nước ngâm lens để tủ lạnh được không? Giữ sao | EYEMEDI
+SLUG: nuoc-ngam-lens-de-tu-lanh-duoc-khong
+TU_KHOA_CHINH: nước ngâm lens để tủ lạnh được không
+TU_KHOA_PHU: bảo quản nước ngâm lens, nhiệt độ bảo quản nước ngâm lens, nước ngâm lens bị đông đá, nước ngâm lens để ngoài nắng, để khay lens trong tủ lạnh
+DANH_MUC: Nước ngâm lens
+SLUG_DANH_MUC: phu-kien-mat-kinh
+Y_KHOA: có
+MO_TA_SEO: Nước ngâm lens để tủ lạnh được không? Không nên: nghiên cứu cho thấy để lạnh làm giảm khả năng diệt khuẩn. Xem chỗ cất đúng và cách xử lý chai bị nóng, đông đá.
+NGAY_DANG: 2027-01-02
+DOAN_MO_DAU: Nước ngâm lens để tủ lạnh được không? Không cần và không nên. Nhãn dung dịch đa năng thường ghi cất ở nhiệt độ phòng; một nghiên cứu cho thấy để ngăn mát làm giảm hoạt tính diệt khuẩn của cả bốn loại được thử. Lạnh không giúp chai dung dịch sạch hơn hay dùng được lâu hơn.
+ANH_RIENG:
+anh-rieng/nuoc-ngam-lens-de-tu-lanh-duoc-khong-1.jpg | Nước ngâm lens để tủ lạnh được không: ba mức nhiệt độ – minh họa do EYEMEDI thiết kế
+anh-rieng/nuoc-ngam-lens-de-tu-lanh-duoc-khong-2.jpg | Khay và dung dịch lens nên để nơi khô, ở nhiệt độ phòng
+anh-rieng/nuoc-ngam-lens-de-tu-lanh-duoc-khong-3.jpg | Rửa tay sạch trước khi mở chai dung dịch và chạm vào lens
+H2_1: Để lạnh ảnh hưởng thế nào?
+NOI_DUNG_1: <p>Nhóm nghiên cứu tại Đại học Bách khoa Hồng Kông cất bốn dung dịch đa năng ở nhiều mức nhiệt trong ba tháng rồi thử với vi khuẩn, nấm. Kết quả chính:</p><ul><li>Ở nhiệt độ tủ lạnh, hoạt tính của tất cả đều giảm.</li><li>Dù cất ở đâu, khả năng diệt tụ cầu vàng cũng giảm rõ khi tới tháng thứ hai.</li></ul><p>Nghiên cứu công bố năm 2004 nên công thức nay có thể đã khác, nhưng đủ để bạn làm theo nhãn thay vì tự cất lạnh. Viện Nhãn khoa Hoa Kỳ cũng trả lời rằng chưa thấy bài báo nào khuyên để lens trong tủ lạnh.</p>
+H2_2: Chỗ cất phù hợp trong nhà nóng ẩm
+NOI_DUNG_2: <ul><li>Ngăn tủ khô, thoáng, tránh nắng và bếp.</li><li>Tránh nhà tắm vì ẩm và dễ văng nước.</li><li>Không để trong ô tô, cốp xe máy.</li><li>Đậy nắp ngay, không chạm đầu chai, giữ nguyên chai gốc.</li><li>Ghi ngày mở và bỏ đúng hạn; xem <a href="/nuoc-ngam-lens-mo-nap-dung-bao-lau.html">hạn dùng sau khi mở nắp</a>.</li></ul><p>Khay ngâm cũng để ngoài: đổ dung dịch cũ sau mỗi lần dùng, tráng bằng dung dịch mới, để khô tự nhiên, thay khay khoảng ba tháng một lần.</p>
+H2_3: Lỡ để lạnh, đông đá hoặc quá nóng?
+NOI_DUNG_3: <ol><li><b>Mới để ngăn mát vài giờ:</b> đem ra ngoài, chờ về nhiệt độ phòng rồi đọc nhãn trước khi dùng.</li><li><b>Cất lạnh nhiều tuần, đông đá hoặc phơi nắng:</b> nên bỏ, mở chai mới, vì không thể nhìn bằng mắt mà biết còn khử khuẩn tốt không.</li><li><b>Đục, đổi màu, có cặn, mùi lạ:</b> bỏ ngay.</li></ol><p>Không pha thêm nước máy hay nước muối sinh lý để “chữa” chai cũ. Muốn mắt mát khi trời nóng, hãy hỏi về <a href="/nuoc-mat-nhan-tao-dung-khi-deo-lens.html">nước mắt nhân tạo dùng khi đeo lens</a>. Mắt đỏ, đau, nhìn mờ thì tháo lens và đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Cần chai dung dịch mới? Gọi 0967 190 005 hỏi Qeye Care, X2 Solution – nước ngâm lens của chính EYEMEDI.
+HOI_1: Khay đang ngâm lens có nên cho vào tủ lạnh?
+DAP_1: Không nên. Thời gian ngâm trên nhãn được tính cho điều kiện thường. Trong tủ còn có thực phẩm, khay dễ bị bẩn hoặc có người lấy nhầm, và ngăn quá lạnh có thể làm đông dung dịch.
+HOI_2: Phòng không máy lạnh, trời 35 độ thì cất dung dịch ở đâu?
+DAP_2: Chọn chỗ mát nhất trong nhà: ngăn tủ thấp, xa cửa sổ và thiết bị tỏa nhiệt. Mua chai nhỏ để dùng hết sớm, và kiểm tra mức nhiệt tối đa ghi trên nhãn.
+HOI_3: Dung dịch oxy già cho lens có cần để lạnh không?
+DAP_3: Không, hãy theo nhãn của hãng. Quan trọng hơn là dùng đúng khay kèm theo, chờ trung hòa đủ thời gian trước khi đeo và không nhỏ thẳng vào mắt.
+SAN_PHAM: lens-can-loan, eye-coffret-rich-make, eye-coffret-first-make, pk-hop-kinh-eyemedi, merriandy-29392, mayblass-24030, baby-2212, pk-boc-cang-silicon
+LIEN_QUAN: nuoc-ngam-kinh-ap-trong | Nước ngâm kính áp tròng; doi-nhan-nuoc-ngam-lens-co-duoc-khong | Đổi nhãn nước ngâm lens; nuoc-ngam-lens-oxy-gia-cach-dung | Cách dùng nước ngâm lens oxy già
+LINK_TRONG_BAI: hạn dùng sau khi mở nắp → nuoc-ngam-lens-mo-nap-dung-bao-lau; nước mắt nhân tạo dùng khi đeo lens → nuoc-mat-nhan-tao-dung-khi-deo-lens
+LINK_VAO_TU: nuoc-ngam-lens-mo-nap-dung-bao-lau, nuoc-ngam-kinh-ap-trong, mang-nuoc-ngam-lens-len-may-bay
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài lens-cung-de-lau-khong-deo-co-dung-lai-duoc-khong (xem NGUON_ANH của bài đó); ảnh 3 đã dùng ở bài doi-nhan-nuoc-ngam-lens-co-duoc-khong (xem NGUON_ANH của bài đó)
+NGUON_THAM_KHAO: Leung, Boost, Wong – Ophthalmic and Physiological Optics 2004, ĐH Bách khoa Hồng Kông (https://research.polyu.edu.hk/en/publications/effect-of-storage-temperatures-and-time-on-the-efficacy-of-multip-2/); AAO (https://aao.org/eye-health/ask-ophthalmologist-q/should-i-store-contacts-in-refrigerator); nhãn Biotrue trên Publix (https://publix.com/pd/biotrue-contact-lens-solution-multi-purpose/RIO-PCI-593577); FDA (https://www.fda.gov/medical-devices/contact-lenses/contact-lens-solutions-and-products)

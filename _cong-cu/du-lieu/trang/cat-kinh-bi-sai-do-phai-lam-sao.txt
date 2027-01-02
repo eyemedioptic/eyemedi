@@ -1,0 +1,35 @@
+TIEU_DE: Cắt kính bị sai độ: tìm ra lỗi ở khâu nào và yêu cầu làm lại
+TITLE: Cắt kính bị sai độ phải làm sao, có được đổi? | EYEMEDI
+SLUG: cat-kinh-bi-sai-do-phai-lam-sao
+TU_KHOA_CHINH: cắt kính bị sai độ
+TU_KHOA_PHU: cắt kính sai độ có được đổi không, kính mới cắt bị sai độ, đeo kính sai độ có sao không, kiểm tra độ kính đã cắt, làm lại tròng kính sai độ
+DANH_MUC: Dịch vụ
+SLUG_DANH_MUC: dich-vu
+Y_KHOA: có
+MO_TA_SEO: Cắt kính bị sai độ phải làm sao? Đo lại độ trên tròng, so với phiếu đo để biết lỗi do đo, do mài lắp hay giao nhầm, rồi yêu cầu làm lại theo bốn bước.
+NGAY_DANG: 2027-01-02
+DOAN_MO_DAU: Cắt kính bị sai độ thì việc đầu tiên là nhờ máy đo lại độ trên tròng rồi so với phiếu đo mắt. Tròng khác phiếu là lỗi khâu làm kính; tròng đúng phiếu mà vẫn khó chịu thì cần đo lại mắt. Hãy quay lại nơi cắt sớm, mang theo phiếu và hóa đơn.
+ANH_RIENG:
+anh-rieng/cat-kinh-bi-sai-do-phai-lam-sao-1.jpg | Cắt kính bị sai độ: so độ tròng với phiếu đo để tìm lỗi – minh họa do EYEMEDI thiết kế
+anh-rieng/cat-kinh-bi-sai-do-phai-lam-sao-2.jpg | Đo thử lại bằng gọng thử và tròng thử tại EYEMEDI
+anh-rieng/cat-kinh-bi-sai-do-phai-lam-sao-3.jpg | Chuyên viên EYEMEDI trao đổi với khách về chiếc kính mới
+H2_1: Sai ở khâu nào?
+NOI_DUNG_1: <ul><li><b>Tròng khác phiếu:</b> lấy nhầm độ, đổi nhầm hai bên hoặc xoay sai trục loạn.</li><li><b>Đúng độ, sai tâm:</b> nhìn từng mắt thì rõ, mở hai mắt lại nhức. Xem thêm <a href="/dau-hieu-kinh-bi-lech-tam.html">cách nhận ra tròng lệch tâm</a>.</li><li><b>Đúng phiếu, phiếu chưa đúng:</b> lúc đo mắt đang mỏi hoặc điều tiết quá mức.</li><li><b>Kính không sai:</b> bạn mới đổi độ nhiều nên chưa quen.</li></ul><p>Bệnh viện Tâm Anh từng ghi nhận một trẻ đeo kính 3,5 độ trong khi mắt chỉ cận 1,5 và 2 độ, sau hai tuần mới phát hiện. Trẻ em thường không tự nói ra, nên cha mẹ cần để ý.</p>
+H2_2: Bốn bước xử lý với cửa hàng
+NOI_DUNG_2: <ol><li>Ghi lại: mờ ở xa hay gần, mắt nào, sau bao lâu thì nhức.</li><li>Mang kính mới, kính cũ, phiếu đo, hóa đơn đến nơi cắt.</li><li>Đề nghị đo độ từng tròng, trục loạn, tâm kính, rồi chỉnh lại gọng.</li><li>Nếu tròng khác phiếu, yêu cầu cắt lại và hẹn ngày rõ ràng trên giấy.</li></ol><p>Nhiều nơi làm lại miễn phí khi lỗi thuộc về họ, nhưng thời hạn mỗi nơi mỗi khác. Nếu cửa hàng cho rằng kính đúng, bạn có thể đem đo ở nơi khác để có thêm một kết quả.</p>
+H2_3: Khi nào chờ quen, khi nào không?
+NOI_DUNG_3: <p>Hơi choáng khi liếc nhanh trong những ngày đầu là hay gặp và giảm dần. Đừng cố chịu nếu kính mới kém rõ hơn kính cũ, một mắt mờ hẳn, nhìn đôi, buồn nôn hoặc thấy không an toàn khi lên xuống cầu thang. Lúc này nên dùng tạm kính cũ và không lái xe bằng kính mới.</p><p>Kính đã đúng mà vẫn nhức đầu, mờ thì cần khám mắt. Tại EYEMEDI, bạn được đo mắt miễn phí; điều kiện đổi độ xem ở <a href="/che-do-bao-hanh.html">trang bảo hành gọng và tròng</a> hoặc hỏi 0967 190 005. Lần sau, hãy giữ <a href="/cach-doc-don-kinh-can-sph-cyl-axis.html">phiếu ghi SPH, CYL, AXIS</a> để dễ đối chiếu. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Nghi kính mới bị sai độ? Mang kính và phiếu đo đến EYEMEDI để đo lại mắt miễn phí. Hotline 0967 190 005.
+HOI_1: Đeo kính sai độ vài ngày có hỏng mắt không?
+DAP_1: Với người lớn, vài ngày thường chỉ gây mỏi, nhức đầu, hết khi đổi kính đúng. Trẻ nhỏ thì nên sửa ngay, vì thị lực còn phát triển và đeo sai kéo dài có thể gây hại.
+HOI_2: Mất phiếu đo thì còn đòi làm lại kính được không?
+DAP_2: Bạn vẫn nên quay lại, vì nhiều cửa hàng lưu số đo theo tên hoặc số điện thoại. Nếu không còn, đo mắt lại rồi so với độ đo được trên tròng.
+HOI_3: Kính mới lệch 0,25 độ so với kính cũ có phải cắt sai không?
+DAP_3: Chưa chắc. Mắt có thể đã thay đổi, hoặc người đo cố ý điều chỉnh. Hãy so với phiếu đo mới chứ không so với kính cũ, và hỏi lý do của thay đổi đó.
+SAN_PHAM: trong-phu-vang-156, trong-160-as-blue-control, da-trong-dat-theo-yeu-cau, tomy-9555, p-ormegar-2207, swallow-s12019, pk-dem-mui-silicon, trong-perfect-uv-u6
+LIEN_QUAN: kiem-tra-kinh-moi-khi-nhan-tai-tiem | Nhận kính mới cần kiểm tra gì; quy-trinh-do-kham-mat-cat-kinh-chuan | Quy trình đo khám mắt chuẩn; thay-mot-ben-trong-kinh-duoc-khong | Thay một bên tròng kính được không
+LINK_TRONG_BAI: cách nhận ra tròng lệch tâm → dau-hieu-kinh-bi-lech-tam; trang bảo hành gọng và tròng → che-do-bao-hanh; phiếu ghi SPH, CYL, AXIS → cach-doc-don-kinh-can-sph-cyl-axis
+LINK_VAO_TU: kiem-tra-kinh-moi-khi-nhan-tai-tiem, mua-kinh-can-online-hay-ra-tiem, di-cat-kinh-can-can-mang-theo-gi
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 kho ảnh cửa hàng EYEMEDI; ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: Bệnh viện Tâm Anh (https://tamanhhospital.vn/tin-tuc/deo-kinh-sai-gap-doi-do-can-that/); Vinmec (https://www.vinmec.com/vie/bai-viet/nhuc-moi-kho-chiu-mat-sau-khi-cat-kinh-moi-phai-lam-sao-vi); All About Vision (https://www.allaboutvision.com/eyewear/eyeglasses/buying/problem-with-new-glasses/); Warby Parker (https://www.warbyparker.com/learn/glasses-feel-wrong-new-prescription); chính sách: trang bảo hành EYEMEDI

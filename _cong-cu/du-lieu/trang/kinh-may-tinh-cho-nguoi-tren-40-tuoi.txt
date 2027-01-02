@@ -1,0 +1,35 @@
+TIEU_DE: Ngoài 40 tuổi ngồi máy tính: nên dùng tròng văn phòng, đa tròng hay kính đọc?
+TITLE: Kính máy tính cho người trên 40 tuổi chọn sao? | EYEMEDI
+SLUG: kinh-may-tinh-cho-nguoi-tren-40-tuoi
+TU_KHOA_CHINH: kính máy tính cho người trên 40 tuổi
+TU_KHOA_PHU: tròng kính văn phòng, kính cận cho máy tính người trên 40 tuổi, kính nhìn trung gian, đa tròng ngồi máy tính mỏi cổ, kính lão nhìn máy tính
+DANH_MUC: Tròng kính
+SLUG_DANH_MUC: trong-kinh-can-vien-loan
+Y_KHOA: có
+MO_TA_SEO: Kính máy tính cho người trên 40 tuổi nên rõ nhất ở tầm 50 – 70 cm. So sánh kính đọc, đa tròng và tròng văn phòng, kèm cách đo khoảng cách trước khi cắt.
+NGAY_DANG: 2027-01-02
+DOAN_MO_DAU: Kính máy tính cho người trên 40 tuổi cần nhìn rõ nhất ở tầm màn hình, khoảng 50 – 70 cm. Kính đọc sách thường rõ gần hơn, còn đa tròng có vùng nhìn giữa khá hẹp. Nếu ngồi máy nhiều giờ, tròng văn phòng hoặc một cặp đơn tròng cắt theo khoảng cách màn hình thường dễ chịu hơn.
+ANH_RIENG:
+anh-rieng/kinh-may-tinh-cho-nguoi-tren-40-tuoi-1.jpg | Kính máy tính cho người trên 40 tuổi: ba vùng nhìn gần, giữa, xa – minh họa do EYEMEDI thiết kế
+anh-rieng/kinh-may-tinh-cho-nguoi-tren-40-tuoi-2.jpg | Bàn làm việc với màn hình đặt cách mắt một sải tay
+anh-rieng/kinh-may-tinh-cho-nguoi-tren-40-tuoi-3.jpg | Đo mắt và trao đổi khoảng cách làm việc tại EYEMEDI
+H2_1: Vì sao kính đang đeo không hợp màn hình?
+NOI_DUNG_1: <p>Khoảng 35 – 45 tuổi, khả năng lấy nét gần của mắt bắt đầu giảm. Mỗi loại kính chỉ giải quyết một phần:</p><ul><li><b>Kính nhìn xa:</b> mắt phải gắng sức khi nhìn gần.</li><li><b>Kính đọc:</b> thường tính cho 40 – 50 cm, nên bạn hay chồm người về phía màn hình.</li><li><b>Đa tròng:</b> tiện cả ngày, nhưng vùng giữa hẹp; nhiều người phải ngửa cằm, lâu dần mỏi cổ, vai.</li></ul>
+H2_2: Ba lựa chọn cho bàn làm việc
+NOI_DUNG_2: <ul><li><b>Đơn tròng theo tầm màn hình:</b> vùng rõ rộng, dễ quen, chi phí thấp. Nhìn xa sẽ mờ.</li><li><b>Tròng văn phòng:</b> rõ từ tài liệu đến màn hình; tùy thiết kế có thể thấy tới 1 m, 2 m hoặc 4 m. Nhìn càng xa thì vùng giữa càng hẹp lại.</li><li><b>Giữ đa tròng:</b> hợp người hay đứng lên, họp, đi lại. Hạ màn hình thấp hơn tầm mắt sẽ đỡ ngửa cổ. Xem thêm <a href="/kinh-da-trong-la-gi-ai-nen-dung.html">ai hợp với kính đa tròng</a>.</li></ul><p><b>Không lái xe</b> bằng kính máy tính, vì vùng nhìn xa không đủ rõ.</p>
+H2_3: Chuẩn bị gì trước khi đi cắt?
+NOI_DUNG_3: <ol><li>Ngồi đúng tư thế, nhờ người đo từ sống mũi đến màn hình, tính bằng cm.</li><li>Đo thêm khoảng cách đến giấy tờ, màn hình phụ.</li><li>Chụp ảnh góc làm việc, mang theo kính đang đeo.</li><li>Thử độ ngay ở khoảng cách đó trước khi chốt tròng.</li></ol><p>Người cận dùng máy tính có thể cần độ thấp hơn kính đi đường; đừng tự trừ độ mà hãy để người đo thử cho bạn. Lớp chống phản quang giúp bớt bóng đèn; còn <a href="/kinh-loc-anh-sang-xanh-co-tac-dung-khong.html">lọc ánh sáng xanh</a> không thay được độ đúng. Mờ đột ngột, đau mắt hoặc nhìn đôi thì đi khám. Bài viết không thay thế chẩn đoán của bác sĩ chuyên khoa.</p>
+LOI_KEU_GOI: Ngồi máy cả ngày và hay mỏi cổ, mỏi mắt? Đo sẵn khoảng cách màn hình rồi ghé EYEMEDI đo mắt miễn phí. Hotline 0967 190 005.
+HOI_1: Tôi cận nhẹ, ngoài 40, bỏ kính ra nhìn máy tính có được không?
+DAP_1: Nếu bỏ kính mà thấy màn hình rõ và ngồi thoải mái thì được. Khi phải cúi sát, nheo mắt hoặc hai mắt lệch độ, bạn nên đo lại để có cặp kính riêng.
+HOI_2: Dùng hai màn hình thì chọn tròng nào?
+DAP_2: Hãy đặt hai màn hình cách mắt gần bằng nhau để một cặp kính nhìn rõ cả hai. Nếu một chiếc treo xa, cần báo khoảng cách đó để chọn thiết kế có tầm nhìn dài hơn.
+HOI_3: Kính văn phòng có đeo đi lại trong nhà được không?
+DAP_3: Đi vài bước quanh phòng thường ổn với loại nhìn tới 4 m. Xuống cầu thang, ra đường hoặc chạy xe thì nên đổi sang kính nhìn xa hay đa tròng.
+SAN_PHAM: da-trong-158-kts-can, da-trong-156-hsmc-asx, da-trong-158-kts-vien, trong-167-blue-protect, kingbraver-6413, p-rrolexr, mayblass-24030, pk-khan-lau-a03
+LIEN_QUAN: deo-kinh-can-nhin-xa-ro-nhin-gan-mo | Đeo kính cận nhìn xa rõ, nhìn gần mờ; diem-tham-chieu-tren-trong-kinh-da-trong | Các điểm tham chiếu trên tròng đa tròng; kinh-lao-lam-san-co-nen-mua-khong | Kính lão làm sẵn có nên mua
+LINK_TRONG_BAI: ai hợp với kính đa tròng → kinh-da-trong-la-gi-ai-nen-dung; lọc ánh sáng xanh → kinh-loc-anh-sang-xanh-co-tac-dung-khong
+LINK_VAO_TU: kinh-da-trong-la-gi-ai-nen-dung, kinh-vien-va-kinh-lao-khac-nhau-the-nao, mua-kinh-cho-cha-me-lon-tuoi
+KIEM_TRA_TRUNG: Jaccard tiêu đề < 0,4 với danh-sach-trang.csv và các bài cùng ngày; không trùng từ khóa chính, slug
+NGUON_ANH: ảnh 1 do EYEMEDI thiết kế; ảnh 2 đã dùng ở bài kinh-can-bi-phan-chieu-hinh-phia-sau (xem NGUON_ANH của bài đó); ảnh 3 kho ảnh cửa hàng EYEMEDI
+NGUON_THAM_KHAO: All About Vision (https://www.allaboutvision.com/vi-vn/eyeglasses/computer-glasses/); ZEISS Office lenses (https://www.zeiss.com/vision-care/en/need-new-lenses/office-lenses.html); ZEISS – Computer glasses (https://www.zeiss.com/vision-care/en/eye-health-and-care/work-life/computer-glasses-just-the-thing-for-the-workplace.html); MiVision (https://mivision.com.au/2020/01/occupational-lenses-something-for-everyone/)
