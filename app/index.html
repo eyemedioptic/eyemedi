@@ -4047,24 +4047,30 @@ const TAX_URL='https://dichvucong.gdt.gov.vn/tthc/tk01-cnkd-hkd/thong-tin-chung'
 function taxGuide(T,c,tier,D){
   const small=tier===1,half=small&&/^6 tháng/.test(c.what),q=(c.legalFor||'').match(/quý (\d)\/(\d+)/),year=q?+q[2]:c.year;
   const form=small?'01/TKN-CNKD':'01/CNKD',ky=small?(half?'6 tháng đầu năm '+year:'năm '+year):q?c.legalFor:c.what;
-  const sum=p=>T.calc(D,{year,period:p,scope:'all',basis:'all',method:'pct',force:0,extra:0,ext:TAXR.m,firstBr:firstBr()}).rev;
-  const before=small&&!half?Number(TAXR.y[year])||0:0,rev=(half?sum('q1')+sum('q2'):sum(q?'q'+q[1]:c.period))+before;
+  const R=p=>T.calc(D,{year,period:p,scope:'all',basis:'all',method:'pct',force:0,extra:0,ext:TAXR.m,firstBr:firstBr()}),L=half?[R('q1'),R('q2')]:[R(q?'q'+q[1]:c.period)];
+  const before=small&&!half?Number(TAXR.y[year])||0:0,rev=L.reduce((a,x)=>a+x.rev,0)+before,dv=L.reduce((a,x)=>a+x.tot.dv,0);
   const ms=half?[1,2,3,4,5,6]:small?[...Array(12)].map((_,i)=>i+1):q?[2,1,0].map(i=>q[1]*3-i):[+c.period.slice(1)],mk=ms.map(i=>year+'-'+('0'+i).slice(-2));
   const san=mk.reduce((a,k)=>a+['shopee','tiktok','amazon'].reduce((b,x)=>b+(Number((TAXR.m[k]||{})[x])||0),0),0)+D.orders.filter(o=>o.status==='done'&&o.channel==='shopee'&&mk.includes(dayKey(o.doneAt||o.date).slice(0,7))).reduce((a,o)=>a+(Number(o.total)||0),0);
+  const shop=Math.max(0,rev-san-dv),amt=(n,v)=>`${n}: <b class="num">${money(v)}</b> <button type="button" class="btn sm" data-cp="${Math.round(v)}">Sao chép</button>`;
+  const nhap=[shop?amt('Dòng Phân phối, cung cấp hàng hóa của mục có địa điểm kinh doanh cố định',shop):'',dv?amt('Dòng Dịch vụ của mục có địa điểm kinh doanh cố định',dv):'',san?amt('Dòng hàng hóa của mục nền tảng thương mại điện tử (Shopee, TikTok, Amazon)',san):''].filter(Boolean);
   const st=[
-    ['Đăng nhập',`Bấm "Mở trang kê khai" bên dưới, đăng nhập bằng tài khoản Thuế điện tử hoặc Định danh điện tử (VNeID). Trang thuế chỉ cho mở 1 tab, nếu báo đang dùng ở tab khác thì đóng bớt.`],
-    ['Kiểm tra đúng tờ khai',`Tên tờ khai phải là <b>${form}</b>${small?' (Thông báo doanh thu/Tờ khai thuế năm)':''}. Nếu không đúng: vào <b>Thủ tục hành chính</b>, ô Tờ khai chọn ${form}, bấm Tìm kiếm.`],
-    ['Chọn thủ tục','Chọn "Khai thuế đối với hộ kinh doanh, cá nhân kinh doanh nộp thuế theo phương pháp kê khai", bấm biểu tượng <b>Nộp hồ sơ</b>. Bỏ qua nếu tờ khai đã mở sẵn.'],
-    ['Chọn hình thức nộp','Chọn <b>Kê khai trực tuyến</b>, bấm Tiếp tục.'],
-    ['Chọn kỳ tính thuế',`Tờ khai chính thức, kỳ <b>${esc(ky)}</b>.${small?(half?' Kỳ này chỉ dành cho hộ mới kinh doanh trong 6 tháng đầu năm.':' Hộ mới bắt đầu kinh doanh trong năm '+year+' thì chọn kỳ 6 tháng cuối năm, và chỉ khai doanh thu của kỳ đó.'):''}`],
-    ['Chọn hoạt động kinh doanh','Bán tại cửa hàng: chọn dòng 1, có địa điểm kinh doanh cố định. Có bán trên Shopee, TikTok, Amazon: chọn thêm dòng 2, nền tảng thương mại điện tử.'],
-    ['Nhập doanh thu',`Tổng doanh thu ${esc(ky)} theo phần mềm: <b class="num">${money(rev)}</b>${san?`, trong đó qua Shopee, TikTok, Amazon <b class="num">${money(san)}</b>`:''}${before?`. Đã gồm ${money(before)} trước khi dùng phần mềm`:''}. Ô nào không phát sinh thì để trống. Đối chiếu với sổ thuế trước khi nhập.`],
-    ['Các loại thuế khác','Không có thuế tiêu thụ đặc biệt, tài nguyên, bảo vệ môi trường thì không tích, bấm Tiếp tục.'],
-    ['Kiểm tra và ký nộp','Xem lại toàn bộ tờ khai, nhập mã captcha, bấm <b>Ký và nộp</b>.'],
-    ['Nhập mã OTP','Mã gửi về điện thoại hoặc email. Nhập mã, bấm Tiếp tục, chờ thông báo nộp thành công.']];
-  modal(`<h2>Các bước kê khai thuế ${esc(ky)}</h2><div class="small muted">Tờ khai ${form}. Hạn theo quy định: ${T.dstr(c.legal)}.</div>
-    <ol style="margin:12px 0 0;padding-left:24px;display:grid;gap:10px">${st.map(([h,t])=>`<li><b>${h}</b><div class="small">${t}</div></li>`).join('')}</ol>
-    <div class="acts"><button class="btn" data-close>Đóng</button><a class="btn pri" id="txWeb" href="${TAX_URL}" target="eyemedi_thue">Mở trang kê khai ↗</a></div>`,{wide:true})}
+    ['Đăng nhập',['Bấm <b>Mở trang kê khai</b> ở cuối bảng này. Trang thuế chỉ cho mở 1 tab: nếu báo tài khoản đang dùng ở tab khác thì đóng tab kia rồi tải lại.','Bấm <b>Đăng nhập</b>, chọn 1 trong 2 cách: tài khoản Thuế điện tử (tên đăng nhập, mật khẩu, mã captcha) hoặc <b>Định danh điện tử</b> (VNeID).','Thấy tên mình ở góc phải là đăng nhập xong.']],
+    ['Mở đúng tờ khai '+form,[`Nhìn tên tờ khai trên trang. Đúng <b>${form}</b>${small?' (Thông báo doanh thu/Tờ khai thuế năm)':''} và đang ở phần chọn kỳ thì sang bước 5.`,`Chưa đúng: bấm menu <b>Thủ tục hành chính</b>, ô <b>Tờ khai</b> chọn ${form}${small?' - Thông báo doanh thu/Tờ khai thuế năm (TT89/2026)':''}, bấm <b>Tìm kiếm</b>.`]],
+    ['Chọn thủ tục',['Tìm dòng <b>Khai thuế đối với hộ kinh doanh, cá nhân kinh doanh nộp thuế theo phương pháp kê khai</b>.','Bấm biểu tượng thư mục ở cột <b>Nộp hồ sơ</b>, cuối dòng đó.']],
+    ['Chọn hình thức nộp hồ sơ',[`Ô Chọn tờ khai: chọn <b>${form}</b>, bấm <b>Tiếp tục</b>.`,'Chọn <b>Kê khai trực tuyến</b> (không chọn Nộp XML), bấm <b>Tiếp tục</b>.']],
+    ['Chọn kỳ tính thuế',['Đối tượng kê khai: <b>NNT tự kê khai</b>.','Loại tờ khai: <b>Tờ khai chính thức</b>.',`Loại kỳ tính thuế: <b>${small?(half?'Kỳ 6 tháng':'Kỳ năm'):q?'Kỳ quý':'Kỳ tháng'}</b>${small&&!half?'':`. Kỳ tính thuế: <b>${half?'Kỳ 6 tháng đầu năm':q?'Quý '+q[1]:'Tháng '+c.period.slice(1)}</b>`}. Năm: <b>${year}</b>.`,
+      ...(half?['Kỳ này chỉ dành cho hộ mới kinh doanh trong 6 tháng đầu năm. Hộ cũ khai một lần cho cả năm.']:small?[`Chỉ khi hộ mới bắt đầu kinh doanh trong năm ${year}: chọn Kỳ 6 tháng, Kỳ 6 tháng cuối năm, và chỉ nhập doanh thu từ tháng 7.`]:[]),'Bấm <b>Tiếp tục</b>.']],
+    ['Chọn hoạt động kinh doanh',['Tích dòng 1: <b>có địa điểm kinh doanh cố định</b> (bán tại cửa hàng).',san?'Tích thêm dòng 2: <b>nền tảng thương mại điện tử</b>, vì phần mềm có doanh thu Shopee, TikTok hoặc Amazon.':'Dòng 2, <b>nền tảng thương mại điện tử</b>: chỉ tích khi có bán trên Shopee, TikTok, Amazon. Phần mềm chưa ghi doanh thu này trong kỳ.','Các dòng khác để trống nếu không làm. Bấm <b>Tiếp tục</b>.']],
+    ['Nhập doanh thu',[`Tổng doanh thu ${esc(ky)} theo phần mềm: <b class="num">${money(rev)}</b>${before?`, đã gồm ${money(before)} trước khi dùng phần mềm`:''}. Đối chiếu với Sổ báo cáo thuế trước khi nhập.`,...(nhap.length?nhap:['Phần mềm chưa ghi doanh thu trong kỳ này.']),
+      'Nhập số đó vào cột <b>Tổng doanh thu (2)</b> của phần thuế GTGT, và vào ô <b>doanh thu chịu thuế TNCN (6)</b> nếu trang hỏi. Các cột còn lại trang tự tính hoặc để trống.',...(san?['Sàn đã trừ thuế của đơn bán trên sàn: nhập số thuế đó vào cột <b>(11) và (12)</b>, lấy trong báo cáo thuế của từng sàn.']:[]),'Bấm <b>Tiếp tục</b>.']],
+    ['Các thông tin khác',['Cửa hàng kính thường không có thuế tiêu thụ đặc biệt, tài nguyên, phí bảo vệ môi trường: không tích ô nào, bấm <b>Tiếp tục</b>.']],
+    ['Kiểm tra và ký nộp',['Soát lại: tên hộ, mã số thuế, kỳ '+esc(ky)+', tổng doanh thu. Sai thì bấm <b>Quay lại</b> để sửa.','Nhập <b>Mã captcha</b> như trong hình, bấm <b>Ký và nộp</b>.']],
+    ['Nhập mã OTP để hoàn tất',['Mã gửi về số điện thoại hoặc email đã đăng ký với cơ quan thuế, chỉ dùng được khoảng 2 phút.','Nhập vào ô <b>Nhập mã OTP</b>, bấm <b>Tiếp tục</b>. Không nhận được thì bấm <b>Gửi lại mã OTP</b>.','Chưa thấy thông báo nộp thành công thì chưa xong, đừng thoát trang. Lưu lại thông báo tiếp nhận.','Xem lại tờ đã nộp: menu <b>Tra cứu hồ sơ</b>, mục Hồ sơ đã nộp. Sau đó về phần mềm bấm "Đã khai xong, ẩn nhắc này".']]];
+  modal(`<h2>Các bước kê khai thuế ${esc(ky)}</h2><div class="small muted">Tờ khai ${form}. Hạn theo quy định: ${T.dstr(c.legal)}. Để bảng này mở, làm từng bước bên trang thuế rồi tích vào đây.</div>
+    <div style="margin:12px 0 0;display:grid;gap:12px">${st.map(([h,l],i)=>`<div><label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-st style="width:auto;margin-top:3px"><b>Bước ${i+1}. ${h}</b></label><ul class="small" style="margin:4px 0 0;padding-left:42px;display:grid;gap:4px">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="acts"><button class="btn" data-close>Đóng</button><a class="btn pri" id="txWeb" href="${TAX_URL}" target="eyemedi_thue">Mở trang kê khai ↗</a></div>`,{wide:true,onMount:m=>{
+    $$('[data-st]',m).forEach(x=>x.onchange=()=>{x.closest('div').style.opacity=x.checked?.5:1});
+    $$('[data-cp]',m).forEach(b=>b.onclick=()=>{const v=b.dataset.cp,ok=()=>toast('Đã sao chép '+v);if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(v).then(ok,()=>{fallbackCopy(v)&&ok()});else if(fallbackCopy(v))ok()})}})}
 async function taxRemind(box){
   if(!box||!taxOk()||(S.sample&&!SERVER))return;
   const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
