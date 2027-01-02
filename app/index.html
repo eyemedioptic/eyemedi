@@ -4055,9 +4055,9 @@ async function taxRemind(box){
   const r=T.remind(rev,now),c=r.cur&&ls('eyemedi_tax_done')!==r.cur.key?r.cur:null;
   const info=`Doanh thu 12 tháng: ${money(rev)} (${T.TIERS[r.tier].name.toLowerCase()})`;
   if(!c){box.innerHTML=`<div class="small muted" style="margin-bottom:12px">🧾 Nhắc khai báo thuế lần tới: <b>${T.dstr(r.next.at)}</b> cho ${r.next.what}. ${info}.</div>`;return}
-  box.innerHTML=`<div class="banner" id="taxBn"><span class="grow">🧾 <b>Đến hạn khai báo thuế ${c.what}</b><br><span class="small">${info}. Hạn theo quy định${c.legalFor?' cho '+c.legalFor:''}: ${T.dstr(c.legal)}.</span></span><button class="btn sm" id="txOpen">Mở sổ thuế</button><button class="btn sm pri" id="txDone">Đã khai báo</button></div>`;
+  box.innerHTML=`<div class="banner" id="taxBn"><span class="grow">🧾 <b>Đến hạn khai báo thuế ${c.what}</b><br><span class="small">${info}. Hạn theo quy định${c.legalFor?' cho '+c.legalFor:''}: ${T.dstr(c.legal)}. <a href="#" id="txDone">Đã khai xong, ẩn nhắc này</a></span></span><button class="btn sm" id="txOpen">Mở sổ thuế</button><a class="btn sm pri" id="txGo" href="https://dichvucong.gdt.gov.vn" target="_blank" rel="noopener">Vào kê khai ↗</a></div>`;
   $('#txOpen',box).onclick=()=>{TAX_GO={year:c.year,period:c.period};goTo('so-thue')};
-  $('#txDone',box).onclick=()=>confirmBox('Đánh dấu đã khai báo thuế '+c.what+'?','Đã khai báo',()=>{ls('eyemedi_tax_done',c.key);taxRemind(box)});
+  $('#txDone',box).onclick=e=>{e.preventDefault();confirmBox('Đánh dấu đã khai báo thuế '+c.what+'?','Đã khai báo',()=>{ls('eyemedi_tax_done',c.key);taxRemind(box)})};
 }
 let TAX_GO=null;
 async function viewTax(el){
